@@ -1,0 +1,12 @@
+{
+ "run_id": "p2_screen_20261206_174341",
+ "calls": 5422,
+ "stopped": null,
+ "spent_usd": 1.072274,
+ "reserved_worst_case_usd": 6.194936,
+ "p2_spent_usd": 1.341854,
+ "total_spent_usd": 1.408451,
+ "failed_calls": 0,
+ "units": 1500,
+ "run_dir": "/Users/h/Desktop/paper/platform1_RAGFailBench/RAGFailBench/papers/p3-adaptive-failure-synthesis/data/p2/runs/p2_screen_20261206_174341"
+}

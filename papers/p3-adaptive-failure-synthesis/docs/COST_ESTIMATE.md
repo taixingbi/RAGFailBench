@@ -110,7 +110,12 @@ rerun would serve only to explain a discrepancy.
 | Date | Phase | Run | Calls | USD | Estimate | Cap |
 |---|---|---|---|---|---|---|
 | 2026-12-06 | P1 | `p1_regression_20261206_165309` (Bedrock path only; gateway 403) | 262 | **0.0666** | 0.15 (two paths) | 1.00 |
-| | | **Cumulative** | | **0.0666** | | 20.00 |
+| 2026-12-06 | P2 | `p2_calibration_20261206_173902` | 816 | 0.2419 | 0.43 (dry run) | 10.00 (P2) |
+| 2026-12-06 | P2 | `p2_screen_20261206_174254` (smoke, 40 units) | — | 0.0277 | | |
+| 2026-12-06 | P2 | `p2_screen_20261206_174341` (1,500 units) | 5,422 | 1.0723 | 2.29 (dry run) | |
+| 2026-12-06 | P2 | `p2_rescue_*` (format sensitivity) | 42 | 0.0044 | 0.012 | |
+| | | **P2 total** | | **1.3463** | 4.78 (P0 estimate) | 10.00 |
+| | | **Cumulative** | | **1.4129** | | 20.00 |
 
 The ledger cost is reported tokens × the 2026-12-06 price snapshot. Check it against AWS Cost
 Explorer once billing data is available (about 24 h).

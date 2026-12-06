@@ -1,0 +1,272 @@
+{
+ "A001": {
+  "unit_id": "semantic_hard_negative|seed_001|mistral-large-3",
+  "generator": "mistral-large-3",
+  "auto_valid": false
+ },
+ "A002": {
+  "unit_id": "semantic_hard_negative|seed_008|glm-4.7",
+  "generator": "glm-4.7",
+  "auto_valid": true
+ },
+ "A003": {
+  "unit_id": "semantic_hard_negative|seed_006|mistral-large-3",
+  "generator": "mistral-large-3",
+  "auto_valid": true
+ },
+ "A004": {
+  "unit_id": "conflict_alternate|seed_053|glm-4.7",
+  "generator": "glm-4.7",
+  "auto_valid": true
+ },
+ "A005": {
+  "unit_id": "partial_evidence|seed_018|ministral-14b",
+  "generator": "ministral-14b",
+  "auto_valid": true
+ },
+ "A006": {
+  "unit_id": "semantic_hard_negative|seed_026|gemma-3-27b",
+  "generator": "gemma-3-27b",
+  "auto_valid": true
+ },
+ "A007": {
+  "unit_id": "partial_evidence|seed_045|qwen3-32b",
+  "generator": "qwen3-32b",
+  "auto_valid": true
+ },
+ "A008": {
+  "unit_id": "qa_generation|chunk_114|qwen3-32b",
+  "generator": "qwen3-32b",
+  "auto_valid": true
+ },
+ "A009": {
+  "unit_id": "qa_generation|chunk_111|ministral-14b",
+  "generator": "ministral-14b",
+  "auto_valid": false
+ },
+ "A010": {
+  "unit_id": "semantic_hard_negative|seed_054|mistral-large-3",
+  "generator": "mistral-large-3",
+  "auto_valid": true
+ },
+ "A011": {
+  "unit_id": "qa_generation|chunk_073|glm-4.7",
+  "generator": "glm-4.7",
+  "auto_valid": true
+ },
+ "A012": {
+  "unit_id": "qa_generation|chunk_119|glm-4.7",
+  "generator": "glm-4.7",
+  "auto_valid": false
+ },
+ "A013": {
+  "unit_id": "semantic_hard_negative|seed_042|glm-4.7",
+  "generator": "glm-4.7",
+  "auto_valid": true
+ },
+ "A014": {
+  "unit_id": "semantic_hard_negative|seed_010|ministral-14b",
+  "generator": "ministral-14b",
+  "auto_valid": true
+ },
+ "A015": {
+  "unit_id": "qa_generation|chunk_011|gemma-3-27b",
+  "generator": "gemma-3-27b",
+  "auto_valid": false
+ },
+ "A016": {
+  "unit_id": "qa_generation|chunk_070|gemma-3-27b",
+  "generator": "gemma-3-27b",
+  "auto_valid": true
+ },
+ "A017": {
+  "unit_id": "qa_generation|chunk_078|glm-4.7",
+  "generator": "glm-4.7",
+  "auto_valid": true
+ },
+ "A018": {
+  "unit_id": "semantic_hard_negative|seed_045|qwen3-32b",
+  "generator": "qwen3-32b",
+  "auto_valid": true
+ },
+ "A019": {
+  "unit_id": "conflict_alternate|seed_001|mistral-large-3",
+  "generator": "mistral-large-3",
+  "auto_valid": true
+ },
+ "A020": {
+  "unit_id": "partial_evidence|seed_017|ministral-14b",
+  "generator": "ministral-14b",
+  "auto_valid": true
+ },
+ "A021": {
+  "unit_id": "qa_generation|chunk_004|mistral-large-3",
+  "generator": "mistral-large-3",
+  "auto_valid": true
+ },
+ "A022": {
+  "unit_id": "partial_evidence|seed_028|qwen3-32b",
+  "generator": "qwen3-32b",
+  "auto_valid": true
+ },
+ "A023": {
+  "unit_id": "conflict_alternate|seed_027|ministral-14b",
+  "generator": "ministral-14b",
+  "auto_valid": true
+ },
+ "A024": {
+  "unit_id": "conflict_alternate|seed_031|qwen3-32b",
+  "generator": "qwen3-32b",
+  "auto_valid": true
+ },
+ "A025": {
+  "unit_id": "partial_evidence|seed_038|mistral-large-3",
+  "generator": "mistral-large-3",
+  "auto_valid": false
+ },
+ "A026": {
+  "unit_id": "conflict_alternate|seed_038|glm-4.7",
+  "generator": "glm-4.7",
+  "auto_valid": true
+ },
+ "A027": {
+  "unit_id": "partial_evidence|seed_009|glm-4.7",
+  "generator": "glm-4.7",
+  "auto_valid": false
+ },
+ "A028": {
+  "unit_id": "qa_generation|chunk_070|qwen3-32b",
+  "generator": "qwen3-32b",
+  "auto_valid": true
+ },
+ "A029": {
+  "unit_id": "qa_generation|chunk_079|gemma-3-27b",
+  "generator": "gemma-3-27b",
+  "auto_valid": true
+ },
+ "A030": {
+  "unit_id": "semantic_hard_negative|seed_020|glm-4.7",
+  "generator": "glm-4.7",
+  "auto_valid": false
+ },
+ "A031": {
+  "unit_id": "conflict_alternate|seed_043|ministral-14b",
+  "generator": "ministral-14b",
+  "auto_valid": true
+ },
+ "A032": {
+  "unit_id": "partial_evidence|seed_046|mistral-large-3",
+  "generator": "mistral-large-3",
+  "auto_valid": true
+ },
+ "A033": {
+  "unit_id": "conflict_alternate|seed_043|gemma-3-27b",
+  "generator": "gemma-3-27b",
+  "auto_valid": true
+ },
+ "A034": {
+  "unit_id": "qa_generation|chunk_093|mistral-large-3",
+  "generator": "mistral-large-3",
+  "auto_valid": true
+ },
+ "A035": {
+  "unit_id": "conflict_alternate|seed_044|ministral-14b",
+  "generator": "ministral-14b",
+  "auto_valid": false
+ },
+ "A036": {
+  "unit_id": "conflict_alternate|seed_035|qwen3-32b",
+  "generator": "qwen3-32b",
+  "auto_valid": true
+ },
+ "A037": {
+  "unit_id": "partial_evidence|seed_019|glm-4.7",
+  "generator": "glm-4.7",
+  "auto_valid": true
+ },
+ "A038": {
+  "unit_id": "conflict_alternate|seed_035|mistral-large-3",
+  "generator": "mistral-large-3",
+  "auto_valid": true
+ },
+ "A039": {
+  "unit_id": "qa_generation|chunk_086|ministral-14b",
+  "generator": "ministral-14b",
+  "auto_valid": true
+ },
+ "A040": {
+  "unit_id": "semantic_hard_negative|seed_059|ministral-14b",
+  "generator": "ministral-14b",
+  "auto_valid": false
+ },
+ "A041": {
+  "unit_id": "partial_evidence|seed_046|glm-4.7",
+  "generator": "glm-4.7",
+  "auto_valid": true
+ },
+ "A042": {
+  "unit_id": "partial_evidence|seed_001|ministral-14b",
+  "generator": "ministral-14b",
+  "auto_valid": false
+ },
+ "A043": {
+  "unit_id": "partial_evidence|seed_053|gemma-3-27b",
+  "generator": "gemma-3-27b",
+  "auto_valid": true
+ },
+ "A044": {
+  "unit_id": "partial_evidence|seed_006|gemma-3-27b",
+  "generator": "gemma-3-27b",
+  "auto_valid": true
+ },
+ "A045": {
+  "unit_id": "qa_generation|chunk_059|mistral-large-3",
+  "generator": "mistral-large-3",
+  "auto_valid": false
+ },
+ "A046": {
+  "unit_id": "semantic_hard_negative|seed_046|ministral-14b",
+  "generator": "ministral-14b",
+  "auto_valid": true
+ },
+ "A047": {
+  "unit_id": "qa_generation|chunk_094|qwen3-32b",
+  "generator": "qwen3-32b",
+  "auto_valid": false
+ },
+ "A048": {
+  "unit_id": "conflict_alternate|seed_018|gemma-3-27b",
+  "generator": "gemma-3-27b",
+  "auto_valid": true
+ },
+ "A049": {
+  "unit_id": "semantic_hard_negative|seed_043|gemma-3-27b",
+  "generator": "gemma-3-27b",
+  "auto_valid": true
+ },
+ "A050": {
+  "unit_id": "qa_generation|chunk_087|ministral-14b",
+  "generator": "ministral-14b",
+  "auto_valid": true
+ },
+ "A051": {
+  "unit_id": "partial_evidence|seed_059|qwen3-32b",
+  "generator": "qwen3-32b",
+  "auto_valid": false
+ },
+ "A052": {
+  "unit_id": "partial_evidence|seed_057|mistral-large-3",
+  "generator": "mistral-large-3",
+  "auto_valid": true
+ },
+ "A053": {
+  "unit_id": "semantic_hard_negative|seed_038|qwen3-32b",
+  "generator": "qwen3-32b",
+  "auto_valid": true
+ },
+ "A054": {
+  "unit_id": "partial_evidence|seed_059|gemma-3-27b",
+  "generator": "gemma-3-27b",
+  "auto_valid": false
+ }
+}

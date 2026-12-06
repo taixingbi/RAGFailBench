@@ -1,0 +1,13 @@
+{
+ "run_id": "p2_calibration_20261206_173902",
+ "calls": 816,
+ "stopped": null,
+ "spent_usd": 0.241864,
+ "reserved_worst_case_usd": 1.12949,
+ "p2_spent_usd": 0.241864,
+ "total_spent_usd": 0.308461,
+ "failed_calls": 0,
+ "items": 136,
+ "reps": 3,
+ "run_dir": "/Users/h/Desktop/paper/platform1_RAGFailBench/RAGFailBench/papers/p3-adaptive-failure-synthesis/data/p2/runs/p2_calibration_20261206_173902"
+}

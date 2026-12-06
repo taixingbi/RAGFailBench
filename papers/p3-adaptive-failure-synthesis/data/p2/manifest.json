@@ -1,0 +1,76 @@
+{
+ "created": "2026-12-06",
+ "seed": 2026,
+ "generators": [
+  "qwen3-32b",
+  "ministral-14b",
+  "gemma-3-27b",
+  "mistral-large-3",
+  "glm-4.7"
+ ],
+ "judges": [
+  "deepseek",
+  "gpt-oss"
+ ],
+ "reader": "nova-lite",
+ "tasks": [
+  "qa_generation",
+  "conflict_alternate",
+  "semantic_hard_negative",
+  "partial_evidence"
+ ],
+ "calibration": {
+  "clean_qa/paper1_audit_v2/valid": 42,
+  "clean_qa/paper1_audit_v2/invalid": 7,
+  "clean_qa/paper1_audit_v2/disputed": 1,
+  "clean_qa/control_answer_swap/invalid": 25,
+  "clean_qa/control_passage_mismatch/invalid": 25,
+  "answer_absent/paper1_audit_v2/valid": 18,
+  "answer_absent/control_gold_passage/invalid": 18
+ },
+ "screen_chunks": 120,
+ "screen_seeds": 60,
+ "chunk_cells": {
+  "historical_event/easy": 8,
+  "historical_event/medium": 8,
+  "historical_event/hard": 8,
+  "location/easy": 8,
+  "location/medium": 8,
+  "location/hard": 8,
+  "organization_product/easy": 8,
+  "organization_product/medium": 8,
+  "organization_product/hard": 8,
+  "person/easy": 8,
+  "person/medium": 8,
+  "person/hard": 8,
+  "science_technology/easy": 8,
+  "science_technology/medium": 8,
+  "science_technology/hard": 8
+ },
+ "seed_answer_types": {
+  "date": 16,
+  "location": 15,
+  "numeric": 6,
+  "other": 14,
+  "person": 5,
+  "organization": 4
+ },
+ "source_sha256": {
+  "pilot_stability_s42/3_processed/chunks.jsonl": "53ee1379617bef0d678ab6305eadebbb31766dc872587869dbe2d3b627e4580f",
+  "pilot_stability_s42/6_final/clean_seeds.jsonl": "7dfdfdfb9e1e5f162a8c7924e7c2c487b137c75952122460219f6bd9e28218cd",
+  "pilot_stability_s123/3_processed/chunks.jsonl": "53ee1379617bef0d678ab6305eadebbb31766dc872587869dbe2d3b627e4580f",
+  "pilot_stability_s123/6_final/clean_seeds.jsonl": "b2033c8d50205ead46dd77797e6724b34379da44d8c40e4a5538aa9c7dc7b8f1",
+  "pilot_stability_s2026/3_processed/chunks.jsonl": "53ee1379617bef0d678ab6305eadebbb31766dc872587869dbe2d3b627e4580f",
+  "pilot_stability_s2026/6_final/clean_seeds.jsonl": "0b43071fcdb656daaf4cc4e1766b846055b7e8487deb33ba2d33a27d7725ab94",
+  "audit_v2/clean_audit_annotator1.csv": "8309c7d2c5f33e9bc260e64bff425d48fceeea92a29b9cdd6908d991eacfb71b",
+  "audit_v2/clean_audit_annotator2.csv": "2465ae5a42ae738751c0e64a56184dda0aa1b9c4381b46e059b557fd31dff07a",
+  "audit_v2/failure_audit_annotator1.csv": "c7c335c64f5bfcf0753a4fb3a8e193c24277ec4c36888b49f9f3f87acc17af76",
+  "audit_v2/failure_audit_annotator2.csv": "65887379d9741577f57ee3456a28f8243050215b26723f33556650ccbf599558"
+ },
+ "outputs_sha256": {
+  "calibration.jsonl": "18d0a9923e3d9ef018c4e9a54d81f2928790525cf5f4e1b867f4605391726448",
+  "screen_chunks.jsonl": "326f877059063d700481d0a4b1581c90167f025b0046d2c9da6e101887718211",
+  "screen_seeds.jsonl": "b588a8a29cf18690ac5246f98e358ff3e36522bf107e41438a7674297a059330"
+ },
+ "note": "Paper 1 files were only read; inputs are copies."
+}
