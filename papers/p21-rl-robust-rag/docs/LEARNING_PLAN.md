@@ -1,4 +1,4 @@
-# Paper 2.1 — Learning plan (P1: RL fundamentals, CPU only)
+# Paper 2 (formerly Paper 2.1) — Learning plan (P1: RL fundamentals, CPU only)
 
 Goal: understand every quantity that appears in LLM RL training (rewards, values, returns,
 advantages, policy gradients, importance ratios, clipping, KL, group baselines) by implementing
@@ -12,7 +12,7 @@ optimisation; no GPU; reproducible with fixed seeds.
 | **P1-A** | Multi-armed bandit, ε-greedy, UCB | ✅ 2026-12-06 | [P1A_bandits.md](p1/P1A_bandits.md) |
 | **P1-B** | MDP, Bellman equations, value iteration (+ policy iteration), Q-learning | ✅ 2026-12-06 | [P1B_mdp_q_learning.md](p1/P1B_mdp_q_learning.md) |
 | **P1-C** | REINFORCE, policy gradient theorem, baselines, advantage estimation, GAE | ✅ 2026-12-06 | [P1C_policy_gradient.md](p1/P1C_policy_gradient.md) |
-| **P1-D** | PPO (ratio, clipping, KL), GRPO (group-normalised advantages), toy RAG reward hacking | ⏸ awaiting approval | — |
+| **P1-D** | PPO (ratio, clipping, KL), GRPO (group-normalised advantages), toy RAG reward hacking | ⏸ not started; Paper 2 paused 2026-12-06 | — |
 
 ## What every module delivers
 

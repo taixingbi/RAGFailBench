@@ -29,7 +29,7 @@ dev = [
 paper = [
     "matplotlib>=3.8",
 ]
-# Paper 2.1, P1 (CPU-only RL fundamentals). GPU training deps are pinned later, on AWS only.
+# Paper 2 (formerly 2.1), P1 (CPU-only RL fundamentals). GPU training deps are pinned later, on AWS only.
 rl-basics = [
     "numpy>=1.26",
     "matplotlib>=3.8",

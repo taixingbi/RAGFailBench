@@ -1,4 +1,4 @@
-# Paper 2.1 — Decision log
+# Paper 2 (formerly Paper 2.1) — Decision log
 
 Newest last. Each entry: decision, who decided, why, consequences. Reward weights, model choices
 and data-split choices are logged here before the runs that use them.
@@ -23,3 +23,6 @@ and data-split choices are logged here before the runs that use them.
 | D016 | 2026-12-06 | Paper 2.0 reproducibility checks run only in a temporary copy (`make check-paper`) | author | after the P1-A/B incident where an in-place check regenerated a PDF timestamp (restored before commit) |
 | D017 | 2026-12-06 | Spot instances not assumed in plans or cost estimates; recommend raising only the on-demand G/VT quota to 8 vCPU, and only if the g6e.2xlarge fallback is wanted | Claude (proposal) | preflight: spot only 4–8% cheaper today, spot quota 0; awaiting author's decision on the quota request |
 | D018 | 2026-12-06 | P1-C design: tabular softmax policy; estimators weighted by γ^t so they match the discounted objective exactly; step sizes chosen by AUC on seeds 0–19 and reported on fresh seeds 100–119; PG scored by its stochastic policy, Q-learning by its greedy policy | Claude | mirrors the dev / final split; scoring difference stated in every figure |
+| D019 | 2026-12-06 | Paper numbering: the BigData 2026 paper is **Paper 1** (was Paper 2.0); this project is **Paper 2** (was Paper 2.1); new **Paper 3** = adaptive failure data synthesis | author | paper numbers are internal IDs; entries above keep the old names; folder `p21-rl-robust-rag` is not renamed (referenced by `pyproject.toml`, CI and docs) |
+| D020 | 2026-12-06 | **Paper 2 paused after P1-C.** P1-D had not been authorized, so nothing was left to finish; do not proceed to P2 | author | plan, phase numbers, code, figures and tests preserved; resume steps in RESEARCH_PLAN §9 |
+| D021 | 2026-12-06 | Pending Paper 2 decisions (P1-D approval, on-demand quota request D017, account pinning, MFA) deferred until Paper 2 resumes | Claude (proposal) | the 4 vCPU on-demand quota already fits g6e.xlarge; no AWS action needed while paused |

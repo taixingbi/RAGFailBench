@@ -1,16 +1,38 @@
 # Papers
 
-One folder per paper built on the RAGFailBench platform.
+Research portfolio built on the RAGFailBench platform, with one folder per paper. Paper numbers are
+internal research identifiers, not software versions or publication IDs. Each paper has its own
+phase numbering, so refer to phases with the paper: `Paper 2 / P1-D`, `Paper 3 / P0`.
 
-| Folder | Paper | Venue | Status |
+| ID | Previous ID | Folder | Research direction | Venue | Status |
+|---|---|---|---|---|---|
+| **Paper 1** | Paper 2.0 | [`bigdata2026-ragfailbench/`](bigdata2026-ragfailbench/) | RAGFailBench: failure-aware RAG evaluation (automated construction and controllable failure injection) | IEEE BigData 2026 | **accepted** · frozen · tag `bigdata2026-camera-ready` |
+| **Paper 2** | Paper 2.1 | [`p21-rl-robust-rag/`](p21-rl-robust-rag/) | RL for robust RAG answer generation (model optimization) | TBD | **paused** after `Paper 2 / P1-C` (2026-12-06) |
+| **Paper 3** | (new) | [`p3-adaptive-failure-synthesis/`](p3-adaptive-failure-synthesis/) | Adaptive failure data synthesis via contextual bandits and RL (data optimization) | TBD | **active, highest priority** · `Paper 3 / P0` done, awaiting review |
+
+## Status and roadmap
+
+| Paper | Done | Next | Resume / start condition |
 |---|---|---|---|
-| [`bigdata2026-ragfailbench/`](bigdata2026-ragfailbench/) | RAGFailBench: Automated Construction and Controllable Failure-Injection Benchmarking for RAG | IEEE BigData 2026 | published · tag `bigdata2026-camera-ready` |
-| [`p21-rl-robust-rag/`](p21-rl-robust-rag/) | Paper 2.1: reinforcement learning for robust RAG (working title) | TBD | in progress: P1 fundamentals |
+| Paper 1 | camera-ready, artifacts frozen, `make check-paper` reproduces every table | none; no changes | n/a |
+| Paper 2 | `P0` assessment; `P1-A` bandits, `P1-B` MDP and Q-learning, `P1-C` policy gradients and GAE (54 CPU tests); read-only AWS preflight | `Paper 2 / P1-D` (PPO, GRPO, toy RAG reward hacking), never started | author's decision to resume; plan and phase numbers unchanged ([RESEARCH_PLAN](p21-rl-robust-rag/docs/RESEARCH_PLAN.md) §9) |
+| Paper 3 | `P0`: literature review, gap analysis, research design, offline audit of Paper 1 logs, cost model | `Paper 3 / P1`: Bedrock Runtime integration and regression | author's review of P0 (Gate 0) and P1 decisions |
+
+Paper 3 phases: P0 literature and design · P1 Bedrock Runtime integration and regression testing ·
+P2 multi-model synthesis baselines · P3 reward design and contextual bandit · P4 comparative
+experiments and generalization · P5 optional GRPO generator training (separate approval).
+
+### Identifier history
+
+- Until 2026-12-06 the BigData 2026 paper was called "Paper 2.0" and the RL project "Paper 2.1".
+  Commits, decision logs, module notes and code comments written before then keep those names.
+- Folders keep their original names (see the dependency notes in the root [CLAUDE.md](../CLAUDE.md)).
 
 ## Conventions
 
-- **Name**: `<venue><year>-<short-title>`, lowercase, e.g. `acl2027-retriever-regression`.
-  Create one with `make new-paper NAME=...` from the repo root; it copies [`_template/`](_template/).
+- **Name**: `<venue><year>-<short-title>`, lowercase, e.g. `acl2027-retriever-regression`, for a paper
+  with a venue; before that, `p<N>-<short-title>` after its internal ID. Folders are not renamed
+  later without checking what references them. Create one with `make new-paper NAME=...` from the repo root; it copies [`_template/`](_template/).
 - **Self-contained**: a paper's `configs/`, `data/`, `reports/`, `reviews/`, `scripts/`, `paper/`
   and `notes/` stay in its folder. Run commands from the paper folder; configs use
   `paths.data_dir: data` and `paths.reports_dir: reports`, which resolve inside it.

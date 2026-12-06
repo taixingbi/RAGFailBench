@@ -1,11 +1,18 @@
-# Paper 2.1 — Reinforcement learning for robust RAG (in progress)
+# Paper 2 — Reinforcement learning for robust RAG (paused)
 
-Working title, venue TBD. Built on the RAGFailBench platform and on Paper 2.0
+> **Identifiers (2026-12-06):** this project is now **Paper 2** (previously Paper 2.1), and the
+> BigData 2026 paper is **Paper 1** (previously Paper 2.0). Text written before the change keeps the
+> old names. Phase IDs are unchanged; write them qualified, e.g. `Paper 2 / P1-D`.
+
+Working title, venue TBD. Built on the RAGFailBench platform and on Paper 1
 ([`../bigdata2026-ragfailbench/`](../bigdata2026-ragfailbench/)), whose artifacts this folder never
 modifies.
 
-**Status:** P0 approved · **P1-A, P1-B, P1-C done** (CPU) · read-only AWS preflight run · waiting for approval of P1-D.
-No GPU work has run; all GPU work will run on AWS only (nothing launched yet).
+**Status: paused on 2026-12-06 after `Paper 2 / P1-C`** so that Paper 3 can take priority.
+Done: P0 approved · **P1-A, P1-B, P1-C** (CPU, 54 tests) · read-only AWS preflight.
+Not started: `Paper 2 / P1-D` (PPO, GRPO, toy RAG reward hacking; never authorized) and P2–P5.
+No GPU work has run, and nothing was launched on AWS. To resume, see
+[docs/RESEARCH_PLAN.md §9](docs/RESEARCH_PLAN.md#9-pause-and-resume).
 
 ## Documents
 

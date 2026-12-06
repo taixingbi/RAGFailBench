@@ -1,6 +1,11 @@
-# Paper 2.1 — Research plan: reinforcement learning for robust RAG
+# Paper 2 (formerly Paper 2.1) — Research plan: reinforcement learning for robust RAG
 
-Status: **P0 approved 2026-12-06 · P1-A, P1-B, P1-C done · read-only AWS preflight run · waiting for approval of P1-D.**
+> **Identifiers (2026-12-06):** this project is now **Paper 2** (previously Paper 2.1), and the
+> BigData 2026 paper is **Paper 1** (previously Paper 2.0). Text written before the change keeps the
+> old names. Phase IDs are unchanged; write them qualified, e.g. `Paper 2 / P1-D`.
+
+Status: **paused 2026-12-06 after P1-C** (D019–D021). Done: P0 · P1-A · P1-B · P1-C · read-only AWS preflight.
+Not started: P1-D, P2–P5. The plan below is kept as approved, with its original phase numbers.
 Owner of decisions: the author. Decisions are recorded in [DECISION_LOG.md](DECISION_LOG.md).
 
 ## 1. Objective
@@ -90,7 +95,7 @@ A phase starts only after its predecessor's gate passes and the author approves.
 | P1-A | Bandits: greedy, ε-greedy, UCB | local CPU | ✅ implemented, 16 tests, curves |
 | P1-B | MDP, Bellman, value / policy iteration, Q-learning | local CPU | ✅ implemented, 19 tests, curves |
 | P1-C | REINFORCE, policy gradient, baselines, advantage estimation, GAE | local CPU | ✅ implemented, 19 tests, validated against exact gradients |
-| P1-D | PPO, GRPO, toy RAG reward hacking | local CPU | tests + curves; the toy tests whether the H2 loophole is learned and which fixes remove it; **awaiting approval** |
+| P1-D | PPO, GRPO, toy RAG reward hacking | local CPU | tests + curves; the toy tests whether the H2 loophole is learned and which fixes remove it; **not started; project paused** |
 | P2 | Minimal GRPO with TRL + LoRA on Qwen2.5-1.5B-Instruct, 100 examples, 4 generations, deterministic reward, independent of RAG | **AWS** | rollouts, rewards, group advantages, loss, gradients and LoRA updates verified; checkpoint save / reload gives identical logits; memory and throughput recorded |
 | P3 | Platform changes, disjoint corpus, splits, clean + missing evidence + conflict data, capability screening on dev | local CPU + Bedrock + **AWS** | leakage checks pass; verification rates comparable to Paper 2.0; screening decides whether 1.5B is viable |
 | P4 | Reward design R0–R4, reward-hacking probes, reward–judge agreement on dev | **AWS** | fixed strategies cannot score well; reward and evaluation agree on dev |
@@ -104,3 +109,23 @@ correctness reward · B05 GRPO with failure-aware rewards.
 Each phase updates RESEARCH_FINDINGS (results, including negative ones), DECISION_LOG
 (decisions and why), and, for GPU phases, the cost ledger in AWS_INFRASTRUCTURE.
 Commits are local only until the author says otherwise.
+
+## 9. Pause and resume
+
+Paused on 2026-12-06 by the author's decision to give Paper 3 (adaptive failure data synthesis)
+priority (D019–D021). Nothing was in progress at the pause: P1-D had not been authorized, so no
+P1-D work existed to finish.
+
+Checkpoint (commit `0b675c6` on `main`):
+
+| Item | State |
+|---|---|
+| P1-A bandits, P1-B MDP / Q-learning, P1-C policy gradients / GAE | code in `rl_fundamentals/`, notes in `docs/p1/`, figures and CSVs in `reports/p1/`, 54 tests passing |
+| P1-D PPO, GRPO, toy RAG reward hacking | not started; plan in [LEARNING_PLAN.md](LEARNING_PLAN.md), "Plan for P1-D" |
+| AWS | read-only preflight only; nothing launched; no quota request filed; findings in [AWS_INFRASTRUCTURE.md](AWS_INFRASTRUCTURE.md) |
+| Open author decisions | P1-D approval; on-demand G/VT quota 4 → 8 vCPU (D017); pinning the account ID; MFA on the CLI profile |
+
+To resume: re-run `make test` and `make preflight` (quotas, AMIs and prices change), re-check that
+the TRL / vLLM versions planned for P2 are still current, then ask for approval of `Paper 2 / P1-D`.
+Paper 3 may reuse P1 code. If shared code moves into `src/ragfailbench/`, Paper 2 imports it from
+there and its tests must keep passing.

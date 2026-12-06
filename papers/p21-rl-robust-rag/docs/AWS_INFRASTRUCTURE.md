@@ -1,4 +1,4 @@
-# Paper 2.1 — AWS infrastructure (GPU work runs on AWS only)
+# Paper 2 (formerly Paper 2.1) — AWS infrastructure (GPU work runs on AWS only)
 
 Status (2026-12-06): **read-only preflight run; nothing launched; no quota requested.** Every
 launch, quota request and paid resource needs the author's explicit approval. Infrastructure

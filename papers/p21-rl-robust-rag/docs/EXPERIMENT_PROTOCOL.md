@@ -1,4 +1,4 @@
-# Paper 2.1 — Experiment protocol
+# Paper 2 (formerly Paper 2.1) — Experiment protocol
 
 Applies from P2 on; the P1 fundamentals follow the same seed and reporting rules in miniature.
 

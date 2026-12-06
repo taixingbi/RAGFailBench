@@ -1,6 +1,6 @@
 .PHONY: test p1a p1b p1c p1 preflight
 
-# Paper 2.1 — run from this folder (or `make -C papers/p21-rl-robust-rag <target>`).
+# Paper 2 (formerly 2.1; paused after P1-C) — run from this folder (or `make -C papers/p21-rl-robust-rag <target>`).
 # CPU only. GPU phases (P2+) run on AWS, never on this machine.
 
 ROOT := ../..

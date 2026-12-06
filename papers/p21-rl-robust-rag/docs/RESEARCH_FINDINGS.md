@@ -1,4 +1,4 @@
-# Paper 2.1 — Research findings
+# Paper 2 (formerly Paper 2.1) — Research findings
 
 Every result is recorded here, positive, negative or inconclusive, with the files that support it.
 P1 results are about learning the methods on toy problems; they are not RAG findings.
