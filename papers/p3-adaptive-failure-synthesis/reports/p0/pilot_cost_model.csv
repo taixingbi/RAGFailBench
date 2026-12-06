@@ -1,0 +1,15 @@
+scenario,item,calls,model_priced_as,in_tokens_per_call,out_tokens_per_call,retry_factor,usd
+P1_regression,QA generation (10),60,qwen.qwen3-32b-v1:0,567,121,1.024,0.0097
+P1_regression,validation judge + baseline (10 x2),120,qwen.qwen3-32b-v1:0,269,25,1.024,0.0068
+P1_regression,conflict alternates (6),36,qwen.qwen3-32b-v1:0,413,16,1.024,0.0026
+P1_regression,evaluation nova-pro (8),48,amazon.nova-pro-v1:0,1385,11,1.024,0.0561
+P1_regression,evaluation llama (8),48,us.meta.llama3-3-70b-instruct-v1:0,1385,11,1.024,0.0494
+P1_regression,evaluation gpt-oss (8),48,openai.gpt-oss-120b-1:0,1406,144,1.024,0.0146
+P1_regression,correctness judge (24),144,deepseek.v3.2,102,14,1.024,0.0131
+P2_screening,generation (5 x 120 candidates; Paper 1 calls per candidate),1200,amazon.nova-pro-v1:0,567,363,1.024,1.9857
+P2_screening,judge A (Paper 1 validation calls per candidate),1563,deepseek.v3.2,269,25,1.024,0.3417
+P2_screening,judge B (second independent judge),1563,deepseek.v3.2,269,25,1.024,0.3417
+P2_screening,conflict alternates,450,amazon.nova-pro-v1:0,413,48,1.024,0.2222
+P2_screening,absence judge,900,deepseek.v3.2,98,14,1.024,0.0798
+P2_screening,downstream probe (3 cheap models),8130,google.gemma-3-12b-it,1385,11,1.024,1.0634
+P2_screening,correctness judge on probe,8130,deepseek.v3.2,102,14,1.024,0.7419

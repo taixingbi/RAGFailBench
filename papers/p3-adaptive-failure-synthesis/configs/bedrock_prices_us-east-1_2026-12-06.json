@@ -1,0 +1,118 @@
+{
+ "source": "AWS Price List API (pricing get-products, service AmazonBedrock), regionCode us-east-1, On-demand Inference, standard tier",
+ "retrieved": "2026-12-06",
+ "unit": "USD per 1M tokens",
+ "note": "Cross-region (us.) profile IDs are priced as the base model here; verify before each paid run.",
+ "models": {
+  "amazon.nova-lite-v1:0": {
+   "price_list_model": "Nova Lite",
+   "output": 0.24,
+   "input": 0.06
+  },
+  "amazon.nova-micro-v1:0": {
+   "price_list_model": "Nova Micro",
+   "input": 0.035,
+   "output": 0.14
+  },
+  "amazon.nova-pro-v1:0": {
+   "price_list_model": "Nova Pro",
+   "input": 0.8,
+   "output": 3.2
+  },
+  "deepseek.v3.2": {
+   "price_list_model": "DeepSeek v3.2",
+   "input": 0.62,
+   "output": 1.85
+  },
+  "google.gemma-3-12b-it": {
+   "price_list_model": "Gemma 3 12B",
+   "output": 0.29,
+   "input": 0.09
+  },
+  "google.gemma-3-27b-it": {
+   "price_list_model": "Gemma 3 27B",
+   "input": 0.23,
+   "output": 0.38
+  },
+  "minimax.minimax-m2.5": {
+   "price_list_model": "MiniMax M2.5",
+   "input": 0.3,
+   "output": 1.2
+  },
+  "mistral.ministral-3-14b-instruct": {
+   "price_list_model": "Ministral 14B 3.0",
+   "input": 0.2,
+   "output": 0.2
+  },
+  "mistral.ministral-3-8b-instruct": {
+   "price_list_model": "Ministral 8B 3.0",
+   "input": 0.15,
+   "output": 0.15
+  },
+  "mistral.mistral-large-3-675b-instruct": {
+   "price_list_model": "Mistral Large 3",
+   "output": 1.5,
+   "input": 0.5
+  },
+  "moonshotai.kimi-k2.5": {
+   "price_list_model": "Kimi K2.5",
+   "output": 3.0,
+   "input": 0.6
+  },
+  "nvidia.nemotron-nano-3-30b": {
+   "price_list_model": "Nemotron Nano 3 30B",
+   "output": 0.24,
+   "input": 0.06
+  },
+  "nvidia.nemotron-super-3-120b": {
+   "price_list_model": "NVIDIA Nemotron 3 Super 120B A12B",
+   "input": 0.15,
+   "output": 0.65
+  },
+  "openai.gpt-oss-120b-1:0": {
+   "price_list_model": "gpt-oss-120b",
+   "output": 0.6,
+   "input": 0.15
+  },
+  "openai.gpt-oss-20b-1:0": {
+   "price_list_model": "gpt-oss-20b",
+   "output": 0.3,
+   "input": 0.07
+  },
+  "qwen.qwen3-32b-v1:0": {
+   "price_list_model": "Qwen3 32B",
+   "input": 0.15,
+   "output": 0.6
+  },
+  "qwen.qwen3-vl-235b-a22b": {
+   "price_list_model": "Qwen3 VL 235B A22B",
+   "input": 0.53,
+   "output": 2.66
+  },
+  "us.amazon.nova-2-lite-v1:0": {
+   "price_list_model": "Nova 2.0 Lite",
+   "output": 2.75,
+   "input": 0.33
+  },
+  "us.meta.llama3-3-70b-instruct-v1:0": {
+   "price_list_model": "Llama 3.3 70B",
+   "output": 0.72,
+   "input": 0.72
+  },
+  "us.meta.llama4-maverick-17b-instruct-v1:0": {
+   "price_list_model": "Llama 4 Maverick 17B",
+   "output": 0.97,
+   "input": 0.24
+  },
+  "zai.glm-4.7": {
+   "price_list_model": "GLM 4.7",
+   "output": 2.2,
+   "input": 0.6
+  },
+  "zai.glm-4.7-flash": {
+   "price_list_model": "GLM 4.7 Flash",
+   "output": 0.4,
+   "input": 0.07
+  }
+ }
+}

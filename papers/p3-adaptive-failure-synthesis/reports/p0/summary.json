@@ -1,0 +1,53 @@
+{
+ "paper1_logged_spend_per_seed_run_usd_all_invocations": {
+  "pilot_stability_s42": 39.7,
+  "pilot_stability_s123": 39.72,
+  "pilot_stability_s2026": 39.95
+ },
+ "paper1_cost_of_final_invocation_per_seed_run_usd": {
+  "pilot_stability_s42": 12.11,
+  "pilot_stability_s123": 12.11,
+  "pilot_stability_s2026": 12.29
+ },
+ "paper1_final_invocation_mean_cost_per_stage_usd": {
+  "qa_generation": 0.32,
+  "validation": 0.14,
+  "alternates_and_absence_judge": 0.02,
+  "evaluation_and_correctness_judge": 11.69
+ },
+ "paper1_failure_verification_pass_rate": {
+  "chunk_boundary": 0.8128,
+  "conflict": 1.0,
+  "context_noise": 1.0,
+  "evidence_position": 1.0,
+  "hard_negative": 0.9537,
+  "missing_evidence": 0.9222
+ },
+ "pilot": {
+  "P1_regression": {
+   "expected_usd": 0.15,
+   "max_usd_with_safety_x1.5": 0.23
+  },
+  "P2_screening": {
+   "expected_usd": 4.78,
+   "max_usd_with_safety_x1.5": 7.16
+  },
+  "assumptions": {
+   "tokens_per_call": "pooled means of Paper 1's three seed runs, per stage",
+   "retry_factor": 1.024,
+   "generator_output_factor": 3.0,
+   "safety_factor": 1.5,
+   "generators_priced_as": "amazon.nova-pro-v1:0",
+   "judges_priced_as": "deepseek.v3.2",
+   "cheap_eval_priced_as": "google.gemma-3-12b-it",
+   "acceptance_rate_prior": 0.75,
+   "validation_calls_per_candidate_paper1": 2.6,
+   "generation_calls_per_candidate_paper1": 2.0,
+   "failure_cases_per_seed": 17.07,
+   "absence_judge_calls_per_seed": 0.61,
+   "alternate_calls_per_seed": 0.74,
+   "alternate_calls_per_accepted_candidate_used": 1.0,
+   "absence_judge_calls_per_accepted_candidate_used": 2.0
+  }
+ }
+}
