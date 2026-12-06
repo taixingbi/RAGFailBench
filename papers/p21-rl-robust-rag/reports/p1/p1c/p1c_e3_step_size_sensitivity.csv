@@ -1,0 +1,7 @@
+"small (P1-B grid, γ=0.95)|REINFORCE|alpha","small (P1-B grid, γ=0.95)|REINFORCE|final_mean","small (P1-B grid, γ=0.95)|REINFORCE + baseline|alpha","small (P1-B grid, γ=0.95)|REINFORCE + baseline|final_mean","small (P1-B grid, γ=0.95)|actor-critic GAE(0.9)|alpha","small (P1-B grid, γ=0.95)|actor-critic GAE(0.9)|final_mean","small (P1-B grid, γ=0.95)|Q-learning|alpha","small (P1-B grid, γ=0.95)|Q-learning|final_mean","large (22 states, γ=0.99)|REINFORCE|alpha","large (22 states, γ=0.99)|REINFORCE|final_mean","large (22 states, γ=0.99)|REINFORCE + baseline|alpha","large (22 states, γ=0.99)|REINFORCE + baseline|final_mean","large (22 states, γ=0.99)|actor-critic GAE(0.9)|alpha","large (22 states, γ=0.99)|actor-critic GAE(0.9)|final_mean","large (22 states, γ=0.99)|Q-learning|alpha","large (22 states, γ=0.99)|Q-learning|final_mean"
+0.05,0.45742,0.05,0.456883,0.05,0.45671,0.05,0.522574,0.05,0.705104,0.05,0.718956,0.05,0.717435,0.05,0.770397
+0.1,0.494851,0.1,0.495907,0.1,0.495755,0.1,0.524151,0.1,0.724449,0.1,0.74219,0.1,0.742744,0.1,0.707456
+0.2,0.504054,0.2,0.513425,0.2,0.513812,0.2,0.480713,0.2,0.740406,0.2,0.755944,0.2,0.75593,0.2,0.751431
+0.5,0.507772,0.5,0.51543,0.5,0.524324,0.5,0.383199,0.5,0.461802,0.5,0.726137,0.5,0.764026,0.5,0.491385
+1,0.490424,1,0.500614,1,0.527259,1,0.288301,1,0.298206,1,0.461066,1,0.766841,1,0.631571
+2,0.406593,2,0.377404,2,0.527411,nan,nan,2,-0.0135895,2,0.105676,2,0.761043,nan,nan

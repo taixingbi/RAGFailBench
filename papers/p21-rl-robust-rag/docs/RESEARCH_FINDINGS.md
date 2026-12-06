@@ -55,6 +55,46 @@ Source: [`docs/p1/P1B_mdp_q_learning.md`](p1/P1B_mdp_q_learning.md), [`reports/p
   (13/20 seeds optimal at the end vs 18/20 for ε = 0.05; 74% vs 92% of late checkpoints). Cause
   not isolated (candidate: constant α = 0.1 noise on near-tied actions).
 
+## P1-C — Policy gradients (2026-12-06)
+
+Source: [`docs/p1/P1C_policy_gradient.md`](p1/P1C_policy_gradient.md), [`reports/p1/p1c/results.json`](../reports/p1/p1c/results.json).
+Every estimator was validated against the exact gradient (policy gradient theorem = finite
+differences to 1e-9).
+
+- ✅ REINFORCE, constant-baseline, value-baseline and exact-critic GAE estimators are unbiased
+  (measured bias = Monte Carlo noise floor). Variance falls from REINFORCE to constant baseline
+  (−52 to −62%), to value baseline (−61 to −66%), to the one-step TD advantage with an exact critic
+  (−93 to −97%).
+- ❗ A constant baseline gives most of the variance reduction of a state-value baseline (1.44 vs
+  1.30; 0.285 vs 0.231).
+- ❗ Shifting all bandit rewards by +4 drops REINFORCE without a baseline from 85% to 50%
+  best-arm share; with a baseline it is unaffected (83%). Reward offsets must be centred out.
+- ❗ A noisy critic (V^π + N(0, 0.3)) makes low-λ advantages strongly biased (2.0–2.7× the gradient
+  norm at λ = 0); only λ = 1 stays unbiased; the smallest 32-episode error is at λ ≈ 0.75–0.9.
+- ❗ Plain REINFORCE fails catastrophically above a narrow step-size range: at α ≥ 0.5 on the large
+  grid, seeds collapse to a deterministic policy that walks into the trap (value −1) and cannot
+  recover. Actor-critic with GAE(0.9) stays near-optimal for α = 0.2–2 (19–20 of 20 seeds).
+- ❌ Policy gradient did not beat Q-learning on efficiency: Q-learning reached within 0.02 of V* in
+  a median 3.7k environment steps, actor-critic 8.4k, REINFORCE + baseline 41k, REINFORCE 45k.
+- ❗ Q-learning's greedy policy was the least stable at the end (worst fresh seed 0.375 vs
+  actor-critic 0.765), and its performance on fresh seeds (0.742) was below that on the seeds
+  used to choose its step size (0.770): a small-scale **selection effect** that supports the
+  dev / final split of the protocol.
+- ❓ Policy-gradient methods were scored by their stochastic policy and Q-learning by its greedy
+  policy; the remaining entropy (0.55–0.69 nats) costs the PG methods a little value. Not a
+  like-for-like comparison of final policies.
+
+## AWS preflight (2026-12-06, read-only)
+
+- ✅ `research-admin` profile assumes `ResearchAdmin` in the intended account (ID ends in 6513).
+- ✅ g6e.xlarge (1× L40S) can be launched on-demand now: G/VT on-demand quota 4 vCPU, 0 in use.
+- ❌ g6e.2xlarge needs the on-demand quota raised to 8 vCPU; spot G/VT quota is 0.
+- ❗ Spot prices for g6e are only 4–8% below on-demand today ($1.86 vs $1.59–1.80 for
+  g6e.xlarge), so spot is not worth its interruption handling; the cost estimate no longer
+  assumes spot.
+- ✅ On-demand prices from the AWS Price List API match the P0 third-party figures
+  ($1.861 / $2.2421 per hour).
+
 ## Carried forward as questions for later phases
 
 - Does the "policy right, values wrong" gap matter for PPO's critic versus GRPO's critic-free
@@ -63,3 +103,10 @@ Source: [`docs/p1/P1B_mdp_q_learning.md`](p1/P1B_mdp_q_learning.md), [`reports/p
   are needed before abstention / conflict behaviours are sampled at all on the training mix? (P2–P4)
 - Near-ties between behaviours (answer vs abstain) on borderline contexts may flip under small
   reward changes, the analogue of the gridworld result; worth checking in P4 reward sensitivity.
+- Reward designs that pay for both correct answers and correct abstentions shift the mean reward;
+  does GRPO's group normalisation fully remove the effect seen in the bandit (E1), including for
+  prompts where all generations get the same reward (zero advantage)? (P1-D, P4)
+- How noisy is the GRPO gradient at the batch sizes affordable on one L40S? P1-C suggests
+  measuring gradient noise, not only reward, in P2.
+- Do policies collapse to one behaviour (always abstain, always answer) the way REINFORCE
+  collapsed at large step sizes, and do KL / clipping prevent it? (P1-D, P4)

@@ -1,4 +1,4 @@
-.PHONY: setup test lint smoke seeds ping-llm smoke-models export-schemas new-paper clean
+.PHONY: setup test lint smoke seeds ping-llm smoke-models export-schemas new-paper check-paper clean
 
 # Platform-level targets. Paper-specific targets live in papers/<paper>/Makefile
 # (run them with `make -C papers/<paper> <target>`).
@@ -42,6 +42,11 @@ smoke-models:
 
 export-schemas:
 	$(BIN)/python -m ragfailbench export-schemas --output-dir schemas
+
+# Rebuild a published paper's tables in a temporary copy and diff with the committed files
+PAPER ?= bigdata2026-ragfailbench
+check-paper:
+	scripts/check_paper_repro.sh $(PAPER)
 
 # Scaffold a new paper workspace: make new-paper NAME=venue2027-topic
 new-paper:

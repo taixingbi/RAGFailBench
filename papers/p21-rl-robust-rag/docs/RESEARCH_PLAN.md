@@ -1,6 +1,6 @@
 # Paper 2.1 — Research plan: reinforcement learning for robust RAG
 
-Status: **P0 approved 2026-12-06 · P1-A and P1-B done · waiting for approval of P1-C.**
+Status: **P0 approved 2026-12-06 · P1-A, P1-B, P1-C done · read-only AWS preflight run · waiting for approval of P1-D.**
 Owner of decisions: the author. Decisions are recorded in [DECISION_LOG.md](DECISION_LOG.md).
 
 ## 1. Objective
@@ -89,8 +89,8 @@ A phase starts only after its predecessor's gate passes and the author approves.
 | P0 | Repository assessment, plan | local CPU | ✅ approved 2026-12-06 |
 | P1-A | Bandits: greedy, ε-greedy, UCB | local CPU | ✅ implemented, 16 tests, curves |
 | P1-B | MDP, Bellman, value / policy iteration, Q-learning | local CPU | ✅ implemented, 19 tests, curves |
-| P1-C | REINFORCE, policy gradient, baselines, advantage estimation, GAE | local CPU | tests + curves; **awaiting approval** |
-| P1-D | PPO, GRPO, toy RAG reward hacking | local CPU | tests + curves; the toy reproduces and then removes the H2 loophole |
+| P1-C | REINFORCE, policy gradient, baselines, advantage estimation, GAE | local CPU | ✅ implemented, 19 tests, validated against exact gradients |
+| P1-D | PPO, GRPO, toy RAG reward hacking | local CPU | tests + curves; the toy tests whether the H2 loophole is learned and which fixes remove it; **awaiting approval** |
 | P2 | Minimal GRPO with TRL + LoRA on Qwen2.5-1.5B-Instruct, 100 examples, 4 generations, deterministic reward, independent of RAG | **AWS** | rollouts, rewards, group advantages, loss, gradients and LoRA updates verified; checkpoint save / reload gives identical logits; memory and throughput recorded |
 | P3 | Platform changes, disjoint corpus, splits, clean + missing evidence + conflict data, capability screening on dev | local CPU + Bedrock + **AWS** | leakage checks pass; verification rates comparable to Paper 2.0; screening decides whether 1.5B is viable |
 | P4 | Reward design R0–R4, reward-hacking probes, reward–judge agreement on dev | **AWS** | fixed strategies cannot score well; reward and evaluation agree on dev |

@@ -11,8 +11,8 @@ optimisation; no GPU; reproducible with fixed seeds.
 |---|---|---|---|
 | **P1-A** | Multi-armed bandit, ε-greedy, UCB | ✅ 2026-12-06 | [P1A_bandits.md](p1/P1A_bandits.md) |
 | **P1-B** | MDP, Bellman equations, value iteration (+ policy iteration), Q-learning | ✅ 2026-12-06 | [P1B_mdp_q_learning.md](p1/P1B_mdp_q_learning.md) |
-| **P1-C** | REINFORCE, policy gradient theorem, baselines, advantage estimation, GAE | ⏸ awaiting approval | — |
-| **P1-D** | PPO (ratio, clipping, KL), GRPO (group-normalised advantages), toy RAG reward hacking | not started | — |
+| **P1-C** | REINFORCE, policy gradient theorem, baselines, advantage estimation, GAE | ✅ 2026-12-06 | [P1C_policy_gradient.md](p1/P1C_policy_gradient.md) |
+| **P1-D** | PPO (ratio, clipping, KL), GRPO (group-normalised advantages), toy RAG reward hacking | ⏸ awaiting approval | — |
 
 ## What every module delivers
 
@@ -25,7 +25,7 @@ optimisation; no GPU; reproducible with fixed seeds.
 7. Relevance to LLM reinforcement learning
 8. Experimental findings (positive, negative, inconclusive) and limitations
 
-## Plan for P1-C (proposed, not started)
+## P1-C (done; plan as approved)
 
 | Module | Environment | Key checks |
 |---|---|---|
@@ -59,5 +59,5 @@ Link back: the bandit's incremental mean becomes the baseline; Q-learning's TD e
 ```bash
 cd papers/p21-rl-robust-rag
 make test      # P1 unit tests (also in CI)
-make p1a p1b   # regenerate learning curves and worked examples into reports/p1/
+make p1a p1b p1c   # regenerate learning curves and worked examples into reports/p1/
 ```

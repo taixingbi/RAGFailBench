@@ -34,10 +34,13 @@ class GaussianBandit:
         self.rng = rng if rng is not None else np.random.default_rng()
 
     @classmethod
-    def testbed(cls, k: int = 10, rng: np.random.Generator | None = None) -> "GaussianBandit":
-        """The 10-armed testbed of Sutton & Barto: q*(a) ~ N(0, 1), unit reward noise."""
+    def testbed(
+        cls, k: int = 10, rng: np.random.Generator | None = None, mean_offset: float = 0.0
+    ) -> "GaussianBandit":
+        """The 10-armed testbed of Sutton & Barto: q*(a) ~ N(0, 1) + mean_offset, unit noise.
+        (mean_offset = 4 is their fig. 2.5 setting for showing why baselines matter.)"""
         rng = rng if rng is not None else np.random.default_rng()
-        return cls(rng.normal(0.0, 1.0, size=k), sigma=1.0, rng=rng)
+        return cls(rng.normal(0.0, 1.0, size=k) + mean_offset, sigma=1.0, rng=rng)
 
     @property
     def k(self) -> int:
@@ -177,7 +180,8 @@ AgentFactory = Callable[[int, np.random.Generator], SampleAverageAgent]
 
 
 def run_many(
-    make_agent: AgentFactory, *, n_runs: int, steps: int, k: int = 10, seed: int = 0
+    make_agent: AgentFactory, *, n_runs: int, steps: int, k: int = 10, seed: int = 0,
+    mean_offset: float = 0.0,
 ) -> dict[str, np.ndarray]:
     """Average over independent testbeds. Run i uses the same bandit for every agent factory
     given the same seed, so agents are compared on identical problems (common random numbers
@@ -187,7 +191,7 @@ def run_many(
     regret = np.zeros((n_runs, steps))
     for i, ss in enumerate(np.random.SeedSequence(seed).spawn(n_runs)):
         bandit_ss, agent_ss = ss.spawn(2)
-        bandit = GaussianBandit.testbed(k, rng=np.random.default_rng(bandit_ss))
+        bandit = GaussianBandit.testbed(k, rng=np.random.default_rng(bandit_ss), mean_offset=mean_offset)
         agent = make_agent(k, np.random.default_rng(agent_ss))
         res = run(agent, bandit, steps)
         reward[i], optimal[i], regret[i] = res.rewards, res.optimal, res.regret

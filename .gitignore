@@ -38,3 +38,7 @@ papers/*/data/runs/_pre_rev*/
 papers/*/reports/_pre_rev*/
 # Reviewer comments (confidential; repo is public)
 review_reports.md
+
+# Paper 2.1 AWS: local account settings and raw preflight output (account-specific)
+papers/*/infra/aws.local.env
+papers/*/infra/preflight-out/
