@@ -1,4 +1,4 @@
-"""Smoke-test every model a config selects (see models.md), before a long run.
+"""Smoke-test every model a config selects (see docs/models.md), before a long run.
 
 Checks, with one or two real calls each:
   - generator    llm.default_model on CHAT_*         answers a plain prompt
@@ -8,7 +8,7 @@ Checks, with one or two real calls each:
                  correct and a wrong prediction, and is not an evaluated model
 
 Exits non-zero if any check fails. Usage:
-  python scripts/smoke_test_model.py -c configs/stability/pilot_stability_s42.yaml
+  python scripts/smoke_test_model.py -c papers/bigdata2026-ragfailbench/configs/stability/pilot_stability_s42.yaml
 """
 
 from __future__ import annotations
@@ -57,7 +57,7 @@ def _fail_fast(client: LLMClient, timeout: float) -> LLMClient:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "-c", "--config", type=Path, default=Path("configs/stability/pilot_stability_s42.yaml")
+        "-c", "--config", type=Path, default=Path("configs/smoke.yaml")
     )
     parser.add_argument(
         "--skip-generator", action="store_true", help="Skip the self-hosted CHAT_* model"

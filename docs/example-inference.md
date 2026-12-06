@@ -60,5 +60,5 @@ echo
 #   EVAL_BASE_URL=${FUNCTION_URL}   # may include trailing slash
 #   EVAL_API_KEY=${INFERENCE_API_KEY}
 # Default evaluate runs nova-pro,llama,gpt-oss (config evaluation.models):
-#   python -m ragfailbench evaluate -c configs/stability/pilot_stability_s42.yaml
+#   python -m ragfailbench evaluate -c papers/bigdata2026-ragfailbench/configs/stability/pilot_stability_s42.yaml
 #   # or: make evaluate-all-s42 / make evaluate-gpt-oss-s42
