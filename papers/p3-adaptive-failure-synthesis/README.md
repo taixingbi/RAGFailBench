@@ -4,11 +4,11 @@
 Reinforcement Learning. Venue TBD. Internal ID **Paper 3** (new on 2026-12-06), with its own phase
 numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
 
-**Status:** Gate 0 approved (2026-12-06). **`Paper 3 / P1` complete** (Bedrock Runtime
-integration, budget guard, regression check). Waiting for approval of `Paper 3 / P2`; see
-[docs/P1_REPORT.md](docs/P1_REPORT.md).
-- Spent so far: **$0.0666** of the $20 cumulative cap.
-- No GPU work, AWS instances or training.
+**Status:** the direction was revised on 2026-12-06 to **GRPO-based failure injection**
+("Learning to Generate Valid RAG Failures"; D038). **`Paper 3 / RL-P0` (design) is complete and
+awaiting review**; see [docs/rl/RESEARCH_PLAN.md](docs/rl/RESEARCH_PLAN.md).
+- The earlier bandit direction (`P0`–`P2`) is complete and preserved; Gate 2 was not met.
+- Spent so far: $1.41. No GPU work, no AWS resources launched.
 
 **Goal:** improve the validity, diversity, realism and cost efficiency of synthetic RAG failure
 data, by choosing among frozen hosted LLMs and synthesis strategies with contextual bandits. LLM
@@ -25,6 +25,7 @@ invocation layer.
 
 | Document | Contents |
 |---|---|
+| [docs/rl/](docs/rl/) | **RL direction (current):** research plan, literature, gap analysis, prompt inventory, reward, GRPO training, AWS architecture, costs, protocol, roadmap |
 | [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md) | objective, hypotheses, P0 findings, phases and gates, implementation roadmap, risks |
 | [docs/LITERATURE_REVIEW.md](docs/LITERATURE_REVIEW.md) | related work, with verification status per source |
 | [docs/GAP_ANALYSIS.md](docs/GAP_ANALYSIS.md) | gap and novelty analysis, recommendation |
@@ -35,6 +36,8 @@ invocation layer.
 | [docs/COST_ESTIMATE.md](docs/COST_ESTIMATE.md) | prices, Paper 1 costs, the ≤ $20 pilot, budget controls |
 | [docs/BEDROCK_RUNTIME_REVIEW.md](docs/BEDROCK_RUNTIME_REVIEW.md) | review of the private `bedrock-runtime` repository; integration options |
 | [docs/P1_REPORT.md](docs/P1_REPORT.md) | P1 results: integration, tests, regression check, cost, limitations, Gate 1 status |
+| [docs/P2_REPORT.md](docs/P2_REPORT.md) | P2 results: verifier calibration, screening, complementarity, costs, limitations, options |
+| [docs/AUDIT_GUIDELINES.md](docs/AUDIT_GUIDELINES.md) | guidelines for the blinded P2 human audit |
 | [docs/DECISION_LOG.md](docs/DECISION_LOG.md) | decisions with dates and reasons; open ones are marked "awaiting author" |
 
 ## Layout
@@ -46,6 +49,9 @@ invocation layer.
 | `scripts/p1_regression.py` | regression check: `make p1-select`, `make p1-dry-run`, `make p1-report` (offline); `make p1-regression-PAID` |
 | `data/cost_ledger.jsonl` | every paid call: tokens, USD, phase, run; read by the budget guard (caps P1 $1, P2 $10, total $20) |
 | `data/regression/` | 50 regression items with hash manifest; run outputs |
+| `scripts/p2_screening.py` | P2: `make p2-select`, `p2-dry-run`, `p2-analyze`, `p2-audit-sheet` (offline); `p2-calibrate-PAID`, `p2-screen-PAID` |
+| `data/p2/` | P2 inputs (manifest), runs (units, raw logs), blinded audit sheet + key |
+| `reports/p2/` | P2 analysis (`p2_summary.json`, yield / cost tables, strict and lenient) |
 | `reports/p1/` | regression comparison (`regression_summary.json`, per-item labels, token pairs) |
 | `reports/p0/` | audit outputs: call stats, validation by stratum, failure verification, pilot cost model, summary |
 | `data/` | Paper 3 outputs only; Paper 1 inputs are copied here with a hash manifest, never written in place |

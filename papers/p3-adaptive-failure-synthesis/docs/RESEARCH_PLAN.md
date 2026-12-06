@@ -1,10 +1,15 @@
 # Paper 3 — Research plan: adaptive failure data synthesis
 
-**Status (2026-12-06):** Gate 0 approved (D025). **`Paper 3 / P1` complete**
-([P1_REPORT.md](P1_REPORT.md)). Gate 1 is partly met: runtime compatibility yes, verification
-reliability not yet. Waiting for the author's approval before `Paper 3 / P2`.
-- Spend so far: $0.0666 of the $20 cumulative cap (`data/cost_ledger.jsonl`).
-- No GPU work, AWS instances or training.
+> **Superseded on 2026-12-06 (D038):** Paper 3 now pursues GRPO-based failure injection; see
+> [rl/RESEARCH_PLAN.md](rl/RESEARCH_PLAN.md). This plan and its phases P0–P2 are kept as the record
+> of the bandit direction.
+
+**Status (2026-12-06):** Gate 0 approved (D025); P1 complete ([P1_REPORT.md](P1_REPORT.md)).
+**`Paper 3 / P2` complete** ([P2_REPORT.md](P2_REPORT.md)).
+- **Gate 2 is not met** (no practically meaningful complementarity) and verifier reliability is
+  only partly established, so the contextual bandit is not started (D036). Waiting for the
+  author's decision.
+- Spend: $1.41 of the $20 cumulative cap.
 
 **Identifiers:** Paper 1 = RAGFailBench (IEEE BigData 2026, formerly "Paper 2.0"); Paper 2 = RL
 for robust RAG answers (formerly "Paper 2.1", paused). Phases here are Paper 3's own; write them
@@ -30,6 +35,7 @@ qualified, e.g. `Paper 3 / P1`.
 | 14 | Risk and failure-mode analysis | §7 here |
 | 15 | Approval gates | §5 and §8 here |
 | P1 | Bedrock Runtime integration and regression check report | [P1_REPORT.md](P1_REPORT.md) |
+| P2 | Verifier calibration and multi-model screening report | [P2_REPORT.md](P2_REPORT.md) |
 | — | Bedrock Runtime review | [BEDROCK_RUNTIME_REVIEW.md](BEDROCK_RUNTIME_REVIEW.md) |
 | — | Decisions | [DECISION_LOG.md](DECISION_LOG.md) |
 

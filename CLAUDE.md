@@ -12,7 +12,7 @@ Older documents and commits use the previous IDs; they are kept as written, not 
 |---|---|---|---|---|
 | Paper 1 | Paper 2.0 | `papers/bigdata2026-ragfailbench/` | RAGFailBench, failure-aware RAG evaluation (IEEE BigData 2026) | accepted, frozen |
 | Paper 2 | Paper 2.1 | `papers/p21-rl-robust-rag/` | RL for robust RAG answer generation | paused after P1-C |
-| Paper 3 | (new) | `papers/p3-adaptive-failure-synthesis/` | adaptive failure data synthesis (contextual bandits, then RL) | active, highest priority |
+| Paper 3 | (new) | `papers/p3-adaptive-failure-synthesis/` | RL (GRPO) for automated RAG failure injection; earlier bandit direction P0–P2 preserved | active, highest priority |
 
 - Each paper has its own phase numbers. Always write fully qualified IDs, such as
   `Paper 2 / P1-D` or `Paper 3 / P0`, never a bare `P1`.
