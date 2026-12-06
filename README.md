@@ -21,6 +21,7 @@ it (`papers/`).
 | Paper | Venue | Folder |
 |---|---|---|
 | RAGFailBench: Automated Construction and Controllable Failure-Injection Benchmarking for Retrieval-Augmented Generation | IEEE BigData 2026 | [`papers/bigdata2026-ragfailbench/`](papers/bigdata2026-ragfailbench/) ([PDF](papers/bigdata2026-ragfailbench/paper/IEEE%20BigData2026%20-%20RAGFailBench.pdf)) |
+| Paper 2.1: reinforcement learning for robust RAG (working title, in progress) | TBD | [`papers/p21-rl-robust-rag/`](papers/p21-rl-robust-rag/) |
 
 **Coming from the BigData 2026 paper?** Its findings, data, and reproduction steps are in
 [`papers/bigdata2026-ragfailbench/`](papers/bigdata2026-ragfailbench/). The repository exactly as

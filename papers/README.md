@@ -5,6 +5,7 @@ One folder per paper built on the RAGFailBench platform.
 | Folder | Paper | Venue | Status |
 |---|---|---|---|
 | [`bigdata2026-ragfailbench/`](bigdata2026-ragfailbench/) | RAGFailBench: Automated Construction and Controllable Failure-Injection Benchmarking for RAG | IEEE BigData 2026 | published · tag `bigdata2026-camera-ready` |
+| [`p21-rl-robust-rag/`](p21-rl-robust-rag/) | Paper 2.1: reinforcement learning for robust RAG (working title) | TBD | in progress: P1 fundamentals |
 
 ## Conventions
 

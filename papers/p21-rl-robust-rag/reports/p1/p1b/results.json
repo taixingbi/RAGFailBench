@@ -1,0 +1,80 @@
+{
+  "config": {
+    "seeds": 20,
+    "episodes": 3000,
+    "eval_every": 50,
+    "seed": 2026
+  },
+  "value_iteration_convergence": {
+    "0.5": {
+      "sweeps_to_1e-10": 26,
+      "first_delta": 0.792,
+      "asymptotic_rate_spectral_radius": 0.4562,
+      "tail_ratio": 0.4562
+    },
+    "0.9": {
+      "sweeps_to_1e-10": 32,
+      "first_delta": 0.792,
+      "asymptotic_rate_spectral_radius": 0.4377,
+      "tail_ratio": 0.4379
+    },
+    "0.99": {
+      "sweeps_to_1e-10": 38,
+      "first_delta": 0.792,
+      "asymptotic_rate_spectral_radius": 0.4329,
+      "tail_ratio": 0.4502
+    }
+  },
+  "value_maps": {
+    "slip_0.0": {
+      "V_start": 0.6661,
+      "policy": [
+        "→ → → G",
+        "↑ # ↑ X",
+        "↑ → ↑ ←"
+      ],
+      "policy_iteration_matches": true,
+      "policy_iteration_improvement_steps": 5,
+      "value_iteration_sweeps": 6
+    },
+    "slip_0.2": {
+      "V_start": 0.5311,
+      "policy": [
+        "→ → → G",
+        "↑ # ↑ X",
+        "↑ ← ↑ ←"
+      ],
+      "policy_iteration_matches": true,
+      "policy_iteration_improvement_steps": 4,
+      "value_iteration_sweeps": 36
+    }
+  },
+  "q_learning": {
+    "V_star_start": 0.5311,
+    "eps_0.05": {
+      "final_greedy_value_mean": 0.5278,
+      "final_greedy_value_min": 0.5062,
+      "seeds_optimal_within_0.01": 18,
+      "final_q_error_mean": 0.5609,
+      "first_checkpoint_mean_within_0.01_of_V*": 600,
+      "env_steps_at_that_checkpoint": 4527
+    },
+    "eps_0.2": {
+      "final_greedy_value_mean": 0.526,
+      "final_greedy_value_min": 0.4886,
+      "seeds_optimal_within_0.01": 17,
+      "final_q_error_mean": 0.4352,
+      "first_checkpoint_mean_within_0.01_of_V*": 450,
+      "env_steps_at_that_checkpoint": 3898
+    },
+    "eps_0.5": {
+      "final_greedy_value_mean": 0.499,
+      "final_greedy_value_min": 0.1111,
+      "seeds_optimal_within_0.01": 13,
+      "final_q_error_mean": 0.2567,
+      "first_checkpoint_mean_within_0.01_of_V*": 350,
+      "env_steps_at_that_checkpoint": 4390
+    }
+  },
+  "runtime_seconds": 13.0
+}

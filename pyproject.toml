@@ -29,6 +29,11 @@ dev = [
 paper = [
     "matplotlib>=3.8",
 ]
+# Paper 2.1, P1 (CPU-only RL fundamentals). GPU training deps are pinned later, on AWS only.
+rl-basics = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+]
 
 [project.scripts]
 ragfailbench = "ragfailbench.cli:app"
@@ -37,8 +42,8 @@ ragfailbench = "ragfailbench.cli:app"
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
+testpaths = ["tests", "papers/p21-rl-robust-rag/tests"]
+pythonpath = ["src", "papers/p21-rl-robust-rag"]
 
 [tool.ruff]
 line-length = 100
