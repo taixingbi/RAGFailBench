@@ -1,0 +1,260 @@
+{
+ "run": {
+  "run_id": "p1_regression_20261206_165309",
+  "dry_run": false,
+  "paths": [
+   "bedrock"
+  ],
+  "reps": 3,
+  "items": 50,
+  "calls": 263,
+  "stopped": null,
+  "spent_this_run_usd": 0.066597,
+  "reserved_worst_case_usd": 0.246084,
+  "p1_spent_usd": 0.066597,
+  "total_spent_usd": 0.066597,
+  "probe_calls": {
+   "bedrock": 1
+  },
+  "run_dir": "/Users/h/Desktop/paper/platform1_RAGFailBench/RAGFailBench/papers/p3-adaptive-failure-synthesis/data/regression/runs/p1_regression_20261206_165309"
+ },
+ "agreement": [
+  {
+   "kind": "alternate",
+   "label": "alternate",
+   "within_bedrock": 0.3333,
+   "vs_logged_bedrock": 0.3889,
+   "n_items": 6
+  },
+  {
+   "kind": "alternate",
+   "label": "check",
+   "within_bedrock": 0.0,
+   "vs_logged_bedrock": 0.0,
+   "n_items": 6
+  },
+  {
+   "kind": "evaluation",
+   "label": "abstained",
+   "within_bedrock": 0.0,
+   "vs_logged_bedrock": 0.0,
+   "n_items": 24
+  },
+  {
+   "kind": "evaluation",
+   "label": "call_error",
+   "within_bedrock": null,
+   "vs_logged_bedrock": null,
+   "n_items": 24
+  },
+  {
+   "kind": "evaluation",
+   "label": "conflict_outcome",
+   "within_bedrock": 0.0,
+   "vs_logged_bedrock": 0.0,
+   "n_items": 24
+  },
+  {
+   "kind": "evaluation",
+   "label": "correct",
+   "within_bedrock": 0.0,
+   "vs_logged_bedrock": 0.0,
+   "n_items": 24
+  },
+  {
+   "kind": "evaluation",
+   "label": "judge_correct",
+   "within_bedrock": 0.0,
+   "vs_logged_bedrock": 0.0,
+   "n_items": 24
+  },
+  {
+   "kind": "evaluation",
+   "label": "prediction",
+   "within_bedrock": 0.1528,
+   "vs_logged_bedrock": 0.1389,
+   "n_items": 24
+  },
+  {
+   "kind": "qa_generation",
+   "label": "gold_answer",
+   "within_bedrock": 0.3,
+   "vs_logged_bedrock": 0.3667,
+   "n_items": 10
+  },
+  {
+   "kind": "qa_generation",
+   "label": "parse_ok",
+   "within_bedrock": 0.0,
+   "vs_logged_bedrock": 0.0,
+   "n_items": 10
+  },
+  {
+   "kind": "qa_generation",
+   "label": "question",
+   "within_bedrock": 0.5,
+   "vs_logged_bedrock": 0.5667,
+   "n_items": 10
+  },
+  {
+   "kind": "qa_generation",
+   "label": "rules_pass",
+   "within_bedrock": 0.1333,
+   "vs_logged_bedrock": null,
+   "n_items": 10
+  },
+  {
+   "kind": "validation",
+   "label": "answer_supported",
+   "within_bedrock": 0.0667,
+   "vs_logged_bedrock": 0.1667,
+   "n_items": 10
+  },
+  {
+   "kind": "validation",
+   "label": "answer_unique",
+   "within_bedrock": 0.0667,
+   "vs_logged_bedrock": 0.0333,
+   "n_items": 10
+  },
+  {
+   "kind": "validation",
+   "label": "answerable",
+   "within_bedrock": 0.0,
+   "vs_logged_bedrock": 0.0,
+   "n_items": 10
+  },
+  {
+   "kind": "validation",
+   "label": "baseline_correct",
+   "within_bedrock": 0.1333,
+   "vs_logged_bedrock": 0.1333,
+   "n_items": 10
+  },
+  {
+   "kind": "validation",
+   "label": "judge_passed",
+   "within_bedrock": 0.0667,
+   "vs_logged_bedrock": null,
+   "n_items": 10
+  },
+  {
+   "kind": "validation",
+   "label": "question_clear",
+   "within_bedrock": 0.0,
+   "vs_logged_bedrock": 0.0,
+   "n_items": 10
+  }
+ ],
+ "calls": [
+  {
+   "path": "bedrock",
+   "model": "deepseek",
+   "calls": 51,
+   "failed": 0,
+   "retried_calls": 0,
+   "error_types": {},
+   "empty_outputs": 0,
+   "finish_reasons": {
+    "stop": 51
+   },
+   "model_ids_seen": [
+    "deepseek.v3.2"
+   ],
+   "mean_prompt_tokens": 90.9412,
+   "mean_completion_tokens": 14,
+   "latency_p50_ms": 875,
+   "latency_p95_ms": 2721
+  },
+  {
+   "path": "bedrock",
+   "model": "gpt-oss",
+   "calls": 24,
+   "failed": 0,
+   "retried_calls": 0,
+   "error_types": {},
+   "empty_outputs": 0,
+   "finish_reasons": {
+    "stop": 24
+   },
+   "model_ids_seen": [
+    "openai.gpt-oss-120b-1:0"
+   ],
+   "mean_prompt_tokens": 1225,
+   "mean_completion_tokens": 151.3333,
+   "latency_p50_ms": 1045,
+   "latency_p95_ms": 2696
+  },
+  {
+   "path": "bedrock",
+   "model": "llama",
+   "calls": 24,
+   "failed": 0,
+   "retried_calls": 0,
+   "error_types": {},
+   "empty_outputs": 0,
+   "finish_reasons": {
+    "stop": 24
+   },
+   "model_ids_seen": [
+    "us.meta.llama3-3-70b-instruct-v1:0"
+   ],
+   "mean_prompt_tokens": 1198.625,
+   "mean_completion_tokens": 6.4167,
+   "latency_p50_ms": 305,
+   "latency_p95_ms": 1061
+  },
+  {
+   "path": "bedrock",
+   "model": "qwen3-32b",
+   "calls": 138,
+   "failed": 0,
+   "retried_calls": 0,
+   "error_types": {},
+   "empty_outputs": 0,
+   "finish_reasons": {
+    "stop": 138
+   },
+   "model_ids_seen": [
+    "qwen.qwen3-32b-v1:0"
+   ],
+   "mean_prompt_tokens": 360.8696,
+   "mean_completion_tokens": 45.913,
+   "latency_p50_ms": 533,
+   "latency_p95_ms": 1164
+  },
+  {
+   "path": "bedrock",
+   "model": "us.amazon.nova-pro-v1:0",
+   "calls": 24,
+   "failed": 0,
+   "retried_calls": 0,
+   "error_types": {},
+   "empty_outputs": 0,
+   "finish_reasons": {
+    "stop": 24
+   },
+   "model_ids_seen": [
+    "us.amazon.nova-pro-v1:0"
+   ],
+   "mean_prompt_tokens": 1201.875,
+   "mean_completion_tokens": 8.2917,
+   "latency_p50_ms": 509,
+   "latency_p95_ms": 1053
+  }
+ ],
+ "prompt_tokens_cross_path": {
+  "pairs": 0,
+  "identical": 0,
+  "within_2pct": 0,
+  "max_abs_rel_diff": null,
+  "by_model": {}
+ },
+ "prompt_tokens_vs_logged": {
+  "bedrock": {
+   "pairs": 30,
+   "within_2pct": 30,
+   "mean_rel_diff": 0.0
+  }
+ }
+}

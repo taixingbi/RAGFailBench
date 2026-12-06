@@ -35,6 +35,13 @@ rl-basics = [
     "matplotlib>=3.8",
 ]
 
+# Bedrock Runtime backend (llm.backend: bedrock_runtime). Private repository, pinned by commit;
+# the commit must be on GitHub before this installs elsewhere. Locally:
+#   uv pip install "bedrock-runtime @ git+file:///<checkout>@29c0ab65d566313bda2d90e58c4f49285a778174"
+bedrock = [
+    "bedrock-runtime @ git+https://github.com/taixingbi/bedrock-runtime.git@29c0ab65d566313bda2d90e58c4f49285a778174",
+]
+
 [project.scripts]
 ragfailbench = "ragfailbench.cli:app"
 

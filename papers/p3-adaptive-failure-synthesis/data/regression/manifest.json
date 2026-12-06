@@ -1,0 +1,35 @@
+{
+ "created": "2026-12-06",
+ "selection_seed": 2026,
+ "source_run": "papers/bigdata2026-ragfailbench/data/runs/pilot_stability_s42",
+ "n_items": 50,
+ "by_stratum": {
+  "qa_generation/easy": 4,
+  "qa_generation/medium": 4,
+  "qa_generation/hard": 2,
+  "validation/accepted": 5,
+  "validation/rejected": 5,
+  "alternate/ok": 4,
+  "alternate/not_ok": 2,
+  "evaluation/clean": 3,
+  "evaluation/missing_evidence": 3,
+  "evaluation/hard_negative": 3,
+  "evaluation/conflict": 3,
+  "evaluation/chunk_boundary": 3,
+  "evaluation/context_noise": 3,
+  "closed_book": 6
+ },
+ "source_sha256": {
+  "chunks": "53ee1379617bef0d678ab6305eadebbb31766dc872587869dbe2d3b627e4580f",
+  "candidates": "f5ac7421fc97165ba38016eb66f4285f7a73a3e7fea6c178b8a838b37951853a",
+  "gen_raw": "6506c915415a88b122cc6f755d4fe5a365cf7abbb0a13bf4f984f397715b1c77",
+  "validation": "777c82fc38b4176502614f484fde018a81909b4fc83698d318af89407f2222df",
+  "seeds": "7dfdfdfb9e1e5f162a8c7924e7c2c487b137c75952122460219f6bd9e28218cd",
+  "failures": "f293cef81b78ef2e1af3e67db0453e82d498eabc63adf8559a653d2baed13333",
+  "alternates": "fa728d59b6bb5184e93eed96e319c709ef9dcdf915a116d2d48de985783876bb",
+  "evaluation": "bbf9b30e8e9cebcbdcb7411e3d50e14d8b58e6d1c4fd5b7ca9f4afb7cf14f79b",
+  "config": "c63456e79fe9830529daae6669fe15b5c9b187f508c6dd1de91254cdb53bef6e"
+ },
+ "items_sha256": "f8e5ff8634a16d6e0420ae3ca7fdc957cd4ee0d130a8853fe8b0a24572077c8e",
+ "note": "Paper 1 files were only read. Items are copies; Paper 1 results are never overwritten."
+}

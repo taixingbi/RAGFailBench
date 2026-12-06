@@ -510,8 +510,25 @@ def truncate_for_log(data: Any, *, max_chars: int = 4000) -> Any:
     }
 
 
+def _backend_kwargs(llm_config: Any) -> dict[str, Any]:
+    return {
+        "backend": getattr(llm_config, "backend", "openai_compat") or "openai_compat",
+        "aws_profile": getattr(llm_config, "aws_profile", None),
+        "aws_region": getattr(llm_config, "aws_region", "us-east-1") or "us-east-1",
+        "bedrock_model_ids": dict(getattr(llm_config, "bedrock_model_ids", None) or {}),
+    }
+
+
+_TIMEOUT_ERRORS = ("ReadTimeoutError", "ReadTimeout", "TimeoutException", "ModelTimeoutException")
+
+
 class LLMClient:
-    """Config-aware wrapper with pooled HTTP, retries, and stage concurrency."""
+    """Config-aware wrapper with pooled HTTP, retries, and stage concurrency.
+
+    ``backend="openai_compat"`` (default) posts to an OpenAI-compatible endpoint, as in Paper 1.
+    ``backend="bedrock_runtime"`` calls Amazon Bedrock Converse through the bedrock-runtime
+    package and returns the same OpenAI-shaped dicts.
+    """
 
     def __init__(
         self,
@@ -529,10 +546,26 @@ class LLMClient:
         model_fallback_env: str | None = None,
         api_key_fallback_env: str | None = None,
         model_default: str = DEFAULT_CHAT_MODEL,
+        backend: str = "openai_compat",
+        aws_profile: str | None = None,
+        aws_region: str = "us-east-1",
+        bedrock_model_ids: dict[str, str] | None = None,
     ) -> None:
         load_env()
-        self.base_url = resolve_base_url(
-            base_url, env_name=base_url_env, fallback_env=base_url_fallback_env
+        if backend not in ("openai_compat", "bedrock_runtime"):
+            raise ValueError(f"unknown llm backend {backend!r}")
+        self.backend = backend
+        self.aws_profile = aws_profile
+        self.aws_region = aws_region
+        self.bedrock_model_ids = dict(bedrock_model_ids or {})
+        # Optional ragfailbench.budget.BudgetGuard; when set, every call is reserved / committed.
+        self.budget_guard: Any = None
+        # Test hook: replaces bedrock_runtime.converse (no AWS calls in tests).
+        self._converse_fn: Callable[..., Any] | None = None
+        self.base_url = (
+            ""
+            if backend == "bedrock_runtime"
+            else resolve_base_url(base_url, env_name=base_url_env, fallback_env=base_url_fallback_env)
         )
         self.model = resolve_model(
             model,
@@ -540,8 +573,10 @@ class LLMClient:
             fallback_env=model_fallback_env,
             default=model_default,
         )
-        self.api_key = resolve_api_key(
-            api_key, env_name=api_key_env, fallback_env=api_key_fallback_env
+        self.api_key = (
+            None
+            if backend == "bedrock_runtime"
+            else resolve_api_key(api_key, env_name=api_key_env, fallback_env=api_key_fallback_env)
         )
         self.timeout = timeout
         self.max_tokens = max_tokens
@@ -571,6 +606,7 @@ class LLMClient:
             model_env=getattr(llm_config, "model_env", "CHAT_MODEL"),
             api_key_env=getattr(llm_config, "api_key_env", "CHAT_API_KEY"),
             model_default=getattr(llm_config, "default_model", DEFAULT_CHAT_MODEL),
+            **_backend_kwargs(llm_config),
         )
         client.max_concurrency = int(getattr(llm_config, "max_concurrency", 8) or 8)
         client.generation_concurrency = int(
@@ -628,6 +664,7 @@ class LLMClient:
             model_fallback_env=None,
             api_key_fallback_env=getattr(llm, "api_key_env", "CHAT_API_KEY"),
             model_default=default_model,
+            **_backend_kwargs(llm),
         )
         max_c = int(getattr(llm, "max_concurrency", 8) or 8)
         client.max_concurrency = max_c
@@ -692,13 +729,112 @@ class LLMClient:
         response_format: dict[str, Any] | None = None,
         model: str | None = None,
     ) -> dict[str, Any]:
+        label = model or self.model
+        max_tokens = self.max_tokens if max_tokens is None else max_tokens
+        temperature = self.temperature if temperature is None else temperature
+        guard = self.budget_guard
+        reservation = None
+        if guard is not None:
+            from ragfailbench.generation.bedrock_backend import resolve_bedrock_model_id
+
+            priced_id = resolve_bedrock_model_id(label, self.bedrock_model_ids)
+            reservation = guard.reserve(priced_id, messages, int(max_tokens or 0))
+        try:
+            if self.backend == "bedrock_runtime":
+                data, timeouts = self._chat_bedrock(
+                    messages, label=label, max_tokens=max_tokens, temperature=temperature,
+                    response_format=response_format,
+                )
+            else:
+                data, timeouts = self._chat_openai_compat(
+                    messages, label=label, max_tokens=max_tokens, temperature=temperature,
+                    response_format=response_format,
+                ), 0
+        except Exception as exc:
+            if reservation is not None:
+                n = getattr(exc, "possibly_billed_attempts", None)
+                if n is None:
+                    n = 1 if type(exc).__name__ in _TIMEOUT_ERRORS else 0
+                guard.release(reservation, error=f"{type(exc).__name__}: {exc}",
+                              possibly_billed_attempts=n)
+            raise
+        if reservation is not None:
+            guard.commit(reservation, data.get("usage"), possibly_billed_failed_attempts=timeouts,
+                         meta={"backend": self.backend, "label": label})
+        return data
+
+    def _chat_bedrock(
+        self,
+        messages: list[dict[str, Any]],
+        *,
+        label: str,
+        max_tokens: int | None,
+        temperature: float | None,
+        response_format: dict[str, Any] | None,
+    ) -> tuple[dict[str, Any], int]:
+        from ragfailbench.generation.bedrock_backend import BedrockBackendError, call_bedrock
+
+        t0 = time.perf_counter()
+        data, result, model_id = call_bedrock(
+            messages=messages,
+            label=label,
+            model_ids=self.bedrock_model_ids,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            region=self.aws_region,
+            profile=self.aws_profile,
+            timeout=self.timeout,
+            max_attempts=self.max_retries,
+            backoff_s=self.retry_backoff_seconds,
+            jitter=self.retry_jitter,
+            converse_fn=self._converse_fn,
+        )
+        timeouts = sum(1 for e in (result.attempt_errors or []) if e in _TIMEOUT_ERRORS)
+        record = {
+            "ok": bool(result.ok),
+            "attempt": result.attempts,
+            "latency_ms": result.latency_ms
+            if result.ok else int((time.perf_counter() - t0) * 1000),
+            "model": label,
+            "backend": "bedrock_runtime",
+            "bedrock_model_id": model_id,
+            "region": self.aws_region,
+            "request_hash": result.request_hash,
+            "server_latency_ms": result.server_latency_ms,
+            "stop_reason": result.stop_reason,
+            "attempt_errors": list(result.attempt_errors or []),
+            "response_format_dropped": response_format is not None,
+        }
+        if result.ok:
+            record["response"] = data
+        else:
+            record.update(error=f"{result.error_type}: {result.error_message}",
+                          retryable=result.retryable)
+        if self.log_raw_responses:
+            self._append_raw(record)
+        if not result.ok:
+            err = BedrockBackendError(result)
+            # The final attempt may also have timed out after reaching the model.
+            err.possibly_billed_attempts = timeouts  # type: ignore[attr-defined]
+            raise err
+        return data, timeouts
+
+    def _chat_openai_compat(
+        self,
+        messages: list[dict[str, Any]],
+        *,
+        label: str,
+        max_tokens: int | None,
+        temperature: float | None,
+        response_format: dict[str, Any] | None,
+    ) -> dict[str, Any]:
         return chat_completions_with_retry(
             messages=messages,
             base_url=self.base_url,
-            model=model or self.model,
+            model=label,
             api_key=self.api_key,
-            max_tokens=self.max_tokens if max_tokens is None else max_tokens,
-            temperature=self.temperature if temperature is None else temperature,
+            max_tokens=max_tokens,
+            temperature=temperature,
             timeout=self.timeout,
             response_format=response_format,
             base_url_env=self.base_url_env,

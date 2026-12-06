@@ -104,3 +104,14 @@ rerun would serve only to explain a discrepancy.
   - token projection above cap after the first 20 calls of any model;
   - throttling backoff exceeding 10 minutes.
 - Caps per approval: P1 regression $1, P2 screening $10, cumulative Paper 3 pilot $20.
+
+## 7. Actual spend (ledger `data/cost_ledger.jsonl`)
+
+| Date | Phase | Run | Calls | USD | Estimate | Cap |
+|---|---|---|---|---|---|---|
+| 2026-12-06 | P1 | `p1_regression_20261206_165309` (Bedrock path only; gateway 403) | 262 | **0.0666** | 0.15 (two paths) | 1.00 |
+| | | **Cumulative** | | **0.0666** | | 20.00 |
+
+The ledger cost is reported tokens × the 2026-12-06 price snapshot. Check it against AWS Cost
+Explorer once billing data is available (about 24 h).
+

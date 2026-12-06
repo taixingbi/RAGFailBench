@@ -1,0 +1,1 @@
+{"ok": false, "attempt": 1, "latency_ms": 127, "model": "qwen3-32b", "error": "HTTPStatusError: Client error '403 Forbidden' for url '<gateway-url>'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403", "retryable": false, "status_code": 403, "ts": 1796593989.751858}

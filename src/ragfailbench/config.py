@@ -194,6 +194,13 @@ class LLMConfig(BaseModel):
     retry_jitter: bool = True
     # Append truncated raw LLM responses under the run dir when True.
     log_raw_responses: bool = True
+    # "openai_compat" (default, Paper 1: OpenAI-compatible gateway) or "bedrock_runtime"
+    # (Amazon Bedrock Converse via the bedrock-runtime package; needs the `bedrock` extra).
+    backend: str = "openai_compat"
+    aws_profile: str | None = None
+    aws_region: str = "us-east-1"
+    # Extra alias -> Bedrock model ID entries (defaults in generation/bedrock_backend.py).
+    bedrock_model_ids: dict[str, str] = Field(default_factory=dict)
 
     def concurrency_for(self, stage: str) -> int:
         """Return concurrency for generation | judge | evaluation | default."""

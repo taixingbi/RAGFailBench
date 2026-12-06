@@ -1,0 +1,19 @@
+{
+ "run_id": "p1_regression_20261206_165309",
+ "dry_run": false,
+ "paths": [
+  "bedrock"
+ ],
+ "reps": 3,
+ "items": 50,
+ "calls": 263,
+ "stopped": null,
+ "spent_this_run_usd": 0.066597,
+ "reserved_worst_case_usd": 0.246084,
+ "p1_spent_usd": 0.066597,
+ "total_spent_usd": 0.066597,
+ "probe_calls": {
+  "bedrock": 1
+ },
+ "run_dir": "/Users/h/Desktop/paper/platform1_RAGFailBench/RAGFailBench/papers/p3-adaptive-failure-synthesis/data/regression/runs/p1_regression_20261206_165309"
+}

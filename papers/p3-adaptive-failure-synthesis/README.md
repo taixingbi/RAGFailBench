@@ -4,12 +4,11 @@
 Reinforcement Learning. Venue TBD. Internal ID **Paper 3** (new on 2026-12-06), with its own phase
 numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
 
-**Status:** `Paper 3 / P0` (literature review, gap analysis, research design) completed on
-2026-12-06 and awaiting the author's review (Gate 0). No inference calls, AWS resources or
-training have been used; all P0 work was offline.
-- Recommendation: proceed with a revised question. The headline is generator complementarity for
-  verified RAG failure data, with adaptive routing tested against strong static baselines.
-  See [docs/GAP_ANALYSIS.md](docs/GAP_ANALYSIS.md).
+**Status:** Gate 0 approved (2026-12-06). **`Paper 3 / P1` complete** (Bedrock Runtime
+integration, budget guard, regression check). Waiting for approval of `Paper 3 / P2`; see
+[docs/P1_REPORT.md](docs/P1_REPORT.md).
+- Spent so far: **$0.0666** of the $20 cumulative cap.
+- No GPU work, AWS instances or training.
 
 **Goal:** improve the validity, diversity, realism and cost efficiency of synthetic RAG failure
 data, by choosing among frozen hosted LLMs and synthesis strategies with contextual bandits. LLM
@@ -35,6 +34,7 @@ invocation layer.
 | [docs/REWARD_DESIGN.md](docs/REWARD_DESIGN.md) | validity-gated reward, variants, reward-hacking controls, sensitivity |
 | [docs/COST_ESTIMATE.md](docs/COST_ESTIMATE.md) | prices, Paper 1 costs, the ≤ $20 pilot, budget controls |
 | [docs/BEDROCK_RUNTIME_REVIEW.md](docs/BEDROCK_RUNTIME_REVIEW.md) | review of the private `bedrock-runtime` repository; integration options |
+| [docs/P1_REPORT.md](docs/P1_REPORT.md) | P1 results: integration, tests, regression check, cost, limitations, Gate 1 status |
 | [docs/DECISION_LOG.md](docs/DECISION_LOG.md) | decisions with dates and reasons; open ones are marked "awaiting author" |
 
 ## Layout
@@ -42,7 +42,11 @@ invocation layer.
 | Path | Contents |
 |---|---|
 | `configs/` | `bedrock_prices_us-east-1_2026-12-06.json` (Price List snapshot); run configs follow in `Paper 3 / P1` |
-| `scripts/p0_audit.py` | offline audit of Paper 1 logs and pilot cost model (`../../.venv/bin/python scripts/p0_audit.py`, about 2 s, $0) |
+| `scripts/p0_audit.py` | offline audit of Paper 1 logs and pilot cost model (`make p0-audit`, about 2 s, $0) |
+| `scripts/p1_regression.py` | regression check: `make p1-select`, `make p1-dry-run`, `make p1-report` (offline); `make p1-regression-PAID` |
+| `data/cost_ledger.jsonl` | every paid call: tokens, USD, phase, run; read by the budget guard (caps P1 $1, P2 $10, total $20) |
+| `data/regression/` | 50 regression items with hash manifest; run outputs |
+| `reports/p1/` | regression comparison (`regression_summary.json`, per-item labels, token pairs) |
 | `reports/p0/` | audit outputs: call stats, validation by stratum, failure verification, pilot cost model, summary |
 | `data/` | Paper 3 outputs only; Paper 1 inputs are copied here with a hash manifest, never written in place |
 | `reviews/`, `paper/`, `notes/` | as in the other papers |

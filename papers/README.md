@@ -8,7 +8,7 @@ phase numbering, so refer to phases with the paper: `Paper 2 / P1-D`, `Paper 3 /
 |---|---|---|---|---|---|
 | **Paper 1** | Paper 2.0 | [`bigdata2026-ragfailbench/`](bigdata2026-ragfailbench/) | RAGFailBench: failure-aware RAG evaluation (automated construction and controllable failure injection) | IEEE BigData 2026 | **accepted** · frozen · tag `bigdata2026-camera-ready` |
 | **Paper 2** | Paper 2.1 | [`p21-rl-robust-rag/`](p21-rl-robust-rag/) | RL for robust RAG answer generation (model optimization) | TBD | **paused** after `Paper 2 / P1-C` (2026-12-06) |
-| **Paper 3** | (new) | [`p3-adaptive-failure-synthesis/`](p3-adaptive-failure-synthesis/) | Adaptive failure data synthesis via contextual bandits and RL (data optimization) | TBD | **active, highest priority** · `Paper 3 / P0` done, awaiting review |
+| **Paper 3** | (new) | [`p3-adaptive-failure-synthesis/`](p3-adaptive-failure-synthesis/) | Adaptive failure data synthesis via contextual bandits and RL (data optimization) | TBD | **active, highest priority** · `Paper 3 / P1` done, awaiting approval of P2 |
 
 ## Status and roadmap
 
@@ -16,7 +16,7 @@ phase numbering, so refer to phases with the paper: `Paper 2 / P1-D`, `Paper 3 /
 |---|---|---|---|
 | Paper 1 | camera-ready, artifacts frozen, `make check-paper` reproduces every table | none; no changes | n/a |
 | Paper 2 | `P0` assessment; `P1-A` bandits, `P1-B` MDP and Q-learning, `P1-C` policy gradients and GAE (54 CPU tests); read-only AWS preflight | `Paper 2 / P1-D` (PPO, GRPO, toy RAG reward hacking), never started | author's decision to resume; plan and phase numbers unchanged ([RESEARCH_PLAN](p21-rl-robust-rag/docs/RESEARCH_PLAN.md) §9) |
-| Paper 3 | `P0`: literature review, gap analysis, research design, offline audit of Paper 1 logs, cost model | `Paper 3 / P1`: Bedrock Runtime integration and regression | author's review of P0 (Gate 0) and P1 decisions |
+| Paper 3 | `P0` design (Gate 0 approved); `P1` Bedrock Runtime integration, budget guard, regression check ($0.07) | `Paper 3 / P2`: multi-model synthesis baselines, complementarity | author's approval of P2 |
 
 Paper 3 phases: P0 literature and design · P1 Bedrock Runtime integration and regression testing ·
 P2 multi-model synthesis baselines · P3 reward design and contextual bandit · P4 comparative

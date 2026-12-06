@@ -12,6 +12,10 @@ need credentials.
 Bedrock. Correction to the 2026-12-06 status report: the repository is not public, so the note
 about a publicly exposed `models.json` was wrong.
 
+> **Update (Paper 3 / P1, 2026-12-06):** option B is implemented. `bedrock_runtime.converse()`
+> is in local commit `29c0ab6` (not pushed), and the platform backend uses it. The old gateway
+> returned HTTP 403 during the regression check. Results: [P1_REPORT.md](P1_REPORT.md).
+
 ## 1. Architecture
 
 | File | Content |
