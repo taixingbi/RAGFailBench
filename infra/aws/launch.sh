@@ -3,9 +3,9 @@
 #   infra/aws/launch.sh --env <paper>/infra/aws.env --config <run config> [--max-hours N]             # dry-run
 #   infra/aws/launch.sh --env ... --config ... --execute --approved RL-P2                             # launches
 HERE="$(cd "$(dirname "$0")" && pwd)"; source "$HERE/lib.sh"; parse_common_args "$@"
-CONFIG=""; HOURS="$MAX_HOURS"; MODE="job"; WORKTREE=0
+CONFIG=""; HOURS="$MAX_HOURS"; MODE="job"; WORKTREE=0; AZ=""
 set -- "${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"}"
-while [[ $# -gt 0 ]]; do case "$1" in --config) CONFIG="$2"; shift 2;; --max-hours) HOURS="$2"; shift 2;; --mode) MODE="$2"; shift 2;; --working-tree) WORKTREE=1; shift;; *) echo "unknown $1" >&2; exit 2;; esac; done
+while [[ $# -gt 0 ]]; do case "$1" in --config) CONFIG="$2"; shift 2;; --max-hours) HOURS="$2"; shift 2;; --mode) MODE="$2"; shift 2;; --working-tree) WORKTREE=1; shift;; --az) AZ="$2"; shift 2;; *) echo "unknown $1" >&2; exit 2;; esac; done
 [[ -n "$CONFIG" ]] || { echo "--config required" >&2; exit 2; }
 [[ "$MODE" == "job" || "$MODE" == "setup" ]] || { echo "--mode must be job or setup" >&2; exit 2; }
 python3 - "$HOURS" "$MAX_HOURS" <<'PY' || { echo "--max-hours must be in (0, MAX_HOURS]" >&2; exit 2; }
@@ -50,7 +50,13 @@ echo "# user data: $TMP/user_data.sh (dead-man switch: shutdown after $MAX_MINUT
 
 SG_ID="<sg-${PROJECT}-noinbound>"
 [[ $EXECUTE -eq 1 ]] && SG_ID="$(ro ec2 describe-security-groups --filters "Name=group-name,Values=${PROJECT}-noinbound" --query 'SecurityGroups[0].GroupId' --output text)"
-INSTANCE_ID="$(mut ec2 run-instances --image-id "$AMI_ID" --instance-type "$INSTANCE_TYPE" --count 1 \
+SUBNET_ARGS=()
+if [[ -n "$AZ" ]]; then          # default-VPC subnet in the requested AZ (capacity can differ per AZ)
+  SUBNET="<subnet-$AZ>"
+  [[ $EXECUTE -eq 1 ]] && SUBNET="$(ro ec2 describe-subnets --filters "Name=availability-zone,Values=$AZ" "Name=default-for-az,Values=true" --query 'Subnets[0].SubnetId' --output text)"
+  SUBNET_ARGS=(--subnet-id "$SUBNET")
+fi
+INSTANCE_ID="$(mut ec2 run-instances --image-id "$AMI_ID" "${SUBNET_ARGS[@]+"${SUBNET_ARGS[@]}"}" --instance-type "$INSTANCE_TYPE" --count 1 \
     --iam-instance-profile "Name=$INSTANCE_PROFILE" --security-group-ids "$SG_ID" \
     --metadata-options "HttpTokens=required,HttpEndpoint=enabled" \
     --instance-initiated-shutdown-behavior terminate \
