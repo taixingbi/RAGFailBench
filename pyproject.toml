@@ -49,8 +49,8 @@ ragfailbench = "ragfailbench.cli:app"
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "papers/p21-rl-robust-rag/tests"]
-pythonpath = ["src", "papers/p21-rl-robust-rag"]
+testpaths = ["tests", "papers/p21-rl-robust-rag/tests", "papers/p3-adaptive-failure-synthesis/tests"]
+pythonpath = ["src", "papers/p21-rl-robust-rag", "papers/p3-adaptive-failure-synthesis"]
 
 [tool.ruff]
 line-length = 100

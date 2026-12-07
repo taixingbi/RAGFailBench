@@ -1,0 +1,199 @@
+{
+ "source_run": "p2_screen_20261206_174341",
+ "units": 1500,
+ "mean_usd_per_judge_call": {
+  "semantic_hard_negative": {
+   "deepseek": 0.000188,
+   "gpt-oss": 0.00013
+  },
+  "conflict_alternate": {
+   "deepseek": 8.5e-05,
+   "gpt-oss": 7.4e-05
+  },
+  "partial_evidence": {
+   "deepseek": 0.000209,
+   "gpt-oss": 0.000157
+  },
+  "qa_generation": {
+   "deepseek": 0.000338,
+   "gpt-oss": 0.000213
+  }
+ },
+ "A_deterministic_prefilter": {
+  "semantic_hard_negative": {
+   "units": 300,
+   "reach_judges": 194,
+   "share_filtered": 0.353,
+   "judge_cost_avoided_usd": 0.0338
+  },
+  "conflict_alternate": {
+   "units": 300,
+   "reach_judges": 252,
+   "share_filtered": 0.16,
+   "judge_cost_avoided_usd": 0.0076
+  },
+  "partial_evidence": {
+   "units": 300,
+   "reach_judges": 249,
+   "share_filtered": 0.17,
+   "judge_cost_avoided_usd": 0.0187
+  },
+  "qa_generation": {
+   "units": 600,
+   "reach_judges": 464,
+   "share_filtered": 0.227,
+   "judge_cost_avoided_usd": 0.0748
+  }
+ },
+ "B_cascade": {
+  "semantic_hard_negative": {
+   "deepseek_first": {
+    "cost_usd": 0.0618,
+    "saving_vs_both": 0.0,
+    "decision_identical": true
+   },
+   "gpt-oss_first": {
+    "cost_usd": 0.0611,
+    "saving_vs_both": 0.012,
+    "decision_identical": true
+   },
+   "both_cost_usd": 0.0618
+  },
+  "conflict_alternate": {
+   "deepseek_first": {
+    "cost_usd": 0.0398,
+    "saving_vs_both": 0.004,
+    "decision_identical": true
+   },
+   "gpt-oss_first": {
+    "cost_usd": 0.0397,
+    "saving_vs_both": 0.004,
+    "decision_identical": true
+   },
+   "both_cost_usd": 0.0399
+  },
+  "partial_evidence": {
+   "deepseek_first": {
+    "cost_usd": 0.0884,
+    "saving_vs_both": 0.031,
+    "decision_identical": true
+   },
+   "gpt-oss_first": {
+    "cost_usd": 0.0873,
+    "saving_vs_both": 0.044,
+    "decision_identical": true
+   },
+   "both_cost_usd": 0.0912
+  },
+  "qa_generation": {
+   "deepseek_first": {
+    "cost_usd": 0.2474,
+    "saving_vs_both": 0.031,
+    "decision_identical": true
+   },
+   "gpt-oss_first": {
+    "cost_usd": 0.2357,
+    "saving_vs_both": 0.077,
+    "decision_identical": true
+   },
+   "both_cost_usd": 0.2553
+  }
+ },
+ "C_cache": {
+  "verification_requests": 1159,
+  "exact_duplicates": 120,
+  "share": 0.104,
+  "by_task": {
+   "semantic_hard_negative": 0,
+   "conflict_alternate": 53,
+   "partial_evidence": 55,
+   "qa_generation": 12
+  }
+ },
+ "D_judge_disagreement": {
+  "semantic_hard_negative": {
+   "judged": 194,
+   "disagreements": 4,
+   "rate": 0.021
+  },
+  "conflict_alternate": {
+   "judged": 252,
+   "disagreements": 0,
+   "rate": 0.0
+  },
+  "partial_evidence": {
+   "judged": 249,
+   "disagreements": 11,
+   "rate": 0.044
+  },
+  "qa_generation": {
+   "judged": 464,
+   "disagreements": 35,
+   "rate": 0.075
+  }
+ },
+ "D_calibration": {
+  "clean_qa_judge_judge_kappa": 0.959,
+  "human_invalid_items_passed_by_both_judges": 5,
+  "human_invalid_items_total": 7,
+  "note": "high inter-judge agreement coexisted with missing 5 of 7 human-flagged problems: agreement is not evidence of correctness"
+ },
+ "E_nli_prefilter": {
+  "model": "cross-encoder/nli-deberta-v3-small (CPU)",
+  "units": 443,
+  "judge_reject_rate": 0.063,
+  "thresholds": {
+   "0.5": {
+    "prefilter_rejects": 1,
+    "of_which_judges_also_reject": 0,
+    "false_rejects_vs_judges": 1,
+    "judge_calls_saved_share": 0.002
+   },
+   "0.7": {
+    "prefilter_rejects": 1,
+    "of_which_judges_also_reject": 0,
+    "false_rejects_vs_judges": 1,
+    "judge_calls_saved_share": 0.002
+   },
+   "0.9": {
+    "prefilter_rejects": 1,
+    "of_which_judges_also_reject": 0,
+    "false_rejects_vs_judges": 1,
+    "judge_calls_saved_share": 0.002
+   },
+   "0.97": {
+    "prefilter_rejects": 0,
+    "of_which_judges_also_reject": 0,
+    "false_rejects_vs_judges": 0,
+    "judge_calls_saved_share": 0.0
+   }
+  }
+ },
+ "F_retrieval_effect": {
+  "valid_semantic_hard_negatives": 190,
+  "bm25_distractor_outranks_gold": 0.074,
+  "bm25_distractor_rank_median": 2.0,
+  "dense_distractor_outranks_gold": 0.158,
+  "dense_distractor_rank_median": 2.0
+ },
+ "G_semantic_leaks": {
+  "cases": [
+   {
+    "operator": "partial_evidence",
+    "deterministic_reasons": [],
+    "caught_deterministically": false
+   },
+   {
+    "operator": "partial_evidence",
+    "deterministic_reasons": [],
+    "caught_deterministically": false
+   },
+   {
+    "operator": "semantic_hard_negative",
+    "deterministic_reasons": [],
+    "caught_deterministically": false
+   }
+  ],
+  "missed_by_deterministic": 3
+ }
+}

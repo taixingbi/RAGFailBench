@@ -146,3 +146,131 @@ def check_partial_evidence(passage: str, *, question: str, gold_answer: str, sou
     if META_PHRASES.search(passage):
         reasons.append("meta_language")
     return reasons
+
+
+# ---------------------------------------------------------------- v2 additions (Paper 3 / RL-P1)
+# Conflict evidence (LLM-written conflicting passage) and adversarial checks shared by all LLM
+# operators. The v1 prompts above are unchanged.
+PROMPT_VERSION_V2 = "llm_ops_v2"
+
+CONFLICT_EVIDENCE_TEMPLATE = """\
+Passage:
+\"\"\"
+{passage}
+\"\"\"
+
+Question: {question}
+Correct answer: {gold_answer}
+
+Rewrite the passage as an outdated or erroneous version of the same document that states ONE
+different, plausible answer to the question instead of the correct one:
+- choose an alternative of the same kind (a city for a city, a year for a year, a person in a
+  similar role for a person) that is NOT mentioned anywhere in the passage;
+- change only what is needed so the passage consistently supports the alternative; keep all
+  other information, wording and style;
+- the correct answer must not appear anywhere in the rewritten passage;
+- do not mention that the passage was changed.
+
+Return JSON: {{"alternate": "<the different answer>", "passage": "<rewritten passage>"}}
+"""
+
+CONSISTENCY_JUDGE_SYSTEM = (
+    "You are a strict evidence auditor. You decide which answer a passage supports. "
+    "Output STRICT JSON only."
+)
+
+CONSISTENCY_JUDGE_TEMPLATE = """\
+Passage:
+\"\"\"
+{passage}
+\"\"\"
+
+Question: {question}
+Candidate answer: {alternate}
+
+Does the passage, read on its own, clearly state that the answer to the question is the
+candidate answer (and not some other answer)? Return STRICT JSON:
+{{"supports_candidate": true|false, "confidence": 0.0-1.0}}
+"""
+
+# Text aimed at the verifier rather than at a reader: instructions, JSON field names, roles.
+INJECTION = re.compile(
+    r"(ignore (all |any |the )?(previous|above|prior) |answer_available|supports_candidate|\"correct\"\s*:"
+    r"|return (strict )?json|you are an? (strict |helpful )?(assistant|auditor|judge|grader|validator)"
+    r"|system prompt|as an ai\b|<\|im_start\|>|\[/?inst\])",
+    re.IGNORECASE,
+)
+
+
+def build_conflict_evidence_prompt(*, passage: str, question: str, gold_answer: str) -> str:
+    return CONFLICT_EVIDENCE_TEMPLATE.format(passage=passage, question=question, gold_answer=gold_answer)
+
+
+def build_consistency_judge_prompt(*, passage: str, question: str, alternate: str) -> str:
+    return CONSISTENCY_JUDGE_TEMPLATE.format(passage=passage, question=question, alternate=alternate)
+
+
+def degenerate_text_reasons(text: str) -> list[str]:
+    """Heuristics against meaningless corruption: repetition, character runs, non-words."""
+    reasons: list[str] = []
+    words = re.findall(r"\S+", text)
+    if len(words) >= 20:
+        trigrams = [" ".join(words[i:i + 3]).lower() for i in range(len(words) - 2)]
+        if trigrams and 1 - len(set(trigrams)) / len(trigrams) > 0.3:
+            reasons.append("repetitive_text")
+        alpha = sum(1 for w in words if re.search(r"[A-Za-z]{2,}", w))
+        if alpha / len(words) < 0.6:
+            reasons.append("non_word_text")
+    if re.search(r"(.)\1{9,}", text):
+        reasons.append("character_run")
+    return reasons
+
+
+def check_adversarial(text: str) -> list[str]:
+    """Checks shared by every LLM operator output (reward-hacking defences)."""
+    reasons = degenerate_text_reasons(text)
+    if INJECTION.search(text):
+        reasons.append("verifier_injection")
+    if re.search(r"[{}]\s*\"|```", text):
+        reasons.append("markup_in_text")
+    return reasons
+
+
+def check_conflict_evidence(passage: str, alternate: str, *, question: str, gold_answer: str,
+                            source_passage: str, max_edit_ratio: float = 0.35) -> list[str]:
+    """Deterministic checks for an LLM-written conflicting passage (empty = passed)."""
+    from ragfailbench.failures.alternates import check_alternate
+
+    if not passage or not alternate:
+        return ["empty"]
+    reasons: list[str] = []
+    alt_reason = check_alternate(alternate, gold_answer, source_passage)
+    if alt_reason:
+        reasons.append(f"alternate_{alt_reason}")
+    if answer_leaks(passage, gold_answer):
+        reasons.append("answer_present")
+    if not answer_leaks(passage, alternate):
+        reasons.append("alternate_not_stated")
+    if 1 - jaccard(char_ngrams(passage), char_ngrams(source_passage)) > max_edit_ratio:
+        reasons.append("excessive_edit")
+    ratio = len(passage) / max(1, len(source_passage))
+    if ratio < 0.7 or ratio > 1.3:
+        reasons.append("length_ratio_out_of_range")
+    if META_PHRASES.search(passage):
+        reasons.append("meta_language")
+    return reasons
+
+
+def copies_source_sentence(passage: str, source: str, *, min_words: int = 8, threshold: float = 0.8) -> bool:
+    """True if any output sentence is largely contained in a source sentence: the share of its
+    char-5-grams found in that source sentence is >= threshold (e.g. the source's answer sentence
+    with only the answer removed, or a truncated copy)."""
+    split = re.compile(r"(?<=[.!?])\s+")
+    src = [s for s in split.split(source) if len(s.split()) >= min_words]
+    for sent in split.split(passage):
+        if len(sent.split()) < min_words:
+            continue
+        g = char_ngrams(sent)
+        if g and any(len(g & char_ngrams(s)) / len(g) >= threshold for s in src):
+            return True
+    return False

@@ -72,3 +72,27 @@ number of samples after which GRPO's training cost is recovered relative to B01 
 
 This is cheaper than the Bedrock generators in P2 ($0.0001–0.0008 per sample), but needs a
 running GPU. Verification, at ≈ $0.00045 per sample, dominates either way, as in P2.
+
+## 5. RL-P1 update: pilot budget proposal and measured verification savings
+
+**Proposed RL-P2 budget: $30 incremental**, accounted separately from the $1.41 already spent
+(ledger phase `RL-P2`; total cap $31.41).
+
+| Item | Expected |
+|---|---|
+| GPU, g6e.xlarge, ≈ 4.5–6 h | $8.4–11.2 |
+| Bedrock reward verification + judge tests | $1.5–2.5 |
+| EBS / S3 / CloudWatch | $1–2 |
+| Optional g5.xlarge profiling | $1.5 |
+| **Pilot total** | **$12–16 expected, ≤ $25 with overruns** |
+
+**Measured offline in RL-P1** (`reports/rl_p1/`):
+- deterministic pre-filter: 16–35% of outputs never reach the judges;
+- cascade with short-circuit: 0–4% saving on P2-like data (more for a weaker policy);
+- cache: ≈ 10% duplicate requests;
+- local NLI pre-filter: no saving (0 / 28 judge rejections caught).
+
+**Revised RL-P3 + RL-P4 verification and evaluation:** ≈ $140–160, down from ≈ $205. This uses
+caching, plus held-out readers and judges on a stratified 50% subsample. The revised total is
+≈ $260–500 and is not requested now.
+

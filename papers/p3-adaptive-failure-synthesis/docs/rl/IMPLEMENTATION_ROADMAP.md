@@ -4,7 +4,7 @@ Shared, torch-free code goes into the platform (`src/ragfailbench/`) with CPU te
 Training code that needs a GPU stays in the paper folder and is installed only on AWS (a new
 `rl-train` extra). Defaults stay backward compatible, and `make check-paper` must keep passing.
 
-## RL-P1 — offline implementation (no paid resources)
+## RL-P1 — offline implementation (no paid resources) — ✅ done 2026-12-06 (see RL_P1_REPORT.md)
 
 | # | Work package | Location | Tests (offline) |
 |---|---|---|---|

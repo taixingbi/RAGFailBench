@@ -1,0 +1,12 @@
+# Shared settings for Paper 3 RL runs (merged into each run config by the runbook; documented here).
+model_pins:
+  qwen2.5-7b-instruct: {name: Qwen/Qwen2.5-7B-Instruct, revision: a09a35458c702b33eeacc393d103063234e8bc28, license: apache-2.0}
+  qwen2.5-1.5b-instruct: {name: Qwen/Qwen2.5-1.5B-Instruct, revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306, license: apache-2.0}
+retrievers:
+  training: {bm25: builtin, dense: {name: intfloat/e5-small-v2, revision: ffb93f3bd4047442299a41ebb6fa998a38507c52}}
+  held_out: {dense: {name: BAAI/bge-base-en-v1.5, revision: a5beb1e3e68b9ab74eb54cfd186867f64f240e1a}, bedrock: amazon.titan-embed-text-v2:0}
+evaluators:
+  training_judges: [gpt-oss, deepseek]          # cascade order: cheapest first
+  training_reader: gemma-3-4b
+  held_out_judges: [mistral-large-3, glm-4.7]
+  held_out_readers: [llama, nova-pro]

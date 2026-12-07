@@ -1,0 +1,74 @@
+{
+ "splits": {
+  "train": {
+   "inputs": 243,
+   "pages": 204,
+   "prompts": 729,
+   "by_category": {
+    "person": 45,
+    "location": 49,
+    "science_technology": 45,
+    "historical_event": 64,
+    "organization_product": 40
+   },
+   "by_source": {
+    "pilot_stability_s123": 104,
+    "pilot_stability_s2026": 91,
+    "pilot_stability_s42": 48
+   }
+  },
+  "dev": {
+   "inputs": 178,
+   "pages": 178,
+   "prompts": 534,
+   "by_category": {
+    "historical_event": 35,
+    "location": 35,
+    "organization_product": 36,
+    "person": 36,
+    "science_technology": 36
+   },
+   "by_source": {
+    "p2_seed": 60,
+    "p2_qa_glm-4.7": 20,
+    "p2_qa_ministral-14b": 24,
+    "p2_qa_mistral-large-3": 23,
+    "p2_qa_gemma-3-27b": 32,
+    "p2_qa_qwen3-32b": 19
+   }
+  }
+ },
+ "calibration_pages_excluded": 92,
+ "isolation": {
+  "page_overlap_train_dev": 0,
+  "page_overlap_train_calibration": 0,
+  "question_overlap_train_dev": 0,
+  "passage_overlap_train_dev": 0,
+  "train_answer_in_passage": true,
+  "dev_answer_in_passage": true,
+  "ok": true
+ },
+ "operators": [
+  "semantic_hard_negative",
+  "partial_evidence",
+  "conflict_evidence"
+ ],
+ "outputs_sha256": {
+  "train_inputs.jsonl": "2d535c7062664197a4c70b145a161d6937e1a89483da5d2b88e47856ee322930",
+  "train_prompts_B00.jsonl": "265cad572dc230a9c10b2207753f942a5894fb1780cad43935e85fb9524738d0",
+  "dev_inputs.jsonl": "96ff00425e11fe5fe62993b9881ad712768d85c0d47a58818f55d29bfcd39a48",
+  "dev_prompts_B00.jsonl": "11b7527082db9c866c1adfb61a7467d0a0f8a98934687cf53080c1d4a048b310"
+ },
+ "sources_sha256": {
+  "pilot_stability_s42/3_processed/chunks.jsonl": "53ee1379617bef0d678ab6305eadebbb31766dc872587869dbe2d3b627e4580f",
+  "pilot_stability_s42/6_final/clean_seeds.jsonl": "7dfdfdfb9e1e5f162a8c7924e7c2c487b137c75952122460219f6bd9e28218cd",
+  "pilot_stability_s123/3_processed/chunks.jsonl": "53ee1379617bef0d678ab6305eadebbb31766dc872587869dbe2d3b627e4580f",
+  "pilot_stability_s123/6_final/clean_seeds.jsonl": "b2033c8d50205ead46dd77797e6724b34379da44d8c40e4a5538aa9c7dc7b8f1",
+  "pilot_stability_s2026/3_processed/chunks.jsonl": "53ee1379617bef0d678ab6305eadebbb31766dc872587869dbe2d3b627e4580f",
+  "pilot_stability_s2026/6_final/clean_seeds.jsonl": "0b43071fcdb656daaf4cc4e1766b846055b7e8487deb33ba2d33a27d7725ab94"
+ },
+ "pending": {
+  "test_in": "new Wikipedia snapshot + QA verified by held-out judges (paid, approval)",
+  "test_x": "public technical documentation (licence / version / URL per document) + QA (paid)"
+ }
+}

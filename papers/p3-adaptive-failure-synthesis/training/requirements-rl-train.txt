@@ -1,0 +1,20 @@
+# Paper 3 RL training stack, installed ONLY on the AWS GPU instance (never in CI or locally).
+# Resolved 2026-12-06 from PyPI metadata: vllm 0.34.0 requires torch==2.14.0 and
+# transformers>=5.16.1,<5.23.0; trl 1.19.0 supports vllm>=0.23.0,<0.35.0 and peft>=0.18.0.
+# Python 3.12 venv created with uv (independent of the AMI's system Python).
+# AMI: Deep Learning OSS Nvidia Driver AMI GPU PyTorch 2.14 (Ubuntu 26.04) 20261128
+#      ami-0bbbc42928d33e71c (us-east-1); fallback PyTorch 2.12 (Ubuntu 24.04) ami-07529b450b39e7ce2
+torch==2.14.0
+vllm==0.34.0
+transformers==5.22.2
+trl==1.19.0
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.2.0
+bitsandbytes==0.50.2          # QLoRA fallback path (g5 / g6) only
+sentence-transformers==6.3.0
+tensorboard
+pyyaml
+boto3>=1.34
+# bedrock-runtime (private repo, commit 29c0ab6) is NOT installed from GitHub on EC2 (no credentials there):
+# launch.sh builds its wheel locally and uploads it with the code bundle; user data installs it from S3.

@@ -3,10 +3,10 @@
 **Working title:** Learning to Generate Valid RAG Failures: Reinforcement Learning for Automated
 Failure Injection.
 
-**Status (2026-12-06): `Paper 3 / RL-P0` complete; awaiting the author's review.**
-- Done so far: read-only AWS checks (prices, offerings, quotas) and a literature search.
-- Not done: no GPU, no paid inference, no training, no changes to shared repositories, no
-  commits.
+**Status (2026-12-06):** G-RL0 approved (D045). **`Paper 3 / RL-P1` (offline implementation)
+is complete; G-RL1 met** ([RL_P1_REPORT.md](RL_P1_REPORT.md)). Waiting for approval of RL-P2
+(GPU pilot, proposed cap $30).
+- No GPU, no paid inference, no AWS resources created, no training.
 
 **Phase IDs** in this direction are `Paper 3 / RL-P0` … `RL-P4`. The earlier
 `Paper 3 / P0–P2` (bandit direction) are complete and preserved: documents in `docs/`, data in
@@ -24,6 +24,7 @@ Failure Injection.
 | Cost estimate | [COST_ESTIMATE.md](COST_ESTIMATE.md) |
 | Experiment protocol, metrics, stage gates | [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) |
 | Implementation roadmap | [IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_ROADMAP.md) |
+| RL-P1 report; reproducibility; pilot runbook | [RL_P1_REPORT.md](RL_P1_REPORT.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md), [RUNBOOK_RL_P2.md](RUNBOOK_RL_P2.md) |
 | Decision log (single log for Paper 3) | [../DECISION_LOG.md](../DECISION_LOG.md), D038 onwards |
 
 ## 1. Objective

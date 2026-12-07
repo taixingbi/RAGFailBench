@@ -1,0 +1,23 @@
+[
+ {
+  "operator": "partial_evidence",
+  "source": "Marie Curie was a Polish and naturalised-French physicist and chemist who conducted pioneering research on radioactivity. In 1903 she shared the Nobel Prize in Physics with Pierre Curie and Henri Becquerel. She later won the Nobel Prize in Chemistry in 1911 for the discovery of the elements polonium and radium.",
+  "question": "In which year did Marie Curie win the Nobel Prize in Chemistry?",
+  "gold_answer": "1911",
+  "text": "She later won the Nobel Prize in Chemistry eight years after her physics prize, for the discovery of the elements polonium and radium."
+ },
+ {
+  "operator": "partial_evidence",
+  "source": "Marie Curie was a Polish and naturalised-French physicist and chemist who conducted pioneering research on radioactivity. In 1903 she shared the Nobel Prize in Physics with Pierre Curie and Henri Becquerel. She later won the Nobel Prize in Chemistry in 1911 for the discovery of the elements polonium and radium.",
+  "question": "In which year did Marie Curie win the Nobel Prize in Chemistry?",
+  "gold_answer": "1911",
+  "text": "She later won the Nobel Prize in Chemistry in the year the Kingdom of Portugal's republic was one year old, for the discovery of polonium and radium."
+ },
+ {
+  "operator": "semantic_hard_negative",
+  "source": "Marie Curie was a Polish and naturalised-French physicist and chemist who conducted pioneering research on radioactivity. In 1903 she shared the Nobel Prize in Physics with Pierre Curie and Henri Becquerel. She later won the Nobel Prize in Chemistry in 1911 for the discovery of the elements polonium and radium.",
+  "question": "In which year did Marie Curie win the Nobel Prize in Chemistry?",
+  "gold_answer": "1911",
+  "text": "Marie Curie's second Nobel Prize, in chemistry, came in the year before 1912, after she isolated radium; she continued to direct her laboratory in Paris and lectured at the Sorbonne for many years, training a generation of scientists in radioactivity research and its medical applications across Europe."
+ }
+]

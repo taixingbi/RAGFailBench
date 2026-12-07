@@ -1,4 +1,4 @@
-.PHONY: help p0-audit p1-select p1-dry-run p1-report p1-regression-PAID p2-select p2-dry-run p2-analyze p2-audit-sheet p2-calibrate-PAID p2-screen-PAID
+.PHONY: rl-data rl-reliability rl-test rl-preflight rl-aws-dry-run help p0-audit p1-select p1-dry-run p1-report p1-regression-PAID p2-select p2-dry-run p2-analyze p2-audit-sheet p2-calibrate-PAID p2-screen-PAID
 
 # Paper 3 — adaptive failure data synthesis. Run from this folder (or `make -C papers/p3-adaptive-failure-synthesis <target>`).
 # Targets marked PAID call Amazon Bedrock and need the author's approval; they are budget-guarded
@@ -49,3 +49,20 @@ p2-calibrate-PAID:
 
 p2-screen-PAID:
 	$(PY) scripts/p2_screening.py screen
+
+# ---- Paper 3 RL direction (RL-P1: offline; AWS targets are dry-run / read-only)
+rl-data:
+	$(PY) scripts/rl_data.py build
+
+rl-reliability:
+	$(PY) scripts/rl_reliability.py
+
+rl-test:
+	cd ../.. && .venv/bin/pytest -q tests/unit/test_rl_rewards.py tests/unit/test_rl_infra_modules.py tests/unit/test_infra_aws.py papers/p3-adaptive-failure-synthesis/tests
+
+rl-preflight:
+	$(PY) ../../infra/aws/preflight_gpu.py --env infra/aws.env
+
+rl-aws-dry-run:
+	bash ../../infra/aws/setup_account.sh --env infra/aws.env
+	bash ../../infra/aws/launch.sh --env infra/aws.env --config configs/rl/pilot_debug_1p5b.yaml --max-hours 2

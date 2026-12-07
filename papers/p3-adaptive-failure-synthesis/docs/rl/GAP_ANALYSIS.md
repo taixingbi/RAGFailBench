@@ -35,7 +35,27 @@ result for practitioners, and would agree with GEPA's direction.
 | Single base model | the brief specifies a single model; a second model family for one key comparison is an option for RL-P4 if the budget allows |
 | Small effect at pilot scale | gates; power estimate after RL-P2 from observed variance |
 
-## 4. Recommendation
+## 4. Explicit comparison with RIPRAG and GEPA (required by G-RL0)
+
+Sources: arXiv abstracts and summaries (RIPRAG 2510.10008; GEPA 2507.19457, ICLR 2026). Details
+are to be verified against the full papers before submission.
+
+| Dimension | RIPRAG | GEPA | This work (Paper 3, RL direction) |
+|---|---|---|---|
+| Goal | attack: make a black-box RAG system give a target wrong answer | general prompt optimisation for compound AI systems | **evaluation data**: valid, labelled RAG failure cases (expected behaviour: abstain / flag / answer) |
+| What is optimised | a small poisoning generator (RL, "RLBF"; plain GRPO reported fragile when retrieval depth changed) | prompts (reflective, Pareto-based evolution); compared with GRPO on Qwen3-8B | a 7B generator via GRPO (B02 / B03) **and** prompts (B01, GEPA-style), SFT (B04), best-of-N (B05) |
+| Reward / signal | target RAG behaviour (attack success) | task metric + natural-language reflection on traces | **validity gate first** (deterministic + independent judges; invalid ≤ 0; outages masked), then effect on a training RAG system, preservation, diversity, quality |
+| Validity of outputs | not a constraint (attack) | not applicable | hard constraint; reward-hacking rate measured against held-out judges + human audit |
+| Evaluation | attack success against target systems | task benchmarks; rollouts to reach a score | held-out judges, retrievers, readers and domains; valid-and-effective rate; cost per valid sample incl. amortised training |
+| Compute comparison | — | GEPA up to 35× fewer rollouts than GRPO | rollouts and $ reported for every arm; B03 vs. B01 at matched rollouts; B03 vs. B05 at matched deployment cost |
+| Expected relation | closest RL method; we add the validity gate and an ablation **R-attack** (effect reward without the gate) to show what changes | strongest prior evidence that prompts may suffice; B01 uses the same loop style, so RQ2 directly tests whether GEPA's finding holds here | |
+
+**Positioning sentence:** "Unlike RIPRAG, we train generators of *valid evaluation* failures
+under a fail-closed verification gate, and unlike GEPA's general-task comparison, we test
+whether RL beats strong prompt optimisation for this data-generation task at matched compute,
+including held-out evaluators."
+
+## 5. Recommendation
 
 Proceed to RL-P1 (offline implementation) with:
 - B01 as a **GEPA-class** optimiser;

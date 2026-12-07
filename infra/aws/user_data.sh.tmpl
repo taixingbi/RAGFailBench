@@ -1,0 +1,17 @@
+#!/bin/bash
+# Instance bootstrap (rendered by launch.sh). Dead-man switch first, then environment, then the job.
+set -euxo pipefail
+exec > >(tee -a /var/log/rfb-job.log) 2>&1
+shutdown -h +@MAX_MINUTES@ "dead-man switch"           # terminates the instance (shutdown behaviour = terminate)
+export AWS_DEFAULT_REGION=@REGION@ HOME=/root
+WORK=/opt/rfb; mkdir -p $WORK; cd $WORK
+if lsblk -o NAME,MOUNTPOINT | grep -q nvme1n1 && ! mountpoint -q /scratch; then
+  mkfs.ext4 -q /dev/nvme1n1 && mkdir -p /scratch && mount /dev/nvme1n1 /scratch
+  export HF_HOME=/scratch/hf UV_CACHE_DIR=/scratch/uv
+fi
+aws s3 cp s3://@BUCKET@/@PREFIX@/code/@CODE_SHA@.tar.gz code.tar.gz && tar xzf code.tar.gz
+curl -LsSf https://astral.sh/uv/install.sh | sh && export PATH="$HOME/.local/bin:$PATH"
+uv venv --python 3.12 .venv-rl
+aws s3 cp s3://@BUCKET@/@PREFIX@/code/wheels/@CODE_SHA@/ wheels/ --recursive
+uv pip install --python .venv-rl/bin/python -r papers/p3-adaptive-failure-synthesis/training/requirements-rl-train.txt wheels/*.whl -e .
+bash infra/aws/run_job.sh @RUN_ID@ @CONFIG@ s3://@BUCKET@/@PREFIX@ @MAX_MINUTES@

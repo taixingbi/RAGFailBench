@@ -4,11 +4,11 @@
 Reinforcement Learning. Venue TBD. Internal ID **Paper 3** (new on 2026-12-06), with its own phase
 numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
 
-**Status:** the direction was revised on 2026-12-06 to **GRPO-based failure injection**
-("Learning to Generate Valid RAG Failures"; D038). **`Paper 3 / RL-P0` (design) is complete and
-awaiting review**; see [docs/rl/RESEARCH_PLAN.md](docs/rl/RESEARCH_PLAN.md).
-- The earlier bandit direction (`P0`–`P2`) is complete and preserved; Gate 2 was not met.
-- Spent so far: $1.41. No GPU work, no AWS resources launched.
+**Status:** RL direction (GRPO-based failure injection, D038).
+- G-RL0 approved; **`Paper 3 / RL-P1` (offline implementation) complete**; waiting for approval
+  of RL-P2, the GPU pilot. See [docs/rl/RL_P1_REPORT.md](docs/rl/RL_P1_REPORT.md).
+- The bandit direction (`P0`–`P2`) is preserved.
+- Spent so far: $1.41. No GPU work, no AWS resources created.
 
 **Goal:** improve the validity, diversity, realism and cost efficiency of synthetic RAG failure
 data, by choosing among frozen hosted LLMs and synthesis strategies with contextual bandits. LLM
@@ -50,6 +50,10 @@ invocation layer.
 | `data/cost_ledger.jsonl` | every paid call: tokens, USD, phase, run; read by the budget guard (caps P1 $1, P2 $10, total $20) |
 | `data/regression/` | 50 regression items with hash manifest; run outputs |
 | `scripts/p2_screening.py` | P2: `make p2-select`, `p2-dry-run`, `p2-analyze`, `p2-audit-sheet` (offline); `p2-calibrate-PAID`, `p2-screen-PAID` |
+| `training/` | RL training code (GRPO, SFT, best-of-N generation, GEPA-style prompt optimisation, reward bridge); GPU stack pinned in `requirements-rl-train.txt` (AWS only) |
+| `configs/rl/` | pilot configs (pinned model revisions, explicit GRPO settings, budget caps) |
+| `data/rl/` | RL train / dev splits with isolation manifest; adversarial semantic-leak cases |
+| `infra/aws.env` | AWS settings for the shared tooling in `../../infra/aws/` (dry-run by default) |
 | `data/p2/` | P2 inputs (manifest), runs (units, raw logs), blinded audit sheet + key |
 | `reports/p2/` | P2 analysis (`p2_summary.json`, yield / cost tables, strict and lenient) |
 | `reports/p1/` | regression comparison (`regression_summary.json`, per-item labels, token pairs) |
