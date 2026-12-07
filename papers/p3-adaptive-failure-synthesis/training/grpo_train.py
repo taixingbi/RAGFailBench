@@ -154,6 +154,8 @@ def apply_overrides(cfg: dict[str, Any], args) -> dict[str, Any]:
         cfg["grpo"]["num_generations"] = args.num_generations
     if getattr(args, "max_completion_length", None):
         cfg["grpo"]["max_completion_length"] = args.max_completion_length
+    if getattr(args, "seed", None) is not None:                 # RL-P4a: independent training seeds
+        cfg["seed"] = args.seed
     if getattr(args, "fault_injection_rate", None) is not None:
         cfg["reward"]["fault_injection_rate"] = args.fault_injection_rate
     validate_config(cfg)
@@ -168,6 +170,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--output-dir", help="override io.output_dir")
     ap.add_argument("--num-generations", type=int, help="override grpo.num_generations (memory profiling)")
     ap.add_argument("--max-completion-length", type=int)
+    ap.add_argument("--seed", type=int, help="override the training seed (data order, LoRA init, sampling)")
     ap.add_argument("--fault-injection-rate", type=float, help="pilot test of the verifier-outage path")
     ap.add_argument("--stop-at-step", type=int, help="save and stop at this global step (segmented training for "
                                                      "checkpoint evaluation / early stopping; the LR schedule "
@@ -200,6 +203,8 @@ def main(argv: list[str] | None = None) -> int:
 
     metrics_path = out / "metrics.jsonl"
     t_last = [time.time()]
+    from training.stability import InstabilityMonitor
+    monitor = InstabilityMonitor()                         # RL-P4 (D066): non-finite loss / grad, KL window
 
     class Guards(TrainerCallback):
         def on_log(self, a, state, control, logs=None, **kw):
@@ -210,6 +215,11 @@ def main(argv: list[str] | None = None) -> int:
                            max_mem_reserved_gb=round(_t.cuda.max_memory_reserved() / 2**30, 2))
             with metrics_path.open("a") as f:
                 f.write(json.dumps(rec, default=str) + "\n")
+            why = monitor.update(logs or {})
+            if why:
+                (out / "STOP_REASON").write_text(why)
+                control.should_save, control.should_training_stop = True, True
+            return control
 
         def on_step_end(self, a, state, control, **kw):
             if args.stop_at_step and state.global_step >= args.stop_at_step:

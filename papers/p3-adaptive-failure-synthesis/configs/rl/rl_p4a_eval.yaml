@@ -1,0 +1,51 @@
+# RL-P4a candidate selection and checkpoint scoring on local CPU: the RL-P3a training reward, unchanged.
+# Only phase, caps, profile (local CPU scoring) and output differ. The grpo block is unused (no training).
+run_id: rl_p4a_selection
+phase: RL-P4a
+seed: 2026
+model: {name: Qwen/Qwen2.5-7B-Instruct, revision: a09a35458c702b33eeacc393d103063234e8bc28}
+data: {train_prompts: data/rl/train_prompts_B00.jsonl, dev_prompts: data/rl/dev_prompts_B00.jsonl}
+lora: {r: 16, alpha: 32, dropout: 0.05, target_modules: all-linear}
+grpo:
+  learning_rate: 1.0e-5
+  lr_scheduler_type: cosine
+  warmup_steps: 10                      # RL-P3a: 5% of 200 steps (pilot: 5 of 30)
+  max_steps: 200
+  per_device_train_batch_size: 8
+  gradient_accumulation_steps: 4        # 32 completions per optimiser step = 4 prompts x G 8 (pilot: 8 x 4)
+  num_generations: 8                    # RL-P3a change (D061): 4 prompts x 8 per step, 32 completions as in RL-P2
+  max_completion_length: 384
+  temperature: 1.0
+  beta: 0.02                            # explicit; TRL 1.19 default is 0.0 (ablation in RL-P3)
+  epsilon: 0.2
+  loss_type: dapo                       # TRL 1.19 default, logged explicitly
+  scale_rewards: group
+  mask_truncated_completions: true
+  use_vllm: true
+  vllm_mode: colocate
+  vllm_gpu_memory_utilization: 0.40
+  bf16: true
+  gradient_checkpointing: true
+  save_steps: 10
+  save_total_limit: null                # keep every checkpoint (steps 30, 50, 100, 150, 200 evaluated)
+reward:
+  judges: [gpt-oss, deepseek]
+  aws_profile: research-admin          # local CPU scoring (RL-P3b)
+  aws_region: us-east-1
+  max_workers: 32
+  dense_model: intfloat/e5-small-v2
+  dense_device: cpu
+  reader_model: gemma-3-4b              # training reader for partial / conflict evidence effects
+  fault_injection_rate: 0.0
+  prefetch_overlap: false
+budget:
+  price_table: configs/bedrock_prices_us-east-1_2026-12-06.json
+  phase_cap_usd: 26.0                   # RL-P4a share of the $80 RL-P4 cap (D072)
+  total_cap_usd: 101.6                  # prior spend $21.64 + $80
+  gpu_price_per_hour: 1.861             # g6e.xlarge on demand, us-east-1, 2026-12-06
+  instance_type: g6e.xlarge
+  margin_usd: 1.0
+  max_hours: 1.5
+io:
+  output_dir: runs/rl_p4a_selection
+  s3_uri: null                          # s3://<bucket>/runs/rl_p2_pilot_7b (set by the runbook)

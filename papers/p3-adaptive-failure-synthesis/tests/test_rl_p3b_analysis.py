@@ -55,3 +55,20 @@ def test_paired_cluster_bootstrap():
     assert r["relative"] == 1.0 and r["cohens_h"] > 0
     same = A.paired(a, a, pages, B=500)
     assert same["diff_pp"] == 0.0 and same["p_boot_le0"] == 1.0
+
+
+def test_hierarchical_bootstrap_separates_seed_and_eval_variance():
+    pytest.importorskip("numpy")
+    spec4 = importlib.util.spec_from_file_location("rl_p4_analysis", HERE / "scripts" / "rl_p4_analysis.py")
+    P4 = importlib.util.module_from_spec(spec4)
+    sys.modules["rl_p4_analysis"] = P4
+    spec4.loader.exec_module(P4)
+    pages = {f"q{i}": f"pg{i // 2}" for i in range(60)}
+    base = {k: float(i % 2) for i, k in enumerate(pages)}                 # 0.5
+    seeds = [{k: 1.0 for k in pages}, {k: 1.0 for k in pages}, {k: float(i % 2) for i, k in enumerate(pages)}]
+    ev = P4.hier_bootstrap(seeds, base, pages, B=2000, resample_seeds=False)
+    hi = P4.hier_bootstrap(seeds, base, pages, B=2000, resample_seeds=True)
+    assert ev["per_seed_rate"] == [1.0, 1.0, 0.5] and ev["base_rate"] == 0.5
+    assert abs(ev["mean_diff_pp"] - 100 / 3) < 0.01 and ev["ci95_pp"][0] == ev["ci95_pp"][1]   # no eval noise
+    assert hi["ci95_pp"][0] < ev["ci95_pp"][0] and hi["ci95_pp"][0] >= 0                       # seed variability widens
+    assert ev["seed_sd_pp"] > 0

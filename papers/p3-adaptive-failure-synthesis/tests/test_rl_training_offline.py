@@ -214,6 +214,25 @@ def test_overrides_and_summary():
                                              max_completion_length=None, fault_injection_rate=0.3))
     assert c["grpo"]["max_steps"] == 3 and c["grpo"]["num_generations"] == 8 and c["io"]["output_dir"] == "runs/x"
     assert c["reward"]["fault_injection_rate"] == 0.3 and cfg["grpo"]["max_steps"] == 30    # original untouched
+    assert c["seed"] == cfg["seed"]                                                          # no --seed: unchanged
+
+
+def test_rl_p4a_config_is_rl_p3a_recipe_with_seed_override():
+    from types import SimpleNamespace
+
+    from training.grpo_train import apply_overrides
+    p3a = load_config(PAPER / "configs" / "rl" / "rl_p3a_7b.yaml")
+    p4a = load_config(PAPER / "configs" / "rl" / "rl_p4a_7b.yaml")
+    for k in ("model", "data", "lora", "grpo", "reward"):
+        assert p4a[k] == p3a[k], k                                    # identical recipe (protocol §4.1)
+    assert p4a["phase"] == "RL-P4a" and p4a["budget"]["phase_cap_usd"] == 26.0
+    c = apply_overrides(p4a, SimpleNamespace(seed=22, output_dir="runs/rl_p4a/s22", max_steps=None,
+                                             num_generations=None, max_completion_length=None, fault_injection_rate=None))
+    assert c["seed"] == 22 and grpo_args(c)["seed"] == 22 and c["run_id"] == "rl_p4a_grpo_7b__s22"
+
+
+def test_summarise_partial_evidence():
+    from training.score_samples import summarise
     s = summarise([{"operator": "partial_evidence", "status": "valid", "reward": 0.5, "components": {"effect": 1.0}},
                    {"operator": "partial_evidence", "status": "invalid", "reward": -0.5, "components": {}}])
     assert s["all"]["valid_rate"] == 0.5 and s["by_operator"]["partial_evidence"]["mean_effect_valid"] == 1.0
