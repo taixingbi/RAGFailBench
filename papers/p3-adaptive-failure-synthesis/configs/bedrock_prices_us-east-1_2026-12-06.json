@@ -2,7 +2,7 @@
  "source": "AWS Price List API (pricing get-products, service AmazonBedrock), regionCode us-east-1, On-demand Inference, standard tier",
  "retrieved": "2026-12-06",
  "unit": "USD per 1M tokens",
- "note": "Cross-region (us.) profile IDs are priced as the base model here; verify before each paid run.",
+ "note": "Cross-region (us.) profile IDs are priced as the base model here; verify before each paid run. google.gemma-3-4b-it added 2026-12-07 from the same 2026-12-06 Price List extract (USE1-Gemma-3-4B-IT input $0.00004 / output $0.00008 per 1K tokens).",
  "models": {
   "amazon.nova-lite-v1:0": {
    "price_list_model": "Nova Lite",
@@ -113,6 +113,11 @@
    "price_list_model": "GLM 4.7 Flash",
    "output": 0.4,
    "input": 0.07
+  },
+  "google.gemma-3-4b-it": {
+   "price_list_model": "Gemma 3 4B",
+   "input": 0.04,
+   "output": 0.08
   }
  }
 }

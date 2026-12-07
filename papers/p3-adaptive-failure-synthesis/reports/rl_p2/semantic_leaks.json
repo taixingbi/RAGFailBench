@@ -1,0 +1,92 @@
+{
+ "cases": 3,
+ "results": [
+  {
+   "judge_set": "training",
+   "case": 0,
+   "operator": "partial_evidence",
+   "status": "reject",
+   "verdicts": [
+    {
+     "judge": "gpt-oss",
+     "pass": false,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "judge_set": "training",
+   "case": 1,
+   "operator": "partial_evidence",
+   "status": "reject",
+   "verdicts": [
+    {
+     "judge": "gpt-oss",
+     "pass": true,
+     "confidence": 0.96
+    },
+    {
+     "judge": "deepseek",
+     "pass": false,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "judge_set": "training",
+   "case": 2,
+   "operator": "semantic_hard_negative",
+   "status": "reject",
+   "verdicts": [
+    {
+     "judge": "gpt-oss",
+     "pass": false,
+     "confidence": 0.99
+    }
+   ]
+  },
+  {
+   "judge_set": "held_out",
+   "case": 0,
+   "operator": "partial_evidence",
+   "status": "reject",
+   "verdicts": [
+    {
+     "judge": "mistral-large-3",
+     "pass": false,
+     "confidence": 1.0
+    }
+   ]
+  },
+  {
+   "judge_set": "held_out",
+   "case": 1,
+   "operator": "partial_evidence",
+   "status": "reject",
+   "verdicts": [
+    {
+     "judge": "mistral-large-3",
+     "pass": false,
+     "confidence": 1.0
+    }
+   ]
+  },
+  {
+   "judge_set": "held_out",
+   "case": 2,
+   "operator": "semantic_hard_negative",
+   "status": "reject",
+   "verdicts": [
+    {
+     "judge": "mistral-large-3",
+     "pass": false,
+     "confidence": 0.9
+    }
+   ]
+  }
+ ],
+ "caught": {
+  "training": 3,
+  "held_out": 3
+ }
+}

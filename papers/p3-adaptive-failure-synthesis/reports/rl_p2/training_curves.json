@@ -1,0 +1,202 @@
+{
+ "rl_p2_pilot_debug_1p5b": {
+  "reward": {
+   "first": -0.657,
+   "last": -0.477
+  },
+  "frac_valid": {
+   "first": 0.041,
+   "last": 0.078
+  },
+  "frac_format_invalid": {
+   "first": 0.393,
+   "last": 0.115
+  },
+  "frac_unavailable": {
+   "first": 0.0,
+   "last": 0.0
+  },
+  "effect_valid_mean": {
+   "first": 0.009,
+   "last": 0.189
+  },
+  "kl": {
+   "first": 0.001,
+   "last": 0.008
+  },
+  "completions/mean_length": {
+   "first": 129.303,
+   "last": 122.305
+  },
+  "entropy": {
+   "first": 0.572,
+   "last": 0.505
+  },
+  "steps": 50,
+  "median_step_seconds_excl_first": 13.0,
+  "max_mem_alloc_gb": 18.29,
+  "per_step_reward": [
+   -0.844,
+   -0.753,
+   -0.677,
+   -0.499,
+   -0.631,
+   -0.703,
+   -0.471,
+   -0.653,
+   -0.705,
+   -0.781,
+   -0.766,
+   -0.61,
+   -0.549,
+   -0.656,
+   -0.615,
+   -0.592,
+   -0.594,
+   -0.553,
+   -0.688,
+   -0.589,
+   -0.548,
+   -0.463,
+   -0.532,
+   -0.51,
+   -0.513,
+   -0.451,
+   -0.425,
+   -0.547,
+   -0.416,
+   -0.49,
+   -0.441,
+   -0.524,
+   -0.578,
+   -0.499,
+   -0.594,
+   -0.488,
+   -0.483,
+   -0.305,
+   -0.517,
+   -0.487,
+   -0.513,
+   -0.463,
+   -0.345,
+   -0.521,
+   -0.594,
+   -0.453,
+   -0.42,
+   -0.436,
+   -0.505,
+   -0.503
+  ]
+ },
+ "rl_p2_pilot_7b": {
+  "reward": {
+   "first": -0.001,
+   "last": -0.045
+  },
+  "frac_valid": {
+   "first": 0.494,
+   "last": 0.456
+  },
+  "frac_format_invalid": {
+   "first": 0.094,
+   "last": 0.125
+  },
+  "frac_unavailable": {
+   "first": 0.0,
+   "last": 0.0
+  },
+  "effect_valid_mean": {
+   "first": 0.485,
+   "last": 0.566
+  },
+  "kl": {
+   "first": 0.0,
+   "last": 0.001
+  },
+  "completions/mean_length": {
+   "first": 133.581,
+   "last": 133.294
+  },
+  "entropy": {
+   "first": 0.184,
+   "last": 0.161
+  },
+  "steps": 30,
+  "median_step_seconds_excl_first": 48.5,
+  "max_mem_alloc_gb": 36.83,
+  "per_step_reward": [
+   -0.095,
+   -0.343,
+   0.037,
+   0.104,
+   0.258,
+   -0.304,
+   0.207,
+   0.029,
+   0.015,
+   0.083,
+   0.245,
+   -0.066,
+   0.008,
+   -0.261,
+   -0.214,
+   -0.11,
+   -0.169,
+   0.032,
+   0.032,
+   -0.425,
+   0.049,
+   -0.213,
+   0.126,
+   0.075,
+   -0.234,
+   0.037,
+   -0.052,
+   -0.145,
+   0.026,
+   -0.114
+  ]
+ },
+ "rl_p2_profile_7b_g8": {
+  "reward": {
+   "first": 0.122,
+   "last": -0.235
+  },
+  "frac_valid": {
+   "first": 0.594,
+   "last": 0.281
+  },
+  "frac_format_invalid": {
+   "first": 0.031,
+   "last": 0.0
+  },
+  "frac_unavailable": {
+   "first": 0.0,
+   "last": 0.0
+  },
+  "effect_valid_mean": {
+   "first": 0.553,
+   "last": 0.0
+  },
+  "kl": {
+   "first": 0.0,
+   "last": 0.0
+  },
+  "completions/mean_length": {
+   "first": 66.875,
+   "last": 189.688
+  },
+  "entropy": {
+   "first": 0.693,
+   "last": 0.044
+  },
+  "steps": 3,
+  "median_step_seconds_excl_first": 40.7,
+  "max_mem_alloc_gb": 36.01,
+  "per_step_reward": [
+   0.122,
+   -0.444,
+   -0.235
+  ]
+ }
+}

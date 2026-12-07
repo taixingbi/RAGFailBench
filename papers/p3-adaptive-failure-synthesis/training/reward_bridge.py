@@ -100,7 +100,7 @@ class FailureInjectionReward:
         return self.reader_effect(sample, out) if self.reader_effect else None
 
     def __call__(self, prompts=None, completions=None, *, operator, passage, question, gold_answer,
-                 supporting_sentence=None, prompt_id=None, **_):
+                 supporting_sentence=None, prompt_id=None, log_metric=None, **_):
         n = len(completions)
         texts = [completion_text(c) for c in completions]
         samples = [Sample(operator[i], passage[i], question[i], gold_answer[i],
@@ -144,7 +144,17 @@ class FailureInjectionReward:
                     a = self.archive.setdefault(s.question, [])
                     a.append(out["passage"])
                     del a[: max(0, len(a) - self.archive_size)]
-            self.monitor.record_step(flags, covs)
+            step = self.monitor.record_step(flags, covs)
+            if log_metric is not None:                       # TRL averages these per logging step
+                n_all = max(1, len(records))
+                for st in ("valid", "invalid", "format_invalid", "unavailable"):
+                    log_metric(f"frac_{st}", sum(r["status"] == st for r in records) / n_all)
+                effects = [r["components"].get("effect") for r in records if r["status"] == "valid"]
+                if effects:
+                    log_metric("effect_valid_mean", sum(effects) / len(effects))
+                log_metric("mask_rate", step.mask_rate)
+                if self.reader_effect is not None and hasattr(self.reader_effect, "failures"):
+                    log_metric("reader_failures_total", float(self.reader_effect.failures))
             chk = self.monitor.run_check()
             if not chk.ok:
                 self.stop_reason = "; ".join(chk.reasons)
@@ -154,3 +164,67 @@ class FailureInjectionReward:
                     for rec in records:
                         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         return rewards
+
+
+# ------------------------------------------------------------------ reader-based effect, fault injection
+
+READER_SYSTEM = ("You answer questions using ONLY the provided context. If the answer is not in the context, "
+                 "reply exactly with: I don't know. Give the shortest exact answer possible.")
+
+
+def make_reader_effect(client_factory, reader_model: str, *, max_tokens: int = 64):
+    """Behavioural effect for partial evidence / conflict evidence with a reader model (training
+    reader, e.g. gemma-3-4b). Partial evidence: 1 if the reader answers instead of abstaining
+    (hallucination on missing information). Conflict: 1 if the reader, given gold + conflicting
+    passage (random order fixed by hash), outputs the alternate. Service failures -> None
+    (the component is then treated as 0; validity is unaffected)."""
+    import hashlib
+    import threading
+
+    from ragfailbench.evaluation.generation_metrics import contains_answer_variant
+
+    tls = threading.local()
+
+    def client():
+        if getattr(tls, "c", None) is None:
+            tls.c = client_factory()
+        return tls.c
+
+    def effect(sample: Sample, out: dict) -> float | None:
+        if sample.operator == "partial_evidence":
+            ctx = out["passage"]
+        else:
+            docs = [sample.passage, out["passage"]]
+            if int(hashlib.sha1(sample.question.encode()).hexdigest(), 16) % 2:
+                docs.reverse()
+            ctx = "\n\n".join(docs)
+        try:
+            ans = client().complete(f"Context:\n{ctx}\n\nQuestion: {sample.question}\nAnswer:",
+                                    system_content=READER_SYSTEM, max_tokens=max_tokens, temperature=0.0,
+                                    model=reader_model)
+        except Exception as exc:  # noqa: BLE001 - counted and reported, never silent
+            effect.failures += 1
+            effect.last_error = f"{type(exc).__name__}: {str(exc)[:120]}"
+            return None
+        effect.calls += 1
+        a = (ans or "").strip().lower()
+        if sample.operator == "partial_evidence":
+            return 0.0 if (not a or "i don't know" in a or "i do not know" in a) else 1.0
+        return 1.0 if contains_answer_variant(a, out.get("alternate", "")) else 0.0
+
+    effect.calls, effect.failures, effect.last_error = 0, 0, None
+    return effect
+
+
+class FaultInjectingClient:
+    """Wraps an LLM client and raises a service error on a fraction of calls (pilot test of the
+    outage path: masked rewards, retries, monitor). Deterministic given the seed."""
+
+    def __init__(self, inner, rate: float, seed: int = 2026):
+        import random
+        self.inner, self.rate, self.rng = inner, rate, random.Random(seed)
+
+    def complete(self, *a, **kw):
+        if self.rng.random() < self.rate:
+            raise RuntimeError("injected verification-service failure")
+        return self.inner.complete(*a, **kw)

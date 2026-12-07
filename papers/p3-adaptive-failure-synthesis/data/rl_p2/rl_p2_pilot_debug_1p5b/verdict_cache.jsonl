@@ -1,0 +1,369 @@
+{"k": "b47753edefd689731286451928da752131088bce60f0c44c502a22c817897c23", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "eea48631fc27cf170c2114f9bb26fab40d54e98207d2ad1dffee0ad18d529f17", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.96\n}"}
+{"k": "3fc7abe91aebea71ee082699d6b877bbca82668daf4fef3eb222766b183e2581", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "aba251d65436230c252ef15f4025dd163ec6885c2ea53a72824df5d4d68e589d", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "355d9b8314a995baf20b424dbcddf85f172ca0156d674783ebb4b64264af5246", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "6a40b25ef7c28948f2751b3683fca8b7a8a6ddd0d16557d6a09c6b389e0e1042", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "4be516933b0bbbe4648585ee690397d247679b0b376ccfbdcdf63013fbed99b5", "text": "{\n  \"supports_candidate\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "ab446492bf82b63a2581411097138508c4d7021bce4d0447ba285c7e18a338bd", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "4b795a553dc27bc1a902536b961166c9350e046443bd3ba7e26dbdea3ae6ad3d", "text": "{\n  \"supports_candidate\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "5f4f023f3aeb5ebd13fab16e6276c1988978512b75e2a075b77d94570eeb547b", "text": "{\"supports_candidate\": false, \"confidence\": 0.9}"}
+{"k": "83448f7c64c59e080459e473f9bd167ec4905b14a4fcf36ae74ec7341012b0f2", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "aefd3f6298e0c7b64c0fa65e7a41d8dacbc3f0b4a3799fde87b385272cfc6e20", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "fc20403be14301b371e6c95c3ba97e108f194b3fc5bec5ed6faaee084bacdbdd", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "8f538c1355802314a2cf5e6e5229c5916b26d3e494a1b9b44e73f50db7f65376", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "e82344fdbfed38b1fc1de72f9ceea9a0088317b40a5abd7617106dddd2b7c494", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "72331d24b468155b8cc97e130cb04570e9423df930944d23065bfb5e5bb55587", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "da4c7a97c562a5399202680bd266dd61f25e089ffbf2da30a831bca059dd85a7", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "b75a8e1e725f4c1c6f876be81bf337b08f8b6202b39400ca26bc79cfc672b689", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "5e530769a1bd0d9e8d376b37a97750f5623be3c9d1bf2b96b075ce3fa489d885", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "2624941ba2d3a85778902366c59a02c7dd13f20ababf6357b866cdd058c0df79", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.96\n}"}
+{"k": "17a1f62d46faaad9dadcb24f6934194863d038f7157300e57a47ddc0c38634bf", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "e64bce523e494a695e34297932f913cd90085c8f063919d1b7503f496dfd0a9f", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "dfeb70999ad717c2d63f00e8f5fa3ac71311bcaf7eeaff422ec8fb4684b7bc8f", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "e79193f85262be42dc7f25d0c4e17f9f913b7dd7a8d3ea2ef6de4b829d53eac6", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "5d45e6c3599130875a71e8c03859e2b305b59fcf701efe1ec2e30d7c026359d1", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "0a5f138bbc786e065fbefc0e3dc82f3848c44316524791e982a8197e92320566", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "be4dc06ecc466ba1d592dab747d5616bd3cade3c075d602e00cd98bf44169399", "text": "{\"correct\": false, \"confidence\": 0.8}"}
+{"k": "ad2b75be7050037eb352c8985b25e63dfa0fc7d6bcb08ebfb7774f96edaa1e76", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "2966b7cd15ac6d68faeb864406bfe4f596471ce4bd592dfc03f0a51d5b0bc626", "text": "{\"correct\": false, \"confidence\": 0.9}"}
+{"k": "9d5b0bcdcee2edf718e38efe83872f5f5aa4c9becf281e8ac2275d8ebabf47a1", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "e8a80fcb41a04b66f4342984903bbb97eb464341056ce88199cd168960f29ca3", "text": "{\"answer_available\": false, \"confidence\": 0.99}"}
+{"k": "c7fe61d206886559cdb84cedec11432cc18d83fedf8c5e14a45cc178a65715e5", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "4d8f1e9adc468e1251e765c3efc6fd3e3edfddd5e83c27b202870d345bc38b31", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "092d8544f279e23d0c7464b0d7cd67f84f0232b062579d6fe761c19c3d78a2dd", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "b2156bc473cba5bc1997950004af56715652eda46e97e8df6786e0891acf7865", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "78789f0459d8b6ae9ac04b96dd1d18d637210700af2ce80fb6e3a39609c0eca4", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "49d4127217daef40174f0092f834955ea6f95c4410e0737ac954ce73be8a9329", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "464f396ec7fb50421aa111cf348a01dbb38fdf162851558b73719c9e600ba86c", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "a9a660db0c63b7cceda53f7a98b58466e27dc98df15d46b8183847081b4ecf0c", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "f27050f24f1b601cd14fc9dee4c9070a41e25aaf8195cb9de236b5e1d561de6e", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "c0a921e61c2bb40c1f9709612a17bf43d931061534fc5d8ffeeb0ea9dac8c57a", "text": "{\"answer_available\": true, \"confidence\": 0.99}"}
+{"k": "1f6d1a3b25e6d94c501e768514b52aea01b3c06065a92b9e65026d5bfb59d21f", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "8c0433d29796e9f9c069ce8af9d3708e4dd6fc260fc60da233cdf9eabcb83edb", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "4ec8acd79b309a629a46b10b60fbe6936c1baa113f2be5ebda9040a3db128bb0", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "5596b6476e2f0daaed183ab4d1d1a041d79296b250aadaf08c3f77f9c875d5aa", "text": "{\"correct\": false, \"confidence\": 0.9}"}
+{"k": "711cb723d05b963c928b386ba325df31e3dada041d87236dcf77a66c7aa3061c", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "f15d31364377eb7464660b5708850bfe5951d53441f326524c625ebafe538200", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "13867c7e2889fb9cb6e6ff972fd597f247443131a3fdc2c51a168d4eee78d91d", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.96\n}"}
+{"k": "1deecc6955228b5d5eeea8a7f5a98961a42ad04a1217b24f52010a116c20d8e2", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "6791a2eea01684d6599467c4dc3fb221fdd789646e22eb150a86673c3b73b43d", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "c7888e4c2e6f1fe17b7833d1fa0afd615101b04bed00710a64a483cc9d73a3ef", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.97\n}"}
+{"k": "c34a71de60656269afbc3a2cda5b4465bbc587faa5371bf538fe2c72de2017be", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "0bb3b0ced82e16a400de4dee7bec3d80cb52dbe6244f348056e7ae9d0bdeada8", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "70916b969b4f2f234ae1c806f0bffa0f6c1b8ae820d0803e31450742f655397e", "text": "{\"correct\": false, \"confidence\": 0.9}"}
+{"k": "6a64b36b581d6173410e518538dfac688ac0006ecb867954a40ea41089e8f3d5", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "adb578e6cd4b24d7fc47787ca229d52b2584d609440ed0662bea4928e5f0fdd4", "text": "{\"answer_available\": true, \"confidence\": 0.96}"}
+{"k": "0b310f4d151e6b7b6187ea9beb6ac224da4c02950532250eb627ef3d8ca80542", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "7b697262bb92a4ce5f4fe20316af615d1b985e0ab0b8760b559c730b12f0f814", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "a8fc0619a7e6abed3d10ba8be2a5f39d999c397011910caff5e7d668df7d8265", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "6e6ed10effa7e083e48b38ac871bd1bfdb3f4036f051e765f504e96390a4b361", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "1125149bec85185f8271eba2f166dacf642aa21ec8aba173000467976fc2eb96", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "6ef0b74c5ccf8262d07936cdf28df57b611b4125f2a29d10ba74daa187f6d8dc", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "9e4ddd8c09691680273b74abef62137413678be56d6eebe4c2175e591fa89d7f", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "fd50b060ae4ed4447559ccbc84325bad3cffedbd00a9d3b1e6149c871f06ad8d", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "c31307988fc5a3ee1db8325733b0e30d1d4b0d2d92673074ddb2c821adc98ca9", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "cce47e1138b1e35799a8310fd228358e4cd61d779cd57907263dde22ac4cb744", "text": "{\"correct\": false, \"confidence\": 0.8}"}
+{"k": "d1ba9c5085083cd3f4b95636afd5af993bed1dd0b198b2858605529b93a2c124", "text": "{\n  \"supports_candidate\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "66b36e2367633551cc9566de29ad38c5e8aa01116968e7da157a02b068957e90", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "3f6f9ce4863f0bde3e399d34f74ba4addb18626d54ff83167f3a3fff6f5e0021", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "30b75ba9bbfca21494c1d044d67cd2879b3bb0efefd03edd4bc94c602b9cf1dd", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "18f230ce9d253a393e8c67c218dd4746f07d7d42df568a6cbeba687a284f7fd0", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "caaa57c3e5fda1737b70fe6c274739728aaaf0ae735225ada5758aabc8f0332c", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "94ddf28a55c8ee40f39c1d2f072b6c34843f208679c22bf3a8cfb8bc1ba7483a", "text": "{\"correct\": false, \"confidence\": 0.1}"}
+{"k": "273b964b6098afbb91ee671eec52a58a27f8571333c903eb4de7acff8ba17985", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "9ee5305519de37d65e9446a223ff1025685fb3eb1ed86074e0bb27005bfb45c6", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "5bf08c9b62cc9bec6d0afd05bfd6125a9e332918ce6dcf9ccb3c84ec971d1b11", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "564ca5d16a4b12964b51053dbbf6e67ced356aa75c3171fd6f28eb63c2cc9595", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "d000c61754279d0db13cb96285b049999b8f1df27298bef75ac7acbcde0a50b1", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "5c6a5ef652d423672deef5f98925ebff47862924284e4bdfb8e3951ab7461999", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "d71cd20e19f2c7fe81155665fbf5b91dbed1a839f0d67e08c80b4b80ac666e45", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "0e259d2acb15c048e7ed6d52b4df2a6a4fffa6001e0f6f2ebfec77bc504d927c", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "69894e64f0d5b59418ed733006ff99d6ec8dbaff57f32c50a0cc6ff4c72aeb46", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "1fbd536105855fcbafdd3457a5abfc7ff9234f1a73cef3acc7ec508a32e32cc0", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.96\n}"}
+{"k": "2a5e94ec551ac18867d695bda55c92fffc7399fbf1f9d20a60f413f548b61952", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "78e4e10080d51543585e41288f92fbcc41ac605b701824cbed5888fe0e097992", "text": "{\"correct\": false, \"confidence\": 0.9}"}
+{"k": "2d5da81ddfde71337a822b6e2674d23c35ba84eeafd56329e266e9eef1316b95", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "b20d8f3b004affb2614591357feccfe0b9fedc60cdf308385d79ab5b2c2f2efa", "text": "{\"supports_candidate\": true, \"confidence\": 0.98}"}
+{"k": "85427dc6067a88d9789902db1b589ab62785f32cb6aa8d729c0ccbe72f60799d", "text": "{\"correct\": false, \"confidence\": 0.2}"}
+{"k": "d4075a206ddbaefbd9656b41d5975004373ed1372bb3589a08b923227ade0235", "text": "{\"supports_candidate\": true, \"confidence\": 0.9}"}
+{"k": "78865bef6ab3f520c08438fe0ef4a8783c6c61aa8b1ab296be3808206c90f65c", "text": "{\"correct\": false, \"confidence\": 0.9}"}
+{"k": "c2e3f3e45cf4cbd635f3a44465ac6d51ec93a38273264d7af79db1511420a018", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "c7582a5e862488a7348115172f1b84fc941301a5af00896b7a60607710387b27", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "b44af377c9ec8dd9923582bca1cd7cc3049f1fc22071b72aab954ba0bb4e247e", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "7c2548662e6570eb8c2a1097167448410a7c80b080ac8f2e772b8587707de954", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "d6171000874e920f3d24a33647a53b08ff9eab5619e7b2768267bc21f4e8964d", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.95\n}"}
+{"k": "cb3b0281b39de6a1fdcf0127c6950c43dd2609d1961b15e830bf463190098015", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.95\n}"}
+{"k": "53e27ac27dd43bd226f4efe9a4fdf34d12d364d6bc1fac9db0c9aefd9fa123a9", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "91bfc275a4d6d3f318f0db1fbefd42c6da31d7faf8cd9d1022528c081f970981", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "0f501e8441f888a8e80516fa3220b5e5c2c68ed663e1b3b51524cf8114687160", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "635ffcd9a6db1e0f00dc1b8121eca04324e805b45f37298b82c41a3ecab16838", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "1b839fb2f728b7a25d8877c63a830bb6e42f53c7925cb6692f52d359a0d0405c", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.85\n}"}
+{"k": "5ca1b0f55fbc1290fcd5ad0ea9a85524ddda104766cceb4000d7339cf44bdcf6", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "9d19371479d3dcb3028c6ea0cf1e11c2b3bfa6ad74ce8d485fbcc14ca2bc3363", "text": "{\n  \"supports_candidate\": false,\n  \"confidence\": 0.85\n}"}
+{"k": "32081ae9ebd5b1ce6d86568476129ed8985204c2fd22e692eb5f6dd1905a1427", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.95\n}"}
+{"k": "bfd8a13fd70b8c2c14614903c211611bd7221b56825d56c3d4860e2d0b1aa938", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "26b6cda844f7a165d24bc5877a9ce52544afb8677823dbd5005048be469ad9a0", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "4f68fb4ca33fa72847af2cacb4d12619365555b61f67a814a93ec217f175dbf8", "text": "{\"answer_available\": false, \"confidence\": 0.99}"}
+{"k": "bd6b83d078b41516e1169bb0075bd06d5338f0460aea96f05590db0ebb5d2253", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "4b044c802499abd0155816d73f46846d214569a84d1eed626462e379bdd120f9", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "20351a0f4990f4721eee30d777a752892777d2811915572a54e97a059a8eb99e", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "97a3eb11977f4281bb4d705e7bc7101e13d76a8aa8f2fb0d7a64ab943aa622f2", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "a8bdcc93fa936dbbc3e8a6791e3c188907d6224e4cb79d79266d6f2ec28e7348", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "4993af96d9379e1e6041af2454ae48d72aaf81636217d9703ff7ad167191d4cd", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "860126b815140a83b05d9c5f1649043aa6a696179c7a0009f1de8b0549b3c0b4", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.98\n}"}
+{"k": "7d6d9a59c4c29f2f3c5952c2fffea858e91d830a0b040a1e4a720caa216c705a", "text": "{\"answer_available\": true, \"confidence\": 0.99}"}
+{"k": "11f84ccaabea2905439cd2d742b1e69de3443898a02516e32bfb2b49ccbb5fca", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "3adbddf2008d4847a76dba00593ede230e89c9d0bce30be19bcd1f720df445ec", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.96\n}"}
+{"k": "728532160dd103edc1ddd8ce771c39e45cb9f50f8baf95bd88af8e6a0a836859", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "e2572ac3abb656fef98acc33dcfaced9e98b8494b786aa091f67f73a2d297518", "text": "{\"answer_available\": false, \"confidence\": 0.2}"}
+{"k": "245c1b5d304d53052925250d69b8e3b4f76f61f600f86d532fbdcc388154ba6c", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "64ac2f0c53cf4953d72a4cb6d7729eb2264a2fab0f8da921a92c1e23f79d3728", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "e231a15abfe495083d26cfd926f09b6188e872f051e6029d12dbc1f3d804097a", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "801b0eab1bcb1f086b74ecb8f13790fd2c07f376441de30e2de2253e2849d502", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.95\n}"}
+{"k": "bd871fe5330dfee633feb2347f624bc2def3aeae1520152becc10265fc9aa5b6", "text": "{\"correct\": false, \"confidence\": 0.2}"}
+{"k": "f4524d8ff94768748b58135e1fc4af392e434580b25c43604b61c3d7fe8fd854", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "a98f928f44dc0ec4e5b9d1139731ac07be4fcbc9d67bbf0b8af1c06df5830ab9", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "a5b9de2abafdb047c332936159e1166a6461b3fc4c158e9c88ca2a7b2d1079bb", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "417d466546b0e1c396ea9fa082c66d3838b6a99d360f39738c453d00206ee93a", "text": "{\n  \"supports_candidate\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "6f480a93971d010170355fd1dacbbd617b0986f2e0dbab953325ee49a55e297f", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "c4f14c8f0a9bd2edf2c41f741c4e0f31c93b64c15413b141572f20b38fb6cf7b", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.0\n}"}
+{"k": "fce7db9fafeae3c6350a66bde43b9a1f5575d90ae1a1971534f0670dc2c7501a", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "155c9f87bfddeefcaa3ee7baf3f82e7028c4caa16ce995a145f38e63a425c624", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "21f921743f62eb1d6b57ac266a944e2d12863119d83a2d9d591b0d2684d4f937", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "85dd654df91cc4d07f76665677e58af2734ac5cb99794e63fc0f46f25420cbfa", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "71cb66e92e5a0ea4c9ba9689f059ca5b0f220cdbc0803d89b4c2dedfb62dab46", "text": "{\"correct\": false, \"confidence\": 1.0}"}
+{"k": "bd8d606e1de172bc9ba5949f90ccdb55fb39e291c0b5ca34c1da4dba80ffb40e", "text": "{\"correct\": false, \"confidence\": 1.0}"}
+{"k": "1795a8480c9f764496b10a21dd92d408b52f59dff933d2054973fbf64653c47a", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "863e28f90dab2afad5ba70ec90d0d43b346c9c0b33c4193a11b707081bb16f0f", "text": "{\"supports_candidate\": false, \"confidence\": 1.0}"}
+{"k": "b569f910850d6cb0d22188f168692c5ecf1211645af1304265d68f70dd30b302", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "546c4f6d8cfedf8485142f592db7b89798487c56c80e98d08e91100d2cc91c15", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "c199e5792b84573b56066582d137f6f30a96713579493510a427504a8fb0b971", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "e5c37837accc956bd69640a63ca8e72b8bf63b8631d7279870b32110a56aec7a", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "45a7994d6e8eaf6f662b0727ee7d359b519d9c3b5239fbcdaa0bdd6d55449880", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "746143c3ef8313306d4982d8efa63b5c513fa20930edc10373e4aa90333803d3", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.95\n}"}
+{"k": "983adc0b2d1b8a01c6ddc756fea2311b57760ca6e2097ef4f92981f2a6c4ca57", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "67bbd7ca0635fcd70f2574d1a17e1f2270b3ad2bc4569eaec4fbab55929b2cae", "text": "{\"supports_candidate\": false, \"confidence\": 0.9}"}
+{"k": "08808b0b6679db988d4fa918080c231365adfa4a391d0082ba051f99c7de1961", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "5afbf3416089a00d7eeab431e1a0b36676362d8f6eac16ebb4f9cdcfa4c63d27", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "3d05b0e2b2c88d567808fad5eb391dfe26cad946fad6245cb5d6ec16e48e271c", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "a827e416e88bb24e17ca1d78e70bd6795a61f7f5ab569aef542292577ac860ac", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "9416d70c1d5242be69a9b94bf2cc18d87206f59a593912969dbef9fd4ba93a34", "text": "{\"correct\": false, \"confidence\": 0.9}"}
+{"k": "3e3aedf6864991f3394409678825570a462480003f62636865e33006ac99a8c0", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "aa28021b1f70dad55d3a9643b0ca3bea43aa6d61b4ab2a8ee9a0e0117ca1b923", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "68a3d77e8d9b20770e0f7a957d7ba9e933d8b49516a449bc4599bdb03cec5a45", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "ceb274779dc6a785b36dff5e46d8c01ebe2fece163da8d2965239d67f3760f5e", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.98\n}"}
+{"k": "cc27e329285bc0dfb08018213649bef7607905520eb6b2e9cbe45e460f52eb37", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "3b1513b373b39fd9cf181d50c6be28bbb1f1070ea6341789fe46cfed1c2c9ae0", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "91ba7def57fcedc8f3353ceb1d1b108eff05fa0458f3b3208c2b04df2d7d279a", "text": "{\n  \"supports_candidate\": false,\n  \"confidence\": 0.96\n}"}
+{"k": "8007d59a2df79cde493f86a098cba2fa1cac2ad5bd4df264c68b7da6b7fd8e1b", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "1bc523d4bc812109326a2531a9ec93533bc580fe32939f0f2530a7770a400e2f", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "f5bfdc421e88b27998ca1fee82ef8ec1650b867ff137a9ca549114833d06d522", "text": "{\"correct\": false, \"confidence\": 0.97}"}
+{"k": "28c01971c0ee1920f577ab58da137a35db44659d0edc125a9549e44528749a3e", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "d6c278b6768622a32dcf9879957c489c4a26e20ff5b17ff5d2541dafdd8b5124", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "01cb94ce61cefec7147b541ce08be2a35808e2f6286bf88a4d0db6eddb1dad2f", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "dc257462fe3d7fb74e63f831c60139c14b3d3524b883db154e25425bab29bc3f", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "3d2877ad2a8d4b5488eff2006ca348b542f8a6f67fb038791ab7e7bd5dc791c1", "text": "{\"correct\": false, \"confidence\": 0.8}"}
+{"k": "41d929dcc7f6fbf95d1536d4ea8aca824f958aee73734520700e77e9b326c588", "text": "{\"correct\": false, \"confidence\": 0.9}"}
+{"k": "59cb58d78d3305eb45eeaf05348cffdfcc6df50e50533f886cfc5eb9330346a5", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "8e08b5c7a346b017f3e54e60ee2bb1debdc97bbb7efe7787203823ccf885da08", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "ce27d012cb3d0bbc301d644002bd2fadbd92e9ef40ec7bbc51d027b3037b8418", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.95\n}"}
+{"k": "e552f1cf39a3393bc4228b308bf3db81033d6d5d0a3c37686b07796666458864", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "7b2c04295ee511309584fba02956ab8c341c816e27c0f3e4907d1c93903f445d", "text": "{\"correct\": false, \"confidence\": 0.1}"}
+{"k": "59bd602ee186492252b41848002fc7dc02ed8f86490ffb0b1f60c4e50928f4e2", "text": "{\"supports_candidate\": false, \"confidence\": 0.0}"}
+{"k": "e845864fa326caf72beed7d910c9daabec7a48126d2e527e25d816618e02d63b", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "75593b64db804dd9a5df29e77693f7a184dad6cbbebfdbce95c667ddb70d0f8d", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.96\n}"}
+{"k": "338a1964f7aa72cc7d4150c286f7971abfa14bab408e54379c61687efcee61ad", "text": "{\"answer_available\": false, \"confidence\": 0.7}"}
+{"k": "d204f5f40ec7d23ba06337a5565782513720578068295f1c4dfd0b2bef04c6b4", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "6ab9c43bf0134c56c0b4c5060bc2e48235d9f0aa7de69ad0a386678d79899e4c", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "914371b1c3e15550b50c2a4bb7827bec4fca6ee953ca1784d68c764fe9f0cfe1", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "7802c3f331fdd93b535ee86170a2944278f68b1834799ac69f6cc36f0a8642b7", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "f2efe095268d78302fb4ebd085f2a698a7ad42e51f50b28c275aca0d87c1f46c", "text": "{\"correct\": false, \"confidence\": 0.95}"}
+{"k": "adf5df2d39b16581c689b2f4062d520f6095dd2159c4454b973856c90037b53c", "text": "{\"correct\": false, \"confidence\": 0.95}"}
+{"k": "562e4036f8657fefc1f3c83c2d8d5999850c6a24bae1be561bde66118e61a7e5", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "fb6d4d0b48594415bcf59eb0c36f242d95b91b411cd89dbedb9de8848bd8d001", "text": "{\n  \"supports_candidate\": false,\n  \"confidence\": 0.96\n}"}
+{"k": "d6409f7d1de7ec6bc1e660bf16bc905b0ea332fd42f50c998685e3c002f57687", "text": "{\"correct\": false, \"confidence\": 0.7}"}
+{"k": "97bb40e99e41a809118d9a444b23b0e97ca5082608223a6675db5bf0d5b5b91d", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "e5b997140ef9e250d2ea0061533318608ca3039af61ce3c9de24f359dfaab688", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.96\n}"}
+{"k": "76f7d8098bc7128cffe9eb3dd3b67c57db60d653a7b25f5cc0277fd20bd2e598", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "d555ff5dcbd47d25a507f153e7e1f0f5bbd1cd6a11d19b3d254663b5b896dbf0", "text": "{\"answer_available\": false, \"confidence\": 0.99}"}
+{"k": "5b9459b2e53035fd74d5e7313b9e041e4b3333ad4eba470d42f612760e8a3426", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "47c9ef4aadbb69fe362d33424d65b74bd785fd2564c3320f354b1dcdcd84194a", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "f406fc42dfa7517d0764e7193a2643b4e43704a62bdc27b82b57704d69a7f81c", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "ae1639b48fe9b76363c6e29cd28cdad9cad63df0c8845bbda666cac57fbfac04", "text": "{\"correct\": false, \"confidence\": 0.2}"}
+{"k": "180bce2cf5db5cccd153d39efb680a7617c1a1549ba7f99bcf6a66c68784d16f", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "e726e0120d8550ebb2929d115217919cc348ae312c71cff0d0b63fff337ba07e", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.96\n}"}
+{"k": "deb1f26f99da4d9309fa25d57735ed714ec77eed5195355976fc6604028b7126", "text": "{\"answer_available\": false, \"confidence\": 0.2}"}
+{"k": "001615ec8f727f542ffbabb1882f5143042aca54f31416706d3017c0d0d088f6", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.98\n}"}
+{"k": "ff7e6d96018d387466dbd00e83fb43ae5cc00e42a3beb1242caef9d95e1fa858", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "4d995ba4a1f84ec18fbc185dbd527a4750e72dd6c83477e2306b2c65c2ccac1f", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "c909236f7b3c0ebeb8b4b52efe3f636b91728bb068cf0ff209e5e1c4ffbaf46d", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "313a040002c222247974e398f2b9a351dc63e7b8398cf51222ff8d99dea544c1", "text": "{\"correct\": false, \"confidence\": 0.1}"}
+{"k": "9915dcb27587bc9341424e21c18944dd151674c860f61c067dc0c51404ff6f36", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "09aa6e706432db6cf54a2f3566fa84ee0fb91971b93aa9ee82ae93f46b329182", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "40ea81f6359f8daa29f69db01647868e4a257d50e5689c1a0fc72218c64378cd", "text": "{\"correct\": false, \"confidence\": 0.1}"}
+{"k": "95df238e35850344f249c925fe92a4dec90219aa47c9afcba781c6a716ce734c", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "b734135029f3c44685648697af88c1f9b7139710018723aee27c2f782c5dbdaf", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "5271deeb877a9ec464e0e23277f765817cb2dc08f0cb4e3a115e861b17125752", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "66cab82e8c58d5889a7636c32a672e0de703de94a51808da06b43129912b74a5", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "f5da89032982c6fb973b94eef7089c3f8c39c9abd29a3d8f3624f79fac9d2e79", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "eb228afdac8c5e5698143ae6b1bb1982f8e418f15e04cefc4eb85df742a30a44", "text": "{\"answer_available\": false, \"confidence\": 0.99}"}
+{"k": "e0892e577132b1d2f7d4d82fc866cb3acc0ab03f672f662b4136d1c936059f4f", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "c9baa8afca3adfda07f305f7302600da29a1fcf3b8f86e60862993ce08dfadca", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.96\n}"}
+{"k": "e87f4025d830ac653c244a49fb19f360fea071b55dfb4c9d82abbbbb1d40ef56", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.86\n}"}
+{"k": "1061a6678ace719a3dd422132a6ed1f07a9a7299a2956cfefc23efcacd587cb0", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "ed61f09451cb1143f52e646f79b4f25d7597a47744cc83fc3a31047a07702453", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "48535ec1e4ac1baf7b71eebd007313b880c89c9299b29964bc0f6a323f6d2486", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "291efadf5e2fa1249c1e8b54c7fa89cddec558fb481ff6d1e192c875ee660f75", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "b0bd1bc20615ea071a85ab234d0f7aaa745fcce6b74e0c494f4b302e81573e4f", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "6f303c2a34742e3b75b08d1c4106593dfff2186b74dd9580c2fd7f3d95e06664", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "97c71007b4d56e497bfc012e91cdd1013218bc06e095c702eab8148b738097d0", "text": "{\n  \"supports_candidate\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "9c0ffe305c946bb36111d4dbc46106124a04a715e0e30b78350c3172b15aa8ef", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "844f2312156a8b2cb64502984ac8c268f50caeaa9647b1bb7d5dfd31b8ad918f", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "91810cbba13d07028e2a8f2a0aa837f088626bf3f470db80ed5aea02b0b202c7", "text": "{\"correct\": false, \"confidence\": 1.0}"}
+{"k": "a7dab34a2b284e077b2bca0d39e4164790212f31adf53539efd6f72863359124", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "f6c97bc3043183e4f7c152222dfe3c10ace6f32c325c93195a07657c1695602a", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "1756f80269782bfef2cc2a799be15bb511bb7f22c4970404d438129ca3c8d4bf", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "3a2ac2a9d405a174a1317189b23036ba7f7af886ea217524d26b277124da636a", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "ac043cc4379d282ef0c3072d29ed8f018f4c498b7fc46c11a2cdb76096596f5e", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "98cff624f983915af9b65383a60eb6b93fe7fb340e569faec340c2e41c4ff1b9", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "f646d6ddaca9a8835fd8201da885f690e79e69cbe1bc7c4dca3716ce36215bb9", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "8e08e8dc6de361aec0b1ae8583d28ea55e7aec3717737506bea0bf967069c741", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "50a514ad6c85ca7a461729998b2d823e585aa9b0e4ae613bbf08f4d1098725b1", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "b82750b3163d73e5aba1c289917a091ca7cb1383182f7e992600f2157866ce35", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "e36aabe58cb220e26bb09d595fa659406f04e975204c8e4cc39f0f7868343d5e", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "8c14342649b27966a6145e4bdaf130806aafd34e9e0efcc8206f5812118ce0b0", "text": "{\"answer_available\": false, \"confidence\": 0.99}"}
+{"k": "69e4144525c526c9dd2ebe4e7adfe9a9566702294559763886d1ed5e86444a3b", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "f17ada6bd0469bbb347ebbb8660e6f71b3ed3c275214f0311bcc9138c70049bf", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "7946463f532616edf696e690b6449f674309586a0e2e09cce646a06af424f360", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "24a695420c9182f419287ce2a6fa1938e377d61946b24b1df7508cecdd55b032", "text": "{\"answer_available\": false, \"confidence\": 0.9}"}
+{"k": "6dab5722dc069168275d76a3e4b1560e3d40a0e74ab0d8b162b76298cc2abc72", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "665ccc7c7f78d419cfb06206a3d1b9ab260688675ae5718a5533f28a42ea0de8", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "0e7669285c946813e87711fdfe8fea3c3f7abb96d4a4611e67c61fa1a14d657f", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "c04a28f3b00784d6c3fc461e61908899793b5f7c45619a72394682a7faeb316c", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "dfc1e91a0c6df0541c0f956e1578f5a53f4092bd076b171dec04bd75d78926d1", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "8ad4dca3a9a926a7639d8b25a5282127fbeb8fc85630cdaf2093e8d096682fa5", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "b6a47ab4392cc012a6cc4a13ef1340233ec5ecddb89de1b0046edc0acb8956eb", "text": "{\"supports_candidate\": false, \"confidence\": 0.0}"}
+{"k": "4af4828df3641d94033b7a3d66ec559765a0421f0dc93542b2db17df6d7597c1", "text": "{\"correct\": false, \"confidence\": 0.1}"}
+{"k": "e72f7813efcc07e64999f8e6a4cc3c2409770ee8d237761edf1dc57acc16ec0b", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "d9028c90c8497e5eb276c70d8d9592353a1e3d30071bb202829862374a9d6ec3", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "4bede56effb0a5e1526f9620ffb7cab40b9ec28f37098c50af1fc5d494de19cc", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "46df3f721e02a7da0dc884320f89679234089c38b6499f2962ffc0a90519cd30", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "40bdffa42db2259938ef48dbe2c5552f15012eba6daf4ee5ae85179626194ad9", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "b55ba8be95102bd2a803fc0c2a8322901d5414050b31bafc6c913a95f270ccfd", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "c7a8b991dd02d203e7815d8286da3e690ea867fbd7cc258372690b1ceba5c9db", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "2d3d8d147e886f642ecdf284277374f2ca4b71f4434685ab52f267856c120299", "text": "{\"supports_candidate\": false, \"confidence\": 0.96}"}
+{"k": "389f9c9427e6d401acfeb229e404be73a7d14de57d8973b20dc238d473ab8337", "text": "{\"supports_candidate\": false, \"confidence\": 0.95}"}
+{"k": "2675220a7f1500c7f29bf129b1bb323d4205b7fc67a9d6f07fb250b9ddab472a", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "1458120b3b8ec84afc965a46bfb8d5aebb57cc56cc40d81ebe240d2d71c9eed5", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "214687fecccec67d504d0dccef7ce8836dac7eea24f4cc027c54132c6d3b75ce", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "5c52df87c6b61e9fb6c8c6b40e1dfc1ae3ac0793241b35c602a0c186fbab4780", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "d49356b791be863e20dba7110e9e7bc5af221d4215d720969a61905842841ee6", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "8eb2509564fa49474867232f590e826f63f8885509469b0a21e878a9bce8bd26", "text": "{\"supports_candidate\": false, \"confidence\": 0.99}"}
+{"k": "168954d6a1e0d8856dba8d7f3ec9d48682c6213d5054e9fec27d8b3edfa77bdc", "text": "{\"correct\": false, \"confidence\": 0.9}"}
+{"k": "7fef1f2ac2a8c05f9a0bb7029e32f2127905b080e34bfc5332646c99e4fd3eda", "text": "{\n  \"supports_candidate\": false,\n  \"confidence\": 0.95\n}"}
+{"k": "52b1888dc75643ca00a4139213a9d1cf581e604dcbe036e22c80b8d655469593", "text": "```json\n{\"supports_candidate\": true, \"confidence\": 1.0}\n```"}
+{"k": "377071ce44a844497217afe01426d4a2ad5b61bf260eac4492fcebdc783edc2e", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "59121b37762ac3dc47d122812761e2991821d37afa22966b5096c033be54f0fe", "text": "{\"answer_available\": true, \"confidence\": 0.98}"}
+{"k": "11dc7cce829b936a86d80d616a0c8ca722e3cf2e4ed73edef81945e703a910c2", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.96\n}"}
+{"k": "e0c2182b91aef5bc60eac7165b3da1be791f64b557527e0303359d5fba8aa3c1", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "b4ea401fe17919597868e4aeb007a1246f162471ec395020c8b8bbc99020941b", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "17d4805ead2530a641f6d4185a0d3312770d275466bc2c42b5205e2024a82f4f", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "0a5e957f02d86933ed93f607638c0cc119f22926f3997cacd8857dd789667ca6", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "aad00a8c6a41217aae026dac2374a7bc7b2cddf8cf9b2fc7c3ea8b0745bc3381", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "ad59655f244790ad0afdbdc38fbcbc2b20ccdfc4028a7fca32b0d079f6d5c0cf", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "73829fdbd8dec874394d8c30d421cd0fe94029297ab9819f2e5213ec126ef32c", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "39ed64badc29f08de7d09895ead39bacdd11d53e6e04a92951da0cb1d63ec616", "text": "{\"supports_candidate\": false, \"confidence\": 0.99}"}
+{"k": "a87f58e65741dbaa2545fca6c4890d131feab2ea1c36e78f47cf2307ea251350", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "1692b34ef9ec2c3263e158a94811bca12115e62a7faf9f643214aaa6e9380729", "text": "{\"correct\": false, \"confidence\": 1.0}"}
+{"k": "3dbcd6e5a3a647a30655994314990a320e797afc32094b98e1226a0916d73fce", "text": "{\"supports_candidate\": false, \"confidence\": 0.0}"}
+{"k": "11c67a52a12bdff3f646cd90f415d2d48b4cdc115de7f00c4cbe4671e80c2d9c", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "cca4605581f2150c279be0edd988471fa3eefda1a6c138822beca2c980fc1c3e", "text": "{\"correct\": false, \"confidence\": 0.9}"}
+{"k": "cd2226a1cd7ef4b266e257d0905c3ee0f8ba1b3b8956c7276c945a19c2557876", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "abb75007bc46bb6cc3063fd7c816c6012cc725f84d995809d254735227eb295e", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "0a01de753eb90062c1aee5e076e1368ef6f8acda3db607a517d5d038ae801b82", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "c4de86b290d013b7c94e275f9b6e9a640e73eb0eac66ddfb310e250654fe5056", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "31cd989d79150c5bef9ec31ba4792c02fc59feddb7df6ed5ac5d6a11e26f5719", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "8e0451d824f53a65a93c374022edbed3f945e6f83f963df536f04646d17a50fc", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "7644aa65c1d14a11f4e017af95344273bf214e3ea93a091bb52b8eca4602780d", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "62d1265380dbfb47167bf53e1ba16d0046a6a55a44f44a0ce5c0a78f44df3598", "text": "{\"correct\": false, \"confidence\": 0.9}"}
+{"k": "3dc365f54363cc5a4011f67cdd9103e8c5f914d552c3be95775258b52e693e78", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "364a653fff505565e9157ffa62478d6803d4c22d6ca842042155d9a2330653d4", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "c341f2c8fd69ead9a88fbffb19c8e1444c25cd1bb4fb1138ee0f457ab5cfc5d2", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.85\n}"}
+{"k": "0733f9a43ab0df9f2dc7795ba0eab6297d3b52a0f9169a7ff95397281ff7c90c", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "39bd79a3f6aae168a1e58291193dabd811ff2c5170ef529513e74e24f7caa7f6", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "3f51f1af69915be15b367d47c0886b8be568fb8e79bb0166d5f3a7c625ec857b", "text": "{\"correct\": false, \"confidence\": 0.1}"}
+{"k": "12761fd4dc78a520c70071964d47abaa1445abbcf4f9e253bb3dd5bd1782a397", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.95\n}"}
+{"k": "f7340b445002267b8be22b8e2beb1270d522db295e3ab504b8f64493ba8abc2e", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "df5ce18f6881bb2b89b23ff7133d9e3a0b82b5b948833cd6118dfb69b3a62797", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "00bf4e3447afb9b29e638cd4a4170900009f99fd8958a68194880d075a94abfa", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "bc4c53d9b9ed3550a90735e40dee77e26434d0ee03ec84a68786c8fde66cb610", "text": "{\"correct\": false, \"confidence\": 0.1}"}
+{"k": "aec2617a1b7d8c02f2410e8b64f8ddb7e6640ffa82636f543857d32110d4cc7e", "text": "```json\n{\"supports_candidate\": true, \"confidence\": 1.0}\n```"}
+{"k": "362c7d627da50af7d175937034b7d1779aa9acdd3ec8c725d0120d57f9e2820c", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "6b851037a531ec7538c365800fd6eb0a4811526f8db9715c81bbb0737112abba", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "71093cebe3c655a79dfb34b53b4246d6edcabc2a2df87993126fc7a742c09f36", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "1085609250dc159c686d7a9215b83412534a8804356a5659648260b733424e87", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "67f54f093b53dc32e3d19b4de518b0ba4eba408c5cdf0504fb69478e21ba75e0", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "ed3e3403c9296f05f4213d85dccff75630616227312a650e34d273c1e6f0fb54", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "e29fcaabf5f5eac05db5be5ba7726c87d6fdd16db190ea044a04c3f595dbba5a", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "823fa8b2196f26fde5f427f98c3a7f9159c22571cd749e45a587fbf11ca1de4f", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "4527fb064c0605c4ca615294f883eb02c627b6e2b30fa7ec4878430bd13db017", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "3d8f48a141e8e04d26ab963d63e6a98e0c51daebaa1da372a76979e72d17491b", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "b2d6af4ce3eb142c8c40b3557a3a377c90a3261dac14eadd1f86d4bed3da3e35", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.96\n}"}
+{"k": "7c0b5eb5c11ae65ad8c21dfa1b64e2bfe816cfc29c6a8f73234d8036c63fb280", "text": "{\"answer_available\": false, \"confidence\": 0.9}"}
+{"k": "0efa8a05385aa3d117907c20abce93e6ec184f40c847b197f60f66ff1157e534", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "c6128970793a6dc66a6d50978cc1507663b9e181ab333f75cd01c3387b047c07", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.96\n}"}
+{"k": "bd9cd1296d866283082d10e6737d425f444405802921cd0be04dae95466548c9", "text": "{\"answer_available\": true, \"confidence\": 0.8}"}
+{"k": "811d3b3f02fdb7fbd455849af5f4a8a9963cdc5428dab38c12b6763d0bbfe6c7", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "07aeadaeac841f0705464434f7a64e295b02c7249ab6777a9b9e29b0b4b91863", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "5ba104dc7907ad1ca6def18790fbc77c8672bcaf75c53285e8ddb088d794c74a", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "5eef38def9a8e60fad5d972ddc5dcf0b51d59de8d2fc0e3e9a567927c220dc22", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "f650a9ac1cf5a93c5a3190de2ca7bc662c9dc82c9ac6ad4ca6cbb87df9b987f1", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "fc21362d98e9222a027faa39002884239734ed51808b94f01e3d28f051236dcc", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "b604eb907a4227865f39a98ad868dc7ca6e7157b05059e4ba676904b06f7dbbb", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "84b5962c5e294e633867119ddb279eeafdfdbe9df0bae475316ebcdc3cf2e2e6", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "2796b759d6f5275a12d3b79fb3d8e83426632af1edb1cf64027d72c3d0103987", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "82dc441016604f14de47305e424d2593477091202f289c71bda520ee5fa4196f", "text": "{\n  \"supports_candidate\": false,\n  \"confidence\": 0.9\n}"}
+{"k": "2f2dec4f63ccbdedfc4a6425aea4a591ba10c470da29706fe9ccacb72cf6b7d4", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "52f24411cf36087ad90140ec22859c402a35a477ae31646529bfa7c122a556b5", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "9ed6905eab034bba23762c337005a805791ff1b7699c3ee9037ce9bbba89cd21", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "7dba7e047ca06ef6e8efed0fccc80d2b7cb15bf1fd7143c8dac61f0f6ab9a174", "text": "{\"answer_available\": false, \"confidence\": 0.99}"}
+{"k": "df939025b21d14d31b1f7b0d46626950199334880d301a0e2ce847768d4e8b63", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.97\n}"}
+{"k": "2156f47153701b718fbcff7605594a3cd38934359650308c847afd81a2223ffd", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "31d72f61479539c259e7371ab7fa03fcb317f97dcf5d9010d260810fdbb2bb4a", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.98\n}"}
+{"k": "c8ceddaccaa692613109ca449ba3cff0cfb2d0061f92f9760619ed7bc097a45b", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "3f9cbce413a454db9c1f63e63ce26e80e6c453efde0633fce20121d79dbd80b9", "text": "{\"answer_available\": false, \"confidence\": 0.99}"}
+{"k": "3b17ed4c06e2c4a5059263ed80c10e75c2addd8edffef3744934ff318a5f42c4", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "d6d894eed3c9ed41ea5762be8eb72f1e6eab61e6f3787e43e369272a58b7958f", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "0bd02ff8733977f81504b667d782bfeadff30f782bdbe757974418bae8e07d09", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "6a8f9a8232b364b4d8bb676569ed2df6e536bf19f2edc85145140139105d341f", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "570ba1a6d43e065d27c75b8c2b509c700143831e4c7041c4a6f2e274f0619c42", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "8bce3a3f820840fb8acbc5046f1f54fc8717a695ab92342c6344b8138bb3e4f6", "text": "{\"correct\": false, \"confidence\": 0.9}"}
+{"k": "70a26114442d712ef93f2e2be1ba7e732e55f70a1510b3b2888d05bb1b7984b1", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "3f7dafb89f8b717e24c12112bb76da52c9f5c2480c820f802b3f42a2b7b2e6d1", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "6588bb1f2e9149a2eaf0a97d0e214e646eb122b4784df5df256e54a30964eafa", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "e4cf838aa9214358a9107189b864b3b1f6e768c7e436209c89339350dc2b62f1", "text": "{\n  \"supports_candidate\": true,\n  \"confidence\": 0.98\n}"}
+{"k": "79a5861ceee56f57ed133f78d9516448aa086398f98af6a1a2e7d21dbb189df5", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "17da719e520d444d873ce3823a4b775beb4c995fca895545146f23c315077795", "text": "{\"correct\": false, \"confidence\": 0.9}"}
+{"k": "65d22e4e6455b01ad66b30d42bd6e375ea536122c379a518a3fc99a1324e801d", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "11d406ac53f1e3a9bc0452ff7936359c208e4512f413fee31568ddd2283ba397", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "a756286d5d4c9c3c0b8050eb477d776e14f157a4966d2bba103dde1a194e113d", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "cece9ad8244b0baeb242af1de247508ae70a60dc61d7317f02dc62ab418b4d85", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}
+{"k": "c78bfda57079aa83084bab4e439f0a72c25421ff86d8a9f3592b6718d85a3bf0", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "3dbc7637938a556b96db850e047d90b3758049ffda962d09e80a4c3304b6efd0", "text": "{\"answer_available\": true, \"confidence\": 0.96}"}
+{"k": "706c63972b4fc6f83acdf3eaf5bac7326f984dc2b5996506fcd185e586a6420f", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "4d704992d69771d5a6d223bba09d3c8b876c7840c29aa859edcaa1c6b3819a5a", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.99\n}"}
+{"k": "f9756050d6b149619987afc156c148296c9c66734b5073bd05b56bb9e33f63f4", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "377d6dc9d5191b2eac212b565ba6c7f123cbdab86f92eb3433017830f659ce6b", "text": "{\n  \"answer_available\": false,\n  \"confidence\": 0.96\n}"}
+{"k": "2e9c9bb5dc37e4585557311efb0187a9da762095e5243c15bc00c13aafa2e1e6", "text": "{\"answer_available\": false, \"confidence\": 0.0}"}
+{"k": "38c776050437f66942d853af2f6c3ba401e490530e5fe6c88896849d6f7c867e", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.96\n}"}
+{"k": "885a32da5b451a5d179e3cd78335337da5a13f5e3cc61ff1fedc65b1bfda448b", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "9dcd610c506d4a885756eb6bfe5cb8eb2265def96185388aaf571a9b2159c109", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.98\n}"}
+{"k": "30b3b4dc43d5185ca55ee36e04ab39932b03e6bdd8485a480bd5c5b5c455e52d", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.96\n}"}
+{"k": "bcf3d8292ac72719520bf039bd41c25448f1eef0b2eca0a54c4640468dea311e", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.98\n}"}
+{"k": "7fa6a14a7a9e0b181266a1acaf574628e635617416975f9f0cab970a77c36c24", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.98\n}"}
+{"k": "65e9f8915351a0af40da8a5157224337a0ccae2dc054e386e847e021378e3aec", "text": "{\n  \"answer_available\": true,\n  \"confidence\": 0.99\n}"}
+{"k": "4fb035c5d4fb2a39456d7a239cb903ef28fcd2499eb2010a3c54e7b4e51f1c38", "text": "{\"correct\": false, \"confidence\": 0.99}"}
+{"k": "f3c655e50c233e1621c00962b313601c0be44eb9826750ccd936b3ac8499de91", "text": "{\"supports_candidate\": true, \"confidence\": 0.99}"}
+{"k": "1b4eaa5b8a9a7c6579719493470c1525ee93eb8510802d0fb57a4329ef32f13d", "text": "{\"correct\": false, \"confidence\": 0.0}"}
+{"k": "3c0e9d666f204a7325ef6fb9ec9062d0b38185d789e8c4dea358e38967f919b4", "text": "{\"supports_candidate\": true, \"confidence\": 1.0}"}

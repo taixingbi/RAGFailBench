@@ -3,10 +3,11 @@
 #   infra/aws/launch.sh --env <paper>/infra/aws.env --config <run config> [--max-hours N]             # dry-run
 #   infra/aws/launch.sh --env ... --config ... --execute --approved RL-P2                             # launches
 HERE="$(cd "$(dirname "$0")" && pwd)"; source "$HERE/lib.sh"; parse_common_args "$@"
-CONFIG=""; HOURS="$MAX_HOURS"
+CONFIG=""; HOURS="$MAX_HOURS"; MODE="job"; WORKTREE=0
 set -- "${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"}"
-while [[ $# -gt 0 ]]; do case "$1" in --config) CONFIG="$2"; shift 2;; --max-hours) HOURS="$2"; shift 2;; *) echo "unknown $1" >&2; exit 2;; esac; done
+while [[ $# -gt 0 ]]; do case "$1" in --config) CONFIG="$2"; shift 2;; --max-hours) HOURS="$2"; shift 2;; --mode) MODE="$2"; shift 2;; --working-tree) WORKTREE=1; shift;; *) echo "unknown $1" >&2; exit 2;; esac; done
 [[ -n "$CONFIG" ]] || { echo "--config required" >&2; exit 2; }
+[[ "$MODE" == "job" || "$MODE" == "setup" ]] || { echo "--mode must be job or setup" >&2; exit 2; }
 python3 - "$HOURS" "$MAX_HOURS" <<'PY' || { echo "--max-hours must be in (0, MAX_HOURS]" >&2; exit 2; }
 import sys; h, m = float(sys.argv[1]), float(sys.argv[2]); sys.exit(0 if 0 < h <= m else 1)
 PY
@@ -19,22 +20,31 @@ if [[ $EXECUTE -eq 1 ]]; then
   [[ "$N" == "0" ]] || { echo "refusing: $N instance(s) of $PROJECT exist; run teardown.sh first" >&2; exit 5; }
 fi
 
-# Code bundle (committed HEAD only) and data to S3
-SHA="$(git -C "$HERE/../.." rev-parse --short HEAD)"; TMP="$(mktemp -d)"
-git -C "$HERE/../.." archive --format=tar.gz -o "$TMP/code.tar.gz" HEAD
+# Code bundle: only BUNDLE_PATHS. Default = committed HEAD; --working-tree = current files (tracked + untracked,
+# not ignored), identified by HEAD + content hash so the deployed code stays traceable.
+ROOT_DIR="$(cd "$HERE/../.." && pwd)"; TMP="$(mktemp -d)"; read -r -a PATHS <<< "$BUNDLE_PATHS"
+if [[ $WORKTREE -eq 1 ]]; then
+  (cd "$ROOT_DIR" && git ls-files -co --exclude-standard -- "${PATHS[@]}" | LC_ALL=C sort > "$TMP/files.txt" \
+     && tar czf "$TMP/code.tar.gz" -T "$TMP/files.txt")
+  SHA="$(git -C "$ROOT_DIR" rev-parse --short HEAD)-wt$(cd "$ROOT_DIR" && xargs cat < "$TMP/files.txt" | shasum | cut -c1-8)"
+else
+  SHA="$(git -C "$ROOT_DIR" rev-parse --short HEAD)"
+  git -C "$ROOT_DIR" archive --format=tar.gz -o "$TMP/code.tar.gz" HEAD -- "${PATHS[@]}"
+fi
+echo "# code bundle $SHA: $(du -h "$TMP/code.tar.gz" | cut -f1)"
 mut s3 cp "$TMP/code.tar.gz" "s3://$BUCKET_NAME/$S3_PREFIX/code/$SHA.tar.gz"
 # Private dependency: build the pinned bedrock-runtime wheel here (local git credentials) and ship it.
 BR_PIN="bedrock-runtime @ git+https://github.com/taixingbi/bedrock-runtime.git@29c0ab65d566313bda2d90e58c4f49285a778174"
 if [[ $EXECUTE -eq 1 ]]; then
-  python3 -m pip wheel --quiet --no-deps --wheel-dir "$TMP/wheels" "$BR_PIN"
+  uvx --from pip pip wheel --quiet --no-deps --wheel-dir "$TMP/wheels" "$BR_PIN"
 else
-  echo "DRY-RUN: python3 -m pip wheel --no-deps --wheel-dir $TMP/wheels '$BR_PIN'"
+  echo "DRY-RUN: uvx --from pip pip wheel --no-deps --wheel-dir $TMP/wheels '$BR_PIN'"
 fi
 mut s3 cp "$TMP/wheels/" "s3://$BUCKET_NAME/$S3_PREFIX/code/wheels/$SHA/" --recursive
 mut s3 cp "$HERE/../../papers/p3-adaptive-failure-synthesis/data/cost_ledger.jsonl" "s3://$BUCKET_NAME/$S3_PREFIX/ledger/cost_ledger.jsonl"
 
 sed -e "s|@MAX_MINUTES@|$MAX_MINUTES|g" -e "s|@BUCKET@|$BUCKET_NAME|g" -e "s|@PREFIX@|$S3_PREFIX|g" \
-    -e "s|@CODE_SHA@|$SHA|g" -e "s|@CONFIG@|$CONFIG|g" -e "s|@RUN_ID@|$RUN_ID|g" -e "s|@REGION@|$AWS_REGION|g" \
+    -e "s|@CODE_SHA@|$SHA|g" -e "s|@CONFIG@|$CONFIG|g" -e "s|@RUN_ID@|$RUN_ID|g" -e "s|@REGION@|$AWS_REGION|g" -e "s|@RUN_MODE@|$MODE|g" \
     "$HERE/user_data.sh.tmpl" > "$TMP/user_data.sh"
 echo "# user data: $TMP/user_data.sh (dead-man switch: shutdown after $MAX_MINUTES min)"
 

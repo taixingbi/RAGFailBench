@@ -110,7 +110,8 @@ def build_reward(cfg: dict[str, Any], *, pool: list[str], ledger_path: Path):
     from ragfailbench.generation.llm_client import LLMClient
     from ragfailbench.rl.retrieval import DenseScorer, sentence_transformers_encoder
     from ragfailbench.rl.verify_batch import VerdictCache, VerificationService
-    from training.reward_bridge import FailureInjectionReward, judge_steps
+    from training.reward_bridge import (FailureInjectionReward, FaultInjectingClient, judge_steps,
+                                        make_reader_effect)
 
     r, b = cfg["reward"], cfg["budget"]
     guard = BudgetGuard(ledger_path=ledger_path, prices=PriceTable.from_json(b["price_table"]),
@@ -123,21 +124,52 @@ def build_reward(cfg: dict[str, Any], *, pool: list[str], ledger_path: Path):
         c.budget_guard = guard
         return c
 
+    def judge_client():
+        c = client()
+        rate = float(r.get("fault_injection_rate", 0.0))
+        return FaultInjectingClient(c, rate) if rate > 0 else c
+
     cache = VerdictCache(Path(cfg["io"]["output_dir"]) / "verdict_cache.jsonl")
-    services = {op: VerificationService(client, steps, cache=cache, max_workers=r.get("max_workers", 32))
+    services = {op: VerificationService(judge_client, steps, cache=cache, max_workers=r.get("max_workers", 32))
                 for op, steps in judge_steps(r["judges"]).items()}
     dense = DenseScorer(sentence_transformers_encoder(r["dense_model"], device=r.get("dense_device", "cuda")),
                         query_prefix="query: ", doc_prefix="passage: ") if r.get("dense_model") else None
-    return FailureInjectionReward(services, pool=pool, dense=dense,
+    reader = make_reader_effect(client, r["reader_model"]) if r.get("reader_model") else None
+    return FailureInjectionReward(services, pool=pool, dense=dense, reader_effect=reader,
                                   log_path=Path(cfg["io"]["output_dir"]) / "rollouts.jsonl"), guard
+
+
+def apply_overrides(cfg: dict[str, Any], args) -> dict[str, Any]:
+    import copy
+
+    cfg = copy.deepcopy(cfg)
+    if getattr(args, "max_steps", None):
+        cfg["grpo"]["max_steps"] = args.max_steps
+    if getattr(args, "output_dir", None):
+        cfg["io"]["output_dir"] = args.output_dir
+        cfg["run_id"] = f"{cfg['run_id']}__{Path(args.output_dir).name}"
+    if getattr(args, "num_generations", None):
+        cfg["grpo"]["num_generations"] = args.num_generations
+    if getattr(args, "max_completion_length", None):
+        cfg["grpo"]["max_completion_length"] = args.max_completion_length
+    if getattr(args, "fault_injection_rate", None) is not None:
+        cfg["reward"]["fault_injection_rate"] = args.fault_injection_rate
+    validate_config(cfg)
+    return cfg
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--max-steps", type=int, help="override grpo.max_steps (profiling, kill/resume test)")
+    ap.add_argument("--output-dir", help="override io.output_dir")
+    ap.add_argument("--num-generations", type=int, help="override grpo.num_generations (memory profiling)")
+    ap.add_argument("--max-completion-length", type=int)
+    ap.add_argument("--fault-injection-rate", type=float, help="pilot test of the verifier-outage path")
     args = ap.parse_args(argv)
     cfg = load_config(args.config)
+    cfg = apply_overrides(cfg, args)
 
     import torch  # noqa: F401  (GPU stack, AWS only)
     from datasets import Dataset
@@ -161,8 +193,24 @@ def main(argv: list[str] | None = None) -> int:
                               margin_usd=b.get("margin_usd", 1.0), instance_type=b.get("instance_type", ""))
     deadline = time.time() + b["max_hours"] * 3600
 
+    metrics_path = out / "metrics.jsonl"
+    t_last = [time.time()]
+
     class Guards(TrainerCallback):
+        def on_log(self, a, state, control, logs=None, **kw):
+            import torch as _t
+            rec = {"step": state.global_step, "ts": time.time(), **(logs or {})}
+            if _t.cuda.is_available():
+                rec.update(max_mem_alloc_gb=round(_t.cuda.max_memory_allocated() / 2**30, 2),
+                           max_mem_reserved_gb=round(_t.cuda.max_memory_reserved() / 2**30, 2))
+            with metrics_path.open("a") as f:
+                f.write(json.dumps(rec, default=str) + "\n")
+
         def on_step_end(self, a, state, control, **kw):
+            now = time.time()
+            with metrics_path.open("a") as f:
+                f.write(json.dumps({"step": state.global_step, "step_seconds": round(now - t_last[0], 2)}) + "\n")
+            t_last[0] = now
             t = gpu_guard.tick()
             reason = t.reason if t.stop else (reward.stop_reason or ("max_hours" if time.time() > deadline else ""))
             if reason:
@@ -177,7 +225,7 @@ def main(argv: list[str] | None = None) -> int:
 
     model_id, rev = cfg["model"]["name"], cfg["model"]["revision"]
     tok = AutoTokenizer.from_pretrained(model_id, revision=rev)
-    model = AutoModelForCausalLM.from_pretrained(model_id, revision=rev, torch_dtype="bfloat16")
+    model = AutoModelForCausalLM.from_pretrained(model_id, revision=rev, dtype="bfloat16")
     ds = Dataset.from_list([{k: r[k] for k in ("prompt", "operator", "passage", "question", "gold_answer",
                                                  "supporting_sentence", "prompt_id")} for r in rows])
     trainer = GRPOTrainer(model=model, processing_class=tok, reward_funcs=[reward], args=GRPOConfig(**grpo_args(cfg)),
@@ -185,6 +233,7 @@ def main(argv: list[str] | None = None) -> int:
     ckpt = resume_point(out, io.get("s3_uri")) if args.resume else None
     trainer.train(resume_from_checkpoint=str(ckpt) if ckpt else None)
     trainer.save_model(str(out / "final_adapter"))
+    (out / "log_history.json").write_text(json.dumps(trainer.state.log_history, indent=1, default=str))
     if io.get("s3_uri"):
         s3_sync(str(out), io["s3_uri"].rstrip("/") + "/")
     return 0

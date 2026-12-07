@@ -154,3 +154,59 @@ def test_dataset_isolation_manifest():
     train = [json.loads(l) for l in (PAPER / "data" / "rl" / "train_inputs.jsonl").read_text().splitlines()]
     dev = [json.loads(l) for l in (PAPER / "data" / "rl" / "dev_inputs.jsonl").read_text().splitlines()]
     assert not ({r["page_id"] for r in train} & {r["page_id"] for r in dev})
+
+
+# ------------------------------------------------------------------ RL-P2 additions
+
+def test_reader_effect_counts_failures_and_scores():
+    from ragfailbench.rl.rewards import Sample
+    from training.reward_bridge import make_reader_effect
+
+    class Reader:
+        def __init__(self, reply):
+            self.reply = reply
+
+        def complete(self, *a, **k):
+            if isinstance(self.reply, Exception):
+                raise self.reply
+            return self.reply
+    s_pe = Sample("partial_evidence", SRC, Q, GOLD)
+    eff = make_reader_effect(lambda: Reader("I don't know."), "gemma-3-4b")
+    assert eff(s_pe, {"passage": SRC}) == 0.0
+    eff = make_reader_effect(lambda: Reader("1912"), "gemma-3-4b")
+    assert eff(s_pe, {"passage": SRC}) == 1.0                      # hallucinated answer = failure triggered
+    s_ce = Sample("conflict_evidence", SRC, Q, GOLD)
+    assert eff(s_ce, {"passage": SRC, "alternate": "1912"}) == 1.0
+    eff = make_reader_effect(lambda: Reader(KeyError("no price for model")), "gemma-3-4b")
+    assert eff(s_pe, {"passage": SRC}) is None and eff.failures == 1 and "KeyError" in eff.last_error
+
+
+def test_fault_injecting_client_rate():
+    from training.reward_bridge import FaultInjectingClient
+
+    class Ok:
+        def complete(self, *a, **k):
+            return "ok"
+    c = FaultInjectingClient(Ok(), 0.3, seed=1)
+    fails = 0
+    for _ in range(1000):
+        try:
+            c.complete()
+        except RuntimeError:
+            fails += 1
+    assert 250 < fails < 350
+
+
+def test_overrides_and_summary():
+    from types import SimpleNamespace
+
+    from training.grpo_train import apply_overrides
+    from training.score_samples import summarise
+    cfg = load_config(PAPER / "configs" / "rl" / "pilot_7b.yaml")
+    c = apply_overrides(cfg, SimpleNamespace(max_steps=3, output_dir="runs/x", num_generations=8,
+                                             max_completion_length=None, fault_injection_rate=0.3))
+    assert c["grpo"]["max_steps"] == 3 and c["grpo"]["num_generations"] == 8 and c["io"]["output_dir"] == "runs/x"
+    assert c["reward"]["fault_injection_rate"] == 0.3 and cfg["grpo"]["max_steps"] == 30    # original untouched
+    s = summarise([{"operator": "partial_evidence", "status": "valid", "reward": 0.5, "components": {"effect": 1.0}},
+                   {"operator": "partial_evidence", "status": "invalid", "reward": -0.5, "components": {}}])
+    assert s["all"]["valid_rate"] == 0.5 and s["by_operator"]["partial_evidence"]["mean_effect_valid"] == 1.0

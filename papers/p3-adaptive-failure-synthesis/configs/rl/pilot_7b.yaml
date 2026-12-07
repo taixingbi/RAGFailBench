@@ -33,6 +33,8 @@ reward:
   max_workers: 32
   dense_model: intfloat/e5-small-v2
   dense_device: cuda
+  reader_model: gemma-3-4b              # training reader for partial / conflict evidence effects
+  fault_injection_rate: 0.0
 budget:
   price_table: configs/bedrock_prices_us-east-1_2026-12-06.json
   phase_cap_usd: 30.0                   # proposed RL-P2 pilot cap (incremental; not yet approved)

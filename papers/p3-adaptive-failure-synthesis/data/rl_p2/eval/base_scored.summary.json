@@ -1,0 +1,48 @@
+{
+ "all": {
+  "n": 240,
+  "status": {
+   "valid": 91,
+   "invalid": 130,
+   "format_invalid": 19
+  },
+  "valid_rate": 0.379,
+  "mean_reward": -0.1155,
+  "mean_effect_valid": 0.522
+ },
+ "by_operator": {
+  "conflict_evidence": {
+   "n": 80,
+   "status": {
+    "format_invalid": 11,
+    "invalid": 28,
+    "valid": 41
+   },
+   "valid_rate": 0.512,
+   "mean_reward": 0.023,
+   "mean_effect_valid": 0.439
+  },
+  "partial_evidence": {
+   "n": 80,
+   "status": {
+    "valid": 16,
+    "invalid": 56,
+    "format_invalid": 8
+   },
+   "valid_rate": 0.2,
+   "mean_reward": -0.3509,
+   "mean_effect_valid": 0.375
+  },
+  "semantic_hard_negative": {
+   "n": 80,
+   "status": {
+    "valid": 34,
+    "invalid": 46
+   },
+   "valid_rate": 0.425,
+   "mean_reward": -0.0186,
+   "mean_effect_valid": 0.691
+  }
+ },
+ "n": 240
+}

@@ -4,11 +4,12 @@
 Reinforcement Learning. Venue TBD. Internal ID **Paper 3** (new on 2026-12-06), with its own phase
 numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
 
-**Status:** RL direction (GRPO-based failure injection, D038).
-- G-RL0 approved; **`Paper 3 / RL-P1` (offline implementation) complete**; waiting for approval
-  of RL-P2, the GPU pilot. See [docs/rl/RL_P1_REPORT.md](docs/rl/RL_P1_REPORT.md).
-- The bandit direction (`P0`–`P2`) is preserved.
-- Spent so far: $1.41. No GPU work, no AWS resources created.
+**Status:** RL direction (GRPO-based failure injection).
+- **`Paper 3 / RL-P2` (GPU pilot) complete** on one g6e.xlarge for 69 min; the instance is
+  terminated and artifacts are in S3. See [docs/rl/RL_P2_REPORT.md](docs/rl/RL_P2_REPORT.md).
+- Recommendation: a staged RL-P3a before any full programme. Waiting for approval.
+- Spent so far: ≈ $3.99 (RL-P2 ≈ $2.58). Remaining AWS: S3 bucket (3.25 GB, ≈ $0.08 / month),
+  IAM role / profile, security group, log group, budget.
 
 **Goal:** improve the validity, diversity, realism and cost efficiency of synthetic RAG failure
 data, by choosing among frozen hosted LLMs and synthesis strategies with contextual bandits. LLM

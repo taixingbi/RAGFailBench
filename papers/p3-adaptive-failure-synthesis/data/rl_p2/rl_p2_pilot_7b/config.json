@@ -1,0 +1,68 @@
+{
+ "run_id": "rl_p2_pilot_7b",
+ "phase": "RL-P2",
+ "seed": 2026,
+ "model": {
+  "name": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+ },
+ "data": {
+  "train_prompts": "data/rl/train_prompts_B00.jsonl",
+  "dev_prompts": "data/rl/dev_prompts_B00.jsonl"
+ },
+ "lora": {
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": "all-linear"
+ },
+ "grpo": {
+  "learning_rate": 1e-05,
+  "lr_scheduler_type": "cosine",
+  "warmup_steps": 5,
+  "max_steps": 30,
+  "per_device_train_batch_size": 8,
+  "gradient_accumulation_steps": 4,
+  "num_generations": 4,
+  "max_completion_length": 384,
+  "temperature": 1.0,
+  "beta": 0.02,
+  "epsilon": 0.2,
+  "loss_type": "dapo",
+  "scale_rewards": "group",
+  "mask_truncated_completions": true,
+  "use_vllm": true,
+  "vllm_mode": "colocate",
+  "vllm_gpu_memory_utilization": 0.4,
+  "bf16": true,
+  "gradient_checkpointing": true,
+  "save_steps": 10,
+  "save_total_limit": 3
+ },
+ "reward": {
+  "judges": [
+   "gpt-oss",
+   "deepseek"
+  ],
+  "aws_profile": null,
+  "aws_region": "us-east-1",
+  "max_workers": 32,
+  "dense_model": "intfloat/e5-small-v2",
+  "dense_device": "cuda",
+  "reader_model": "gemma-3-4b",
+  "fault_injection_rate": 0.0
+ },
+ "budget": {
+  "price_table": "configs/bedrock_prices_us-east-1_2026-12-06.json",
+  "phase_cap_usd": 30.0,
+  "total_cap_usd": 31.41,
+  "gpu_price_per_hour": 1.861,
+  "instance_type": "g6e.xlarge",
+  "margin_usd": 1.0,
+  "max_hours": 2.5
+ },
+ "io": {
+  "output_dir": "runs/rl_p2_pilot_7b",
+  "s3_uri": null
+ }
+}

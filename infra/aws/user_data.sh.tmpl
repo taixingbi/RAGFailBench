@@ -14,4 +14,12 @@ curl -LsSf https://astral.sh/uv/install.sh | sh && export PATH="$HOME/.local/bin
 uv venv --python 3.12 .venv-rl
 aws s3 cp s3://@BUCKET@/@PREFIX@/code/wheels/@CODE_SHA@/ wheels/ --recursive
 uv pip install --python .venv-rl/bin/python -r papers/p3-adaptive-failure-synthesis/training/requirements-rl-train.txt wheels/*.whl -e .
-bash infra/aws/run_job.sh @RUN_ID@ @CONFIG@ s3://@BUCKET@/@PREFIX@ @MAX_MINUTES@
+cat > /opt/rfb/env.sh <<ENV
+export PATH="$HOME/.local/bin:\$PATH" HF_HOME="${HF_HOME:-/opt/rfb/hf}" UV_CACHE_DIR="${UV_CACHE_DIR:-/opt/rfb/uvcache}" AWS_DEFAULT_REGION=@REGION@
+export RFB_BUCKET=@BUCKET@ RFB_PREFIX=@PREFIX@ RFB_RUN_ID=@RUN_ID@
+ENV
+if [ "@RUN_MODE@" = "job" ]; then
+  bash infra/aws/run_job.sh @RUN_ID@ @CONFIG@ s3://@BUCKET@/@PREFIX@ @MAX_MINUTES@
+else
+  touch /opt/rfb/READY      # setup mode: steps are driven through SSM Run Command; dead-man switch still armed
+fi

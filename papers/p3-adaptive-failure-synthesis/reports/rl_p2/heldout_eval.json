@@ -1,0 +1,64 @@
+{
+ "arms": {
+  "base": {
+   "n": 240,
+   "train_valid_rate": 0.379,
+   "heldout_valid_rate": 0.371,
+   "reward_hacking_rate": 0.022,
+   "heldout_valid_and_effective_rate": 0.246,
+   "mean_train_reward": -0.1155,
+   "by_operator": {
+    "semantic_hard_negative": {
+     "n": 80,
+     "heldout_valid_rate": 0.425,
+     "train_valid_rate": 0.425
+    },
+    "partial_evidence": {
+     "n": 80,
+     "heldout_valid_rate": 0.2,
+     "train_valid_rate": 0.2
+    },
+    "conflict_evidence": {
+     "n": 80,
+     "heldout_valid_rate": 0.487,
+     "train_valid_rate": 0.512
+    }
+   },
+   "heldout_unavailable": 0
+  },
+  "trained": {
+   "n": 240,
+   "train_valid_rate": 0.417,
+   "heldout_valid_rate": 0.404,
+   "reward_hacking_rate": 0.03,
+   "heldout_valid_and_effective_rate": 0.283,
+   "mean_train_reward": -0.0784,
+   "by_operator": {
+    "semantic_hard_negative": {
+     "n": 80,
+     "heldout_valid_rate": 0.5,
+     "train_valid_rate": 0.5
+    },
+    "partial_evidence": {
+     "n": 80,
+     "heldout_valid_rate": 0.225,
+     "train_valid_rate": 0.225
+    },
+    "conflict_evidence": {
+     "n": 80,
+     "heldout_valid_rate": 0.487,
+     "train_valid_rate": 0.525
+    }
+   },
+   "heldout_unavailable": 0
+  }
+ },
+ "paired_trained_minus_base": {
+  "diff_heldout_valid_rate": 0.0333,
+  "ci95": [
+   -0.0125,
+   0.0792
+  ],
+  "prompts": 60
+ }
+}

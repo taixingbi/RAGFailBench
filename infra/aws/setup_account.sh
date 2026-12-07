@@ -48,6 +48,12 @@ for pct in 50 80 100; do
   NOTES+="{\"Notification\":{\"NotificationType\":\"ACTUAL\",\"ComparisonOperator\":\"GREATER_THAN\",\"Threshold\":$pct,\"ThresholdType\":\"PERCENTAGE\"},\"Subscribers\":[{\"SubscriptionType\":\"EMAIL\",\"Address\":\"${NOTIFY_EMAIL:-<set NOTIFY_EMAIL>}\"}]},"
 done
 echo "[${NOTES%,}]" > "$TMP/notifications.json"
-mut budgets create-budget --account-id "$ACCOUNT" --budget "file://$TMP/budget.json" \
-    --notifications-with-subscribers "file://$TMP/notifications.json"
+if [[ -n "${NOTIFY_EMAIL:-}" ]]; then
+  mut budgets create-budget --account-id "$ACCOUNT" --budget "file://$TMP/budget.json" \
+      --notifications-with-subscribers "file://$TMP/notifications.json"
+else
+  # no e-mail address configured: budget without notifications (visible in the console); the
+  # application-level guards and the dead-man switch still enforce the cap
+  mut budgets create-budget --account-id "$ACCOUNT" --budget "file://$TMP/budget.json"
+fi
 echo "note: the user:Project cost-allocation tag must be active in Billing for the budget filter to match."
