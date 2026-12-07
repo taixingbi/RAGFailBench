@@ -1,20 +1,21 @@
 {
  "splits": {
   "train": {
-   "inputs": 243,
-   "pages": 204,
-   "prompts": 729,
+   "inputs": 549,
+   "pages": 396,
+   "prompts": 1647,
    "by_category": {
-    "person": 45,
-    "location": 49,
-    "science_technology": 45,
-    "historical_event": 64,
-    "organization_product": 40
+    "person": 115,
+    "location": 117,
+    "science_technology": 89,
+    "historical_event": 134,
+    "organization_product": 94
    },
    "by_source": {
     "pilot_stability_s123": 104,
     "pilot_stability_s2026": 91,
-    "pilot_stability_s42": 48
+    "pilot_stability_s42": 48,
+    "rl_p3a_expansion": 306
    }
   },
   "dev": {
@@ -39,6 +40,10 @@
   }
  },
  "calibration_pages_excluded": 92,
+ "dev_parts": {
+  "dev_eval": 88,
+  "dev_select": 90
+ },
  "isolation": {
   "page_overlap_train_dev": 0,
   "page_overlap_train_calibration": 0,
@@ -46,6 +51,7 @@
   "passage_overlap_train_dev": 0,
   "train_answer_in_passage": true,
   "dev_answer_in_passage": true,
+  "page_overlap_dev_select_dev_eval": 0,
   "ok": true
  },
  "operators": [
@@ -54,10 +60,13 @@
   "conflict_evidence"
  ],
  "outputs_sha256": {
-  "train_inputs.jsonl": "2d535c7062664197a4c70b145a161d6937e1a89483da5d2b88e47856ee322930",
-  "train_prompts_B00.jsonl": "265cad572dc230a9c10b2207753f942a5894fb1780cad43935e85fb9524738d0",
-  "dev_inputs.jsonl": "96ff00425e11fe5fe62993b9881ad712768d85c0d47a58818f55d29bfcd39a48",
-  "dev_prompts_B00.jsonl": "11b7527082db9c866c1adfb61a7467d0a0f8a98934687cf53080c1d4a048b310"
+  "dev_select_prompts_B00.jsonl": "27b1dfbaf623a172fd1067ad404e20c686f54b0f354fd4625e9eddac50b9354f",
+  "dev_eval_prompts_B00.jsonl": "05af957ec3b87415cb5bafc74964f2b2c67d31274c691ec826f62e7f6d15f3b7",
+  "dev_select_ckpt_subset.jsonl": "7ea7d08c287a3ccf255380229c067f7e15e79c4cc5b74d4a645c208e4a66cf55",
+  "train_inputs.jsonl": "f7689bf20225c039d787b5dab065d210da6f60efb82fc4baaa608a6cc3124929",
+  "train_prompts_B00.jsonl": "4ba021e939e4951aba16d2329e5810b6067d762ca510927508d8c01960ccf67a",
+  "dev_inputs.jsonl": "02dc3264e27e4ebe8455b0860f04c63a58a4281d4a0b7d06b6224072b146204e",
+  "dev_prompts_B00.jsonl": "d85305c219ea23180c08700d6acf2ab9b60a0e2180c432988f8675eed0af948f"
  },
  "sources_sha256": {
   "pilot_stability_s42/3_processed/chunks.jsonl": "53ee1379617bef0d678ab6305eadebbb31766dc872587869dbe2d3b627e4580f",

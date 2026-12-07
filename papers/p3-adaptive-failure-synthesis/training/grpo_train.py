@@ -84,7 +84,7 @@ def grpo_args(cfg: dict[str, Any]) -> dict[str, Any]:
         "bf16": g.get("bf16", True),
         "gradient_checkpointing": g.get("gradient_checkpointing", True),
         "save_steps": g["save_steps"],
-        "save_total_limit": g.get("save_total_limit", 3),
+        "save_total_limit": g.get("save_total_limit", 3),   # None keeps every checkpoint
         "logging_steps": 1,
         "log_completions": g.get("log_completions", False),
         "seed": cfg.get("seed", 2026),
@@ -167,6 +167,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--num-generations", type=int, help="override grpo.num_generations (memory profiling)")
     ap.add_argument("--max-completion-length", type=int)
     ap.add_argument("--fault-injection-rate", type=float, help="pilot test of the verifier-outage path")
+    ap.add_argument("--stop-at-step", type=int, help="save and stop at this global step (segmented training for "
+                                                     "checkpoint evaluation / early stopping; the LR schedule "
+                                                     "stays defined over grpo.max_steps)")
     args = ap.parse_args(argv)
     cfg = load_config(args.config)
     cfg = apply_overrides(cfg, args)
@@ -207,6 +210,8 @@ def main(argv: list[str] | None = None) -> int:
                 f.write(json.dumps(rec, default=str) + "\n")
 
         def on_step_end(self, a, state, control, **kw):
+            if args.stop_at_step and state.global_step >= args.stop_at_step:
+                control.should_save, control.should_training_stop = True, True
             now = time.time()
             with metrics_path.open("a") as f:
                 f.write(json.dumps({"step": state.global_step, "step_seconds": round(now - t_last[0], 2)}) + "\n")
@@ -228,7 +233,22 @@ def main(argv: list[str] | None = None) -> int:
     model = AutoModelForCausalLM.from_pretrained(model_id, revision=rev, dtype="bfloat16")
     ds = Dataset.from_list([{k: r[k] for k in ("prompt", "operator", "passage", "question", "gold_answer",
                                                  "supporting_sentence", "prompt_id")} for r in rows])
-    trainer = GRPOTrainer(model=model, processing_class=tok, reward_funcs=[reward], args=GRPOConfig(**grpo_args(cfg)),
+    if cfg["reward"].get("prefetch_overlap", False):
+        reward.set_prompt_index(rows)
+
+        class OverlapGRPOTrainer(GRPOTrainer):
+            """Starts reward evaluation right after generation, so verification overlaps the
+            log-probability passes of the same step (same completions, same policy)."""
+
+            def _generate(self, prompts):
+                out = super()._generate(prompts)
+                if self.model.training:
+                    reward.prefetch(prompts, out[3])          # out[3] = completions (TRL 1.19.0 order)
+                return out
+        trainer_cls = OverlapGRPOTrainer
+    else:
+        trainer_cls = GRPOTrainer
+    trainer = trainer_cls(model=model, processing_class=tok, reward_funcs=[reward], args=GRPOConfig(**grpo_args(cfg)),
                           train_dataset=ds, peft_config=LoraConfig(**lora_kwargs(cfg)), callbacks=[Guards()])
     ckpt = resume_point(out, io.get("s3_uri")) if args.resume else None
     trainer.train(resume_from_checkpoint=str(ckpt) if ckpt else None)

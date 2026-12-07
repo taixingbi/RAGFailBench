@@ -137,13 +137,20 @@ def test_sft_rows_only_valid_train():
 def test_prompt_optimiser_improves_and_counts_rollouts():
     train = [{"input_id": f"t{i}", "passage": SRC, "question": Q, "gold_answer": GOLD} for i in range(6)]
     dev = [{"input_id": f"d{i}", "passage": SRC, "question": Q, "gold_answer": GOLD} for i in range(3)]
-    policy = lambda msgs: "GOOD" if "BE STRICT" in msgs[1]["content"] else "BAD"          # noqa: E731
+    policy = lambda batch: ["GOOD" if "BE STRICT" in m[1]["content"] else "BAD" for m in batch]   # noqa: E731
     reflect = lambda text: text.split("<<<\n")[1].split("\n>>>")[0] + "\nBE STRICT"        # noqa: E731
-    score = lambda op, row, comp: (1.0, []) if comp == "GOOD" else (-0.5, ["answer_present"])  # noqa: E731
+    score = lambda op, rows, comps: [((1.0, []) if c == "GOOD" else (-0.5, ["answer_present"])) for c in comps]  # noqa: E731
     res = optimise("partial_evidence", "remove the answer", B00["partial_evidence"]["template"],
                    B00["partial_evidence"]["system"], train, dev, policy=policy, reflect=reflect, score=score,
                    max_rollouts=60, minibatch=3)
-    assert "BE STRICT" in res.best_template and res.best_dev_score == 1.0 and res.rollouts <= 60 + len(dev) * 4
+    assert "BE STRICT" in res.best_template and res.best_dev_score == 1.0
+    assert res.optimisation_rollouts <= 60 and res.rollouts == res.optimisation_rollouts + res.dev_selection_rollouts
+    # masked scores are excluded, and a proposal with stray braces is rejected
+    masked = lambda op, rows, comps: [(None, []) for _ in comps]                               # noqa: E731
+    res2 = optimise("partial_evidence", "t", B00["partial_evidence"]["template"], B00["partial_evidence"]["system"],
+                    train, dev, policy=policy, reflect=lambda t: "{passage} {question} {gold_answer} {oops}",
+                    score=masked, max_rollouts=30, minibatch=3)
+    assert len(res2.candidates) == 1
     cands = [Candidate("a", {"x": 1, "y": 0}), Candidate("b", {"x": 0, "y": 1}), Candidate("c", {"x": 0, "y": 0})]
     assert pareto_front(cands, ["x", "y"]) == [0, 1]
 
@@ -210,3 +217,48 @@ def test_overrides_and_summary():
     s = summarise([{"operator": "partial_evidence", "status": "valid", "reward": 0.5, "components": {"effect": 1.0}},
                    {"operator": "partial_evidence", "status": "invalid", "reward": -0.5, "components": {}}])
     assert s["all"]["valid_rate"] == 0.5 and s["by_operator"]["partial_evidence"]["mean_effect_valid"] == 1.0
+
+
+# ------------------------------------------------------------------ RL-P3a: prefetch overlap
+
+def _rows_and_batch():
+    good = json.dumps({"passage": SHN})
+    leak = json.dumps({"passage": SHN + " 1911"})
+    row = {"operator": "semantic_hard_negative", "passage": SRC, "question": Q, "gold_answer": GOLD,
+           "supporting_sentence": "", "prompt": [{"role": "system", "content": "s"}, {"role": "user", "content": "U1"}]}
+    prompts = [row["prompt"], row["prompt"], row["prompt"]]
+    comps = [[{"role": "assistant", "content": good}], [{"role": "assistant", "content": leak}],
+             [{"role": "assistant", "content": "nope"}]]
+    cols = dict(operator=[row["operator"]] * 3, passage=[SRC] * 3, question=[Q] * 3, gold_answer=[GOLD] * 3,
+                supporting_sentence=[""] * 3, prompt_id=["a", "b", "c"])
+    return row, prompts, comps, cols
+
+
+def test_prefetch_gives_identical_rewards_and_is_used():
+    row, prompts, comps, cols = _rows_and_batch()
+    rf_sync, _ = bridge()
+    sync = rf_sync(prompts=prompts, completions=comps, **cols)
+    rf, judges = bridge()
+    rf.set_prompt_index([row])
+    assert rf.prefetch(prompts, comps)
+    metrics = {}
+    pre = rf(prompts=prompts, completions=comps, log_metric=lambda k, v: metrics.__setitem__(k, v), **cols)
+    assert pre == sync and metrics["reward_prefetch_used"] == 1.0
+
+
+def test_prefetch_mismatch_falls_back_to_sync():
+    row, prompts, comps, cols = _rows_and_batch()
+    rf, _ = bridge()
+    rf.set_prompt_index([row])
+    rf.prefetch(prompts, comps)
+    other = [comps[1], comps[0], comps[2]]                    # different order -> different batch
+    metrics = {}
+    r = rf(prompts=prompts, completions=other, log_metric=lambda k, v: metrics.__setitem__(k, v), **cols)
+    assert metrics["reward_prefetch_used"] == 0.0 and r[0] == -0.5 and r[1] > 0
+
+
+def test_prefetch_unknown_prompt_is_skipped():
+    row, prompts, comps, cols = _rows_and_batch()
+    rf, _ = bridge()
+    rf.set_prompt_index([row])
+    assert rf.prefetch([[{"role": "user", "content": "unknown"}]], comps[:1]) is False

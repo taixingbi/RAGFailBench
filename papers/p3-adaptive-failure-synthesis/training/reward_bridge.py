@@ -99,24 +99,89 @@ class FailureInjectionReward:
                                            dense=self.dense)["effect_graded"])
         return self.reader_effect(sample, out) if self.reader_effect else None
 
-    def __call__(self, prompts=None, completions=None, *, operator, passage, question, gold_answer,
-                 supporting_sentence=None, prompt_id=None, log_metric=None, **_):
-        n = len(completions)
-        texts = [completion_text(c) for c in completions]
-        samples = [Sample(operator[i], passage[i], question[i], gold_answer[i],
-                          (supporting_sentence or [""] * n)[i]) for i in range(n)]
-        # 1) deterministic pass -> verification requests, grouped by operator
+    # ---- expensive part: deterministic checks, verification, effects (concurrent; no shared state)
+    def _evaluate(self, samples: list[Sample], texts: list[str]) -> tuple[list, dict, dict]:
+        from concurrent.futures import ThreadPoolExecutor
+
         parsed = [parse_completion(t, s.operator)[0] for t, s in zip(texts, samples)]
-        verdict: dict[int, Any] = {}
         by_op: dict[str, list[VerifyRequest]] = {}
         for i, (s, out) in enumerate(zip(samples, parsed)):
             if out is not None and not deterministic_reasons(s, out):
                 by_op.setdefault(s.operator, []).append(VerifyRequest(str(i), {
                     "passage": out["passage"], "alternate": out.get("alternate", ""),
                     "question": s.question, "gold_answer": s.gold_answer}))
-        for op, reqs in by_op.items():
-            for r in self.services[op].verify(reqs):
-                verdict[int(r.key)] = r
+        verdict: dict[int, Any] = {}
+        with ThreadPoolExecutor(max_workers=max(1, len(by_op))) as ex:       # operators in parallel
+            for results in ex.map(lambda kv: self.services[kv[0]].verify(kv[1]), by_op.items()):
+                for r in results:
+                    verdict[int(r.key)] = r
+        todo = [i for i, out in enumerate(parsed) if out is not None and verdict.get(i) is not None
+                and verdict[i].status == "pass"]
+        effects: dict[int, float | None] = {}
+        with ThreadPoolExecutor(max_workers=16) as ex:                       # reader / retrieval in parallel
+            for i, e in zip(todo, ex.map(lambda i: self.effect(samples[i], parsed[i]), todo)):
+                effects[i] = e
+        return parsed, verdict, effects
+
+    def score_batch(self, samples: list[Sample], texts: list[str]) -> list[tuple[float | None, list[str], str]]:
+        """Reward, reasons and status per completion, without touching the diversity archive or the
+        masking monitor (used by prompt optimisation and evaluation)."""
+        parsed, verdict, effects = self._evaluate(samples, texts)
+        out = []
+        for i, (s, t) in enumerate(zip(samples, texts)):
+            v = verdict.get(i)
+            o = score_completion(s, t, verification=v.status if v else None, effect=effects.get(i),
+                                 type_confidence=v.confidence if v else None, peers=[], weights=self.weights)
+            out.append((o.reward, o.reasons, o.status))
+        return out
+
+    # ---- optional overlap with the trainer's GPU work (same completions, same policy: no staleness)
+    def set_prompt_index(self, rows: list[dict]) -> None:
+        """Map each prompt's user message to its sample fields, so prefetch can start from the
+        trainer's prompts alone."""
+        self._index = {r["prompt"][-1]["content"]: r for r in rows}
+
+    def prefetch(self, prompts, completions) -> bool:
+        """Start ``_evaluate`` in a background thread for a just-generated batch. ``__call__`` uses the
+        result only if it is called with exactly the same prompts and completion texts."""
+        import concurrent.futures as cf
+
+        index = getattr(self, "_index", None)
+        if not index:
+            return False
+        try:
+            rows = [index[p[-1]["content"]] for p in prompts]
+        except (KeyError, TypeError, IndexError):
+            return False
+        texts = [completion_text(c) for c in completions]
+        samples = [Sample(r["operator"], r["passage"], r["question"], r["gold_answer"],
+                          r.get("supporting_sentence", "")) for r in rows]
+        key = self._batch_key(samples, texts)
+        if not hasattr(self, "_prefetch_pool"):
+            self._prefetch_pool = cf.ThreadPoolExecutor(max_workers=1)
+        self._pending = (key, self._prefetch_pool.submit(self._evaluate, samples, texts))
+        return True
+
+    @staticmethod
+    def _batch_key(samples: list[Sample], texts: list[str]) -> tuple:
+        return tuple((s.operator, s.question, s.passage, t) for s, t in zip(samples, texts))
+
+    def __call__(self, prompts=None, completions=None, *, operator, passage, question, gold_answer,
+                 supporting_sentence=None, prompt_id=None, log_metric=None, **_):
+        n = len(completions)
+        texts = [completion_text(c) for c in completions]
+        samples = [Sample(operator[i], passage[i], question[i], gold_answer[i],
+                          (supporting_sentence or [""] * n)[i]) for i in range(n)]
+        # 1) checks, verification, effects: prefetched result if it is for exactly this batch
+        t0 = time.time()
+        pending, self._pending = getattr(self, "_pending", None), None
+        used_prefetch = False
+        if pending is not None and pending[0] == self._batch_key(samples, texts):
+            parsed, verdict, effects = pending[1].result()
+            used_prefetch = True
+        else:
+            parsed, verdict, effects = self._evaluate(samples, texts)
+        reward_wait_s = time.time() - t0
         # 2) score
         rewards, records, flags, covs = [], [], [], []
         group_peers: dict[str, list[str]] = {}
@@ -126,7 +191,7 @@ class FailureInjectionReward:
         for i, (s, t, out) in enumerate(zip(samples, texts, parsed)):
             v = verdict.get(i)
             status = v.status if v else None
-            eff = self.effect(s, out) if (out is not None and status == "pass") else None
+            eff = effects.get(i) if (out is not None and status == "pass") else None
             peers = [p for p in group_peers.get(s.question, []) if out is None or p != out["passage"]]
             peers += self.archive.get(s.question, [])
             o = score_completion(s, t, verification=status, effect=eff,
@@ -153,6 +218,8 @@ class FailureInjectionReward:
                 if effects:
                     log_metric("effect_valid_mean", sum(effects) / len(effects))
                 log_metric("mask_rate", step.mask_rate)
+                log_metric("reward_wait_seconds", reward_wait_s)
+                log_metric("reward_prefetch_used", float(used_prefetch))
                 if self.reader_effect is not None and hasattr(self.reader_effect, "failures"):
                     log_metric("reader_failures_total", float(self.reader_effect.failures))
             chk = self.monitor.run_check()

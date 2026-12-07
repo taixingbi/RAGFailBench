@@ -54,7 +54,8 @@ def test_policy_is_least_privilege():
     assert s3["Resource"] == ["arn:aws:s3:::b/p3rl/*"]
     bedrock = next(s for s in pol["Statement"] if s["Sid"] == "BedrockInvokeListedModels")
     assert bedrock["Action"] == ["bedrock:InvokeModel"]
-    assert len(bedrock["Resource"]) == 3 and all("foundation-model/" in r for r in bedrock["Resource"])
+    n_models = len(env["BEDROCK_MODEL_IDS"].split(","))
+    assert len(bedrock["Resource"]) == n_models and all("foundation-model/" in r for r in bedrock["Resource"])
     assert iam_policy.trust_policy()["Statement"][0]["Principal"] == {"Service": "ec2.amazonaws.com"}
 
 

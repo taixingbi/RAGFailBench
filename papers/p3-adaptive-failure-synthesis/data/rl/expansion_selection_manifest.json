@@ -1,0 +1,18 @@
+{
+ "eligible_pages": 325,
+ "picked_pages": 200,
+ "candidates": 398,
+ "rejected_chunk_overlap_with_eval_contexts": 0,
+ "by_category": {
+  "historical_event": 90,
+  "location": 88,
+  "organization_product": 70,
+  "person": 87,
+  "science_technology": 63
+ },
+ "by_difficulty": {
+  "easy": 160,
+  "medium": 159,
+  "hard": 79
+ }
+}

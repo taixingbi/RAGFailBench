@@ -27,6 +27,19 @@ def select_best(candidates: list[dict]) -> dict | None:
     return sorted(valid, key=lambda c: (-c["reward"], c["index"]))[0]
 
 
+def rebuild_prompts(rows: list[dict], prompt_set_path: str) -> list[dict]:
+    import sys as _s
+    from pathlib import Path as _P
+    _s.path.insert(0, str(_P(__file__).resolve().parent.parent))
+    from training.policy_prompts import build_messages, load_prompt_set
+
+    ps = load_prompt_set(prompt_set_path)
+    return [{**r, "prompt": build_messages(r["operator"], passage=r["passage"], question=r["question"],
+                                           gold_answer=r["gold_answer"],
+                                           supporting_sentence=r.get("supporting_sentence", ""), prompt_set=ps)}
+            for r in rows]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
@@ -34,6 +47,7 @@ def main(argv=None) -> int:
     ap.add_argument("--prompts", required=True)
     ap.add_argument("--n", type=int, default=1)
     ap.add_argument("--adapter")
+    ap.add_argument("--prompt-set", help="optimised prompt set JSON (B01); messages are rebuilt from row fields")
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
@@ -41,6 +55,8 @@ def main(argv=None) -> int:
     from vllm.lora.request import LoRARequest
 
     rows = [json.loads(line) for line in Path(args.prompts).read_text().splitlines() if line.strip()]
+    if args.prompt_set:
+        rows = rebuild_prompts(rows, args.prompt_set)
     llm = LLM(model=args.model, revision=args.revision, enable_lora=bool(args.adapter), seed=args.seed,
               gpu_memory_utilization=0.85, max_model_len=2048)
     sp = SamplingParams(n=args.n, seed=args.seed, **DECODING)

@@ -1,0 +1,35 @@
+{
+ "run_id": "rl_p3a_data_expansion",
+ "candidates": 398,
+ "accepted": 306,
+ "acceptance_rate": 0.769,
+ "rejected_at": {
+  "judges": 37,
+  "rules": 47,
+  "reader": 6,
+  "generation": 2
+ },
+ "top_rule_reasons": {
+  "possible_multiple_answers": 11,
+  "time_sensitive_phrasing": 11,
+  "multi_part_question": 7,
+  "refers_to_passage": 6,
+  "answer_not_in_supporting_sentence": 5,
+  "supporting_sentence_not_in_chunk": 4
+ },
+ "accepted_by_category": {
+  "historical_event": 70,
+  "location": 68,
+  "organization_product": 54,
+  "person": 70,
+  "science_technology": 44
+ },
+ "accepted_by_difficulty": {
+  "easy": 132,
+  "medium": 122,
+  "hard": 52
+ },
+ "accepted_pages": 192,
+ "spent_usd": 0.2645,
+ "minutes": 5.6
+}

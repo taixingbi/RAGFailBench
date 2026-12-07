@@ -118,6 +118,19 @@ def build_splits() -> dict[str, list[dict]]:
         train.append(row(f"train_{run[-4:]}_{s['sample_id']}", "train", page, ch["text"], s["question"],
                          s["gold_answer"], s["supporting_sentence"],
                          {"category": s["category_group"], "answer_type": s["answer_type"], "source": run}))
+    # RL-P3a expansion: verified QA on unused pages (scripts/rl_data_expand.py)
+    exp = OUT / "train_expansion_inputs.jsonl"
+    if exp.exists():
+        for r in jsonl(exp):
+            qn = normalize_answer(r["question"])
+            if r["page_id"] in dev_pages or r["page_id"] in calib_pages or qn in seen_q:
+                continue
+            seen_q.add(qn)
+            train.append(r)
+    # dev split by page (sha1 parity): dev_select for prompt / checkpoint selection and early
+    # stopping; dev_eval only for the final method comparison
+    for r in dev:
+        r["dev_part"] = "dev_select" if int(hashlib.sha1(r["page_id"].encode()).hexdigest(), 16) % 2 == 0 else "dev_eval"
     return {"train": train, "dev": dev, "calibration_pages": sorted(calib_pages)}
 
 
@@ -135,7 +148,10 @@ def isolation_report(splits: dict) -> dict:
         "train_answer_in_passage": all(contains_answer(r["passage"], r["gold_answer"]) for r in tr),
         "dev_answer_in_passage": all(contains_answer(r["passage"], r["gold_answer"]) for r in dv),
     }
-    checks["ok"] = (checks["page_overlap_train_dev"] == 0 and checks["page_overlap_train_calibration"] == 0
+    ds = {r["page_id"] for r in dv if r.get("dev_part") == "dev_select"}
+    de = {r["page_id"] for r in dv if r.get("dev_part") == "dev_eval"}
+    checks["page_overlap_dev_select_dev_eval"] = len(ds & de)
+    checks["ok"] = (checks["page_overlap_dev_select_dev_eval"] == 0 and checks["page_overlap_train_dev"] == 0 and checks["page_overlap_train_calibration"] == 0
                     and checks["question_overlap_train_dev"] == 0 and checks["passage_overlap_train_dev"] == 0
                     and checks["train_answer_in_passage"] and checks["dev_answer_in_passage"])
     return checks
@@ -159,6 +175,23 @@ def cmd_build(_args) -> None:
         raise SystemExit(f"isolation check failed: {iso}")
     OUT.mkdir(parents=True, exist_ok=True)
     files = {}
+    for part in ("dev_select", "dev_eval"):
+        rows = [r for r in splits["dev"] if r["dev_part"] == part]
+        q = OUT / f"{part}_prompts_B00.jsonl"
+        q.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in to_prompts(rows)))
+        files[q.name] = sha256(q)
+    # fixed checkpoint-evaluation subset: 30 dev_select inputs per operator (seeded, category-balanced)
+    import random as _r
+    rng = _r.Random(2026)
+    sel = [r for r in to_prompts([r for r in splits["dev"] if r["dev_part"] == "dev_select"])]
+    ck = []
+    for op in OPERATORS:
+        pool = sorted([r for r in sel if r["operator"] == op], key=lambda r: r["prompt_id"])
+        rng.shuffle(pool)
+        ck += pool[:30]
+    q = OUT / "dev_select_ckpt_subset.jsonl"
+    q.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in ck))
+    files[q.name] = sha256(q)
     for k in ("train", "dev"):
         p = OUT / f"{k}_inputs.jsonl"
         p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in splits[k]))
@@ -173,6 +206,7 @@ def cmd_build(_args) -> None:
                        "by_category": dict(Counter(r["category"] for r in splits[k])),
                        "by_source": dict(Counter(r["source"] for r in splits[k]))} for k in ("train", "dev")},
         "calibration_pages_excluded": len(splits["calibration_pages"]),
+        "dev_parts": dict(Counter(r["dev_part"] for r in splits["dev"])),
         "isolation": iso, "operators": list(OPERATORS), "outputs_sha256": files, "sources_sha256": sources,
         "pending": {"test_in": "new Wikipedia snapshot + QA verified by held-out judges (paid, approval)",
                     "test_x": "public technical documentation (licence / version / URL per document) + QA (paid)"},
