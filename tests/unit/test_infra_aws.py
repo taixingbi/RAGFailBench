@@ -76,6 +76,18 @@ def test_dry_run_makes_no_aws_calls(fake_aws, script, args):
     assert calls(log) == []                      # nothing, not even read-only, before approval
 
 
+def test_head_bundle_warns_on_uncommitted_paths(fake_aws, tmp_path):
+    env, log = fake_aws
+    text = ENV.read_text().replace('BUNDLE_PATHS="', 'BUNDLE_PATHS="not/committed/anywhere.jsonl ', 1)
+    env_file = tmp_path / "aws.env"
+    env_file.write_text(text)
+    p = subprocess.run(["bash", str(INFRA / "launch.sh"), "--env", str(env_file), "--config", "configs/rl/pilot_7b.yaml"],
+                       capture_output=True, text=True, env=env, cwd=ROOT)
+    assert p.returncode == 0, p.stderr
+    assert "not in HEAD" in p.stderr and "not/committed/anywhere.jsonl" in p.stderr
+    assert calls(log) == []
+
+
 def test_teardown_dry_run_only_reads(fake_aws):
     env, log = fake_aws
     p = run("teardown.sh", env=env)

@@ -1,0 +1,13 @@
+{
+ "note": "exploratory, not pre-registered: SHN effect = held-out valid and at least one held-out retriever ranks the distractor above gold",
+ "shn_strict_ve": {
+  "B00": 0.1865,
+  "B01": 0.2551,
+  "B02": 0.3256,
+  "B03": 0.4,
+  "B04": 0.3109,
+  "B05": 0.3885,
+  "B06": 0.4564,
+  "B07": 0.5179
+ }
+}

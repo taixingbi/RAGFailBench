@@ -3,11 +3,11 @@
 **Working title:** Learning to Generate Valid RAG Failures: Reinforcement Learning for Automated
 Failure Injection.
 
-**Status (2026-12-07):** **`Paper 3 / RL-P3a` complete: pre-registered gate no-go**
-([RL_P3A_REPORT.md](RL_P3A_REPORT.md)).
-- GRPO beats the optimised prompt (+12.1 pp VE) but not best-of-8 (−3.6 pp, CI [−8.1, +0.8]).
-- Instance terminated; RL-P3a spend $12.65 of $55.
-- The full programme is not proposed. Waiting for the author's decision (report §10).
+**Status (2026-12-07):** **`Paper 3 / RL-P3b` complete: pre-registered primary supported**
+([RL_P3B_REPORT.md](RL_P3B_REPORT.md)).
+- GRPO best-of-4 beats original best-of-8 on fresh pages: +5.9 pp VE, CI [+2.6, +9.2]. One seed.
+- RL-P3a's no-go stands ([RL_P3A_REPORT.md](RL_P3A_REPORT.md)).
+- Proposed next: RL-P4 (multi-seed, scaling, cross-domain). Waiting for the author's decision.
 
 **Phase IDs** in this direction are `Paper 3 / RL-P0` … `RL-P4`. The earlier
 `Paper 3 / P0–P2` (bandit direction) are complete and preserved: documents in `docs/`, data in
@@ -27,6 +27,7 @@ Failure Injection.
 | Implementation roadmap | [IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_ROADMAP.md) |
 | RL-P2 pilot report | [RL_P2_REPORT.md](RL_P2_REPORT.md) |
 | RL-P3a protocol (pre-registered) and report | [RL_P3A_PROTOCOL.md](RL_P3A_PROTOCOL.md), [RL_P3A_REPORT.md](RL_P3A_REPORT.md) |
+| RL-P3b protocol (pre-registered) and report | [RL_P3B_PROTOCOL.md](RL_P3B_PROTOCOL.md), [RL_P3B_REPORT.md](RL_P3B_REPORT.md) |
 | RL-P1 report; reproducibility; pilot runbook | [RL_P1_REPORT.md](RL_P1_REPORT.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md), [RUNBOOK_RL_P2.md](RUNBOOK_RL_P2.md) |
 | Decision log (single log for Paper 3) | [../DECISION_LOG.md](../DECISION_LOG.md), D038 onwards |
 

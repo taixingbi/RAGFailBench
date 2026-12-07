@@ -1,0 +1,12 @@
+{
+ "eligible_unused_pages": 125,
+ "candidates": 250,
+ "pages": 125,
+ "rejected_chunk_overlap_with_train_dev_p2_contexts": 0,
+ "excluded_pages_total": 643,
+ "by_category": {
+  "location": 20,
+  "person": 126,
+  "historical_event": 104
+ }
+}

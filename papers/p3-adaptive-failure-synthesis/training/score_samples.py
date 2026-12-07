@@ -41,10 +41,13 @@ def main(argv=None) -> int:
     ap.add_argument("--prompts", required=True)
     ap.add_argument("--samples", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--run-id", help="ledger run id (default: the config's)")
     a = ap.parse_args(argv)
     from training.grpo_train import build_reward, load_config
 
     cfg = load_config(a.config)
+    if a.run_id:
+        cfg["run_id"] = a.run_id
     # scoring may run next to training: keep its dense retriever off the GPU (RL-P3a, D062)
     cfg["reward"]["dense_device"] = "cpu"
     prompts = {r["prompt_id"]: r for r in map(json.loads, Path(a.prompts).read_text().splitlines()) if r}
@@ -54,8 +57,10 @@ def main(argv=None) -> int:
     cfg["io"]["output_dir"] = str(out_dir)
     pool = sorted({r["passage"] for r in prompts.values()})
     reward, _ = build_reward(cfg, pool=pool, ledger_path=out_dir / "cost_ledger.jsonl")
-    rows = []
+    rows, batch_seconds = [], []
+    import time
     for i in range(0, len(samples), 64):
+        tb = time.time()
         batch = samples[i:i + 64]
         pr = [prompts[s["prompt_id"]] for s in batch]
         before = Path(out_dir / "rollouts.jsonl").read_text().count("\n") if (out_dir / "rollouts.jsonl").exists() else 0
@@ -79,8 +84,10 @@ def main(argv=None) -> int:
             rows.append({**s, "reward": r, "status": rec["status"], "reasons": rec["reasons"],
                          "components": rec["components"], "verification": rec["verification"],
                          "retrieval_effect_any": eff_any})
+        batch_seconds.append(round(time.time() - tb, 2))
     Path(a.out).write_text("".join(json.dumps(r) + "\n" for r in rows))
     summary = summarise(rows)
+    summary["timing"] = {"batch_size": 64, "batch_seconds": batch_seconds, "total_seconds": round(sum(batch_seconds), 2)}
     Path(a.out).with_suffix(".summary.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary, indent=1))
     return 0

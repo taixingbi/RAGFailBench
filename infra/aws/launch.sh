@@ -29,7 +29,16 @@ if [[ $WORKTREE -eq 1 ]]; then
   SHA="$(git -C "$ROOT_DIR" rev-parse --short HEAD)-wt$(cd "$ROOT_DIR" && xargs cat < "$TMP/files.txt" | shasum | cut -c1-8)"
 else
   SHA="$(git -C "$ROOT_DIR" rev-parse --short HEAD)"
-  git -C "$ROOT_DIR" archive --format=tar.gz -o "$TMP/code.tar.gz" HEAD -- "${PATHS[@]}"
+  # A HEAD bundle can only hold committed paths. Missing ones: warn in dry-run, refuse to launch.
+  KEEP=(); MISSING=()
+  for p in "${PATHS[@]}"; do
+    if git -C "$ROOT_DIR" cat-file -e "HEAD:$p" 2>/dev/null; then KEEP+=("$p"); else MISSING+=("$p"); fi
+  done
+  if [[ ${#MISSING[@]} -gt 0 ]]; then
+    echo "# WARNING: not in HEAD (commit them or use --working-tree): ${MISSING[*]}" >&2
+    [[ $EXECUTE -eq 1 ]] && { echo "refusing: the HEAD bundle would miss BUNDLE_PATHS entries" >&2; exit 6; }
+  fi
+  git -C "$ROOT_DIR" archive --format=tar.gz -o "$TMP/code.tar.gz" HEAD -- "${KEEP[@]}"
 fi
 echo "# code bundle $SHA: $(du -h "$TMP/code.tar.gz" | cut -f1)"
 mut s3 cp "$TMP/code.tar.gz" "s3://$BUCKET_NAME/$S3_PREFIX/code/$SHA.tar.gz"

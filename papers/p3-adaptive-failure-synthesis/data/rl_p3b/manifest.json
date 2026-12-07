@@ -1,0 +1,18 @@
+{
+ "isolation": {
+  "eval_pages": 115,
+  "eval_inputs": 195,
+  "page_overlap_with_prior_splits_or_expansion": 0,
+  "question_exact_overlap": 0,
+  "question_max_token_jaccard": 0.667,
+  "context_max_char5_containment": 0.486,
+  "answer_in_passage": true,
+  "ok": true
+ },
+ "prompts": 585,
+ "sha256": {
+  "eval_selection.jsonl": "f76477e25bac79a5b6b259f8b0418367d9d679b35e2d070ab5a54c9aeaed8a05",
+  "eval_inputs.jsonl": "41335dfcdc6dcb5e52c644da99c7551206c3529ac62096d1f458ffc3b6d72da1",
+  "eval_prompts_B00.jsonl": "3b20408c00e8daf839f9754aa4c4ec479b7efaa136968c21cf5e49cbbc1fb462"
+ }
+}

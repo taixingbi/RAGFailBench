@@ -57,17 +57,29 @@ def main(argv=None) -> int:
     rows = [json.loads(line) for line in Path(args.prompts).read_text().splitlines() if line.strip()]
     if args.prompt_set:
         rows = rebuild_prompts(rows, args.prompt_set)
+    import time
+    t0 = time.time()
     llm = LLM(model=args.model, revision=args.revision, enable_lora=bool(args.adapter), seed=args.seed,
               gpu_memory_utilization=0.85, max_model_len=2048)
+    t1 = time.time()
     sp = SamplingParams(n=args.n, seed=args.seed, **DECODING)
     lora = LoRARequest("adapter", 1, args.adapter) if args.adapter else None
     outs = llm.chat([r["prompt"] for r in rows], sp, lora_request=lora)
+    t2 = time.time()
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         for r, o in zip(rows, outs):
             for i, c in enumerate(o.outputs):
                 f.write(json.dumps({**{k: r[k] for k in ("prompt_id", "split", "operator")}, "index": i,
-                                    "completion": c.text, "tokens": len(c.token_ids)}) + "\n")
+                                    "completion": c.text, "tokens": len(c.token_ids),
+                                    "finish_reason": c.finish_reason}) + "\n")
+    # timing for cost / latency accounting (RL-P3b): load vs. generation wall time, output tokens
+    n_out = sum(len(o.outputs) for o in outs)
+    Path(args.out + ".timing.json").write_text(json.dumps({
+        "prompts": len(rows), "n": args.n, "outputs": n_out, "adapter": args.adapter,
+        "load_seconds": round(t1 - t0, 2), "generate_seconds": round(t2 - t1, 2),
+        "output_tokens": sum(len(c.token_ids) for o in outs for c in o.outputs),
+        "prompt_tokens": sum(len(o.prompt_token_ids or []) for o in outs)}, indent=1))
     return 0
 
 

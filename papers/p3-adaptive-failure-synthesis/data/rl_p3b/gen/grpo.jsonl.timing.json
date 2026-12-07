@@ -1,0 +1,10 @@
+{
+ "prompts": 585,
+ "n": 8,
+ "outputs": 4680,
+ "adapter": "runs/rl_p3b/adapter_step150",
+ "load_seconds": 70.07,
+ "generate_seconds": 182.54,
+ "output_tokens": 720577,
+ "prompt_tokens": 242764
+}

@@ -1,0 +1,24 @@
+{
+ "run_id": "rl_p3b_eval_data",
+ "candidates": 250,
+ "accepted": 195,
+ "acceptance_rate": 0.78,
+ "rejected_at": {
+  "judges": 24,
+  "rules": 21,
+  "reader": 10
+ },
+ "accepted_by_category": {
+  "location": 16,
+  "person": 106,
+  "historical_event": 73
+ },
+ "accepted_by_difficulty": {
+  "easy": 88,
+  "medium": 72,
+  "hard": 35
+ },
+ "accepted_pages": 115,
+ "spent_usd": 0.1732,
+ "minutes": 3.5
+}
