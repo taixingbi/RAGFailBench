@@ -63,10 +63,20 @@ def main(argv=None) -> int:
                          supporting_sentence=[p["supporting_sentence"] for p in pr],
                          prompt_id=[s["prompt_id"] for s in batch])
         recs = Path(out_dir / "rollouts.jsonl").read_text().splitlines()[before:]
-        for s, r, rec in zip(batch, rewards, recs):
+        from ragfailbench.rl.rewards import Sample, deterministic_reasons, parse_completion
+        for s, r, rec, p in zip(batch, rewards, recs, pr):
             rec = json.loads(rec)
+            # retrieval effect for every deterministically valid semantic hard negative (no Bedrock), so
+            # held-out validity can be combined with an effect that does not depend on the training judges
+            eff_any = None
+            if p["operator"] == "semantic_hard_negative":
+                smp = Sample(p["operator"], p["passage"], p["question"], p["gold_answer"], p["supporting_sentence"])
+                out, _ = parse_completion(s["completion"], smp.operator)
+                if out is not None and not deterministic_reasons(smp, out):
+                    eff_any = reward.effect(smp, out)
             rows.append({**s, "reward": r, "status": rec["status"], "reasons": rec["reasons"],
-                         "components": rec["components"], "verification": rec["verification"]})
+                         "components": rec["components"], "verification": rec["verification"],
+                         "retrieval_effect_any": eff_any})
     Path(a.out).write_text("".join(json.dumps(r) + "\n" for r in rows))
     summary = summarise(rows)
     Path(a.out).with_suffix(".summary.json").write_text(json.dumps(summary, indent=1))
