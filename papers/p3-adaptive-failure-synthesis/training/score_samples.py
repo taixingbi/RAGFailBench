@@ -45,6 +45,8 @@ def main(argv=None) -> int:
     from training.grpo_train import build_reward, load_config
 
     cfg = load_config(a.config)
+    # scoring may run next to training: keep its dense retriever off the GPU (RL-P3a, D062)
+    cfg["reward"]["dense_device"] = "cpu"
     prompts = {r["prompt_id"]: r for r in map(json.loads, Path(a.prompts).read_text().splitlines()) if r}
     samples = [json.loads(l) for l in Path(a.samples).read_text().splitlines() if l.strip()]
     out_dir = Path(a.out).parent

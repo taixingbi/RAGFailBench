@@ -81,6 +81,8 @@ def grpo_args(cfg: dict[str, Any]) -> dict[str, Any]:
         "use_vllm": g.get("use_vllm", True),
         "vllm_mode": g.get("vllm_mode", "colocate"),
         "vllm_gpu_memory_utilization": g.get("vllm_gpu_memory_utilization", 0.40),
+        # without this vLLM sizes its KV cache for the model's 32k context (RL-P3a bug, D062)
+        "vllm_max_model_length": g.get("vllm_max_model_length", 2048),
         "bf16": g.get("bf16", True),
         "gradient_checkpointing": g.get("gradient_checkpointing", True),
         "save_steps": g["save_steps"],
