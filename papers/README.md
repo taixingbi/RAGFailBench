@@ -8,7 +8,7 @@ phase numbering, so refer to phases with the paper: `Paper 2 / P1-D`, `Paper 3 /
 |---|---|---|---|---|---|
 | **Paper 1** | Paper 2.0 | [`bigdata2026-ragfailbench/`](bigdata2026-ragfailbench/) | RAGFailBench: failure-aware RAG evaluation (automated construction and controllable failure injection) | IEEE BigData 2026 | **accepted** · frozen · tag `bigdata2026-camera-ready` |
 | **Paper 2** | Paper 2.1 | [`p21-rl-robust-rag/`](p21-rl-robust-rag/) | RL for robust RAG answer generation (model optimization) | TBD | **paused** after `Paper 2 / P1-C` (2026-12-06) |
-| **Paper 3** | (new) | [`p3-adaptive-failure-synthesis/`](p3-adaptive-failure-synthesis/) | Learning to generate valid RAG failures: RL (GRPO) for automated failure injection (data optimization; bandit direction P0–P2 completed and preserved) | TBD | **active, highest priority** · `Paper 3 / RL-P3b` done: GRPO best-of-4 > original best-of-8 (+5.9 pp, CI > 0; one seed); awaiting decision on RL-P4 |
+| **Paper 3** | (new) | [`p3-adaptive-failure-synthesis/`](p3-adaptive-failure-synthesis/) | Learning to generate valid RAG failures: RL (GRPO) for automated failure injection (data optimization; bandit direction P0–P2 completed and preserved) | TBD | **active, highest priority** · `Paper 3 / RL-P4a` done: G-P4a pass, three GRPO seeds all beat original best-of-8 at best-of-4 (+6.8 pp, seed + page CI > 0); awaiting approval of RL-P4b |
 
 ## Status and roadmap
 
@@ -16,7 +16,7 @@ phase numbering, so refer to phases with the paper: `Paper 2 / P1-D`, `Paper 3 /
 |---|---|---|---|
 | Paper 1 | camera-ready, artifacts frozen, `make check-paper` reproduces every table | none; no changes | n/a |
 | Paper 2 | `P0` assessment; `P1-A` bandits, `P1-B` MDP and Q-learning, `P1-C` policy gradients and GAE (54 CPU tests); read-only AWS preflight | `Paper 2 / P1-D` (PPO, GRPO, toy RAG reward hacking), never started | author's decision to resume; plan and phase numbers unchanged ([RESEARCH_PLAN](p21-rl-robust-rag/docs/RESEARCH_PLAN.md) §9) |
-| Paper 3 | bandit direction `P0`–`P2` (preserved); RL `RL-P0` design, `RL-P1` offline implementation, `RL-P2` GPU pilot (≈ $2.58); `RL-P3a` GRPO vs. prompt optimisation vs. best-of-N ($12.65, gate no-go); `RL-P3b` training- vs. inference-time scaling on fresh data ($5.01, primary supported) | `Paper 3 / RL-P4`: multi-seed, step / data scaling, cross-domain / cross-retriever (est. $55–80) | author's approval |
+| Paper 3 | bandit direction `P0`–`P2` (preserved); RL `RL-P0` design, `RL-P1` offline implementation, `RL-P2` GPU pilot (≈ $2.58); `RL-P3a` GRPO vs. prompt optimisation vs. best-of-N ($12.65, gate no-go); `RL-P3b` training- vs. inference-time scaling on fresh data ($5.01, primary supported); `RL-P4a` multi-seed replication ($20.52, G-P4a pass) | `Paper 3 / RL-P4b`: step scaling (≈ $16 of the remaining $59.48 RL-P4 budget), after P3.1's Bedrock windows | author's approval |
 
 Paper 3 phases: P0 literature and design · P1 Bedrock Runtime integration and regression testing ·
 P2 multi-model synthesis baselines · P3 reward design and contextual bandit · P4 comparative

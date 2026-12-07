@@ -1,0 +1,57 @@
+{
+ "all": {
+  "n": 180,
+  "status": {
+   "invalid": 74,
+   "valid": 72,
+   "format_invalid": 34
+  },
+  "valid_rate": 0.4,
+  "mean_reward": -0.1338,
+  "mean_effect_valid": 0.542
+ },
+ "by_operator": {
+  "conflict_evidence": {
+   "n": 60,
+   "status": {
+    "format_invalid": 23,
+    "invalid": 19,
+    "valid": 18
+   },
+   "valid_rate": 0.3,
+   "mean_reward": -0.3414,
+   "mean_effect_valid": 0.444
+  },
+  "partial_evidence": {
+   "n": 60,
+   "status": {
+    "invalid": 28,
+    "format_invalid": 11,
+    "valid": 21
+   },
+   "valid_rate": 0.35,
+   "mean_reward": -0.2049,
+   "mean_effect_valid": 0.524
+  },
+  "semantic_hard_negative": {
+   "n": 60,
+   "status": {
+    "invalid": 27,
+    "valid": 33
+   },
+   "valid_rate": 0.55,
+   "mean_reward": 0.1447,
+   "mean_effect_valid": 0.606
+  }
+ },
+ "n": 180,
+ "timing": {
+  "batch_size": 64,
+  "batch_seconds": [
+   312.11,
+   8.06,
+   9.52
+  ],
+  "total_seconds": 329.69
+ }
+}

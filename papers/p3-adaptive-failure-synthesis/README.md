@@ -11,10 +11,16 @@ numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
   - On 115 fresh pages with independent judges and retrievers, GRPO best-of-4 beats original
     best-of-8: 44.5% vs. 38.6% VE, +5.9 pp, CI [+2.6, +9.2].
   - One GRPO seed.
-  - See [docs/rl/RL_P3B_REPORT.md](docs/rl/RL_P3B_REPORT.md). Waiting for the author's decision on
-    RL-P4.
-- Spent so far: ≈ $21.64 (RL-P3a $12.65 of $55; RL-P3b $5.01 of $10). Remaining AWS: S3 bucket (10.9 GB,
-  ≈ $0.25 / month, all RL-P3a adapters), IAM role / profile, security group, log group, budget.
+  - See [docs/rl/RL_P3B_REPORT.md](docs/rl/RL_P3B_REPORT.md).
+- **`Paper 3 / RL-P4a` complete (2026-12-07): gate G-P4a PASS** (three independent GRPO seeds).
+  - Every seed's best-of-4 beats original best-of-8 (46.4 / 45.0 / 44.9% vs. 38.6% VE); seed mean
+    +6.8 pp, seed + page CI [+3.6, +9.9]; seed SD 0.9 pp; 19–26% lower cost per output.
+  - Three seeds, one domain, development-stage replication set: not a generalisation claim.
+  - See [docs/rl/RL_P4A_REPORT.md](docs/rl/RL_P4A_REPORT.md). Waiting for the author's approval of
+    RL-P4b (step scaling); P3.1 Bedrock quiet windows apply (D077).
+- Spent so far: ≈ $42.17 (RL-P3a $12.65 of $55; RL-P3b $5.01 of $10; RL-P4a $20.52 of $26, RL-P4 cap
+  $80). No instance running. Remaining AWS: S3 bucket (RL-P3a adapters and 15 RL-P4a checkpoint adapters),
+  IAM role / profile, security group, log group, budget.
 
 **Goal:** improve the validity, diversity, realism and cost efficiency of synthetic RAG failure
 data, by choosing among frozen hosted LLMs and synthesis strategies with contextual bandits. LLM

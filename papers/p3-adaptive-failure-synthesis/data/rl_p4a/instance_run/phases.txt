@@ -1,0 +1,65 @@
+15:22:41 P4A_start
+15:22:41 s11 train_to_30
+15:40:11 s11 trained_30 rc=0
+15:41:54 s11 gen_30 rc=0
+15:41:54 s11 train_to_50
+15:47:37 scored_s11_step30 rc=0
+15:52:59 s11 trained_50 rc=0
+15:54:09 s11 gen_50 rc=0
+15:54:09 s11 train_to_100
+16:01:02 scored_s11_step50 rc=0
+16:17:53 s11 trained_100 rc=0
+16:18:49 s11 gen_100 rc=0
+16:18:49 s11 train_to_150
+16:25:09 scored_s11_step100 rc=0
+16:43:45 s11 trained_150 rc=0
+16:44:42 s11 gen_150 rc=0
+16:44:42 s11 train_to_200
+16:51:32 scored_s11_step150 rc=0
+17:09:51 s11 trained_200 rc=0
+17:10:47 s11 gen_200 rc=0
+17:10:47 s22 train_to_30
+17:17:12 scored_s11_step200 rc=0
+17:26:23 s22 trained_30 rc=0
+17:27:19 s22 gen_30 rc=0
+17:27:19 s22 train_to_50
+17:32:57 scored_s22_step30 rc=0
+17:38:38 s22 trained_50 rc=0
+17:39:34 s22 gen_50 rc=0
+17:39:34 s22 train_to_100
+17:45:16 scored_s22_step50 rc=0
+18:03:56 s22 trained_100 rc=0
+18:04:51 s22 gen_100 rc=0
+18:04:51 s22 train_to_150
+18:11:07 scored_s22_step100 rc=0
+18:28:44 s22 trained_150 rc=0
+18:29:39 s22 gen_150 rc=0
+18:29:39 s22 train_to_200
+18:35:39 scored_s22_step150 rc=0
+18:53:17 s22 trained_200 rc=0
+18:54:13 s22 gen_200 rc=0
+18:54:13 s33 train_to_30
+19:01:04 scored_s22_step200 rc=0
+19:09:32 s33 trained_30 rc=0
+19:10:29 s33 gen_30 rc=0
+19:10:29 s33 train_to_50
+19:15:31 scored_s33_step30 rc=0
+19:21:24 s33 trained_50 rc=0
+19:22:20 s33 gen_50 rc=0
+19:22:20 s33 train_to_100
+19:28:33 scored_s33_step50 rc=0
+19:46:54 s33 trained_100 rc=0
+19:47:50 s33 gen_100 rc=0
+19:47:50 s33 train_to_150
+19:54:09 scored_s33_step100 rc=0
+20:11:55 s33 trained_150 rc=0
+20:12:51 s33 gen_150 rc=0
+20:12:51 s33 train_to_200
+20:19:09 scored_s33_step150 rc=0
+20:37:01 s33 trained_200 rc=0
+20:37:57 s33 gen_200 rc=0
+20:43:12 scored_s33_step200 rc=0
+20:43:14 TRAINING_DONE
+20:48:24 final_gen_s11 step150 rc=0
+20:52:00 final_gen_s22 step200 rc=0
+20:55:26 final_gen_s33 step100 rc=0

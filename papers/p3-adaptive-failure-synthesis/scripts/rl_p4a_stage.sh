@@ -64,3 +64,6 @@ done < /opt/rfb/SELECTED
 cp /opt/rfb/*.log $W/ 2>/dev/null
 sync_all && mark P4A_SYNCED
 mark P4A_DONE
+# RL-P4a bug fix (post-run): the two marks above were written after the last sync, so P4A_DONE never reached
+# S3 and the watcher waited until the idle alarm terminated the instance (~26 idle GPU-minutes). Upload them.
+aws s3 cp /opt/rfb/phases.log $DST/phases.log --only-show-errors

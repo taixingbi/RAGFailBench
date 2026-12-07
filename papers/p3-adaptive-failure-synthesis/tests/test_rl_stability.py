@@ -56,3 +56,11 @@ def test_checkpoint_rules_trigger():
 
 def test_select_ties_to_earlier():
     assert select_checkpoint([h(100, .3), h(50, .3), h(150, .29)]) == 50
+
+
+def test_stage_driver_uploads_final_marks_after_last_sync():
+    """RL-P4a bug: P4A_DONE was marked after the last sync, so the watcher never saw it (idle alarm ended the run).
+    The final phases.log upload must come after the P4A_DONE mark."""
+    src = (Path(__file__).resolve().parent.parent / "scripts" / "rl_p4a_stage.sh").read_text()
+    done = src.index("mark P4A_DONE")
+    assert "aws s3 cp /opt/rfb/phases.log $DST/phases.log" in src[done:]

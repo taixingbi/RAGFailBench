@@ -3,11 +3,14 @@
 **Working title:** Learning to Generate Valid RAG Failures: Reinforcement Learning for Automated
 Failure Injection.
 
-**Status (2026-12-07):** **`Paper 3 / RL-P3b` complete: pre-registered primary supported**
-([RL_P3B_REPORT.md](RL_P3B_REPORT.md)).
-- GRPO best-of-4 beats original best-of-8 on fresh pages: +5.9 pp VE, CI [+2.6, +9.2]. One seed.
-- RL-P3a's no-go stands ([RL_P3A_REPORT.md](RL_P3A_REPORT.md)).
-- Proposed next: RL-P4 (multi-seed, scaling, cross-domain). Waiting for the author's decision.
+**Status (2026-12-07):** **`Paper 3 / RL-P4a` complete: gate G-P4a PASS**
+([RL_P4A_REPORT.md](RL_P4A_REPORT.md)).
+- Three independent GRPO seeds: every seed's best-of-4 beats original best-of-8; seed mean +6.8 pp
+  VE, seed + page CI [+3.6, +9.9], seed SD 0.9 pp. Three seeds, one domain, development-stage set.
+- RL-P3b's primary result ([RL_P3B_REPORT.md](RL_P3B_REPORT.md)) and RL-P3a's no-go
+  ([RL_P3A_REPORT.md](RL_P3A_REPORT.md)) stand unchanged.
+- Proposed next: RL-P4b (step scaling, [RL_P4_PROTOCOL.md](RL_P4_PROTOCOL.md) §5). Waiting for the
+  author's approval; Bedrock work must avoid the P3.1 quiet windows (D077).
 
 **Phase IDs** in this direction are `Paper 3 / RL-P0` … `RL-P4`. The earlier
 `Paper 3 / P0–P2` (bandit direction) are complete and preserved: documents in `docs/`, data in
@@ -28,6 +31,7 @@ Failure Injection.
 | RL-P2 pilot report | [RL_P2_REPORT.md](RL_P2_REPORT.md) |
 | RL-P3a protocol (pre-registered) and report | [RL_P3A_PROTOCOL.md](RL_P3A_PROTOCOL.md), [RL_P3A_REPORT.md](RL_P3A_REPORT.md) |
 | RL-P3b protocol (pre-registered) and report | [RL_P3B_PROTOCOL.md](RL_P3B_PROTOCOL.md), [RL_P3B_REPORT.md](RL_P3B_REPORT.md) |
+| RL-P4 protocol (RL-P4a pre-registered) and RL-P4a report | [RL_P4_PROTOCOL.md](RL_P4_PROTOCOL.md), [RL_P4A_REPORT.md](RL_P4A_REPORT.md) |
 | RL-P1 report; reproducibility; pilot runbook | [RL_P1_REPORT.md](RL_P1_REPORT.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md), [RUNBOOK_RL_P2.md](RUNBOOK_RL_P2.md) |
 | Decision log (single log for Paper 3) | [../DECISION_LOG.md](../DECISION_LOG.md), D038 onwards |
 

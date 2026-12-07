@@ -1,0 +1,26 @@
+{
+ "step100 s11-s22": {
+  "cosine": 0.0036,
+  "distance": 0.7032
+ },
+ "step100 s11-s33": {
+  "cosine": 0.0036,
+  "distance": 0.7426
+ },
+ "step100 s22-s33": {
+  "cosine": 0.0027,
+  "distance": 0.7269
+ },
+ "step200 s11-s22": {
+  "cosine": 0.0043,
+  "distance": 0.7424
+ },
+ "step200 s11-s33": {
+  "cosine": 0.0037,
+  "distance": 0.7739
+ },
+ "step200 s22-s33": {
+  "cosine": 0.0034,
+  "distance": 0.7716
+ }
+}

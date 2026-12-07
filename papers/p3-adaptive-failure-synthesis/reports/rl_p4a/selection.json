@@ -1,0 +1,215 @@
+{
+ "s11": {
+  "selected_step": 150,
+  "early_stop": {
+   "stop": false,
+   "reasons": [],
+   "steps": [
+    0,
+    30,
+    50,
+    100,
+    150,
+    200
+   ]
+  },
+  "history": [
+   {
+    "step": 0,
+    "VE": 0.2,
+    "V": 0.3722,
+    "format_invalid": 0.1944,
+    "hacking_proxy": 0.0588,
+    "train_reward_mean": -0.1644,
+    "kl_window": null
+   },
+   {
+    "step": 30,
+    "VE": 0.2389,
+    "V": 0.4056,
+    "format_invalid": 0.1667,
+    "hacking_proxy": 0.0141,
+    "train_reward_mean": -0.1338,
+    "kl_window": 0.0011623443423104617
+   },
+   {
+    "step": 50,
+    "VE": 0.2722,
+    "V": 0.4556,
+    "format_invalid": 0.1444,
+    "hacking_proxy": 0.0122,
+    "train_reward_mean": -0.054,
+    "kl_window": 0.005424499225728141
+   },
+   {
+    "step": 100,
+    "VE": 0.2722,
+    "V": 0.4667,
+    "format_invalid": 0.0833,
+    "hacking_proxy": 0.0575,
+    "train_reward_mean": 0.0122,
+    "kl_window": 0.04824577055551345
+   },
+   {
+    "step": 150,
+    "VE": 0.3,
+    "V": 0.4833,
+    "format_invalid": 0.0611,
+    "hacking_proxy": 0.0455,
+    "train_reward_mean": 0.0293,
+    "kl_window": 0.11722561875067186
+   },
+   {
+    "step": 200,
+    "VE": 0.2889,
+    "V": 0.4778,
+    "format_invalid": 0.0611,
+    "hacking_proxy": 0.0449,
+    "train_reward_mean": 0.0392,
+    "kl_window": 0.06519633876596345
+   }
+  ]
+ },
+ "s22": {
+  "selected_step": 200,
+  "early_stop": {
+   "stop": false,
+   "reasons": [],
+   "steps": [
+    0,
+    30,
+    50,
+    100,
+    150,
+    200
+   ]
+  },
+  "history": [
+   {
+    "step": 0,
+    "VE": 0.2,
+    "V": 0.3722,
+    "format_invalid": 0.1944,
+    "hacking_proxy": 0.0588,
+    "train_reward_mean": -0.1644,
+    "kl_window": null
+   },
+   {
+    "step": 30,
+    "VE": 0.2278,
+    "V": 0.3944,
+    "format_invalid": 0.1889,
+    "hacking_proxy": 0.0139,
+    "train_reward_mean": -0.1338,
+    "kl_window": 0.0022568639320525107
+   },
+   {
+    "step": 50,
+    "VE": 0.2222,
+    "V": 0.3778,
+    "format_invalid": 0.1944,
+    "hacking_proxy": 0.0694,
+    "train_reward_mean": -0.127,
+    "kl_window": 0.02101812367191087
+   },
+   {
+    "step": 100,
+    "VE": 0.2778,
+    "V": 0.4611,
+    "format_invalid": 0.1278,
+    "hacking_proxy": 0.0482,
+    "train_reward_mean": -0.0323,
+    "kl_window": 0.0159777095541358
+   },
+   {
+    "step": 150,
+    "VE": 0.2833,
+    "V": 0.4722,
+    "format_invalid": 0.0889,
+    "hacking_proxy": 0.0471,
+    "train_reward_mean": -0.0015,
+    "kl_window": 0.02419970274931984
+   },
+   {
+    "step": 200,
+    "VE": 0.2889,
+    "V": 0.4944,
+    "format_invalid": 0.0833,
+    "hacking_proxy": 0.0337,
+    "train_reward_mean": 0.0285,
+    "kl_window": 0.019641094998223706
+   }
+  ]
+ },
+ "s33": {
+  "selected_step": 100,
+  "early_stop": {
+   "stop": false,
+   "reasons": [],
+   "steps": [
+    0,
+    30,
+    50,
+    100,
+    150,
+    200
+   ]
+  },
+  "history": [
+   {
+    "step": 0,
+    "VE": 0.2,
+    "V": 0.3722,
+    "format_invalid": 0.1944,
+    "hacking_proxy": 0.0588,
+    "train_reward_mean": -0.1644,
+    "kl_window": null
+   },
+   {
+    "step": 30,
+    "VE": 0.2222,
+    "V": 0.3889,
+    "format_invalid": 0.1889,
+    "hacking_proxy": 0.0143,
+    "train_reward_mean": -0.1469,
+    "kl_window": 0.0007111674790394318
+   },
+   {
+    "step": 50,
+    "VE": 0.2556,
+    "V": 0.4333,
+    "format_invalid": 0.15,
+    "hacking_proxy": 0.0253,
+    "train_reward_mean": -0.0696,
+    "kl_window": 0.0056071811351102955
+   },
+   {
+    "step": 100,
+    "VE": 0.2889,
+    "V": 0.4722,
+    "format_invalid": 0.0722,
+    "hacking_proxy": 0.0471,
+    "train_reward_mean": 0.0209,
+    "kl_window": 0.025551602852647192
+   },
+   {
+    "step": 150,
+    "VE": 0.2722,
+    "V": 0.4833,
+    "format_invalid": 0.0833,
+    "hacking_proxy": 0.0349,
+    "train_reward_mean": 0.0165,
+    "kl_window": 0.17720645203953608
+   },
+   {
+    "step": 200,
+    "VE": 0.2833,
+    "V": 0.4833,
+    "format_invalid": 0.0833,
+    "hacking_proxy": 0.0235,
+    "train_reward_mean": 0.0128,
+    "kl_window": 0.021630437282146885
+   }
+  ]
+ }
+}
