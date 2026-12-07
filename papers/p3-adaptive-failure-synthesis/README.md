@@ -5,11 +5,15 @@ Reinforcement Learning. Venue TBD. Internal ID **Paper 3** (new on 2026-12-06), 
 numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
 
 **Status:** RL direction (GRPO-based failure injection).
-- **`Paper 3 / RL-P2` (GPU pilot) complete** on one g6e.xlarge for 69 min; the instance is
-  terminated and artifacts are in S3. See [docs/rl/RL_P2_REPORT.md](docs/rl/RL_P2_REPORT.md).
-- Recommendation: a staged RL-P3a before any full programme. Waiting for approval.
-- Spent so far: ≈ $3.99 (RL-P2 ≈ $2.58). Remaining AWS: S3 bucket (3.25 GB, ≈ $0.08 / month),
-  IAM role / profile, security group, log group, budget.
+- **`Paper 3 / RL-P3a` complete (2026-12-07): pre-registered gate NO-GO.**
+  - GRPO (7B, 200 steps, step 150 selected) beats the optimised prompt: VE +12.1 pp, CI [+7.9, +16.5].
+  - It does not beat best-of-8: −3.6 pp, CI [−8.1, +0.8].
+  - No rise in reward hacking.
+  - Exploratory: GRPO + best-of-4 beats best-of-8 by +9.1 pp (not pre-registered).
+  - Instance terminated. See [docs/rl/RL_P3A_REPORT.md](docs/rl/RL_P3A_REPORT.md). Waiting for the
+    author's decision; no further phase started.
+- Spent so far: ≈ $16.63 (RL-P3a $12.65 of its $55 cap). Remaining AWS: S3 bucket (10.9 GB,
+  ≈ $0.25 / month, all RL-P3a adapters), IAM role / profile, security group, log group, budget.
 
 **Goal:** improve the validity, diversity, realism and cost efficiency of synthetic RAG failure
 data, by choosing among frozen hosted LLMs and synthesis strategies with contextual bandits. LLM

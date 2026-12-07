@@ -8,7 +8,7 @@ phase numbering, so refer to phases with the paper: `Paper 2 / P1-D`, `Paper 3 /
 |---|---|---|---|---|---|
 | **Paper 1** | Paper 2.0 | [`bigdata2026-ragfailbench/`](bigdata2026-ragfailbench/) | RAGFailBench: failure-aware RAG evaluation (automated construction and controllable failure injection) | IEEE BigData 2026 | **accepted** · frozen · tag `bigdata2026-camera-ready` |
 | **Paper 2** | Paper 2.1 | [`p21-rl-robust-rag/`](p21-rl-robust-rag/) | RL for robust RAG answer generation (model optimization) | TBD | **paused** after `Paper 2 / P1-C` (2026-12-06) |
-| **Paper 3** | (new) | [`p3-adaptive-failure-synthesis/`](p3-adaptive-failure-synthesis/) | Learning to generate valid RAG failures: RL (GRPO) for automated failure injection (data optimization; bandit direction P0–P2 completed and preserved) | TBD | **active, highest priority** · `Paper 3 / RL-P2` GPU pilot done (instance terminated), awaiting decision on RL-P3a |
+| **Paper 3** | (new) | [`p3-adaptive-failure-synthesis/`](p3-adaptive-failure-synthesis/) | Learning to generate valid RAG failures: RL (GRPO) for automated failure injection (data optimization; bandit direction P0–P2 completed and preserved) | TBD | **active, highest priority** · `Paper 3 / RL-P3a` done: gate **no-go** (GRPO > optimised prompt, not > best-of-8); awaiting decision |
 
 ## Status and roadmap
 
@@ -16,7 +16,7 @@ phase numbering, so refer to phases with the paper: `Paper 2 / P1-D`, `Paper 3 /
 |---|---|---|---|
 | Paper 1 | camera-ready, artifacts frozen, `make check-paper` reproduces every table | none; no changes | n/a |
 | Paper 2 | `P0` assessment; `P1-A` bandits, `P1-B` MDP and Q-learning, `P1-C` policy gradients and GAE (54 CPU tests); read-only AWS preflight | `Paper 2 / P1-D` (PPO, GRPO, toy RAG reward hacking), never started | author's decision to resume; plan and phase numbers unchanged ([RESEARCH_PLAN](p21-rl-robust-rag/docs/RESEARCH_PLAN.md) §9) |
-| Paper 3 | bandit direction `P0`–`P2` (preserved); RL `RL-P0` design, `RL-P1` offline implementation, `RL-P2` GPU pilot (≈ $2.58) | `Paper 3 / RL-P3a`: data expansion + compute-matched B01 / B05 / GRPO comparison (est. $35–55) | author's approval |
+| Paper 3 | bandit direction `P0`–`P2` (preserved); RL `RL-P0` design, `RL-P1` offline implementation, `RL-P2` GPU pilot (≈ $2.58); `RL-P3a` GRPO vs. prompt optimisation vs. best-of-N ($12.65, gate no-go) | author's choice: stop, or a small confirmation of GRPO + best-of-k (est. $5–10) | author's approval |
 
 Paper 3 phases: P0 literature and design · P1 Bedrock Runtime integration and regression testing ·
 P2 multi-model synthesis baselines · P3 reward design and contextual bandit · P4 comparative

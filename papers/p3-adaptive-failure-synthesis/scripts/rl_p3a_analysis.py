@@ -274,6 +274,46 @@ def cmd_final(_a) -> None:
                       "G_vs_B01": c1, "G_vs_B03": c2, "hack": hack}, indent=1))
 
 
+def bon_heldout(rows: list[dict], n: int) -> list[dict]:
+    """best_of_n over already held-out-scored rows (same selection rule: training reward among
+    training-valid samples with index < n, else the first sample). No Bedrock calls."""
+    g = defaultdict(list)
+    for r in rows:
+        if r.get("index", 0) < n:
+            g[r["prompt_id"]].append(r)
+    out = []
+    for rs in g.values():
+        valid = [r for r in rs if r["train_valid"] and r.get("train_reward") is not None]
+        pick = sorted(valid, key=lambda r: (-r["train_reward"], r["index"]))[0] if valid else sorted(rs, key=lambda r: r["index"])[0]
+        out.append({**pick, "index": 0})
+    return out
+
+
+def cmd_explore(_a) -> None:
+    """Exploratory, not pre-registered (labelled as such in the report): Best-of-N applied to every arm
+    from the cached held-out results of `final`, so GRPO and prompting are compared at equal N."""
+    F = D / "final"
+    h = {k: load(F / f"{k}_heldout.jsonl") for k in ("B00", "B01", "B04", "B05")}
+    arms = {}
+    for k, rows in h.items():
+        nmax = 1 + max(r["index"] for r in rows)
+        for n in sorted({1, 2, 4, nmax}):
+            arms[f"{k}@{n}"] = [r for r in rows if r["index"] == 0] if n == 1 else bon_heldout(rows, n)
+    arms["B01@8"] = load(F / "B03_heldout.jsonl")     # B01_heldout holds indices < 4 only; B03 = Best-of-8 of B01
+    summ = {k: {"VE": summary(v)["VE"], "V": summary(v)["V"], "hacking_proxy": summary(v)["hacking_proxy"],
+                "by_operator_VE": {o: s["VE"] for o, s in summary(v)["by_operator"].items()}} for k, v in arms.items()}
+    comps = {f"{a}_vs_{b}": paired_bootstrap(arms[a], arms[b]) for a, b in
+             (("B04@4", "B01@8"), ("B04@4", "B01@4"), ("B04@2", "B01@4"), ("B04@1", "B01@1"), ("B04@4", "B00@4"),
+              ("B05@4", "B01@8"))}
+    per_op = {op: paired_bootstrap(arms["B04@4"], arms["B01@8"], operator=op)
+              for op in ("semantic_hard_negative", "partial_evidence", "conflict_evidence")}
+    out = {"note": "exploratory (not pre-registered); dev_eval; Best-of-N by training reward", "summary": summ,
+           "comparisons": comps, "B04@4_vs_B01@8_per_operator": per_op}
+    (OUT / "explore.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps({k: v["VE"] for k, v in summ.items()}, indent=1))
+    print(json.dumps({k: (v["diff_pp"], v["ci95_pp"], v["relative"]) for k, v in comps.items()}, indent=1))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -282,8 +322,9 @@ def main() -> None:
     c.add_argument("--scored", required=True)
     sub.add_parser("select")
     sub.add_parser("final")
+    sub.add_parser("explore")
     a = ap.parse_args()
-    {"ckpt": cmd_ckpt, "select": cmd_select, "final": cmd_final}[a.cmd](a)
+    {"ckpt": cmd_ckpt, "select": cmd_select, "final": cmd_final, "explore": cmd_explore}[a.cmd](a)
 
 
 if __name__ == "__main__":
