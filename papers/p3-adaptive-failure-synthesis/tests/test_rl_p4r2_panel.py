@@ -91,7 +91,7 @@ def test_runner_defaults_unchanged():
 def test_panel_reader_is_priced_and_independent():
     from ragfailbench.budget import PriceTable
     mid = P.PANEL_READERS["sonnet"][0]
-    assert PriceTable.from_json(RR.PRICES).lookup(mid) == {"input": 2.2, "output": 11.0}
+    assert PriceTable.from_json(RR.PRICES).lookup(mid) == {"input": 3.3, "output": 16.5}
     families = {m.removeprefix("us.").split(".")[0] for m, *_ in RR.READERS.values()}
     assert "anthropic" not in families
 

@@ -42,7 +42,9 @@ TOKEN_CAP = 3_000_000                # well inside any P3.1 gap allowance; agree
 R = HERE / "reports" / "rl_p4r2"
 
 # Panel reader added in RL-P4R2. Non-thinking call; 512 tokens leaves room for a short justification.
-PANEL_READERS = {"sonnet": ("us.anthropic.claude-sonnet-5-5", 512, "panel")}
+# Sonnet 4.6 chosen by the author on 2026-12-08 (D085) from the Anthropic models listed for the account; it replaces
+# the protocol's Sonnet 5.5.
+PANEL_READERS = {"sonnet": ("us.anthropic.claude-sonnet-4-6", 512, "panel")}
 PANEL = ("kimi", "minimax", "sonnet")
 PREVIEW_PANEL = ("kimi", "minimax")
 CANDIDATES = ("gemma4b", "gemma27b", "nemotron", "novalite")
@@ -515,7 +517,8 @@ def plan(sets, closed_book_readers) -> dict:
     return out
 
 
-def run(sets, deadline: str | None, workers: int, part: str, closed_book_readers) -> None:
+def run(sets, deadline: str | None, workers: int, part: str, closed_book_readers, max_groups: int = 80,
+        max_requests: int | None = None) -> None:
     """PAID. part "panel": Sonnet on every C / V request; part "closed_book": probe K for the given readers.
     One shared BudgetGuard (phase RL-P4R2, hard cap), a token cap and a deadline; replies cached (M1)."""
     full = reader_table()
@@ -528,13 +531,15 @@ def run(sets, deadline: str | None, workers: int, part: str, closed_book_readers
             by_group[r["group_id"]].append(r)
         order = group_order()
         batches = []
-        for b in range(0, 80, 8):                           # interleaved strata, 8 groups per stratum per batch
-            blk = [it for k in sorted(order) if k[0] in sets for gid in order[k][b:b + 8] for it in by_group[gid]]
+        for b in range(0, max_groups, 8):                   # interleaved strata, 8 groups per stratum per batch
+            blk = [it for k in sorted(order) if k[0] in sets for gid in order[k][b:min(b + 8, max_groups)] for it in by_group[gid]]
             if blk:
                 batches.append(requests_for(blk))
     else:
         qs = closed_book_requests(items)
         batches = [qs[i:i + 100] for i in range(0, len(qs), 100)]
+    if max_requests is not None:                            # access test: the first N requests only
+        batches = [batches[0][:max_requests]] if batches else []
     runner = Runner(datetime.fromisoformat(deadline) if deadline else None, reader_table=table, phase=PHASE, caps=CAPS)
     tls = threading.local()
     t0 = time.time()
@@ -560,6 +565,8 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--preview", action="store_true", help="two-reader panel (Kimi, MiniMax) when Sonnet is missing")
     ap.add_argument("--part", choices=["panel", "closed_book"], default="panel")
+    ap.add_argument("--max-groups", type=int, default=80, help="groups per stratum (preflight: 8)")
+    ap.add_argument("--max-requests", type=int, default=None, help="access test: first N requests only")
     ap.add_argument("--closed-book-readers", default=",".join(CLOSED_BOOK_READERS))
     a = ap.parse_args()
     sets = tuple(s for s in a.sets.split(",") if s)
@@ -568,7 +575,7 @@ def main() -> None:
     if a.cmd == "plan":
         print(json.dumps(plan(sets, cb), indent=1))
     elif a.cmd == "run":
-        run(sets, a.deadline, a.workers, a.part, cb)
+        run(sets, a.deadline, a.workers, a.part, cb, a.max_groups, a.max_requests)
     elif a.cmd == "analyse":
         res = analyse(a.set, panel)
         if not a.preview and any((res["coverage"].get(n) or 0) < 1.0 for n in panel):

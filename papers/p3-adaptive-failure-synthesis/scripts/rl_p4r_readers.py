@@ -134,8 +134,9 @@ class Runner:
 
     def call(self, name: str, model_id: str, max_tokens: int, req: dict, tls) -> dict:
         key = cache_key(model_id, req["prompt"], max_tokens)
-        if key in self.caches[name]:
-            return self.caches[name][key]
+        cached = self.caches[name].get(key)
+        if cached is not None and not cached.get("error"):
+            return cached                      # errored replies are retried (none existed in RL-P4R)
         if self.stop_reason:
             return {}
         if self.deadline and datetime.now().astimezone() >= self.deadline:
