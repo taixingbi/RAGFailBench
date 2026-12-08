@@ -1,0 +1,46 @@
+{
+ "source_rollouts": {
+  "s11": "bde7979f05a6941e87e47096eebcc27a1b313f2f475958d1472e8266e95dbbe1",
+  "s22": "03b19d18891bf80686dd404f32f063ffc163e0b83089b6b3a0e4db12863d33ec",
+  "s33": "8601f21abcfe84f2def9f562bdd2ee895ad8f2e0ee7af563f61354f6aab58d09"
+ },
+ "train_prompts_sha256": "4ba021e939e4951aba16d2329e5810b6067d762ca510927508d8c01960ccf67a",
+ "rng_seed": 2026,
+ "groups_per_set": 80,
+ "max_groups_per_page": 2,
+ "summary": {
+  "calib/conflict_evidence": {
+   "groups": 80,
+   "items": 507,
+   "pages": 75,
+   "eligible_groups": 189
+  },
+  "valid/conflict_evidence": {
+   "groups": 80,
+   "items": 472,
+   "pages": 72,
+   "eligible_groups": 163
+  },
+  "calib/partial_evidence": {
+   "groups": 80,
+   "items": 461,
+   "pages": 75,
+   "eligible_groups": 118
+  },
+  "valid/partial_evidence": {
+   "groups": 80,
+   "items": 451,
+   "pages": 74,
+   "eligible_groups": 129
+  }
+ },
+ "page_overlap_calib_valid": 0,
+ "page_overlap_non_training_splits": 0,
+ "files": {
+  "groups_calib.jsonl": "8a046c69d807d2fb603679eb88c7a8a7d751bd665e45528a695641caa23296c3",
+  "groups_valid.jsonl": "c1a1a1bc0f08f9359cb98ba01b5f476f487e495bb77afdc519af6e175a698934",
+  "items_calib.jsonl": "95c22f1e8f13fd6cf5d23e8a42cbea74bb257abb84bf3ce461948e08f0d595fa",
+  "items_valid.jsonl": "9cf096725c73af01396bfb2af3da39f9be034eaf40e18687cb92d96a890949e1"
+ },
+ "approx_reader_input_tokens_per_order": 562903
+}

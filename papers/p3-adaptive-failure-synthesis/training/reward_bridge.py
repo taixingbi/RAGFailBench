@@ -79,7 +79,14 @@ class FailureInjectionReward:
     def __init__(self, services: dict[str, VerificationService], *, pool: list[str] | None = None,
                  dense=None, reader_effect: Callable[[Sample, dict], float | None] | None = None,
                  weights: RewardWeights = RewardWeights(), log_path: str | Path | None = None,
-                 monitor: MaskMonitor | None = None, archive_size: int = 8):
+                 monitor: MaskMonitor | None = None, archive_size: int = 8,
+                 type_correctness_mode: str = "min_confidence"):
+        # RL-P4R M4: "neutral" ignores the judges' confidence field (its meaning differs between judges:
+        # certainty of the verdict vs. probability the answer is present) and uses the neutral value 1.0.
+        # "min_confidence" is R0 (unchanged default). Verdicts (pass / reject) are never affected.
+        if type_correctness_mode not in ("min_confidence", "neutral"):
+            raise ValueError(type_correctness_mode)
+        self.type_correctness_mode = type_correctness_mode
         self.services = services
         self.pool = pool or []
         self.dense = dense
@@ -91,6 +98,11 @@ class FailureInjectionReward:
         self.archive_size = archive_size
         self._lock = threading.Lock()
         self.stop_reason: str | None = None
+
+    def _type_confidence(self, v) -> float | None:
+        if self.type_correctness_mode == "neutral" or v is None:
+            return None                                      # score_completion: None -> 1.0
+        return v.confidence
 
     def effect(self, sample: Sample, out: dict) -> float | None:
         if sample.operator == "semantic_hard_negative":
@@ -131,7 +143,7 @@ class FailureInjectionReward:
         for i, (s, t) in enumerate(zip(samples, texts)):
             v = verdict.get(i)
             o = score_completion(s, t, verification=v.status if v else None, effect=effects.get(i),
-                                 type_confidence=v.confidence if v else None, peers=[], weights=self.weights)
+                                 type_confidence=self._type_confidence(v), peers=[], weights=self.weights)
             out.append((o.reward, o.reasons, o.status))
         return out
 
@@ -195,7 +207,7 @@ class FailureInjectionReward:
             peers = [p for p in group_peers.get(s.question, []) if out is None or p != out["passage"]]
             peers += self.archive.get(s.question, [])
             o = score_completion(s, t, verification=status, effect=eff,
-                                 type_confidence=v.confidence if v else None, peers=peers, weights=self.weights)
+                                 type_confidence=self._type_confidence(v), peers=peers, weights=self.weights)
             rewards.append(o.reward)
             flags.append(o.status == "unavailable")
             covs.append({"completion_chars": float(len(t)), "operator_conflict": float(s.operator == "conflict_evidence")})
