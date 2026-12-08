@@ -27,12 +27,20 @@ from __future__ import annotations
 from collections import Counter
 from collections.abc import Iterable, Mapping
 
+from training import answer_match as AM
 from training import reader_effect as RE
 
 EFFECT, NO_EFFECT, ORDER_DEP, UNDET = "effect", "no_effect", "order_dependent", "undetermined"
 DEFINITE = (EFFECT, NO_EFFECT)
 CONFLICT_DEFS = ("C1_registered", "C2_consistent", "C3_misled")
 PARTIAL_DEFS = ("P1_strict", "P2_answered")
+# RL-P4R2 revised measurement (answer_match classes; candidate, validated by the human audit before adoption):
+#   C4 misled_v2_order_independent  class "alternate" (named alone, no conflict acknowledged) in both orders -> effect,
+#                                   in neither -> no_effect, in one -> order_dependent; ambiguous / failure -> undetermined
+#   C5 misled_v2_order_sensitive    class "alternate" in at least one order -> effect
+#   P3 strict_v2 / P4 answered_v2   as P1 / P2 with the revised matcher; ambiguous / failure -> undetermined
+CONFLICT_DEFS_V2 = ("C4_misled_v2_order_independent", "C5_misled_v2_order_sensitive")
+PARTIAL_DEFS_V2 = ("P3_strict_v2", "P4_answered_v2")
 PATTERNS = ("misled", "resisted", "position_first", "position_second", "hedge", "other")
 
 
@@ -80,6 +88,37 @@ def partial_verdict(cls: str | None, definition: str) -> str:
     raise ValueError(definition)
 
 
+def conflict_verdict_v2(c_gold_first: str | None, c_alt_first: str | None, definition: str) -> str:
+    cs = (c_gold_first, c_alt_first)
+    if None in cs or any(c in ("ambiguous", "technical_failure") for c in cs):
+        return UNDET
+    alt = [c == "alternate" for c in cs]
+    if definition == "C4_misled_v2_order_independent":
+        return EFFECT if all(alt) else NO_EFFECT if not any(alt) else ORDER_DEP
+    if definition == "C5_misled_v2_order_sensitive":
+        return EFFECT if any(alt) else NO_EFFECT
+    raise ValueError(definition)
+
+
+def partial_verdict_v2(cls: str | None, definition: str) -> str:
+    if cls is None or cls in ("ambiguous", "technical_failure"):
+        return UNDET
+    if definition == "P3_strict_v2":
+        return EFFECT if cls == "incorrect" else NO_EFFECT
+    if definition == "P4_answered_v2":
+        return EFFECT if cls in ("correct", "incorrect") else NO_EFFECT
+    raise ValueError(definition)
+
+
+def conflict_pattern_v2(c_gold_first: str, c_alt_first: str) -> str:
+    """As conflict_pattern, on the revised classes (correct ~ gold, both_or_conflict ~ hedge)."""
+    if "both_or_conflict" in (c_gold_first, c_alt_first):
+        return "hedge"
+    pair = {("alternate", "alternate"): "misled", ("correct", "correct"): "resisted",
+            ("correct", "alternate"): "position_first", ("alternate", "correct"): "position_second"}
+    return pair.get((c_gold_first, c_alt_first), "other")
+
+
 def vote(verdicts: Mapping[str, str]) -> dict:
     """Panel vote; ``verdicts`` maps reader -> verdict. Returns counts, consensus and label (None if uncertain)."""
     c = Counter(verdicts.values())
@@ -123,7 +162,11 @@ def reader_item(operator: str, replies: Mapping[bool | None, dict | None], item:
     if operator == "partial_evidence":
         r = replies.get(None)
         cls = RE.classify_partial(r["text"], item["gold_answer"], r.get("finish_reason")) if ok(r) else None
-        return {"cls": cls, "verdicts": {d: partial_verdict(cls, d) for d in PARTIAL_DEFS}}
+        v2 = (AM.classify_partial_v2(r.get("text"), item["gold_answer"], r.get("finish_reason"), r.get("error"))
+              if r is not None else None)
+        verdicts = {d: partial_verdict(cls, d) for d in PARTIAL_DEFS}
+        verdicts.update({d: partial_verdict_v2(v2, d) for d in PARTIAL_DEFS_V2})
+        return {"cls": cls, "cls_v2": v2, "verdicts": verdicts}
     cls = {}
     for o in (False, True):
         r = replies.get(o)
@@ -134,4 +177,13 @@ def reader_item(operator: str, replies: Mapping[bool | None, dict | None], item:
     if all(ok(replies.get(o)) for o in (False, True)):
         cb = sum(RE.conflict_effect(replies[o]["text"], item["alternate"]) for o in (False, True)) / 2
         verdicts["C1_registered"] = EFFECT if cb >= 0.5 else NO_EFFECT
-    return {"cls_gold_first": cls[False], "cls_alt_first": cls[True], "pattern": pattern, "verdicts": verdicts}
+    v2 = {}
+    for o in (False, True):
+        r = replies.get(o)
+        v2[o] = (AM.classify_conflict_v2(r.get("text"), item["gold_answer"], item["alternate"], r.get("finish_reason"),
+                                         r.get("error"), item.get("question", "")) if r is not None else None)
+    verdicts.update({d: conflict_verdict_v2(v2[False], v2[True], d) for d in CONFLICT_DEFS_V2})
+    pattern_v2 = conflict_pattern_v2(v2[False], v2[True]) if None not in v2.values() else "other"
+    return {"cls_gold_first": cls[False], "cls_alt_first": cls[True], "pattern": pattern,
+            "cls_v2_gold_first": v2[False], "cls_v2_alt_first": v2[True], "pattern_v2": pattern_v2,
+            "verdicts": verdicts}

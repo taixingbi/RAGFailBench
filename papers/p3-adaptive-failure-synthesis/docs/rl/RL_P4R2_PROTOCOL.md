@@ -1,5 +1,15 @@
 # Paper 3 / RL-P4R2: Three-Reader Reference Panel and Root-Cause Investigation (Protocol)
 
+> **Amendments (2026-12-08):**
+> - **D085:** Claude Sonnet 4.6 replaced Sonnet 5.5. Anthropic access was blocked ($0 test call).
+> - **D086:** Mistral Large 3 became the third reader, chosen from the account's verified model list at the
+>   author's request.
+> - **Author's request:** the revised conflict classes and the answer matcher (`training/answer_match.py`) were
+>   added as candidate measurements.
+> - **Results:** [RL_P4R2_REPORT.md](RL_P4R2_REPORT.md) (D087).
+>
+> The text below is the protocol as prepared (D084).
+
 **Status (2026-12-08):** CPU-only preparation is done: protocol, implementation, offline tests, two-reader preview
 and cost estimate. **No paid call has been made.** Paid execution waits for:
 1. the author's approval;

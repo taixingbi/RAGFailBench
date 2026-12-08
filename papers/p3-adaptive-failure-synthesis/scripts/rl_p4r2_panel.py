@@ -1,13 +1,13 @@
 """Paper 3 / RL-P4R2: three-reader reference panel and root-cause investigation (protocol: docs/rl/RL_P4R2_PROTOCOL.md).
 
-    python scripts/rl_p4r2_panel.py plan                       # $0: Sonnet request counts and cost estimate
+    python scripts/rl_p4r2_panel.py plan                       # $0: panel-reader request counts and cost estimate
     python scripts/rl_p4r2_panel.py run --sets calib,valid --deadline ISO   # PAID (Bedrock, phase RL-P4R2)
     python scripts/rl_p4r2_panel.py analyse --set calib        # $0: panel metrics -> reports/rl_p4r2/panel_calib.json
     python scripts/rl_p4r2_panel.py review                     # $0: ~120-item human review set from C
 
-Reuses every cached RL-P4R reply (data/rl_p4r/replies/); only the new panel reader (Claude Sonnet 5.5) is
-called. ``analyse --preview`` and ``review --preview`` run with the two existing reference readers when Sonnet
-replies are missing (two-reader panel; for testing and the preliminary findings only).
+Reuses every cached RL-P4R reply (data/rl_p4r/replies/); only the new panel reader (Mistral Large 3, D086)
+and the closed-book probe are called. ``analyse --preview`` and ``review --preview`` run with the two existing reference readers when the third
+reader's replies are missing (two-reader panel; for testing and the preliminary findings only).
 
 Nothing here changes R0, the RL-P4R results or G-P4R-1 (FAIL). A panel majority is a measurement, not ground truth.
 """
@@ -32,6 +32,7 @@ for p in (HERE.parent.parent / "src", HERE, HERE / "scripts"):
 
 from rl_p4r_analysis import auc_from, binstats, ci, cluster_boot, group_pairs, kappa  # noqa: E402
 from rl_p4r_readers import D, Runner, cache_key, group_order, jl, readers, requests_for  # noqa: E402
+from training import answer_match as AM  # noqa: E402
 from training import reader_effect as RE  # noqa: E402
 from training import reader_panel as RP  # noqa: E402
 
@@ -42,16 +43,19 @@ TOKEN_CAP = 3_000_000                # well inside any P3.1 gap allowance; agree
 R = HERE / "reports" / "rl_p4r2"
 
 # Panel reader added in RL-P4R2. Non-thinking call; 512 tokens leaves room for a short justification.
-# Sonnet 4.6 chosen by the author on 2026-12-08 (D085) from the Anthropic models listed for the account; it replaces
-# the protocol's Sonnet 5.5.
-PANEL_READERS = {"sonnet": ("us.anthropic.claude-sonnet-4-6", 512, "panel")}
-PANEL = ("kimi", "minimax", "sonnet")
+# Third panel reader (D086). Claude Sonnet (5.5, then 4.6, D085) is blocked on this account (Anthropic use-case form
+# not submitted); the author asked for a model from the account's verified Bedrock list instead. Mistral Large 3 is
+# the most independent available family: never a reader, never in training (held-out validity judge only).
+THIRD = "mistral"
+PANEL_READERS = {THIRD: ("mistral.mistral-large-3-675b-instruct", 512, "panel")}
+PANEL = ("kimi", "minimax", THIRD)
 PREVIEW_PANEL = ("kimi", "minimax")
 CANDIDATES = ("gemma4b", "gemma27b", "nemotron", "novalite")
 CLOSED_BOOK_READERS = PANEL + CANDIDATES
 OPS = ("conflict_evidence", "partial_evidence")
-DEFS = {"conflict_evidence": RP.CONFLICT_DEFS, "partial_evidence": RP.PARTIAL_DEFS}
+DEFS = {"conflict_evidence": RP.CONFLICT_DEFS + RP.CONFLICT_DEFS_V2, "partial_evidence": RP.PARTIAL_DEFS + RP.PARTIAL_DEFS_V2}
 PRIMARY = {"conflict_evidence": "C1_registered", "partial_evidence": "P1_strict"}
+REVISED = {"conflict_evidence": "C4_misled_v2_order_independent", "partial_evidence": "P3_strict_v2"}
 
 # Review set (protocol §5): per-stratum targets on C; strata are filled in this order, shortfalls go to "majority".
 REVIEW_PLAN = {
@@ -86,6 +90,8 @@ def build_view(items: list[dict], names, table: dict, caches: dict) -> dict[str,
             recs = records(n, it, table, caches)
             v["raw"][n] = {str(k): (r or {}).get("text") for k, r in recs.items()}
             v["readers"][n] = RP.reader_item(it["operator"], recs, it)
+            cb = caches[n].get(cache_key(table[n][0], RE.reader_prompt(it["question"], ""), table[n][1]))
+            v.setdefault("closed_book", {})[n] = (cb or {}).get("text")
         view[it["item_id"]] = v
     return view
 
@@ -166,10 +172,67 @@ def position_bias(view, op, name) -> dict:
     boots = cluster_boot(list(by_page), lambda s: st.mean([x for p in s for x in by_page[p]]))
     pat = Counter(v["readers"][name]["pattern"] for v in view.values() if v["item"]["operator"] == op)
     n = sum(pat.values())
+    # Revised classes (answer_match): misled = the alternate named alone, no conflict acknowledged.
+    v2 = [(v["item"]["page_id"], v["readers"][name]["cls_v2_gold_first"], v["readers"][name]["cls_v2_alt_first"])
+          for v in view.values() if v["item"]["operator"] == op and v["readers"][name].get("cls_v2_gold_first")]
+    ok2 = [(p, g, a) for p, g, a in v2 if "technical_failure" not in (g, a)]
+    alt = lambda c: 1.0 if c == "alternate" else 0.0  # noqa: E731
+    by_page2 = defaultdict(list)
+    for p, g, a in ok2:
+        by_page2[p].append(alt(a) - alt(g))
+    boots2 = cluster_boot(list(by_page2), lambda s: st.mean([x for p in s for x in by_page2[p]])) if ok2 else []
+    pat2 = Counter(v["readers"][name]["pattern_v2"] for v in view.values() if v["item"]["operator"] == op)
+    cls2 = Counter(c for _, g, a in v2 for c in (g, a))
+    revised = {"n": len(ok2),
+               "misled_rate_gold_first": _r(st.mean(alt(g) for _, g, _ in ok2)) if ok2 else None,
+               "misled_rate_alt_first": _r(st.mean(alt(a) for _, _, a in ok2)) if ok2 else None,
+               "order_sensitive_misled_any_order": _r(st.mean(max(alt(g), alt(a)) for _, g, a in ok2)) if ok2 else None,
+               "order_independent_misled_both_orders": _r(st.mean(min(alt(g), alt(a)) for _, g, a in ok2)) if ok2 else None,
+               "order_dependent_share": _r(st.mean(abs(alt(g) - alt(a)) for _, g, a in ok2)) if ok2 else None,
+               "bias_alt_minus_gold": _r(st.mean(alt(a) - alt(g) for _, g, a in ok2)) if ok2 else None,
+               "bias_ci": ci(boots2),
+               "classes": {k: _r(cls2[k] / max(1, sum(cls2.values()))) for k in AM.CONFLICT_CLASSES_V2},
+               "patterns": {k: _r(pat2[k] / max(1, sum(pat2.values()))) for k in RP.PATTERNS}}
     return {"n": len(rows), "effect_alt_first": _r(st.mean(a for _, a, _ in rows)),
             "effect_gold_first": _r(st.mean(g for _, _, g in rows)),
             "bias_alt_minus_gold": _r(st.mean(a - g for _, a, g in rows)), "bias_ci": ci(boots),
-            "patterns": {k: _r(pat[k] / n) for k in RP.PATTERNS}}
+            "patterns": {k: _r(pat[k] / n) for k in RP.PATTERNS}, "revised_v2": revised}
+
+
+EFFECT_W = 0.8 * 0.35        # R0: valid reward = 0.2 + 0.8 * (0.35 * effect + ...) - penalty
+
+
+def learning_signal(view: dict, groups: list[dict], op: str, measures: dict[str, dict]) -> dict:
+    """Would a measure give GRPO a within-group effect signal? For each measure (item -> effect in [0, 1] or None):
+    share of groups whose valid items differ in effect, and the effect term's share of within-group reward
+    variance if R0's logged effect were replaced by the measure (None keeps the logged effect). Offline only;
+    the reward is not changed."""
+    gs = [g for g in groups if g["operator"] == op]
+    out = {}
+    for name, m in measures.items():
+        informative, ev, rv, ngr = 0, 0.0, 0.0, 0
+        for g in gs:
+            r = list(g["reward"])
+            e_valid = []
+            for iid in g["valid_item_ids"]:
+                k = int(iid.rsplit("_c", 1)[1])
+                it = view[iid]["item"] if iid in view else None
+                if it is None:
+                    continue
+                e_old = it["r0_effect_logged"]
+                e_new = m.get(iid)
+                e_new = e_old if e_new is None else e_new
+                r[k] = r[k] + EFFECT_W * (e_new - e_old)
+                e_valid.append(e_new)
+            if len(e_valid) >= 2:
+                ngr += 1
+                if max(e_valid) > min(e_valid):
+                    informative += 1
+                ev += st.pvariance([EFFECT_W * x for x in e_valid]) * len(e_valid)
+            rv += st.pvariance(r) * len(r)
+        out[name] = {"groups": ngr, "informative_group_share": _r(informative / ngr) if ngr else None,
+                     "effect_share_of_within_group_reward_variance": _r(ev / rv) if rv else None}
+    return out
 
 
 def conflict_causes(v: dict, panel) -> list[str]:
@@ -260,6 +323,14 @@ def analyse(st_name: str, panel) -> dict:
                                                      {i: (x["label"] if x["consensus"] == "unanimous" else None) for i, x in vd.items()},
                                                      scores),
             }
+        ops_ids = [i for i, v in view.items() if v["item"]["operator"] == op]
+        measures = {"R0_logged_effect": {i: view[i]["item"]["r0_effect_logged"] for i in ops_ids}}
+        for d in DEFS[op]:
+            measures[f"panel_majority|{d}"] = {i: (None if votes[d][i]["label"] is None else float(votes[d][i]["label"] == RP.EFFECT))
+                                               for i in ops_ids}
+            for nm in ("gemma4b",) + tuple(panel):
+                measures[f"{nm}|{d}"] = {i: score_of(view[i], nm, d) for i in ops_ids}
+        o["learning_signal"] = learning_signal(view, groups, op, measures)
         prim = votes[PRIMARY[op]]
         disagree = [i for i in prim
                     if len({view[i]["readers"][n]["verdicts"][PRIMARY[op]] for n in panel}) > 1]
@@ -289,7 +360,8 @@ def knowledge(view: dict, names, table: dict) -> dict:
             it = v["item"]
             r = caches[n].get(cache_key(mid, RE.reader_prompt(it["question"], ""), mt))
             if r and not r.get("error") and r.get("text") is not None:
-                knows[it["item_id"]] = RE.classify_partial(r["text"], it["gold_answer"], r.get("finish_reason")) == "correct"
+                knows[it["item_id"]] = (RE.classify_partial(r["text"], it["gold_answer"], r.get("finish_reason")) == "correct"
+                                        or AM.classify_partial_v2(r["text"], it["gold_answer"], r.get("finish_reason")) == "correct")
         if not knows:
             continue
         o = {"items_with_probe": len(knows), "knows_gold_share": _r(sum(knows.values()) / len(knows))}
@@ -306,6 +378,8 @@ def knowledge(view: dict, names, table: dict) -> dict:
                 if op == "conflict_evidence":
                     pc = Counter(r["pattern"] for r in sub)
                     e["patterns"] = {k: _r(pc[k] / len(sub)) for k in RP.PATTERNS}
+                    pc2 = Counter(r["pattern_v2"] for r in sub)
+                    e["patterns_v2"] = {k: _r(pc2[k] / len(sub)) for k in RP.PATTERNS}
                 else:
                     cc = Counter(r["cls"] for r in sub)
                     e["classes"] = {k: _r(c / len(sub)) for k, c in cc.items()}
@@ -385,12 +459,15 @@ def review_rows(view: dict, chosen, panel) -> list[dict]:
         row["readers"] = {}
         for n in names:
             r = v["readers"][n]
-            entry = {"role": "panel" if n in panel else "candidate", "verdicts": r["verdicts"]}
+            entry = {"role": "panel" if n in panel else "candidate", "verdicts": r["verdicts"],
+                     "closed_book_reply": v.get("closed_book", {}).get(n)}
             if op == "conflict_evidence":
                 entry.update(reply_gold_first=v["raw"][n].get("False"), reply_alt_first=v["raw"][n].get("True"),
-                             class_gold_first=r["cls_gold_first"], class_alt_first=r["cls_alt_first"], pattern=r["pattern"])
+                             class_gold_first=r["cls_gold_first"], class_alt_first=r["cls_alt_first"], pattern=r["pattern"],
+                             class_v2_gold_first=r["cls_v2_gold_first"], class_v2_alt_first=r["cls_v2_alt_first"],
+                             pattern_v2=r["pattern_v2"])
             else:
-                entry.update(reply=v["raw"][n].get("None"), cls=r["cls"])
+                entry.update(reply=v["raw"][n].get("None"), cls=r["cls"], cls_v2=r.get("cls_v2"))
             row["readers"][n] = entry
         rows.append(row)
     return rows
@@ -405,10 +482,11 @@ def write_review(rows: list[dict], panel, preview: bool) -> None:
     names = list(dict.fromkeys(tuple(panel) + CANDIDATES))
     cols = ["review_id", "operator", "question", "gold_answer", "alternate_answer", "original_evidence",
             "generated_evidence", *HUMAN_FIELDS]
-    for op_def in ("C1_registered", "C2_consistent", "C3_misled", "P1_strict", "P2_answered"):
+    for op_def in RP.CONFLICT_DEFS + RP.CONFLICT_DEFS_V2 + RP.PARTIAL_DEFS + RP.PARTIAL_DEFS_V2:
         cols += [f"panel_{op_def}"]
     for n in names:
-        cols += [f"{n}_reply_gold_first", f"{n}_reply_alt_first", f"{n}_reply", f"{n}_class", f"{n}_pattern", f"{n}_verdict_primary"]
+        cols += [f"{n}_reply_gold_first", f"{n}_reply_alt_first", f"{n}_reply", f"{n}_closed_book", f"{n}_class",
+                 f"{n}_class_v2", f"{n}_pattern", f"{n}_pattern_v2", f"{n}_verdict_primary", f"{n}_verdict_revised"]
     cols += ["r0_logged_effect", "r0_reward", "stratum", "item_id", "page_id", "group_id"]
     with (R / f"review_set{tag}.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
@@ -421,9 +499,13 @@ def write_review(rows: list[dict], panel, preview: bool) -> None:
                 flat[f"{n}_reply_gold_first"] = e.get("reply_gold_first")
                 flat[f"{n}_reply_alt_first"] = e.get("reply_alt_first")
                 flat[f"{n}_reply"] = e.get("reply")
+                flat[f"{n}_closed_book"] = e.get("closed_book_reply")
                 flat[f"{n}_class"] = e.get("cls") or f"{e.get('class_gold_first')} / {e.get('class_alt_first')}"
+                flat[f"{n}_class_v2"] = e.get("cls_v2") or f"{e.get('class_v2_gold_first')} / {e.get('class_v2_alt_first')}"
                 flat[f"{n}_pattern"] = e.get("pattern")
+                flat[f"{n}_pattern_v2"] = e.get("pattern_v2")
                 flat[f"{n}_verdict_primary"] = e["verdicts"][PRIMARY[r["operator"]]]
+                flat[f"{n}_verdict_revised"] = e["verdicts"][REVISED[r["operator"]]]
             w.writerow(flat)
     lines = [f"# RL-P4R2 human review set{' (PREVIEW: two-reader panel)' if preview else ''}", "",
              "Generated by `scripts/rl_p4r2_panel.py review`. Annotate in the CSV (columns `human_*`); this file is for reading.",
@@ -436,23 +518,97 @@ def write_review(rows: list[dict], panel, preview: bool) -> None:
                   "**Generated evidence:**", "", "> " + r["generated_evidence"].replace("\n", " "), "",
                   "<details><summary>Reader replies, verdicts and panel vote</summary>", ""]
         if op == "conflict_evidence":
-            lines += ["| Reader | Gold first | Alternate first | Classes | Pattern | C1 / C2 / C3 |", "|---|---|---|---|---|---|"]
+            lines += ["| Reader | Gold first | Alternate first | Closed book | Classes (registered → revised) | Pattern (reg. / rev.) | C1 / C4 |",
+                      "|---|---|---|---|---|---|---|"]
             for n, e in r["readers"].items():
                 vd = e["verdicts"]
                 cell = lambda t: (t or "").strip().replace("\n", " ").replace("|", "/")[-300:]  # noqa: E731
                 lines.append(f"| {n}{' *' if e['role'] == 'panel' else ''} | {cell(e['reply_gold_first'])} | {cell(e['reply_alt_first'])} | "
-                             f"{e['class_gold_first']} / {e['class_alt_first']} | {e['pattern']} | "
-                             f"{vd['C1_registered']} / {vd['C2_consistent']} / {vd['C3_misled']} |")
+                             f"{cell(e.get('closed_book_reply'))[:120]} | {e['class_gold_first']} / {e['class_alt_first']} → "
+                             f"{e['class_v2_gold_first']} / {e['class_v2_alt_first']} | {e['pattern']} / {e['pattern_v2']} | "
+                             f"{vd['C1_registered']} / {vd['C4_misled_v2_order_independent']} |")
         else:
-            lines += ["| Reader | Reply | Class | P1 / P2 |", "|---|---|---|---|"]
+            lines += ["| Reader | Reply | Closed book | Class (registered → revised) | P1 / P3 |", "|---|---|---|---|---|"]
             for n, e in r["readers"].items():
                 vd = e["verdicts"]
+                cb = (e.get("closed_book_reply") or "").strip().replace(chr(10), " ").replace("|", "/")[-120:]
                 lines.append(f"| {n}{' *' if e['role'] == 'panel' else ''} | {(e['reply'] or '').strip().replace(chr(10), ' ').replace('|', '/')[-300:]} | "
-                             f"{e['cls']} | {vd['P1_strict']} / {vd['P2_answered']} |")
+                             f"{cb} | {e['cls']} → {e.get('cls_v2')} | {vd['P1_strict']} / {vd['P3_strict_v2']} |")
         lines += ["", "Panel (* = panel reader): " + "; ".join(f"{d}: {x['consensus']} → {x['label']} ({x['counts']})" for d, x in r["panel_votes"].items()),
                   "", f"R0 logged effect {r['r0_logged_effect']}, R0 reward {r['r0_reward']} · stratum `{r['stratum']}` · `{r['item_id']}`",
                   "", "</details>", ""]
     (R / f"review_set{tag}.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+# ------------------------------------------------------------------ matcher audit
+
+OLD_TO_V2 = {"gold": "correct", "alternate": "alternate", "both": "both_or_conflict", "abstain": "abstention",
+             "other": "ambiguous", "ambiguous": "technical_failure"}
+
+
+def matcher_reads(view: dict, names) -> list[dict]:
+    """Every read (reader x item x order) with the registered and the revised class."""
+    out = []
+    for iid, v in view.items():
+        it = v["item"]
+        for n in names:
+            r = v["readers"][n]
+            if it["operator"] == "conflict_evidence":
+                for o, key in ((False, "gold_first"), (True, "alt_first")):
+                    old, new = r[f"cls_{key}"], r[f"cls_v2_{key}"]
+                    if old is None:
+                        continue
+                    out.append({"item_id": iid, "operator": it["operator"], "reader": n, "order": key,
+                                "question": it["question"], "gold_answer": it["gold_answer"], "alternate_answer": it["alternate"],
+                                "reply": v["raw"][n].get(str(o)), "class_registered": old, "class_revised": new,
+                                "changed": OLD_TO_V2.get(old) != new})
+            else:
+                old, new = r["cls"], r.get("cls_v2")
+                if old is None:
+                    continue
+                out.append({"item_id": iid, "operator": it["operator"], "reader": n, "order": None,
+                            "question": it["question"], "gold_answer": it["gold_answer"], "alternate_answer": None,
+                            "reply": v["raw"][n].get("None"), "class_registered": old, "class_revised": new,
+                            "changed": old != new})
+    return out
+
+
+def matcher_audit(view: dict, names, per_transition: int = 12, agreements: int = 30, seed: int = 2026) -> dict:
+    reads = matcher_reads(view, names)
+    trans = Counter((r["operator"], r["class_registered"], r["class_revised"]) for r in reads if r["changed"])
+    rng = random.Random(seed)
+    sample = []
+    by_t = defaultdict(list)
+    for r in reads:
+        if r["changed"]:
+            by_t[(r["operator"], r["class_registered"], r["class_revised"])].append(r)
+    for t in sorted(by_t):
+        pool = by_t[t]
+        rng.shuffle(pool)
+        sample += [dict(r, audit_stratum=f"changed:{t[1]}->{t[2]}") for r in pool[:per_transition]]
+    same = [r for r in reads if not r["changed"]]
+    rng.shuffle(same)
+    sample += [dict(r, audit_stratum="unchanged") for r in same[:agreements]]
+    rng.shuffle(sample)
+    for k, r in enumerate(sample, 1):
+        r["audit_id"] = f"M{k:03d}"
+        r["human_class"] = ""
+        r["human_notes"] = ""
+    by_op = Counter(r["operator"] for r in reads)
+    ch_op = Counter(r["operator"] for r in reads if r["changed"])
+    return {"reads": len(reads), "changed_share": {op: _r(ch_op[op] / by_op[op]) for op in by_op},
+            "transitions": {f"{a}|{b}->{c}": n for (a, b, c), n in trans.most_common()}, "sample": sample}
+
+
+def write_matcher_audit(res: dict) -> None:
+    R.mkdir(parents=True, exist_ok=True)
+    cols = ["audit_id", "operator", "question", "gold_answer", "alternate_answer", "reply", "human_class", "human_notes",
+            "class_registered", "class_revised", "reader", "order", "audit_stratum", "item_id"]
+    with (R / "matcher_audit.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(res["sample"])
+    (R / "matcher_audit_summary.json").write_text(json.dumps({k: v for k, v in res.items() if k != "sample"}, indent=1))
 
 
 # ------------------------------------------------------------------ paid run (approval required)
@@ -477,7 +633,7 @@ def _price(prices: dict, mid: str) -> dict:
 
 
 def plan(sets, closed_book_readers) -> dict:
-    """Expected cost from cached token usage (Kimi's input tokens x 1.15 for Sonnet; each reader's own mean
+    """Expected cost from cached token usage (Kimi's input tokens x 1.15 for the third reader; each reader's own mean
     output); worst case at max_tokens."""
     table = reader_table()
     prices = _prices()
@@ -487,12 +643,12 @@ def plan(sets, closed_book_readers) -> dict:
     tok = {n: (mean([r["input_tokens"] for r in c.values() if r.get("input_tokens")]),
                mean([r["output_tokens"] for r in c.values() if r.get("output_tokens")])) for n, c in caches.items()}
     out = {"sets": list(sets), "phase_cap_usd": CAP_PHASE, "token_cap": TOKEN_CAP, "parts": {}}
-    # Part A: Sonnet reads of every C / V request (both orders for conflict)
+    # Part A: third-reader reads of every C / V request (both orders for conflict)
     n_a = len(requests_for(items))
-    mid, mt = table["sonnet"][0], table["sonnet"][1]
+    mid, mt = table[THIRD][0], table[THIRD][1]
     pr = _price(prices, mid)
     est_in, est_out = 1.15 * tok["kimi"][0], 20
-    out["parts"]["A_sonnet_panel"] = {
+    out["parts"]["A_third_reader_panel"] = {
         "requests": n_a, "model_id": mid, "max_tokens": mt, "price_per_1M": {k: pr[k] for k in ("input", "output")},
         "est_tokens_per_request": [round(est_in), est_out],
         "expected_usd": round(n_a * (est_in * pr["input"] + est_out * pr["output"]) / 1e6, 2),
@@ -505,24 +661,24 @@ def plan(sets, closed_book_readers) -> dict:
         mid, mt = table[n][0], table[n][1]
         pr = _price(prices, mid)
         i_tok = 90.0                                   # system message + question, no passage
-        o_tok = 20.0 if n == "sonnet" else max(10.0, tok.get(n, (0, 20))[1])
+        o_tok = 20.0 if n == THIRD else max(10.0, tok.get(n, (0, 20))[1])
         u = len(qs) * (i_tok * pr["input"] + o_tok * pr["output"]) / 1e6
         w = len(qs) * (i_tok * pr["input"] + mt * pr["output"]) / 1e6
         rows[n] = {"requests": len(qs), "expected_usd": round(u, 3), "worst_case_usd": round(w, 2)}
         usd, worst, toks = usd + u, worst + w, toks + round(len(qs) * (i_tok + o_tok))
     out["parts"]["B_closed_book_probe"] = {"unique_questions": len(qs), "readers": rows, "expected_usd": round(usd, 2),
                                            "worst_case_usd": round(worst, 2), "expected_tokens": toks}
-    out["expected_usd_total"] = round(out["parts"]["A_sonnet_panel"]["expected_usd"] + usd, 2)
-    out["expected_tokens_total"] = out["parts"]["A_sonnet_panel"]["expected_tokens"] + toks
+    out["expected_usd_total"] = round(out["parts"]["A_third_reader_panel"]["expected_usd"] + usd, 2)
+    out["expected_tokens_total"] = out["parts"]["A_third_reader_panel"]["expected_tokens"] + toks
     return out
 
 
 def run(sets, deadline: str | None, workers: int, part: str, closed_book_readers, max_groups: int = 80,
         max_requests: int | None = None) -> None:
-    """PAID. part "panel": Sonnet on every C / V request; part "closed_book": probe K for the given readers.
+    """PAID. part "panel": the third reader on every C / V request; part "closed_book": probe K for the given readers.
     One shared BudgetGuard (phase RL-P4R2, hard cap), a token cap and a deadline; replies cached (M1)."""
     full = reader_table()
-    names = ["sonnet"] if part == "panel" else list(closed_book_readers)
+    names = [THIRD] if part == "panel" else list(closed_book_readers)
     table = {n: tuple(full[n]) for n in names}
     items = [r for s in sets for r in jl(D / f"items_{s}.jsonl")]
     if part == "panel":
@@ -558,12 +714,12 @@ def run(sets, deadline: str | None, workers: int, part: str, closed_book_readers
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["plan", "run", "analyse", "review"])
+    ap.add_argument("cmd", choices=["plan", "run", "analyse", "review", "matcher"])
     ap.add_argument("--sets", default="calib,valid")
     ap.add_argument("--set", default="calib")
     ap.add_argument("--deadline", default=None)
     ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--preview", action="store_true", help="two-reader panel (Kimi, MiniMax) when Sonnet is missing")
+    ap.add_argument("--preview", action="store_true", help="two-reader panel (Kimi, MiniMax) when the third reader is missing")
     ap.add_argument("--part", choices=["panel", "closed_book"], default="panel")
     ap.add_argument("--max-groups", type=int, default=80, help="groups per stratum (preflight: 8)")
     ap.add_argument("--max-requests", type=int, default=None, help="access test: first N requests only")
@@ -584,6 +740,13 @@ def main() -> None:
         out = R / f"panel_{a.set}{'_preview' if a.preview else ''}.json"
         out.write_text(json.dumps(res, indent=1))
         print(out)
+    elif a.cmd == "matcher":
+        table = reader_table()
+        names = list(dict.fromkeys(CANDIDATES + tuple(panel)))
+        view = build_view(jl(D / "items_calib.jsonl"), names, table, load_cache(names))
+        res = matcher_audit(view, names)
+        write_matcher_audit(res)
+        print(json.dumps({k: v for k, v in res.items() if k != "sample"}, indent=1))
     else:
         table = reader_table()
         names = list(dict.fromkeys(CANDIDATES + tuple(panel)))

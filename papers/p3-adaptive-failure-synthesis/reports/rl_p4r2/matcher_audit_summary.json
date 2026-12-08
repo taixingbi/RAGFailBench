@@ -1,0 +1,17 @@
+{
+ "reads": 10325,
+ "changed_share": {
+  "conflict_evidence": 0.0776,
+  "partial_evidence": 0.0087
+ },
+ "transitions": {
+  "conflict_evidence|other->correct": 312,
+  "conflict_evidence|other->alternate": 138,
+  "conflict_evidence|other->both_or_conflict": 44,
+  "conflict_evidence|alternate->both_or_conflict": 39,
+  "partial_evidence|correct->incorrect": 20,
+  "conflict_evidence|gold->both_or_conflict": 18,
+  "partial_evidence|ambiguous->technical_failure": 7,
+  "partial_evidence|incorrect->correct": 1
+ }
+}

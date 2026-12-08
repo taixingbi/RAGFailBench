@@ -85,15 +85,15 @@ def test_runner_defaults_unchanged():
     r = RR.Runner(None)
     assert r.phase == "RL-P4R" and r.caps == RR.CAPS and set(r.caches) == set(RR.READERS)
     r2 = RR.Runner(None, reader_table=P.PANEL_READERS, phase=P.PHASE, caps=P.CAPS)
-    assert r2.phase == "RL-P4R2" and set(r2.caches) == {"sonnet"} and r2.caps["phase:RL-P4R2"] == P.CAP_PHASE
+    assert r2.phase == "RL-P4R2" and set(r2.caches) == {P.THIRD} and r2.caps["phase:RL-P4R2"] == P.CAP_PHASE
 
 
 def test_panel_reader_is_priced_and_independent():
     from ragfailbench.budget import PriceTable
-    mid = P.PANEL_READERS["sonnet"][0]
-    assert PriceTable.from_json(RR.PRICES).lookup(mid) == {"input": 3.3, "output": 16.5}
-    families = {m.removeprefix("us.").split(".")[0] for m, *_ in RR.READERS.values()}
-    assert "anthropic" not in families
+    mid = P.PANEL_READERS[P.THIRD][0]
+    assert PriceTable.from_json(RR.PRICES).lookup(mid) == {"input": 0.5, "output": 1.5}
+    readers = {m.removeprefix("us.").split(".")[0] for m, *_ in RR.READERS.values()}
+    assert mid.split(".")[0] not in readers          # the third reader's family is not an RL-P4R reader
 
 
 @pytest.fixture(scope="module")
@@ -150,8 +150,8 @@ def test_closed_book_knowledge_on_synthetic_cache(tmp_path, monkeypatch):
                 f.write(json.dumps({"key": RR.cache_key(mid, cb, mt), "text": text, "finish_reason": "stop"}) + "\n")
     monkeypatch.setattr(P, "D", d)
     res = P.analyse("calib", P.PANEL)
-    assert res["coverage"]["sonnet"] == 1.0
-    k = res["closed_book_knowledge"]["sonnet"]
+    assert res["coverage"][P.THIRD] == 1.0
+    k = res["closed_book_knowledge"][P.THIRD]
     assert k["items_with_probe"] == 6
     assert k["knows_gold_share"] == 0.5
     assert k["conflict_evidence|knows_gold=True"]["patterns"]["resisted"] == 1.0
@@ -165,3 +165,86 @@ def test_closed_book_requests_unique_questions():
     qs = P.closed_book_requests(items)
     assert len(qs) == len({it["question"] for it in items})
     assert all(q["alt_first"] == "closed_book" and "Context:\n\n" in q["prompt"] for q in qs)
+
+
+# ------------------------------------------------------------------ revised matcher / classes (RL-P4R2 §2, §4)
+
+from training import answer_match as AM  # noqa: E402
+
+
+@pytest.mark.parametrize("reply,gold,alt,want", [
+    ("A4", "A4 motorway", "A3 motorway", "correct"),                       # registered matcher: "other"
+    ("14,256 feet", "14,256-foot", "13,200-foot", "correct"),              # numbers + units
+    ("14,256 feet (or 14,200 feet)", "14,256-foot", "14,200-foot", "both_or_conflict"),
+    ("red, numbered 75", "initially white and numbered 50", "initially painted red and numbered 75", "alternate"),
+    ("Hans Bethe", "Robert Hofstadter", "Hans Bethe", "alternate"),
+    ("Inria, CNRS", "Inria", "CNRS", "both_or_conflict"),
+    ("The passages give conflicting years.", "2006", "2005", "both_or_conflict"),   # acknowledgment, no answer
+    ("I don't know.", "2006", "2005", "abstention"),
+    ("Sharuhen", "the site of the Ramesside capital Pi-Ramesses", "the site of the Hyksos capital Sharuhen", "alternate"),
+    ("Something unrelated", "2006", "2005", "ambiguous"),
+])
+def test_conflict_classes_v2(reply, gold, alt, want):
+    assert AM.classify_conflict_v2(reply, gold, alt) == want
+
+
+def test_conflict_v2_technical_failure():
+    assert AM.classify_conflict_v2("2005 and", "2006", "2005", finish_reason="length") == "technical_failure"
+    assert AM.classify_conflict_v2(None, "2006", "2005", error="Throttling") == "technical_failure"
+    assert AM.classify_conflict_v2("   ", "2006", "2005") == "technical_failure"
+
+
+@pytest.mark.parametrize("reply,gold,want", [
+    ("UAX #9", "Unicode Standard Annex #9 (UAX #9)", "correct"),           # parenthetical alias
+    ("The Unicode Standard", "Unicode Standard Annex #9 (UAX #9)", "incorrect"),   # near-miss stays for humans
+    ("US", "United States", "correct"), ("twelve", "12", "correct"), ("1831", "1838", "incorrect"),
+    ("I don't know.", "1838", "explicit_abstention"), ("Not stated in the context.", "1838", "paraphrased_abstention"),
+])
+def test_partial_classes_v2(reply, gold, want):
+    assert AM.classify_partial_v2(reply, gold) == want
+
+
+@pytest.mark.parametrize("g,a,c4,c5", [
+    ("alternate", "alternate", E, E), ("correct", "correct", N, N), ("correct", "alternate", O, E),
+    ("both_or_conflict", "both_or_conflict", N, N), ("both_or_conflict", "alternate", O, E),
+    ("abstention", "correct", N, N), ("ambiguous", "correct", U, U), ("technical_failure", "alternate", U, U)])
+def test_conflict_verdicts_v2_do_not_count_hedges(g, a, c4, c5):
+    assert [RP.conflict_verdict_v2(g, a, d) for d in RP.CONFLICT_DEFS_V2] == [c4, c5]
+
+
+def test_registered_classes_unchanged_by_v2():
+    """The registered matcher still behaves as before (the original metric is preserved)."""
+    from training import reader_effect as RE
+    assert RE.classify_conflict("A4", "A3 motorway", "A4 motorway") == "other"
+    assert RE.classify_conflict("Inria, CNRS", "CNRS", "Inria") == "both"
+
+
+@pytest.mark.parametrize("reply,gold,alt,q,want", [
+    ("5 km (3.1 mi)", "11 km (6.8 mi)", "5 km (3.1 mi)", "", "alternate"),               # no "km...mi" acronym
+    ("ACM SIGPLAN Outstanding Research Award 2024", "ACM SIGSOFT Outstanding Research Award 2024",
+     "ACM SIGPLAN Outstanding Research Award 2024", "", "alternate"),                   # contrast beats recall
+    ("The sesquicentennial anniversary of the Treaty signing.", "the centenary of the Treaty signing",
+     "the sesquicentennial anniversary", "What anniversary of the Treaty signing was marked?", "alternate"),
+])
+def test_matcher_spot_check_fixes(reply, gold, alt, q, want):
+    assert AM.classify_conflict_v2(reply, gold, alt, question=q) == want
+
+
+@pytest.mark.parametrize("reply,gold,want", [("Copernicus", "Nicolaus Copernicus", "correct"),
+                                             ("a motorway.", "A4 motorway", "incorrect"),
+                                             ("November", "November 1948", "incorrect")])
+def test_partial_subset_rule(reply, gold, want):
+    assert AM.classify_partial_v2(reply, gold) == want
+
+
+@pytest.mark.parametrize("reply,gold,want", [("Fayetteville", "Trilith Studios in Fayetteville", "incorrect"),
+                                             ("a studio in Fayetteville.", "Trilith Studios in Fayetteville", "incorrect"),
+                                             ("The sight of something.", "The sight of the ensign", "incorrect")])
+def test_partial_near_misses_stay_incorrect(reply, gold, want):
+    assert AM.classify_partial_v2(reply, gold) == want
+
+
+def test_shared_generic_word_is_not_a_hit():
+    assert AM.classify_conflict_v2("Near absolute zero (very low temperatures)", "near absolute zero",
+                                   "near room temperature") == "correct"
+    assert AM.classify_conflict_v2("November", "November 1948", "September 1950") == "correct"
