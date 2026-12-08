@@ -35,7 +35,6 @@ PAPER1 = HERE.parent / "bigdata2026-ragfailbench"
 RUN = PAPER1 / "data" / "runs" / "pilot_stability_s42"
 CONFIG = PAPER1 / "configs" / "stability" / "pilot_stability_s42.yaml"
 REG = HERE / "data" / "regression"
-LEDGER = HERE / "data" / "cost_ledger.jsonl"
 PRICES = HERE / "configs" / "bedrock_prices_us-east-1_2026-12-06.json"
 OUT = HERE / "reports" / "p1"
 CAPS = {"phase:P1": 1.00, "total": 20.00}   # approved: P1 $1, cumulative initial budget $20
@@ -46,7 +45,10 @@ GEN_MODEL = "qwen3-32b"
 
 sys.path.insert(0, str(REPO / "src"))
 
-from ragfailbench.budget import BudgetExceeded, BudgetGuard, PriceTable, StopConditionTriggered  # noqa: E402
+from ragfailbench.budget import BudgetExceeded, BudgetGuard, PhaseLedgers, PriceTable, StopConditionTriggered  # noqa: E402
+
+LEDGERS = PhaseLedgers(HERE / "data")    # frozen cost_ledger.jsonl + data/ledger/<phase>.jsonl (D079)
+LEDGER = LEDGERS.write_path("P1")
 from ragfailbench.config import load_config  # noqa: E402
 from ragfailbench.evaluation.runner import _alternate, _clean_context, _evaluate_one, _top_k  # noqa: E402
 from ragfailbench.failures.alternates import check_alternate  # noqa: E402
@@ -354,7 +356,7 @@ def cmd_run(args) -> None:
     run_dir = (Path(tempfile.mkdtemp()) if args.dry_run else REG / "runs") / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
     ledger = run_dir / "dry_ledger.jsonl" if args.dry_run else LEDGER
-    guard = BudgetGuard(ledger_path=ledger, prices=PriceTable.from_json(PRICES), caps=CAPS, phase="P1",
+    guard = BudgetGuard(ledger_path=ledger, history_paths=[] if args.dry_run else LEDGERS.read_paths(), prices=PriceTable.from_json(PRICES), caps=CAPS, phase="P1",
                         run_id=run_id)
     item_ref: dict = {"item": None}
     clients = {}
@@ -412,10 +414,10 @@ def cmd_run(args) -> None:
 
     summary = {"run_id": run_id, "dry_run": args.dry_run, "paths": paths, "reps": args.reps,
                "items": len(items), "calls": guard.calls, "stopped": stopped,
-               "spent_this_run_usd": round(sum(json.loads(l)["usd"] for l in ledger.read_text().splitlines()
+               "spent_this_run_usd": round(sum(json.loads(l)["usd"] for l in (ledger.read_text().splitlines() if ledger.exists() else [])
                                                if json.loads(l).get("run_id") == run_id), 6),
                "reserved_worst_case_usd": round(sum(json.loads(l)["reserved_usd"] for l in
-                                                    ledger.read_text().splitlines()
+                                                    (ledger.read_text().splitlines() if ledger.exists() else [])
                                                     if json.loads(l).get("run_id") == run_id), 6),
                "p1_spent_usd": round(guard.spent("phase:P1"), 6), "total_spent_usd": round(guard.spent("total"), 6),
                "probe_calls": {p: sinks_start[p] for p in paths}, "run_dir": str(run_dir)}

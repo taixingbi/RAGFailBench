@@ -36,7 +36,9 @@ from ragfailbench.utils import char_ngrams  # noqa: E402
 
 D = HERE / "data" / "rl_p3b"
 OUT = HERE / "reports" / "rl_p3b"
-LEDGER = HERE / "data" / "cost_ledger.jsonl"
+from ragfailbench.budget import PhaseLedgers  # noqa: E402
+LEDGERS = PhaseLedgers(HERE / "data")    # frozen cost_ledger.jsonl + data/ledger/<phase>.jsonl (D079)
+LEDGER = LEDGERS.write_path("RL-P3b")
 PRICES = HERE / "configs" / "bedrock_prices_us-east-1_2026-12-06.json"
 HELD_OUT_JUDGES, HELD_OUT_READER = ["mistral-large-3", "glm-4.7"], "llama"
 HELD_OUT_DENSE = ("BAAI/bge-base-en-v1.5", "Represent this sentence for searching relevant passages: ")
@@ -111,7 +113,7 @@ def cmd_heldout(a) -> None:
 
     pr = prompts()
     rows = load(D / f"scored_{a.model}" / f"{a.model}_scored.jsonl")
-    guard = BudgetGuard(ledger_path=LEDGER, prices=PriceTable.from_json(PRICES), caps=CAPS, phase="RL-P3b",
+    guard = BudgetGuard(ledger_path=LEDGER, history_paths=LEDGERS.read_paths(), prices=PriceTable.from_json(PRICES), caps=CAPS, phase="RL-P3b",
                         run_id=f"rl_p3b_heldout_{a.model}")
 
     def make():
@@ -276,8 +278,7 @@ def paired(a: dict[str, float], b: dict[str, float], pages: dict[str, str], B: i
 
 def ledger_costs() -> dict[str, float]:
     out = defaultdict(float)
-    for l in LEDGER.read_text().splitlines():
-        r = json.loads(l)
+    for r in LEDGERS.entries():
         if r.get("phase") == "RL-P3b":
             out[r.get("run_id")] += r.get("usd") or 0
     return dict(out)

@@ -35,12 +35,14 @@ from training.reward_bridge import judge_steps, make_reader_effect  # noqa: E402
 HELD_OUT_JUDGES = ["mistral-large-3", "glm-4.7"]
 TRAIN_JUDGES = ["gpt-oss", "deepseek"]
 HELD_OUT_READER = "llama"
-LEDGER = HERE / "data" / "cost_ledger.jsonl"
+from ragfailbench.budget import PhaseLedgers  # noqa: E402
+LEDGERS = PhaseLedgers(HERE / "data")    # frozen cost_ledger.jsonl + data/ledger/<phase>.jsonl (D079)
+LEDGER = LEDGERS.write_path("RL-P2")
 PRICES = HERE / "configs" / "bedrock_prices_us-east-1_2026-12-06.json"
 
 
 def client_factory(run_id: str):
-    guard = BudgetGuard(ledger_path=LEDGER, prices=PriceTable.from_json(PRICES),
+    guard = BudgetGuard(ledger_path=LEDGER, history_paths=LEDGERS.read_paths(), prices=PriceTable.from_json(PRICES),
                         caps={"phase:RL-P2": 30.0, "total": 31.41}, phase="RL-P2", run_id=run_id)
 
     def make():

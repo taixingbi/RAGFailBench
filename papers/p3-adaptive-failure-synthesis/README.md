@@ -59,7 +59,8 @@ invocation layer.
 | `configs/` | `bedrock_prices_us-east-1_2026-12-06.json` (Price List snapshot); run configs follow in `Paper 3 / P1` |
 | `scripts/p0_audit.py` | offline audit of Paper 1 logs and pilot cost model (`make p0-audit`, about 2 s, $0) |
 | `scripts/p1_regression.py` | regression check: `make p1-select`, `make p1-dry-run`, `make p1-report` (offline); `make p1-regression-PAID` |
-| `data/cost_ledger.jsonl` | every paid call: tokens, USD, phase, run; read by the budget guard (caps P1 $1, P2 $10, total $20) |
+| `data/cost_ledger.jsonl` | every paid call up to RL-P4a: tokens, USD, phase, run. **Frozen** (D079; sha256 pinned by `tests/test_ledger.py`) |
+| `data/ledger/<phase>.jsonl` | every paid call from RL-P4R on, one file per phase (`.jsonl.gz` once closed). Budget guards write the open phase file and read all ledgers. `python scripts/ledger.py totals / merge / close` |
 | `data/regression/` | 50 regression items with hash manifest; run outputs |
 | `scripts/p2_screening.py` | P2: `make p2-select`, `p2-dry-run`, `p2-analyze`, `p2-audit-sheet` (offline); `p2-calibrate-PAID`, `p2-screen-PAID` |
 | `training/` | RL training code (GRPO, SFT, best-of-N generation, GEPA-style prompt optimisation, reward bridge); GPU stack pinned in `requirements-rl-train.txt` (AWS only) |

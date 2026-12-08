@@ -55,7 +55,9 @@ from ragfailbench.validation.rule_validator import check_answer_uniqueness, chec
 
 CONFIG = HERE.parent / "bigdata2026-ragfailbench" / "configs" / "stability" / "pilot_stability_s42.yaml"
 OUT = HERE / "data" / "rl"
-LEDGER = HERE / "data" / "cost_ledger.jsonl"
+from ragfailbench.budget import PhaseLedgers  # noqa: E402
+LEDGERS = PhaseLedgers(HERE / "data")    # frozen cost_ledger.jsonl + data/ledger/<phase>.jsonl (D079)
+LEDGER = LEDGERS.write_path("RL-P3a")
 PRICES = HERE / "configs" / "bedrock_prices_us-east-1_2026-12-06.json"
 GENERATOR, JUDGES, READER = "gemma-3-27b", ["gpt-oss", "deepseek"], "nova-lite"
 N_PAGES, CHUNKS_PER_PAGE, SEED = 200, 2, 2027
@@ -141,7 +143,7 @@ def cmd_run(a) -> None:
     sel = [json.loads(l) for l in (OUT / "expansion_selection.jsonl").read_text().splitlines()]
     run_id = ("dry_" if a.dry_run else "") + "rl_p3a_data_expansion"
     ledger = Path(tempfile.mkdtemp()) / "l.jsonl" if a.dry_run else LEDGER
-    guard = BudgetGuard(ledger_path=ledger, prices=PriceTable.from_json(PRICES), caps=CAPS, phase="RL-P3a",
+    guard = BudgetGuard(ledger_path=ledger, history_paths=[] if a.dry_run else LEDGERS.read_paths(), prices=PriceTable.from_json(PRICES), caps=CAPS, phase="RL-P3a",
                         run_id=run_id)
     tls = threading.local()
 

@@ -40,9 +40,11 @@ from training.stability import checkpoint_early_stop, select_checkpoint, window_
 
 D = HERE / "data" / "rl_p4a"
 OUT = HERE / "reports" / "rl_p4a"
-LEDGER = HERE / "data" / "cost_ledger.jsonl"
+from ragfailbench.budget import PhaseLedgers  # noqa: E402
+LEDGERS = PhaseLedgers(HERE / "data")    # frozen cost_ledger.jsonl + data/ledger/<phase>.jsonl (D079)
 PRICES = HERE / "configs" / "bedrock_prices_us-east-1_2026-12-06.json"
 PHASE, CAPS = "RL-P4a", {"phase:RL-P4a": 26.0, "total": 101.6}
+LEDGER = LEDGERS.write_path(PHASE)
 SEEDS = (11, 22, 33)
 SPLADE = "prithivida/Splade_PP_en_v1"            # learned sparse retriever (third independent family)
 NS = P3B.NS
@@ -63,7 +65,7 @@ def _services(cache_path: Path, run_id: str):
     from ragfailbench.generation.llm_client import LLMClient
     from ragfailbench.rl.verify_batch import VerdictCache, VerificationService
     from training.reward_bridge import judge_steps, make_reader_effect
-    guard = BudgetGuard(ledger_path=LEDGER, prices=PriceTable.from_json(PRICES), caps=CAPS, phase=PHASE, run_id=run_id)
+    guard = BudgetGuard(ledger_path=LEDGER, history_paths=LEDGERS.read_paths(), prices=PriceTable.from_json(PRICES), caps=CAPS, phase=PHASE, run_id=run_id)
 
     def make():
         c = LLMClient.from_config(LLMConfig(backend="bedrock_runtime", aws_profile="research-admin",
@@ -347,8 +349,7 @@ def cmd_analyse(_a) -> None:
 
     # unit costs: base from RL-P3b; seeds from their generation timing and RL-P4a selection ledger runs
     led = defaultdict(float)
-    for l in LEDGER.read_text().splitlines():
-        r = json.loads(l)
+    for r in LEDGERS.entries():
         led[r.get("run_id")] += r.get("usd") or 0
     unit = {}
     for m in models:

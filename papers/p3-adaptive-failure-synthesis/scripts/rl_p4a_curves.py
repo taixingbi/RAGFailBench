@@ -82,11 +82,11 @@ def bedrock_costs() -> list[tuple[float, float]]:
     """(unix ts, usd) for every RL-P4a Bedrock call: instance ledger (training + checkpoint training reward)
     and local ledger (checkpoint held-out judging)."""
     seen, out = set(), []
-    srcs = [HERE / "data" / "cost_ledger.jsonl", *sorted(RUN.glob("s*/cost_ledger.jsonl"))]
+    from ragfailbench.budget import PhaseLedgers, iter_ledger_entries
+
+    srcs = [*PhaseLedgers(HERE / "data").read_paths(), *sorted(RUN.glob("s*/cost_ledger.jsonl"))]
     for src in srcs:
-        if not src.exists():
-            continue
-        for d in load(src):
+        for d in iter_ledger_entries([src]):
             rid = str(d.get("run_id", ""))
             if "rl_p4a" not in rid or d.get("basis") is None and d.get("kind") == "gpu_time":
                 continue

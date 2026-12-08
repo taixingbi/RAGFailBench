@@ -42,7 +42,6 @@ RUNS = PAPER1 / "data" / "runs"
 CONFIG = PAPER1 / "configs" / "stability" / "pilot_stability_s42.yaml"
 AUDIT = PAPER1 / "reviews" / "audit_v2"
 P2 = HERE / "data" / "p2"
-LEDGER = HERE / "data" / "cost_ledger.jsonl"
 PRICES_PATH = HERE / "configs" / "bedrock_prices_us-east-1_2026-12-06.json"
 OUT = HERE / "reports" / "p2"
 CAPS = {"phase:P2": 10.00, "total": 20.00}
@@ -62,7 +61,10 @@ GEN_TEMPERATURE = 0.2          # Paper 1 QA-generation setting; operators use 0.
 
 sys.path.insert(0, str(REPO / "src"))
 
-from ragfailbench.budget import BudgetExceeded, BudgetGuard, PriceTable, StopConditionTriggered  # noqa: E402
+from ragfailbench.budget import BudgetExceeded, BudgetGuard, PhaseLedgers, PriceTable, StopConditionTriggered  # noqa: E402
+
+LEDGERS = PhaseLedgers(HERE / "data")    # frozen cost_ledger.jsonl + data/ledger/<phase>.jsonl (D079)
+LEDGER = LEDGERS.write_path("P2")
 from ragfailbench.config import LLMConfig, load_config  # noqa: E402
 from ragfailbench.evaluation.generation_metrics import (  # noqa: E402
     contains_answer, contains_answer_variant, exact_match, token_f1,
@@ -395,7 +397,7 @@ def run_pool(fn, jobs, workers, out_path: Path) -> str | None:
 
 def new_guard(run_id: str, dry: bool, run_dir: Path) -> tuple[BudgetGuard, Path]:
     ledger = run_dir / "dry_ledger.jsonl" if dry else LEDGER
-    return BudgetGuard(ledger_path=ledger, prices=PRICES, caps=CAPS, phase="P2", run_id=run_id), ledger
+    return BudgetGuard(ledger_path=ledger, history_paths=[] if dry else LEDGERS.read_paths(), prices=PRICES, caps=CAPS, phase="P2", run_id=run_id), ledger
 
 
 def finish(run_id: str, run_dir: Path, ledger: Path, guard: BudgetGuard, stopped, extra: dict) -> None:

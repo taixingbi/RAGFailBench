@@ -58,7 +58,9 @@ from ragfailbench.validation.multi_judge import check_role_separation, decide_an
 from ragfailbench.validation.rule_validator import check_answer_uniqueness, check_rules  # noqa: E402
 
 OUT = HERE / "data" / "rl_p3b"
-LEDGER = HERE / "data" / "cost_ledger.jsonl"
+from ragfailbench.budget import PhaseLedgers  # noqa: E402
+LEDGERS = PhaseLedgers(HERE / "data")    # frozen cost_ledger.jsonl + data/ledger/<phase>.jsonl (D079)
+LEDGER = LEDGERS.write_path("RL-P3b")
 CHUNKS_PER_PAGE, SEED = 2, 2028
 CAPS = {"phase:RL-P3b": 10.0, "run:rl_p3b_eval_data": 1.0}
 
@@ -124,7 +126,7 @@ def cmd_run(a) -> None:
     sel = [json.loads(l) for l in (OUT / "eval_selection.jsonl").read_text().splitlines()]
     run_id = ("dry_" if a.dry_run else "") + "rl_p3b_eval_data"
     ledger = Path(tempfile.mkdtemp()) / "l.jsonl" if a.dry_run else LEDGER
-    guard = BudgetGuard(ledger_path=ledger, prices=PriceTable.from_json(PRICES), caps=CAPS, phase="RL-P3b",
+    guard = BudgetGuard(ledger_path=ledger, history_paths=[] if a.dry_run else LEDGERS.read_paths(), prices=PriceTable.from_json(PRICES), caps=CAPS, phase="RL-P3b",
                         run_id=run_id)
     tls = threading.local()
 

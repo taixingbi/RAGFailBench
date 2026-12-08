@@ -170,3 +170,67 @@ def test_ledger_never_records_endpoint_urls(tmp_path):
     g.release(g.reserve("qwen.qwen3-32b-v1:0", MSG, 10),
               error="HTTPStatusError: 403 Forbidden for url 'https://abc.lambda-url.us-east-1.on.aws/v1/chat'")
     assert "lambda-url" not in (tmp_path / "ledger.jsonl").read_text()
+
+
+# ---------------------------------------------------------------- per-phase ledgers (Paper 3 / D079)
+def _write(path, entries, gz=False):
+    import gzip
+
+    text = "".join(json.dumps(e) + "\n" for e in entries)
+    if gz:
+        with gzip.open(path, "wt", encoding="utf-8") as f:
+            f.write(text)
+    else:
+        path.write_text(text, encoding="utf-8")
+
+
+def test_history_ledgers_count_toward_caps_and_are_never_written(tmp_path):
+    frozen = tmp_path / "frozen.jsonl"
+    closed = tmp_path / "P0.jsonl.gz"
+    _write(frozen, [{"phase": "P1", "usd": 0.4}, {"phase": "P0", "usd": 5.0}])
+    _write(closed, [{"phase": "P1", "usd": 0.3}], gz=True)
+    before = (frozen.read_bytes(), closed.read_bytes())
+    g = guard(tmp_path, history_paths=[frozen, closed])
+    assert g.spent("phase:P1") == pytest.approx(0.7)
+    assert g.spent("total") == pytest.approx(5.7)
+    g._append({"phase": "P1", "usd": 0.1})
+    assert (frozen.read_bytes(), closed.read_bytes()) == before
+    assert (tmp_path / "ledger.jsonl").exists()
+
+
+def test_each_ledger_file_counted_once(tmp_path):
+    led = tmp_path / "ledger.jsonl"
+    _write(led, [{"phase": "P1", "usd": 0.5}])
+    link = tmp_path / "link.jsonl"
+    link.symlink_to(led)
+    g = guard(tmp_path, history_paths=[led, link, led])     # own file listed again and via a symlink
+    assert g.spent("phase:P1") == pytest.approx(0.5)
+
+
+def test_default_behaviour_unchanged_without_history(tmp_path):
+    _write(tmp_path / "ledger.jsonl", [{"phase": "P1", "usd": 0.25}])
+    assert guard(tmp_path).spent("phase:P1") == pytest.approx(0.25)
+
+
+def test_ledger_dir_paths_lists_open_and_closed_phases(tmp_path):
+    from ragfailbench.budget import ledger_dir_paths
+
+    _write(tmp_path / "RL-P4R.jsonl", [])
+    _write(tmp_path / "RL-P4a.jsonl.gz", [], gz=True)
+    (tmp_path / "notes.txt").write_text("x")
+    assert [p.name for p in ledger_dir_paths(tmp_path)] == ["RL-P4R.jsonl", "RL-P4a.jsonl.gz"]
+    assert ledger_dir_paths(tmp_path / "missing") == []
+
+
+def test_gpu_guard_reads_history(tmp_path):
+    from ragfailbench.rl.gpu_budget import GpuHoursGuard
+
+    hist = tmp_path / "hist.jsonl"
+    _write(hist, [{"phase": "X", "usd": 3.0}])
+    t = [0.0]
+    g = GpuHoursGuard(ledger_path=tmp_path / "l.jsonl", phase="X", run_id="r", price_per_hour=3600.0,
+                      phase_cap_usd=10.0, margin_usd=0.0, check_interval_s=1.0, clock=lambda: t[0],
+                      history_paths=[hist])
+    t[0] = 1.0
+    r = g.tick()                       # +$1 GPU; spent 4; projected 5 < 10
+    assert r.phase_spent_usd == pytest.approx(4.0) and not r.stop

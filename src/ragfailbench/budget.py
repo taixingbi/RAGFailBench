@@ -81,12 +81,80 @@ class Reservation:
     max_output_tokens: int
 
 
+
+# ---------------------------------------------------------------------- ledger files
+def unique_ledger_paths(paths: "list[str | Path]") -> list[Path]:
+    """Existing ledger files, each counted once even if reached through a symlink or listed twice."""
+    seen: set[Path] = set()
+    out: list[Path] = []
+    for p in paths:
+        p = Path(p)
+        if not p.exists():
+            continue
+        r = p.resolve()
+        if r in seen:
+            continue
+        seen.add(r)
+        out.append(p)
+    return out
+
+
+def iter_ledger_entries(paths: "list[str | Path]"):
+    """Yield ledger entries from JSONL files (``.jsonl`` or gzip-compressed ``.jsonl.gz``), each file once."""
+    import gzip
+
+    for p in unique_ledger_paths(paths):
+        opener = gzip.open if p.suffix == ".gz" else open
+        with opener(p, "rt", encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    yield json.loads(line)
+
+
+def ledger_dir_paths(ledger_dir: str | Path) -> list[Path]:
+    """Phase ledgers in a directory (``<phase>.jsonl`` and closed ``<phase>.jsonl.gz``), sorted."""
+    d = Path(ledger_dir)
+    if not d.is_dir():
+        return []
+    return sorted([*d.glob("*.jsonl"), *d.glob("*.jsonl.gz")])
+
+
+class PhaseLedgers:
+    """Ledger layout with one file per phase, so no single file grows without bound.
+
+    - ``<data_dir>/cost_ledger.jsonl``: the original shared ledger, frozen (read only);
+    - ``<data_dir>/ledger/<phase>.jsonl``: the open ledger a phase appends to;
+    - ``<data_dir>/ledger/<phase>.jsonl.gz``: a closed phase (compressed, read only).
+    Budget guards write to ``write_path(phase)`` and read ``read_paths()``.
+    """
+
+    def __init__(self, data_dir: str | Path, *, frozen: str = "cost_ledger.jsonl", subdir: str = "ledger"):
+        self.data_dir = Path(data_dir)
+        self.frozen = self.data_dir / frozen
+        self.dir = self.data_dir / subdir
+
+    def write_path(self, phase: str) -> Path:
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", phase):
+            raise ValueError(f"invalid phase name for a ledger file: {phase!r}")
+        return self.dir / f"{phase}.jsonl"
+
+    def read_paths(self) -> list[Path]:
+        return unique_ledger_paths([self.frozen, *ledger_dir_paths(self.dir)])
+
+    def entries(self):
+        return iter_ledger_entries(self.read_paths())
+
+
 class BudgetGuard:
     """Thread-safe guard over one or more caps, backed by an append-only JSONL ledger.
 
     ``caps`` maps a scope to USD: ``"total"`` counts every ledger entry; ``"phase:<name>"``
     counts entries of that phase; ``"run:<id>"`` entries of that run. The guard's own entries
     carry ``phase`` and ``run_id``.
+
+    ``history_paths`` (optional) are further ledgers that are read at start-up but never written,
+    e.g. a frozen ledger plus closed per-phase ledgers (``.jsonl.gz`` allowed). Every file is
+    counted once, also when ``ledger_path`` is among them or reached through a symlink.
     """
 
     def __init__(
@@ -100,10 +168,12 @@ class BudgetGuard:
         max_error_rate: float = 0.2,
         error_window: int = 50,
         min_calls_for_error_rate: int = 10,
+        history_paths: "list[str | Path] | None" = None,
     ):
         if not caps:
             raise ValueError("at least one cap is required")
         self.ledger_path = Path(ledger_path)
+        self.history_paths = [Path(h) for h in (history_paths or [])]
         self.prices = prices
         self.caps = dict(caps)
         self.phase = phase
@@ -130,12 +200,7 @@ class BudgetGuard:
         return out
 
     def _load(self) -> None:
-        if not self.ledger_path.exists():
-            return
-        for line in self.ledger_path.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            entry = json.loads(line)
+        for entry in iter_ledger_entries([self.ledger_path, *self.history_paths]):
             for scope in self._scopes_of(entry):
                 self._spent[scope] += float(entry.get("usd", 0.0))
 

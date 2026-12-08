@@ -28,10 +28,12 @@ class TickResult:
 class GpuHoursGuard:
     def __init__(self, *, ledger_path: str | Path, phase: str, run_id: str, price_per_hour: float,
                  phase_cap_usd: float, margin_usd: float = 1.0, check_interval_s: float = 300.0,
-                 clock: Callable[[], float] = time.time, instance_type: str = ""):
+                 clock: Callable[[], float] = time.time, instance_type: str = "",
+                 history_paths: "list[str | Path] | None" = None):
         if price_per_hour <= 0 or phase_cap_usd <= 0:
             raise ValueError("price and cap must be positive")
         self.ledger_path = Path(ledger_path)
+        self.history_paths = [Path(h) for h in (history_paths or [])]   # read-only, each file counted once
         self.phase, self.run_id = phase, run_id
         self.price = price_per_hour
         self.cap, self.margin = phase_cap_usd, margin_usd
@@ -42,15 +44,10 @@ class GpuHoursGuard:
         self.gpu_spent = 0.0
 
     def _phase_spent(self) -> float:
-        if not self.ledger_path.exists():
-            return 0.0
-        total = 0.0
-        for line in self.ledger_path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                e = json.loads(line)
-                if e.get("phase") == self.phase:
-                    total += float(e.get("usd", 0.0))
-        return total
+        from ragfailbench.budget import iter_ledger_entries
+
+        return sum(float(e.get("usd", 0.0)) for e in iter_ledger_entries([self.ledger_path, *self.history_paths])
+                   if e.get("phase") == self.phase)
 
     def tick(self) -> TickResult:
         now = self.clock()

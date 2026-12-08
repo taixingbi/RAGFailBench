@@ -33,7 +33,9 @@ from training.reward_bridge import judge_steps, make_reader_effect  # noqa: E402
 
 D = HERE / "data" / "rl_p3a"
 OUT = HERE / "reports" / "rl_p3a"
-LEDGER = HERE / "data" / "cost_ledger.jsonl"
+from ragfailbench.budget import PhaseLedgers  # noqa: E402
+LEDGERS = PhaseLedgers(HERE / "data")    # frozen cost_ledger.jsonl + data/ledger/<phase>.jsonl (D079)
+LEDGER = LEDGERS.write_path("RL-P3a")
 PRICES = HERE / "configs" / "bedrock_prices_us-east-1_2026-12-06.json"
 HELD_OUT_JUDGES, HELD_OUT_READER = ["mistral-large-3", "glm-4.7"], "llama"
 CAPS = {"phase:RL-P3a": 55.0}
@@ -42,7 +44,7 @@ CAPS = {"phase:RL-P3a": 55.0}
 # ------------------------------------------------------------------ held-out scoring
 
 def _services():
-    guard = BudgetGuard(ledger_path=LEDGER, prices=PriceTable.from_json(PRICES), caps=CAPS, phase="RL-P3a",
+    guard = BudgetGuard(ledger_path=LEDGER, history_paths=LEDGERS.read_paths(), prices=PriceTable.from_json(PRICES), caps=CAPS, phase="RL-P3a",
                         run_id="rl_p3a_heldout")
 
     def make():

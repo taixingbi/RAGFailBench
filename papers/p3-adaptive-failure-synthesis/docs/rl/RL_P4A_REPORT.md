@@ -59,7 +59,7 @@ means); the bottom row shows dev checkpoint metrics. Data: `reports/rl_p4a/curve
 | 11 | 30 | 23.9% | 40.6% | 16.7% | 1.4% | 5.6% | 0.652 | 0.001 | 9.8e-6 | $0.84 |
 | 11 | 50 | 27.2% | 45.6% | 14.4% | 1.2% | 6.1% | 0.673 | 0.005 | 9.0e-6 | $1.40 |
 | 11 | 100 | 27.2% | 46.7% | 8.3% | 5.8% | 10.6% | 0.674 | 0.048 | 5.5e-6 | $2.51 |
-| 11 | **150** | **30.0%** | 46.7% | 6.7% | 4.6% | 10.6% | 0.675 | 0.117 | 1.7e-6 | $3.73 |
+| 11 | **150** | **30.0%** | 48.3%¹ | 6.1%¹ | 4.6% | 10.6% | 0.675 | 0.117 | 1.7e-6 | $3.73 |
 | 11 | 200 | 28.9% | 47.8% | 6.1% | 4.5% | 11.7% | 0.695 | 0.065 | ≈0 | $4.93 |
 | 22 | 30 | 22.8% | 39.4% | 18.9% | 1.4% | 8.3% | 0.650 | 0.002 | 9.8e-6 | $5.68 |
 | 22 | 50 | 22.2% | 37.8% | 19.4% | 6.9% | 10.6% | 0.659 | 0.021 | 9.0e-6 | $6.23 |
@@ -71,6 +71,9 @@ means); the bottom row shows dev checkpoint metrics. Data: `reports/rl_p4a/curve
 | 33 | **100** | **28.9%** | 47.2% | 7.2% | 4.7% | 12.8% | 0.667 | 0.026 | 5.5e-6 | $12.03 |
 | 33 | 150 | 27.2% | 48.3% | 8.3% | 3.5% | 9.4% | 0.659 | 0.177 | 1.7e-6 | $13.19 |
 | 33 | 200 | 28.3% | 48.3% | 8.3% | 2.3% | 11.7% | 0.661 | 0.022 | ≈0 | $14.37 |
+
+¹ **Erratum (2026-12-07, D078):** the first version of this report gave 46.7% and 6.7% here, a transcription
+error. The values above match `selection.json` and `checkpoints_s11.jsonl`; selection, results and the gate are unaffected.
 
 How the columns are defined:
 - **Selected checkpoints** are in bold.
