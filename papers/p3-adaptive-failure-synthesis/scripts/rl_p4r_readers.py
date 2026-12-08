@@ -111,11 +111,15 @@ class Runner:
         from ragfailbench.config import LLMConfig
         from ragfailbench.generation.llm_client import LLMClient
 
+        # One guard shared by every reader, so the phase and total caps apply jointly (D081: the first full
+        # run used one guard per reader, which enforced the caps per reader only).
         with self.lock:
-            if name not in self.guards:
-                self.guards[name] = BudgetGuard(ledger_path=LEDGERS.write_path(PHASE), history_paths=LEDGERS.read_paths(),
-                                                prices=PriceTable.from_json(PRICES), caps=CAPS, phase=PHASE,
-                                                run_id=f"rl_p4r_{name}")
+            if "shared" not in self.guards:
+                self.guards["shared"] = BudgetGuard(ledger_path=LEDGERS.write_path(PHASE),
+                                                    history_paths=LEDGERS.read_paths(),
+                                                    prices=PriceTable.from_json(PRICES), caps=CAPS, phase=PHASE,
+                                                    run_id="rl_p4r")
+            self.guards[name] = self.guards["shared"]
         c = LLMClient.from_config(LLMConfig(backend="bedrock_runtime", aws_profile="research-admin",
                                             aws_region="us-east-1", max_retries=4))
         c.budget_guard = self.guards[name]

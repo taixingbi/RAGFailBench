@@ -1,0 +1,74 @@
+{
+ "selected_config": null,
+ "cascade_second": "gemma27b",
+ "eligible_on_calib": [],
+ "criteria_on_calib": {
+  "R0'": {
+   "O1_reference_reliability": false,
+   "O2_conflict_discrimination": false,
+   "O3_partial_precision": true,
+   "O4_order_robust": true,
+   "O5_signal": true,
+   "O6_selection": false,
+   "O7_cost_latency": true,
+   "O8_invariants": true,
+   "PASS": false
+  },
+  "R1a": {
+   "O1_reference_reliability": false,
+   "O2_conflict_discrimination": false,
+   "O3_partial_precision": false,
+   "O4_order_robust": true,
+   "O5_signal": true,
+   "O6_selection": true,
+   "O7_cost_latency": true,
+   "O8_invariants": true,
+   "PASS": false
+  },
+  "R1b": {
+   "O1_reference_reliability": false,
+   "O2_conflict_discrimination": false,
+   "O3_partial_precision": false,
+   "O4_order_robust": true,
+   "O5_signal": false,
+   "O6_selection": true,
+   "O7_cost_latency": true,
+   "O8_invariants": true,
+   "PASS": false
+  },
+  "R1c": {
+   "O1_reference_reliability": false,
+   "O2_conflict_discrimination": false,
+   "O3_partial_precision": false,
+   "O4_order_robust": true,
+   "O5_signal": false,
+   "O6_selection": true,
+   "O7_cost_latency": true,
+   "O8_invariants": true,
+   "PASS": false
+  },
+  "R2": {
+   "O1_reference_reliability": false,
+   "O2_conflict_discrimination": false,
+   "O3_partial_precision": false,
+   "O4_order_robust": true,
+   "O5_signal": true,
+   "O6_selection": true,
+   "O7_cost_latency": true,
+   "O8_invariants": true,
+   "PASS": false
+  },
+  "R3": {
+   "O1_reference_reliability": false,
+   "O2_conflict_discrimination": false,
+   "O3_partial_precision": false,
+   "O4_order_robust": true,
+   "O5_signal": true,
+   "O6_selection": true,
+   "O7_cost_latency": true,
+   "O8_invariants": true,
+   "PASS": false
+  }
+ },
+ "rule": "cheapest configuration meeting O1\u2013O8 point estimates on the calibration set"
+}
