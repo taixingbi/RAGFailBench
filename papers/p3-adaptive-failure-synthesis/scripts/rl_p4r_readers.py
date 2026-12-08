@@ -96,16 +96,23 @@ def cache_key(model_id: str, prompt: str, max_tokens: int) -> str:
 
 
 class Runner:
-    def __init__(self, deadline: datetime | None):
+    """Defaults are RL-P4R's. RL-P4R2 (scripts/rl_p4r2_panel.py) passes its own reader table, phase and caps;
+    replies share the cache directory, ledgers are per phase."""
+
+    def __init__(self, deadline: datetime | None, *, reader_table: dict | None = None, phase: str = PHASE,
+                 caps: dict | None = None):
         self.deadline = deadline
         self.lock = threading.Lock()
         self.stop_reason = ""
         self.guards: dict[str, BudgetGuard] = {}
-        self.caches = {name: {r["key"]: r for r in jl(D / "replies" / f"{name}.jsonl")} for name in READERS}
+        self.phase = phase
+        self.caps = dict(caps or CAPS)
+        names = list(reader_table or READERS)
+        self.caches = {name: {r["key"]: r for r in jl(D / "replies" / f"{name}.jsonl")} for name in names}
 
     def phase_tokens(self) -> int:
         return sum(int(e.get("input_tokens") or 0) + int(e.get("output_tokens") or 0)
-                   for e in LEDGERS.entries() if e.get("phase") == PHASE)
+                   for e in LEDGERS.entries() if e.get("phase") == self.phase)
 
     def client(self, name: str):
         from ragfailbench.config import LLMConfig
@@ -115,10 +122,10 @@ class Runner:
         # run used one guard per reader, which enforced the caps per reader only).
         with self.lock:
             if "shared" not in self.guards:
-                self.guards["shared"] = BudgetGuard(ledger_path=LEDGERS.write_path(PHASE),
+                self.guards["shared"] = BudgetGuard(ledger_path=LEDGERS.write_path(self.phase),
                                                     history_paths=LEDGERS.read_paths(),
-                                                    prices=PriceTable.from_json(PRICES), caps=CAPS, phase=PHASE,
-                                                    run_id="rl_p4r")
+                                                    prices=PriceTable.from_json(PRICES), caps=self.caps,
+                                                    phase=self.phase, run_id=self.phase.lower().replace("-", "_"))
             self.guards[name] = self.guards["shared"]
         c = LLMClient.from_config(LLMConfig(backend="bedrock_runtime", aws_profile="research-admin",
                                             aws_region="us-east-1", max_retries=4))

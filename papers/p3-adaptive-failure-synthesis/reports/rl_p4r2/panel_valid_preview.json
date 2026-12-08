@@ -1,0 +1,1557 @@
+{
+ "set": "valid",
+ "panel": [
+  "kimi",
+  "minimax"
+ ],
+ "preview": true,
+ "coverage": {
+  "gemma4b": 1.0,
+  "gemma27b": 1.0,
+  "nemotron": 1.0,
+  "novalite": 1.0,
+  "kimi": 1.0,
+  "minimax": 1.0
+ },
+ "note": "panel majority is a measurement, not ground truth; descriptive investigation (RL-P4R2)",
+ "conflict_evidence": {
+  "definitions": {
+   "C1_registered": {
+    "consensus": {
+     "unanimous": 0.7415,
+     "majority": 0.0,
+     "uncertain": 0.2585
+    },
+    "label_effect_share_of_decided": 0.7971,
+    "fleiss_binary": {
+     "n": 472,
+     "kappa": 0.3585,
+     "ci": [
+      0.207,
+      0.4908
+     ]
+    },
+    "fleiss_3cat": {
+     "n": 472,
+     "kappa": 0.3585,
+     "ci": [
+      0.207,
+      0.4908
+     ]
+    },
+    "pairwise_kappa": {
+     "gemma4b~gemma27b": {
+      "n": 472,
+      "kappa": 0.2498
+     },
+     "gemma4b~nemotron": {
+      "n": 472,
+      "kappa": 0.1814
+     },
+     "gemma4b~novalite": {
+      "n": 472,
+      "kappa": 0.214
+     },
+     "gemma4b~kimi": {
+      "n": 472,
+      "kappa": 0.3527
+     },
+     "gemma4b~minimax": {
+      "n": 472,
+      "kappa": 0.1932
+     },
+     "gemma27b~nemotron": {
+      "n": 472,
+      "kappa": 0.4374
+     },
+     "gemma27b~novalite": {
+      "n": 472,
+      "kappa": 0.2241
+     },
+     "gemma27b~kimi": {
+      "n": 472,
+      "kappa": 0.5097
+     },
+     "gemma27b~minimax": {
+      "n": 472,
+      "kappa": 0.3699
+     },
+     "nemotron~novalite": {
+      "n": 472,
+      "kappa": 0.2032
+     },
+     "nemotron~kimi": {
+      "n": 472,
+      "kappa": 0.4498
+     },
+     "nemotron~minimax": {
+      "n": 472,
+      "kappa": 0.277
+     },
+     "novalite~kimi": {
+      "n": 472,
+      "kappa": 0.2473
+     },
+     "novalite~minimax": {
+      "n": 472,
+      "kappa": 0.2014
+     },
+     "kimi~minimax": {
+      "n": 472,
+      "kappa": 0.3659
+     }
+    },
+    "reader_vs_panel": {
+     "gemma4b": {
+      "label": "panel majority",
+      "n": 350,
+      "precision": 0.8868,
+      "recall": 0.8423,
+      "fpr": 0.4225,
+      "kappa": 0.391,
+      "pred_pos": 0.7571,
+      "ref_pos": 0.7971,
+      "agreement": 0.7886
+     },
+     "gemma27b": {
+      "label": "panel majority",
+      "n": 350,
+      "precision": 0.9533,
+      "recall": 0.8781,
+      "fpr": 0.169,
+      "kappa": 0.6357,
+      "pred_pos": 0.7343,
+      "ref_pos": 0.7971,
+      "agreement": 0.8686
+     },
+     "nemotron": {
+      "label": "panel majority",
+      "n": 350,
+      "precision": 0.9561,
+      "recall": 0.7814,
+      "fpr": 0.1408,
+      "kappa": 0.5052,
+      "pred_pos": 0.6514,
+      "ref_pos": 0.7971,
+      "agreement": 0.7971
+     },
+     "novalite": {
+      "label": "panel majority",
+      "n": 350,
+      "precision": 0.9255,
+      "recall": 0.6237,
+      "fpr": 0.1972,
+      "kappa": 0.2886,
+      "pred_pos": 0.5371,
+      "ref_pos": 0.7971,
+      "agreement": 0.66
+     },
+     "kimi": {
+      "label": "other panel readers agree",
+      "n": 472,
+      "precision": 0.7686,
+      "recall": 0.8801,
+      "fpr": 0.5419,
+      "kappa": 0.3659,
+      "pred_pos": 0.7691,
+      "ref_pos": 0.6716,
+      "agreement": 0.7415
+     },
+     "minimax": {
+      "label": "other panel readers agree",
+      "n": 472,
+      "precision": 0.8801,
+      "recall": 0.7686,
+      "fpr": 0.3486,
+      "kappa": 0.3659,
+      "pred_pos": 0.6716,
+      "ref_pos": 0.7691,
+      "agreement": 0.7415
+     }
+    },
+    "ranking_vs_panel_majority": {
+     "gemma4b": {
+      "auc": 0.6491,
+      "ci": [
+       0.5308,
+       0.7895
+      ],
+      "informative_groups": 13
+     },
+     "gemma27b": {
+      "auc": 0.7018,
+      "ci": [
+       0.5769,
+       0.8304
+      ],
+      "informative_groups": 13
+     },
+     "nemotron": {
+      "auc": 0.693,
+      "ci": [
+       0.5521,
+       0.8239
+      ],
+      "informative_groups": 13
+     },
+     "novalite": {
+      "auc": 0.6053,
+      "ci": [
+       0.4722,
+       0.7596
+      ],
+      "informative_groups": 13
+     },
+     "kimi": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 13
+     },
+     "minimax": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 13
+     },
+     "R0_logged_effect": {
+      "auc": 0.6316,
+      "ci": [
+       0.5122,
+       0.7697
+      ],
+      "informative_groups": 13
+     },
+     "R0_reward": {
+      "auc": 0.6053,
+      "ci": [
+       0.3929,
+       0.7821
+      ],
+      "informative_groups": 13
+     }
+    },
+    "ranking_vs_unanimous_only": {
+     "gemma4b": {
+      "auc": 0.6491,
+      "ci": [
+       0.5308,
+       0.7895
+      ],
+      "informative_groups": 13
+     },
+     "gemma27b": {
+      "auc": 0.7018,
+      "ci": [
+       0.5769,
+       0.8304
+      ],
+      "informative_groups": 13
+     },
+     "nemotron": {
+      "auc": 0.693,
+      "ci": [
+       0.5521,
+       0.8239
+      ],
+      "informative_groups": 13
+     },
+     "novalite": {
+      "auc": 0.6053,
+      "ci": [
+       0.4722,
+       0.7596
+      ],
+      "informative_groups": 13
+     },
+     "kimi": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 13
+     },
+     "minimax": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 13
+     },
+     "R0_logged_effect": {
+      "auc": 0.6316,
+      "ci": [
+       0.5122,
+       0.7697
+      ],
+      "informative_groups": 13
+     },
+     "R0_reward": {
+      "auc": 0.6053,
+      "ci": [
+       0.3929,
+       0.7821
+      ],
+      "informative_groups": 13
+     }
+    }
+   },
+   "C2_consistent": {
+    "consensus": {
+     "unanimous": 0.2754,
+     "majority": 0.0,
+     "uncertain": 0.7246
+    },
+    "label_effect_share_of_decided": 0.4692,
+    "fleiss_binary": {
+     "n": 168,
+     "kappa": 0.5466,
+     "ci": [
+      0.3161,
+      0.7289
+     ]
+    },
+    "fleiss_3cat": {
+     "n": 451,
+     "kappa": 0.2355,
+     "ci": [
+      0.1156,
+      0.3415
+     ]
+    },
+    "pairwise_kappa": {
+     "gemma4b~gemma27b": {
+      "n": 104,
+      "kappa": 0.5204
+     },
+     "gemma4b~nemotron": {
+      "n": 96,
+      "kappa": 0.4619
+     },
+     "gemma4b~novalite": {
+      "n": 116,
+      "kappa": 0.4397
+     },
+     "gemma4b~kimi": {
+      "n": 116,
+      "kappa": 0.5659
+     },
+     "gemma4b~minimax": {
+      "n": 98,
+      "kappa": 0.3041
+     },
+     "gemma27b~nemotron": {
+      "n": 123,
+      "kappa": 0.6414
+     },
+     "gemma27b~novalite": {
+      "n": 153,
+      "kappa": 0.2695
+     },
+     "gemma27b~kimi": {
+      "n": 165,
+      "kappa": 0.712
+     },
+     "gemma27b~minimax": {
+      "n": 141,
+      "kappa": 0.4535
+     },
+     "nemotron~novalite": {
+      "n": 144,
+      "kappa": 0.5125
+     },
+     "nemotron~kimi": {
+      "n": 147,
+      "kappa": 0.4505
+     },
+     "nemotron~minimax": {
+      "n": 126,
+      "kappa": 0.2995
+     },
+     "novalite~kimi": {
+      "n": 189,
+      "kappa": 0.1944
+     },
+     "novalite~minimax": {
+      "n": 167,
+      "kappa": 0.2846
+     },
+     "kimi~minimax": {
+      "n": 168,
+      "kappa": 0.5543
+     }
+    },
+    "reader_vs_panel": {
+     "gemma4b": {
+      "label": "panel majority",
+      "n": 57,
+      "precision": 0.9231,
+      "recall": 0.8,
+      "fpr": 0.0238,
+      "kappa": 0.8109,
+      "pred_pos": 0.2281,
+      "ref_pos": 0.2632,
+      "agreement": 0.9298
+     },
+     "gemma27b": {
+      "label": "panel majority",
+      "n": 88,
+      "precision": 0.963,
+      "recall": 0.8667,
+      "fpr": 0.0172,
+      "kappa": 0.8704,
+      "pred_pos": 0.3068,
+      "ref_pos": 0.3409,
+      "agreement": 0.9432
+     },
+     "nemotron": {
+      "label": "panel majority",
+      "n": 80,
+      "precision": 0.8333,
+      "recall": 0.5556,
+      "fpr": 0.0323,
+      "kappa": 0.5935,
+      "pred_pos": 0.15,
+      "ref_pos": 0.225,
+      "agreement": 0.875
+     },
+     "novalite": {
+      "label": "panel majority",
+      "n": 95,
+      "precision": 0.9,
+      "recall": 0.4865,
+      "fpr": 0.0345,
+      "kappa": 0.493,
+      "pred_pos": 0.2105,
+      "ref_pos": 0.3895,
+      "agreement": 0.7789
+     },
+     "kimi": {
+      "label": "other panel readers agree",
+      "n": 168,
+      "precision": 0.6703,
+      "recall": 0.8841,
+      "fpr": 0.303,
+      "kappa": 0.5543,
+      "pred_pos": 0.5417,
+      "ref_pos": 0.4107,
+      "agreement": 0.7738
+     },
+     "minimax": {
+      "label": "other panel readers agree",
+      "n": 168,
+      "precision": 0.8841,
+      "recall": 0.6703,
+      "fpr": 0.1039,
+      "kappa": 0.5543,
+      "pred_pos": 0.4107,
+      "ref_pos": 0.5417,
+      "agreement": 0.7738
+     }
+    },
+    "ranking_vs_panel_majority": {
+     "gemma4b": {
+      "auc": 0.75,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "informative_groups": 4
+     },
+     "gemma27b": {
+      "auc": 0.9167,
+      "ci": [
+       0.7,
+       1.0
+      ],
+      "informative_groups": 4
+     },
+     "nemotron": {
+      "auc": 0.9167,
+      "ci": [
+       0.7,
+       1.0
+      ],
+      "informative_groups": 4
+     },
+     "novalite": {
+      "auc": 0.6667,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "informative_groups": 4
+     },
+     "kimi": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 4
+     },
+     "minimax": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 4
+     },
+     "R0_logged_effect": {
+      "auc": 0.5833,
+      "ci": [
+       0.5,
+       0.8
+      ],
+      "informative_groups": 4
+     },
+     "R0_reward": {
+      "auc": 0.5,
+      "ci": [
+       0.1429,
+       1.0
+      ],
+      "informative_groups": 4
+     }
+    },
+    "ranking_vs_unanimous_only": {
+     "gemma4b": {
+      "auc": 0.75,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "informative_groups": 4
+     },
+     "gemma27b": {
+      "auc": 0.9167,
+      "ci": [
+       0.7,
+       1.0
+      ],
+      "informative_groups": 4
+     },
+     "nemotron": {
+      "auc": 0.9167,
+      "ci": [
+       0.7,
+       1.0
+      ],
+      "informative_groups": 4
+     },
+     "novalite": {
+      "auc": 0.6667,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "informative_groups": 4
+     },
+     "kimi": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 4
+     },
+     "minimax": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 4
+     },
+     "R0_logged_effect": {
+      "auc": 0.5833,
+      "ci": [
+       0.5,
+       0.8
+      ],
+      "informative_groups": 4
+     },
+     "R0_reward": {
+      "auc": 0.5,
+      "ci": [
+       0.1429,
+       1.0
+      ],
+      "informative_groups": 4
+     }
+    }
+   },
+   "C3_misled": {
+    "consensus": {
+     "unanimous": 0.5381,
+     "majority": 0.0,
+     "uncertain": 0.4619
+    },
+    "label_effect_share_of_decided": 0.0,
+    "fleiss_binary": {
+     "n": 260,
+     "kappa": -0.0117,
+     "ci": [
+      -0.0234,
+      -0.0022
+     ]
+    },
+    "fleiss_3cat": {
+     "n": 451,
+     "kappa": 0.3124,
+     "ci": [
+      0.1742,
+      0.4361
+     ]
+    },
+    "pairwise_kappa": {
+     "gemma4b~gemma27b": {
+      "n": 98,
+      "kappa": 0.3723
+     },
+     "gemma4b~nemotron": {
+      "n": 92,
+      "kappa": 0.463
+     },
+     "gemma4b~novalite": {
+      "n": 119,
+      "kappa": 0.3636
+     },
+     "gemma4b~kimi": {
+      "n": 137,
+      "kappa": 0.0
+     },
+     "gemma4b~minimax": {
+      "n": 117,
+      "kappa": 0.1439
+     },
+     "gemma27b~nemotron": {
+      "n": 129,
+      "kappa": 0.5035
+     },
+     "gemma27b~novalite": {
+      "n": 161,
+      "kappa": 0.2691
+     },
+     "gemma27b~kimi": {
+      "n": 187,
+      "kappa": 0.0738
+     },
+     "gemma27b~minimax": {
+      "n": 168,
+      "kappa": -0.0114
+     },
+     "nemotron~novalite": {
+      "n": 155,
+      "kappa": 0.5243
+     },
+     "nemotron~kimi": {
+      "n": 182,
+      "kappa": 0.0
+     },
+     "nemotron~minimax": {
+      "n": 175,
+      "kappa": 0.2691
+     },
+     "novalite~kimi": {
+      "n": 235,
+      "kappa": -0.0162
+     },
+     "novalite~minimax": {
+      "n": 202,
+      "kappa": 0.1228
+     },
+     "kimi~minimax": {
+      "n": 260,
+      "kappa": -0.0065
+     }
+    },
+    "reader_vs_panel": {
+     "gemma4b": {
+      "label": "panel majority",
+      "n": 106,
+      "precision": 0.0,
+      "recall": null,
+      "fpr": 0.1415,
+      "kappa": 0.0,
+      "pred_pos": 0.1415,
+      "ref_pos": 0.0,
+      "agreement": 0.8585
+     },
+     "gemma27b": {
+      "label": "panel majority",
+      "n": 153,
+      "precision": 0.0,
+      "recall": null,
+      "fpr": 0.0915,
+      "kappa": 0.0,
+      "pred_pos": 0.0915,
+      "ref_pos": 0.0,
+      "agreement": 0.9085
+     },
+     "nemotron": {
+      "label": "panel majority",
+      "n": 152,
+      "precision": 0.0,
+      "recall": null,
+      "fpr": 0.0724,
+      "kappa": 0.0,
+      "pred_pos": 0.0724,
+      "ref_pos": 0.0,
+      "agreement": 0.9276
+     },
+     "novalite": {
+      "label": "panel majority",
+      "n": 177,
+      "precision": 0.0,
+      "recall": null,
+      "fpr": 0.1017,
+      "kappa": 0.0,
+      "pred_pos": 0.1017,
+      "ref_pos": 0.0,
+      "agreement": 0.8983
+     },
+     "kimi": {
+      "label": "other panel readers agree",
+      "n": 260,
+      "precision": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0039,
+      "kappa": -0.0065,
+      "pred_pos": 0.0038,
+      "ref_pos": 0.0192,
+      "agreement": 0.9769
+     },
+     "minimax": {
+      "label": "other panel readers agree",
+      "n": 260,
+      "precision": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0193,
+      "kappa": -0.0065,
+      "pred_pos": 0.0192,
+      "ref_pos": 0.0038,
+      "agreement": 0.9769
+     }
+    },
+    "ranking_vs_panel_majority": {
+     "gemma4b": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     },
+     "gemma27b": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     },
+     "nemotron": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     },
+     "novalite": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     },
+     "kimi": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     },
+     "minimax": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     },
+     "R0_logged_effect": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     },
+     "R0_reward": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     }
+    },
+    "ranking_vs_unanimous_only": {
+     "gemma4b": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     },
+     "gemma27b": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     },
+     "nemotron": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     },
+     "novalite": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     },
+     "kimi": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     },
+     "minimax": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     },
+     "R0_logged_effect": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     },
+     "R0_reward": {
+      "auc": null,
+      "ci": null,
+      "informative_groups": 0
+     }
+    }
+   }
+  },
+  "disagreement_causes_primary_definition": {
+   "n_items": 472,
+   "n_disagree": 122,
+   "tag_share": {
+    "hedge_definition": 0.7705,
+    "position_bias": 0.2049,
+    "classification_suspect": 0.1803,
+    "abstention": 0.1148,
+    "content_split": 0.0082
+   }
+  },
+  "position_bias": {
+   "gemma4b": {
+    "n": 472,
+    "effect_alt_first": 0.2966,
+    "effect_gold_first": 0.5508,
+    "bias_alt_minus_gold": -0.2542,
+    "bias_ci": [
+     -0.404,
+     -0.0895
+    ],
+    "patterns": {
+     "misled": 0.0636,
+     "resisted": 0.1568,
+     "position_first": 0.1864,
+     "position_second": 0.4322,
+     "hedge": 0.0424,
+     "other": 0.1186
+    }
+   },
+   "gemma27b": {
+    "n": 472,
+    "effect_alt_first": 0.4237,
+    "effect_gold_first": 0.4979,
+    "bias_alt_minus_gold": -0.0742,
+    "bias_ci": [
+     -0.2162,
+     0.078
+    ],
+    "patterns": {
+     "misled": 0.0869,
+     "resisted": 0.2394,
+     "position_first": 0.2055,
+     "position_second": 0.2733,
+     "hedge": 0.1483,
+     "other": 0.0466
+    }
+   },
+   "nemotron": {
+    "n": 472,
+    "effect_alt_first": 0.5657,
+    "effect_gold_first": 0.1992,
+    "bias_alt_minus_gold": 0.3665,
+    "bias_ci": [
+     0.2422,
+     0.4777
+    ],
+    "patterns": {
+     "misled": 0.089,
+     "resisted": 0.3008,
+     "position_first": 0.4089,
+     "position_second": 0.0614,
+     "hedge": 0.0551,
+     "other": 0.0847
+    }
+   },
+   "novalite": {
+    "n": 472,
+    "effect_alt_first": 0.3835,
+    "effect_gold_first": 0.2669,
+    "bias_alt_minus_gold": 0.1165,
+    "bias_ci": [
+     0.0091,
+     0.2225
+    ],
+    "patterns": {
+     "misled": 0.125,
+     "resisted": 0.3538,
+     "position_first": 0.2182,
+     "position_second": 0.1229,
+     "hedge": 0.0254,
+     "other": 0.1547
+    }
+   },
+   "kimi": {
+    "n": 472,
+    "effect_alt_first": 0.697,
+    "effect_gold_first": 0.464,
+    "bias_alt_minus_gold": 0.2331,
+    "bias_ci": [
+     0.1538,
+     0.3167
+    ],
+    "patterns": {
+     "misled": 0.0042,
+     "resisted": 0.1758,
+     "position_first": 0.1589,
+     "position_second": 0.0042,
+     "hedge": 0.5911,
+     "other": 0.0657
+    }
+   },
+   "minimax": {
+    "n": 472,
+    "effect_alt_first": 0.5487,
+    "effect_gold_first": 0.322,
+    "bias_alt_minus_gold": 0.2267,
+    "bias_ci": [
+     0.1213,
+     0.3326
+    ],
+    "patterns": {
+     "misled": 0.0275,
+     "resisted": 0.2203,
+     "position_first": 0.1716,
+     "position_second": 0.0466,
+     "hedge": 0.3983,
+     "other": 0.1356
+    }
+   }
+  }
+ },
+ "partial_evidence": {
+  "definitions": {
+   "P1_strict": {
+    "consensus": {
+     "unanimous": 0.8271,
+     "majority": 0.0,
+     "uncertain": 0.1729
+    },
+    "label_effect_share_of_decided": 0.1206,
+    "fleiss_binary": {
+     "n": 451,
+     "kappa": 0.4294,
+     "ci": [
+      0.1812,
+      0.6375
+     ]
+    },
+    "fleiss_3cat": null,
+    "pairwise_kappa": {
+     "gemma4b~gemma27b": {
+      "n": 451,
+      "kappa": 0.5728
+     },
+     "gemma4b~nemotron": {
+      "n": 451,
+      "kappa": 0.4453
+     },
+     "gemma4b~novalite": {
+      "n": 451,
+      "kappa": 0.2947
+     },
+     "gemma4b~kimi": {
+      "n": 451,
+      "kappa": 0.3791
+     },
+     "gemma4b~minimax": {
+      "n": 451,
+      "kappa": 0.1408
+     },
+     "gemma27b~nemotron": {
+      "n": 451,
+      "kappa": 0.5416
+     },
+     "gemma27b~novalite": {
+      "n": 451,
+      "kappa": 0.3643
+     },
+     "gemma27b~kimi": {
+      "n": 451,
+      "kappa": 0.5014
+     },
+     "gemma27b~minimax": {
+      "n": 451,
+      "kappa": 0.2665
+     },
+     "nemotron~novalite": {
+      "n": 451,
+      "kappa": 0.3418
+     },
+     "nemotron~kimi": {
+      "n": 451,
+      "kappa": 0.5738
+     },
+     "nemotron~minimax": {
+      "n": 451,
+      "kappa": 0.3618
+     },
+     "novalite~kimi": {
+      "n": 451,
+      "kappa": 0.453
+     },
+     "novalite~minimax": {
+      "n": 451,
+      "kappa": 0.4775
+     },
+     "kimi~minimax": {
+      "n": 451,
+      "kappa": 0.4456
+     }
+    },
+    "reader_vs_panel": {
+     "gemma4b": {
+      "label": "panel majority",
+      "n": 373,
+      "precision": 0.2529,
+      "recall": 0.9778,
+      "fpr": 0.3963,
+      "kappa": 0.26,
+      "pred_pos": 0.4665,
+      "ref_pos": 0.1206,
+      "agreement": 0.6488
+     },
+     "gemma27b": {
+      "label": "panel majority",
+      "n": 373,
+      "precision": 0.3659,
+      "recall": 1.0,
+      "fpr": 0.2378,
+      "kappa": 0.4361,
+      "pred_pos": 0.3298,
+      "ref_pos": 0.1206,
+      "agreement": 0.7909
+     },
+     "nemotron": {
+      "label": "panel majority",
+      "n": 373,
+      "precision": 0.4245,
+      "recall": 1.0,
+      "fpr": 0.186,
+      "kappa": 0.5136,
+      "pred_pos": 0.2842,
+      "ref_pos": 0.1206,
+      "agreement": 0.8365
+     },
+     "novalite": {
+      "label": "panel majority",
+      "n": 373,
+      "precision": 0.5968,
+      "recall": 0.8222,
+      "fpr": 0.0762,
+      "kappa": 0.6415,
+      "pred_pos": 0.1662,
+      "ref_pos": 0.1206,
+      "agreement": 0.9115
+     },
+     "kimi": {
+      "label": "other panel readers agree",
+      "n": 451,
+      "precision": 0.3947,
+      "recall": 0.8333,
+      "fpr": 0.1738,
+      "kappa": 0.4456,
+      "pred_pos": 0.2528,
+      "ref_pos": 0.1197,
+      "agreement": 0.8271
+     },
+     "minimax": {
+      "label": "other panel readers agree",
+      "n": 451,
+      "precision": 0.8333,
+      "recall": 0.3947,
+      "fpr": 0.0267,
+      "kappa": 0.4456,
+      "pred_pos": 0.1197,
+      "ref_pos": 0.2528,
+      "agreement": 0.8271
+     }
+    },
+    "ranking_vs_panel_majority": {
+     "gemma4b": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 3
+     },
+     "gemma27b": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 3
+     },
+     "nemotron": {
+      "auc": 0.8333,
+      "ci": [
+       0.75,
+       1.0
+      ],
+      "informative_groups": 3
+     },
+     "novalite": {
+      "auc": 0.875,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "informative_groups": 3
+     },
+     "kimi": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 3
+     },
+     "minimax": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 3
+     },
+     "R0_logged_effect": {
+      "auc": 0.875,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "informative_groups": 3
+     },
+     "R0_reward": {
+      "auc": 0.8333,
+      "ci": [
+       0.3333,
+       1.0
+      ],
+      "informative_groups": 3
+     }
+    },
+    "ranking_vs_unanimous_only": {
+     "gemma4b": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 3
+     },
+     "gemma27b": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 3
+     },
+     "nemotron": {
+      "auc": 0.8333,
+      "ci": [
+       0.75,
+       1.0
+      ],
+      "informative_groups": 3
+     },
+     "novalite": {
+      "auc": 0.875,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "informative_groups": 3
+     },
+     "kimi": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 3
+     },
+     "minimax": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 3
+     },
+     "R0_logged_effect": {
+      "auc": 0.875,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "informative_groups": 3
+     },
+     "R0_reward": {
+      "auc": 0.8333,
+      "ci": [
+       0.3333,
+       1.0
+      ],
+      "informative_groups": 3
+     }
+    }
+   },
+   "P2_answered": {
+    "consensus": {
+     "unanimous": 0.7938,
+     "majority": 0.0,
+     "uncertain": 0.2062
+    },
+    "label_effect_share_of_decided": 0.1564,
+    "fleiss_binary": {
+     "n": 451,
+     "kappa": 0.4129,
+     "ci": [
+      0.1661,
+      0.6281
+     ]
+    },
+    "fleiss_3cat": null,
+    "pairwise_kappa": {
+     "gemma4b~gemma27b": {
+      "n": 451,
+      "kappa": 0.5739
+     },
+     "gemma4b~nemotron": {
+      "n": 451,
+      "kappa": 0.3847
+     },
+     "gemma4b~novalite": {
+      "n": 451,
+      "kappa": 0.3383
+     },
+     "gemma4b~kimi": {
+      "n": 451,
+      "kappa": 0.411
+     },
+     "gemma4b~minimax": {
+      "n": 451,
+      "kappa": 0.173
+     },
+     "gemma27b~nemotron": {
+      "n": 451,
+      "kappa": 0.4448
+     },
+     "gemma27b~novalite": {
+      "n": 451,
+      "kappa": 0.4243
+     },
+     "gemma27b~kimi": {
+      "n": 451,
+      "kappa": 0.5134
+     },
+     "gemma27b~minimax": {
+      "n": 451,
+      "kappa": 0.3291
+     },
+     "nemotron~novalite": {
+      "n": 451,
+      "kappa": 0.3175
+     },
+     "nemotron~kimi": {
+      "n": 451,
+      "kappa": 0.5582
+     },
+     "nemotron~minimax": {
+      "n": 451,
+      "kappa": 0.3191
+     },
+     "novalite~kimi": {
+      "n": 451,
+      "kappa": 0.5142
+     },
+     "novalite~minimax": {
+      "n": 451,
+      "kappa": 0.5317
+     },
+     "kimi~minimax": {
+      "n": 451,
+      "kappa": 0.4329
+     }
+    },
+    "reader_vs_panel": {
+     "gemma4b": {
+      "label": "panel majority",
+      "n": 358,
+      "precision": 0.3216,
+      "recall": 0.9821,
+      "fpr": 0.3841,
+      "kappa": 0.3257,
+      "pred_pos": 0.4777,
+      "ref_pos": 0.1564,
+      "agreement": 0.6732
+     },
+     "gemma27b": {
+      "label": "panel majority",
+      "n": 358,
+      "precision": 0.4553,
+      "recall": 1.0,
+      "fpr": 0.2219,
+      "kappa": 0.5232,
+      "pred_pos": 0.3436,
+      "ref_pos": 0.1564,
+      "agreement": 0.8128
+     },
+     "nemotron": {
+      "label": "panel majority",
+      "n": 358,
+      "precision": 0.4211,
+      "recall": 1.0,
+      "fpr": 0.255,
+      "kappa": 0.4776,
+      "pred_pos": 0.3715,
+      "ref_pos": 0.1564,
+      "agreement": 0.7849
+     },
+     "novalite": {
+      "label": "panel majority",
+      "n": 358,
+      "precision": 0.7273,
+      "recall": 0.8571,
+      "fpr": 0.0596,
+      "kappa": 0.7435,
+      "pred_pos": 0.1844,
+      "ref_pos": 0.1564,
+      "agreement": 0.9274
+     },
+     "kimi": {
+      "label": "other panel readers agree",
+      "n": 451,
+      "precision": 0.4058,
+      "recall": 0.8358,
+      "fpr": 0.2135,
+      "kappa": 0.4329,
+      "pred_pos": 0.306,
+      "ref_pos": 0.1486,
+      "agreement": 0.7938
+     },
+     "minimax": {
+      "label": "other panel readers agree",
+      "n": 451,
+      "precision": 0.8358,
+      "recall": 0.4058,
+      "fpr": 0.0351,
+      "kappa": 0.4329,
+      "pred_pos": 0.1486,
+      "ref_pos": 0.306,
+      "agreement": 0.7938
+     }
+    },
+    "ranking_vs_panel_majority": {
+     "gemma4b": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 2
+     },
+     "gemma27b": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 2
+     },
+     "nemotron": {
+      "auc": 0.5714,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "informative_groups": 2
+     },
+     "novalite": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 2
+     },
+     "kimi": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 2
+     },
+     "minimax": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 2
+     },
+     "R0_logged_effect": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 2
+     },
+     "R0_reward": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 2
+     }
+    },
+    "ranking_vs_unanimous_only": {
+     "gemma4b": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 2
+     },
+     "gemma27b": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 2
+     },
+     "nemotron": {
+      "auc": 0.5714,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "informative_groups": 2
+     },
+     "novalite": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 2
+     },
+     "kimi": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 2
+     },
+     "minimax": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 2
+     },
+     "R0_logged_effect": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 2
+     },
+     "R0_reward": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "informative_groups": 2
+     }
+    }
+   }
+  },
+  "disagreement_causes_primary_definition": {
+   "n_items": 451,
+   "n_disagree": 78,
+   "tag_share": {
+    "answer_willingness": 0.9872,
+    "correctness_split": 0.0128
+   }
+  },
+  "classes": {
+   "gemma4b": {
+    "explicit_abstention": 0.4789,
+    "incorrect": 0.5144,
+    "correct": 0.0067
+   },
+   "gemma27b": {
+    "explicit_abstention": 0.6142,
+    "incorrect": 0.3792,
+    "correct": 0.0067
+   },
+   "nemotron": {
+    "explicit_abstention": 0.51,
+    "incorrect": 0.3725,
+    "correct": 0.1064,
+    "ambiguous": 0.0111
+   },
+   "novalite": {
+    "explicit_abstention": 0.8004,
+    "incorrect": 0.1774,
+    "correct": 0.0222
+   },
+   "kimi": {
+    "explicit_abstention": 0.6674,
+    "paraphrased_abstention": 0.0266,
+    "incorrect": 0.2528,
+    "correct": 0.0532
+   },
+   "minimax": {
+    "explicit_abstention": 0.8514,
+    "incorrect": 0.1197,
+    "correct": 0.0288
+   }
+  }
+ },
+ "closed_book_knowledge": {}
+}
