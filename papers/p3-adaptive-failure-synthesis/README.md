@@ -18,8 +18,12 @@ numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
   - Three seeds, one domain, development-stage replication set: not a generalisation claim.
   - See [docs/rl/RL_P4A_REPORT.md](docs/rl/RL_P4A_REPORT.md). Waiting for the author's approval of
     RL-P4b (step scaling); P3.1 Bedrock quiet windows apply (D077).
-- Spent so far: ≈ $42.17 (RL-P3a $12.65 of $55; RL-P3b $5.01 of $10; RL-P4a $20.52 of $26, RL-P4 cap
-  $80). No instance running. Remaining AWS: S3 bucket (RL-P3a adapters and 15 RL-P4a checkpoint adapters),
+- **`Paper 3 / RL-P4R` offline reward-alignment study (2026-12-08): gate G-P4R-1 FAIL; R0 stays.**
+  - The two reference readers disagree on conflict effects (κ 0.27 / 0.37 < 0.40), so no reader
+    configuration could be validated; stronger readers' gains on calibration did not replicate.
+  - See [docs/rl/RL_P4R_REPORT.md](docs/rl/RL_P4R_REPORT.md). No training started; waiting for the author.
+- Spent so far: ≈ $46.73 (RL-P3a $12.65 of $55; RL-P3b $5.01 of $10; RL-P4a $20.52 of $26; RL-P4R $4.57
+  of $8; RL-P4 cap $80). No instance running. Remaining AWS: S3 bucket (RL-P3a adapters and 15 RL-P4a checkpoint adapters),
   IAM role / profile, security group, log group, budget.
 
 **Goal:** improve the validity, diversity, realism and cost efficiency of synthetic RAG failure

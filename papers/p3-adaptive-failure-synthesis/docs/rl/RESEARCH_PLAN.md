@@ -3,7 +3,10 @@
 **Working title:** Learning to Generate Valid RAG Failures: Reinforcement Learning for Automated
 Failure Injection.
 
-**Status (2026-12-07):** **`Paper 3 / RL-P4a` complete: gate G-P4a PASS**
+**Status (2026-12-08):** **`Paper 3 / RL-P4R` (offline reward alignment): G-P4R-1 FAIL, R0 stays**
+([RL_P4R_REPORT.md](RL_P4R_REPORT.md)); the conflict-effect reference label is unreliable (κ < 0.40).
+
+**`Paper 3 / RL-P4a` complete: gate G-P4a PASS**
 ([RL_P4A_REPORT.md](RL_P4A_REPORT.md)).
 - Three independent GRPO seeds: every seed's best-of-4 beats original best-of-8; seed mean +6.8 pp
   VE, seed + page CI [+3.6, +9.9], seed SD 0.9 pp. Three seeds, one domain, development-stage set.
@@ -32,6 +35,7 @@ Failure Injection.
 | RL-P3a protocol (pre-registered) and report | [RL_P3A_PROTOCOL.md](RL_P3A_PROTOCOL.md), [RL_P3A_REPORT.md](RL_P3A_REPORT.md) |
 | RL-P3b protocol (pre-registered) and report | [RL_P3B_PROTOCOL.md](RL_P3B_PROTOCOL.md), [RL_P3B_REPORT.md](RL_P3B_REPORT.md) |
 | RL-P4 protocol (RL-P4a pre-registered) and RL-P4a report | [RL_P4_PROTOCOL.md](RL_P4_PROTOCOL.md), [RL_P4A_REPORT.md](RL_P4A_REPORT.md) |
+| RL-P4R protocol (pre-registered) and report | [RL_P4R_PROTOCOL.md](RL_P4R_PROTOCOL.md), [RL_P4R_REPORT.md](RL_P4R_REPORT.md) |
 | RL-P1 report; reproducibility; pilot runbook | [RL_P1_REPORT.md](RL_P1_REPORT.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md), [RUNBOOK_RL_P2.md](RUNBOOK_RL_P2.md) |
 | Decision log (single log for Paper 3) | [../DECISION_LOG.md](../DECISION_LOG.md), D038 onwards |
 
