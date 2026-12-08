@@ -3,7 +3,10 @@
 **Working title:** Learning to Generate Valid RAG Failures: Reinforcement Learning for Automated
 Failure Injection.
 
-**Status (2026-12-08):** **`Paper 3 / RL-P4R2`** (three-reader panel, measurement investigation): awaiting the author's
+**Status (2026-12-08):** **`Paper 3 / RL-P4R3`** (effectiveness definition and reward structure, CPU only): awaiting the
+author's review ([RL_P4R3_PROTOCOL.md](RL_P4R3_PROTOCOL.md)).
+
+**`Paper 3 / RL-P4R2`** (three-reader panel, measurement investigation): awaiting the author's
 review ([RL_P4R2_REPORT.md](RL_P4R2_REPORT.md)).
 
 **`Paper 3 / RL-P4R` (offline reward alignment): G-P4R-1 FAIL, R0 stays**
@@ -40,6 +43,7 @@ review ([RL_P4R2_REPORT.md](RL_P4R2_REPORT.md)).
 | RL-P4 protocol (RL-P4a pre-registered) and RL-P4a report | [RL_P4_PROTOCOL.md](RL_P4_PROTOCOL.md), [RL_P4A_REPORT.md](RL_P4A_REPORT.md) |
 | RL-P4R protocol (pre-registered) and report | [RL_P4R_PROTOCOL.md](RL_P4R_PROTOCOL.md), [RL_P4R_REPORT.md](RL_P4R_REPORT.md) |
 | RL-P4R2 protocol and report | [RL_P4R2_PROTOCOL.md](RL_P4R2_PROTOCOL.md), [RL_P4R2_REPORT.md](RL_P4R2_REPORT.md) |
+| RL-P4R3 protocol, annotation guide, cases, metric / reward analyses, closed-book plan | [RL_P4R3_PROTOCOL.md](RL_P4R3_PROTOCOL.md) |
 | RL-P1 report; reproducibility; pilot runbook | [RL_P1_REPORT.md](RL_P1_REPORT.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md), [RUNBOOK_RL_P2.md](RUNBOOK_RL_P2.md) |
 | Decision log (single log for Paper 3) | [../DECISION_LOG.md](../DECISION_LOG.md), D038 onwards |
 

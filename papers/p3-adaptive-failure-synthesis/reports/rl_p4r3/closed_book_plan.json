@@ -1,0 +1,51 @@
+{
+ "unique_questions": 274,
+ "unique_question_gold_passage_pairs": 274,
+ "readers": {
+  "kimi": {
+   "calls": 548,
+   "expected_usd": 0.068,
+   "worst_case_usd": 3.42,
+   "mean_output_tokens_observed": 9.1
+  },
+  "minimax": {
+   "calls": 548,
+   "expected_usd": 0.306,
+   "worst_case_usd": 2.72,
+   "mean_output_tokens_observed": 424.8
+  },
+  "mistral": {
+   "calls": 548,
+   "expected_usd": 0.053,
+   "worst_case_usd": 0.46,
+   "mean_output_tokens_observed": 11.3
+  },
+  "gemma4b": {
+   "calls": 548,
+   "expected_usd": 0.004,
+   "worst_case_usd": 0.01,
+   "mean_output_tokens_observed": 7.0
+  },
+  "gemma27b": {
+   "calls": 548,
+   "expected_usd": 0.022,
+   "worst_case_usd": 0.03,
+   "mean_output_tokens_observed": 8.4
+  },
+  "nemotron": {
+   "calls": 548,
+   "expected_usd": 0.016,
+   "worst_case_usd": 0.04,
+   "mean_output_tokens_observed": 9.2
+  },
+  "novalite": {
+   "calls": 548,
+   "expected_usd": 0.006,
+   "worst_case_usd": 0.01,
+   "mean_output_tokens_observed": 8.0
+  }
+ },
+ "expected_usd_total": 0.47,
+ "expected_tokens_total": 875603,
+ "worst_case_usd_total": 6.69
+}

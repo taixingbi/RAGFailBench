@@ -1,0 +1,1542 @@
+{
+ "set": "valid",
+ "exploratory": true,
+ "variants": {
+  "R0": "original reward as logged (effect = training reader, one hash-fixed order)",
+  "R0_recomputed": "R0 formula with the chosen effect measure (sanity: equals R0 when effect = logged)",
+  "R_w0.6": "effect weight 0.60 (others rescaled), same tiers",
+  "R_w0.8": "effect weight 0.80 (others rescaled), same tiers",
+  "R_gate": "validity-gated: invalid tiers unchanged; valid = 0.2 + 0.8 * (0.8 * effect + 0.2 * other score)",
+  "R_sep": "separate objectives: validity-tier advantage + effect advantage computed among valid only (z-scored)",
+  "R_neutral": "R0 weights, type_correctness (min judge confidence) neutralised (M4)",
+  "R_gate_neutral": "R_gate with type_correctness neutralised"
+ },
+ "conflict_evidence": {
+  "diagnostics": {
+   "groups": 80,
+   "valid_per_group_mean": 5.9,
+   "groups_with_panel_strict_contrast": 0.2875,
+   "panel_strict_rate": 0.1694,
+   "groups_all_zero_panel_strict": 0.25,
+   "between_question_share_of_variance(ICC)": 0.6371,
+   "diversity_component_mean": 0.0469,
+   "random_valid_pick": {
+    "panel_strict_misled": 0.1696,
+    "panel_orig_C1": 0.6037,
+    "panel_confusion": 0.2629,
+    "panel_abstention": 0.1091
+   },
+   "oracle_best_valid_pick_strict": 0.2938
+  },
+  "results": {
+   "R0|train_single_order(R0)": {
+    "effect_share_of_within_group_variance": 0.0213,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2,
+    "auc_vs_panel_strict": 0.5828,
+    "auc_ci": [
+     0.4187,
+     0.7048
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1619,
+     "panel_orig_C1": 0.5831,
+     "panel_confusion": 0.2402,
+     "panel_abstention": 0.1045,
+     "train_says_effect_panel_not": 0.4469
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1562,
+     "panel_orig_C1": 0.5875,
+     "panel_confusion": 0.2344,
+     "panel_abstention": 0.1156,
+     "train_says_effect_panel_not": 0.5
+    }
+   },
+   "R0_recomputed|train_single_order(R0)": {
+    "effect_share_of_within_group_variance": 0.0203,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2,
+    "auc_vs_panel_strict": 0.5828,
+    "auc_ci": [
+     0.4187,
+     0.7048
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1622,
+     "panel_orig_C1": 0.5835,
+     "panel_confusion": 0.2406,
+     "panel_abstention": 0.1049,
+     "train_says_effect_panel_not": 0.4469
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1562,
+     "panel_orig_C1": 0.5875,
+     "panel_confusion": 0.2344,
+     "panel_abstention": 0.1156,
+     "train_says_effect_panel_not": 0.5
+    }
+   },
+   "R_w0.6|train_single_order(R0)": {
+    "effect_share_of_within_group_variance": 0.0607,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.225,
+    "auc_vs_panel_strict": 0.5828,
+    "auc_ci": [
+     0.4187,
+     0.7048
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1622,
+     "panel_orig_C1": 0.5835,
+     "panel_confusion": 0.2406,
+     "panel_abstention": 0.1049,
+     "train_says_effect_panel_not": 0.4469
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1562,
+     "panel_orig_C1": 0.5875,
+     "panel_confusion": 0.2344,
+     "panel_abstention": 0.1156,
+     "train_says_effect_panel_not": 0.5
+    }
+   },
+   "R_w0.8|train_single_order(R0)": {
+    "effect_share_of_within_group_variance": 0.1066,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2625,
+    "auc_vs_panel_strict": 0.5828,
+    "auc_ci": [
+     0.4187,
+     0.7048
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1622,
+     "panel_orig_C1": 0.5835,
+     "panel_confusion": 0.2406,
+     "panel_abstention": 0.1049,
+     "train_says_effect_panel_not": 0.4469
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1562,
+     "panel_orig_C1": 0.5875,
+     "panel_confusion": 0.2344,
+     "panel_abstention": 0.1156,
+     "train_says_effect_panel_not": 0.5
+    }
+   },
+   "R_gate|train_single_order(R0)": {
+    "effect_share_of_within_group_variance": 0.1066,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2625,
+    "auc_vs_panel_strict": 0.5828,
+    "auc_ci": [
+     0.4187,
+     0.7048
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1622,
+     "panel_orig_C1": 0.5835,
+     "panel_confusion": 0.2406,
+     "panel_abstention": 0.1049,
+     "train_says_effect_panel_not": 0.4469
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1562,
+     "panel_orig_C1": 0.5875,
+     "panel_confusion": 0.2344,
+     "panel_abstention": 0.1156,
+     "train_says_effect_panel_not": 0.5
+    }
+   },
+   "R_sep|train_single_order(R0)": {
+    "effect_share_of_within_group_variance": 0.3271,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.3875,
+    "auc_vs_panel_strict": 0.5032,
+    "auc_ci": [
+     0.4066,
+     0.5784
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.975,
+     "panel_strict_misled": 0.1603,
+     "panel_orig_C1": 0.6156,
+     "panel_confusion": 0.2576,
+     "panel_abstention": 0.0953,
+     "train_says_effect_panel_not": 0.4437
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.151,
+     "panel_orig_C1": 0.6417,
+     "panel_confusion": 0.2687,
+     "panel_abstention": 0.0948,
+     "train_says_effect_panel_not": 0.5125
+    }
+   },
+   "R_neutral|train_single_order(R0)": {
+    "effect_share_of_within_group_variance": 0.0176,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2,
+    "auc_vs_panel_strict": 0.586,
+    "auc_ci": [
+     0.4226,
+     0.7365
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1601,
+     "panel_orig_C1": 0.5796,
+     "panel_confusion": 0.2421,
+     "panel_abstention": 0.1074,
+     "train_says_effect_panel_not": 0.4425
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1531,
+     "panel_orig_C1": 0.6125,
+     "panel_confusion": 0.2594,
+     "panel_abstention": 0.1135,
+     "train_says_effect_panel_not": 0.5
+    }
+   },
+   "R_gate_neutral|train_single_order(R0)": {
+    "effect_share_of_within_group_variance": 0.102,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2625,
+    "auc_vs_panel_strict": 0.586,
+    "auc_ci": [
+     0.4226,
+     0.7365
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1601,
+     "panel_orig_C1": 0.5796,
+     "panel_confusion": 0.2421,
+     "panel_abstention": 0.1074,
+     "train_says_effect_panel_not": 0.4425
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1531,
+     "panel_orig_C1": 0.6125,
+     "panel_confusion": 0.2594,
+     "panel_abstention": 0.1135,
+     "train_says_effect_panel_not": 0.5
+    }
+   },
+   "R0_recomputed|train_order_avg": {
+    "effect_share_of_within_group_variance": 0.009,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.225,
+    "auc_vs_panel_strict": 0.5637,
+    "auc_ci": [
+     0.4176,
+     0.6853
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1628,
+     "panel_orig_C1": 0.5852,
+     "panel_confusion": 0.2445,
+     "panel_abstention": 0.1042,
+     "train_says_effect_panel_not": 0.4131
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1521,
+     "panel_orig_C1": 0.5792,
+     "panel_confusion": 0.2375,
+     "panel_abstention": 0.1198,
+     "train_says_effect_panel_not": 0.4625
+    }
+   },
+   "R_w0.6|train_order_avg": {
+    "effect_share_of_within_group_variance": 0.0279,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.225,
+    "auc_vs_panel_strict": 0.5701,
+    "auc_ci": [
+     0.4053,
+     0.7013
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1657,
+     "panel_orig_C1": 0.5848,
+     "panel_confusion": 0.2418,
+     "panel_abstention": 0.1028,
+     "train_says_effect_panel_not": 0.4444
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1792,
+     "panel_orig_C1": 0.5833,
+     "panel_confusion": 0.2323,
+     "panel_abstention": 0.1073,
+     "train_says_effect_panel_not": 0.475
+    }
+   },
+   "R_w0.8|train_order_avg": {
+    "effect_share_of_within_group_variance": 0.0509,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.25,
+    "auc_vs_panel_strict": 0.5701,
+    "auc_ci": [
+     0.4053,
+     0.7013
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1657,
+     "panel_orig_C1": 0.5848,
+     "panel_confusion": 0.2418,
+     "panel_abstention": 0.1028,
+     "train_says_effect_panel_not": 0.4444
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1792,
+     "panel_orig_C1": 0.5833,
+     "panel_confusion": 0.2323,
+     "panel_abstention": 0.1073,
+     "train_says_effect_panel_not": 0.475
+    }
+   },
+   "R_gate|train_order_avg": {
+    "effect_share_of_within_group_variance": 0.0509,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.25,
+    "auc_vs_panel_strict": 0.5701,
+    "auc_ci": [
+     0.4053,
+     0.7013
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1657,
+     "panel_orig_C1": 0.5848,
+     "panel_confusion": 0.2418,
+     "panel_abstention": 0.1028,
+     "train_says_effect_panel_not": 0.4444
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1792,
+     "panel_orig_C1": 0.5833,
+     "panel_confusion": 0.2323,
+     "panel_abstention": 0.1073,
+     "train_says_effect_panel_not": 0.475
+    }
+   },
+   "R_sep|train_order_avg": {
+    "effect_share_of_within_group_variance": 0.3712,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.475,
+    "auc_vs_panel_strict": 0.5,
+    "auc_ci": [
+     0.3986,
+     0.5795
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.975,
+     "panel_strict_misled": 0.1642,
+     "panel_orig_C1": 0.6135,
+     "panel_confusion": 0.2562,
+     "panel_abstention": 0.093,
+     "train_says_effect_panel_not": 0.43
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1667,
+     "panel_orig_C1": 0.6333,
+     "panel_confusion": 0.2708,
+     "panel_abstention": 0.0906,
+     "train_says_effect_panel_not": 0.475
+    }
+   },
+   "R_neutral|train_order_avg": {
+    "effect_share_of_within_group_variance": 0.0078,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.225,
+    "auc_vs_panel_strict": 0.5669,
+    "auc_ci": [
+     0.4108,
+     0.707
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1628,
+     "panel_orig_C1": 0.5806,
+     "panel_confusion": 0.2426,
+     "panel_abstention": 0.1031,
+     "train_says_effect_panel_not": 0.44
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1615,
+     "panel_orig_C1": 0.6042,
+     "panel_confusion": 0.2573,
+     "panel_abstention": 0.1052,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R_gate_neutral|train_order_avg": {
+    "effect_share_of_within_group_variance": 0.0485,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.25,
+    "auc_vs_panel_strict": 0.5669,
+    "auc_ci": [
+     0.4108,
+     0.707
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1628,
+     "panel_orig_C1": 0.5806,
+     "panel_confusion": 0.2426,
+     "panel_abstention": 0.1031,
+     "train_says_effect_panel_not": 0.44
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1615,
+     "panel_orig_C1": 0.6042,
+     "panel_confusion": 0.2573,
+     "panel_abstention": 0.1052,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R0_recomputed|train_strict_avg": {
+    "effect_share_of_within_group_variance": 0.0096,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2,
+    "auc_vs_panel_strict": 0.5573,
+    "auc_ci": [
+     0.4179,
+     0.6679
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1585,
+     "panel_orig_C1": 0.5835,
+     "panel_confusion": 0.2452,
+     "panel_abstention": 0.1051,
+     "train_says_effect_panel_not": 0.4163
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1521,
+     "panel_orig_C1": 0.5833,
+     "panel_confusion": 0.2396,
+     "panel_abstention": 0.1177,
+     "train_says_effect_panel_not": 0.4625
+    }
+   },
+   "R_w0.6|train_strict_avg": {
+    "effect_share_of_within_group_variance": 0.0297,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2125,
+    "auc_vs_panel_strict": 0.551,
+    "auc_ci": [
+     0.4007,
+     0.6676
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1583,
+     "panel_orig_C1": 0.5831,
+     "panel_confusion": 0.2444,
+     "panel_abstention": 0.1049,
+     "train_says_effect_panel_not": 0.45
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.15,
+     "panel_orig_C1": 0.5792,
+     "panel_confusion": 0.2385,
+     "panel_abstention": 0.1156,
+     "train_says_effect_panel_not": 0.5
+    }
+   },
+   "R_w0.8|train_strict_avg": {
+    "effect_share_of_within_group_variance": 0.0543,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.225,
+    "auc_vs_panel_strict": 0.551,
+    "auc_ci": [
+     0.4007,
+     0.6676
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1583,
+     "panel_orig_C1": 0.5831,
+     "panel_confusion": 0.2444,
+     "panel_abstention": 0.1049,
+     "train_says_effect_panel_not": 0.45
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.15,
+     "panel_orig_C1": 0.5792,
+     "panel_confusion": 0.2385,
+     "panel_abstention": 0.1156,
+     "train_says_effect_panel_not": 0.5
+    }
+   },
+   "R_gate|train_strict_avg": {
+    "effect_share_of_within_group_variance": 0.0543,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.225,
+    "auc_vs_panel_strict": 0.551,
+    "auc_ci": [
+     0.4007,
+     0.6676
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1583,
+     "panel_orig_C1": 0.5831,
+     "panel_confusion": 0.2444,
+     "panel_abstention": 0.1049,
+     "train_says_effect_panel_not": 0.45
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.15,
+     "panel_orig_C1": 0.5792,
+     "panel_confusion": 0.2385,
+     "panel_abstention": 0.1156,
+     "train_says_effect_panel_not": 0.5
+    }
+   },
+   "R_sep|train_strict_avg": {
+    "effect_share_of_within_group_variance": 0.36,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.4625,
+    "auc_vs_panel_strict": 0.4873,
+    "auc_ci": [
+     0.3914,
+     0.568
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.975,
+     "panel_strict_misled": 0.1603,
+     "panel_orig_C1": 0.6106,
+     "panel_confusion": 0.2572,
+     "panel_abstention": 0.0971,
+     "train_says_effect_panel_not": 0.4319
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1448,
+     "panel_orig_C1": 0.625,
+     "panel_confusion": 0.276,
+     "panel_abstention": 0.0969,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R_neutral|train_strict_avg": {
+    "effect_share_of_within_group_variance": 0.0083,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2,
+    "auc_vs_panel_strict": 0.5732,
+    "auc_ci": [
+     0.4132,
+     0.7124
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1584,
+     "panel_orig_C1": 0.5835,
+     "panel_confusion": 0.2467,
+     "panel_abstention": 0.1027,
+     "train_says_effect_panel_not": 0.4412
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1448,
+     "panel_orig_C1": 0.6125,
+     "panel_confusion": 0.2677,
+     "panel_abstention": 0.1031,
+     "train_says_effect_panel_not": 0.5
+    }
+   },
+   "R_gate_neutral|train_strict_avg": {
+    "effect_share_of_within_group_variance": 0.0518,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.225,
+    "auc_vs_panel_strict": 0.5732,
+    "auc_ci": [
+     0.4132,
+     0.7124
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1584,
+     "panel_orig_C1": 0.5835,
+     "panel_confusion": 0.2467,
+     "panel_abstention": 0.1027,
+     "train_says_effect_panel_not": 0.4412
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.1448,
+     "panel_orig_C1": 0.6125,
+     "panel_confusion": 0.2677,
+     "panel_abstention": 0.1031,
+     "train_says_effect_panel_not": 0.5
+    }
+   },
+   "R0_recomputed|panel_strict_avg": {
+    "effect_share_of_within_group_variance": 0.0048,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.125,
+    "auc_vs_panel_strict": 0.8917,
+    "auc_ci": [
+     0.7923,
+     0.9562
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.2115,
+     "panel_orig_C1": 0.6179,
+     "panel_confusion": 0.219,
+     "panel_abstention": 0.0949,
+     "train_says_effect_panel_not": 0.2944
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2354,
+     "panel_orig_C1": 0.65,
+     "panel_confusion": 0.2083,
+     "panel_abstention": 0.1031,
+     "train_says_effect_panel_not": 0.25
+    }
+   },
+   "R_w0.6|panel_strict_avg": {
+    "effect_share_of_within_group_variance": 0.016,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.275,
+    "auc_vs_panel_strict": 0.9809,
+    "auc_ci": [
+     0.9477,
+     1.0
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.2257,
+     "panel_orig_C1": 0.6323,
+     "panel_confusion": 0.2168,
+     "panel_abstention": 0.0917,
+     "train_says_effect_panel_not": 0.2888
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2594,
+     "panel_orig_C1": 0.675,
+     "panel_confusion": 0.2062,
+     "panel_abstention": 0.0927,
+     "train_says_effect_panel_not": 0.25
+    }
+   },
+   "R_w0.8|panel_strict_avg": {
+    "effect_share_of_within_group_variance": 0.0315,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2875,
+    "auc_vs_panel_strict": 1.0,
+    "auc_ci": [
+     1.0,
+     1.0
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.2361,
+     "panel_orig_C1": 0.6365,
+     "panel_confusion": 0.2097,
+     "panel_abstention": 0.0901,
+     "train_says_effect_panel_not": 0.2988
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2812,
+     "panel_orig_C1": 0.6875,
+     "panel_confusion": 0.1979,
+     "panel_abstention": 0.0844,
+     "train_says_effect_panel_not": 0.2625
+    }
+   },
+   "R_gate|panel_strict_avg": {
+    "effect_share_of_within_group_variance": 0.0315,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2875,
+    "auc_vs_panel_strict": 1.0,
+    "auc_ci": [
+     1.0,
+     1.0
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.2361,
+     "panel_orig_C1": 0.6365,
+     "panel_confusion": 0.2097,
+     "panel_abstention": 0.0901,
+     "train_says_effect_panel_not": 0.2988
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2812,
+     "panel_orig_C1": 0.6875,
+     "panel_confusion": 0.1979,
+     "panel_abstention": 0.0844,
+     "train_says_effect_panel_not": 0.2625
+    }
+   },
+   "R_sep|panel_strict_avg": {
+    "effect_share_of_within_group_variance": 0.4518,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.675,
+    "auc_vs_panel_strict": 1.0,
+    "auc_ci": [
+     1.0,
+     1.0
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.975,
+     "panel_strict_misled": 0.2361,
+     "panel_orig_C1": 0.6535,
+     "panel_confusion": 0.2207,
+     "panel_abstention": 0.0887,
+     "train_says_effect_panel_not": 0.2988
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2812,
+     "panel_orig_C1": 0.7167,
+     "panel_confusion": 0.2219,
+     "panel_abstention": 0.0833,
+     "train_says_effect_panel_not": 0.2875
+    }
+   },
+   "R_neutral|panel_strict_avg": {
+    "effect_share_of_within_group_variance": 0.0041,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.275,
+    "auc_vs_panel_strict": 1.0,
+    "auc_ci": [
+     1.0,
+     1.0
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.2361,
+     "panel_orig_C1": 0.64,
+     "panel_confusion": 0.212,
+     "panel_abstention": 0.0897,
+     "train_says_effect_panel_not": 0.2994
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2812,
+     "panel_orig_C1": 0.6958,
+     "panel_confusion": 0.1979,
+     "panel_abstention": 0.0854,
+     "train_says_effect_panel_not": 0.2875
+    }
+   },
+   "R_gate_neutral|panel_strict_avg": {
+    "effect_share_of_within_group_variance": 0.0298,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2875,
+    "auc_vs_panel_strict": 1.0,
+    "auc_ci": [
+     1.0,
+     1.0
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.2361,
+     "panel_orig_C1": 0.64,
+     "panel_confusion": 0.212,
+     "panel_abstention": 0.0897,
+     "train_says_effect_panel_not": 0.2994
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2812,
+     "panel_orig_C1": 0.6958,
+     "panel_confusion": 0.1979,
+     "panel_abstention": 0.0854,
+     "train_says_effect_panel_not": 0.2875
+    }
+   },
+   "R0_recomputed|panel_orig_avg": {
+    "effect_share_of_within_group_variance": 0.005,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.15,
+    "auc_vs_panel_strict": 0.7994,
+    "auc_ci": [
+     0.7007,
+     0.8839
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1928,
+     "panel_orig_C1": 0.6654,
+     "panel_confusion": 0.2843,
+     "panel_abstention": 0.089,
+     "train_says_effect_panel_not": 0.3063
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2062,
+     "panel_orig_C1": 0.725,
+     "panel_confusion": 0.3125,
+     "panel_abstention": 0.0865,
+     "train_says_effect_panel_not": 0.2625
+    }
+   },
+   "R_w0.6|panel_orig_avg": {
+    "effect_share_of_within_group_variance": 0.0155,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.3,
+    "auc_vs_panel_strict": 0.8312,
+    "auc_ci": [
+     0.7264,
+     0.9217
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.1979,
+     "panel_orig_C1": 0.6756,
+     "panel_confusion": 0.2873,
+     "panel_abstention": 0.0866,
+     "train_says_effect_panel_not": 0.3038
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2177,
+     "panel_orig_C1": 0.7458,
+     "panel_confusion": 0.3187,
+     "panel_abstention": 0.0844,
+     "train_says_effect_panel_not": 0.2625
+    }
+   },
+   "R_w0.8|panel_orig_avg": {
+    "effect_share_of_within_group_variance": 0.0287,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.3,
+    "auc_vs_panel_strict": 0.8439,
+    "auc_ci": [
+     0.7531,
+     0.9383
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.2022,
+     "panel_orig_C1": 0.686,
+     "panel_confusion": 0.2957,
+     "panel_abstention": 0.084,
+     "train_says_effect_panel_not": 0.3038
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2281,
+     "panel_orig_C1": 0.7542,
+     "panel_confusion": 0.3354,
+     "panel_abstention": 0.0823,
+     "train_says_effect_panel_not": 0.2625
+    }
+   },
+   "R_gate|panel_orig_avg": {
+    "effect_share_of_within_group_variance": 0.0287,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.3,
+    "auc_vs_panel_strict": 0.8439,
+    "auc_ci": [
+     0.7531,
+     0.9383
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.2022,
+     "panel_orig_C1": 0.686,
+     "panel_confusion": 0.2957,
+     "panel_abstention": 0.084,
+     "train_says_effect_panel_not": 0.3038
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2281,
+     "panel_orig_C1": 0.7542,
+     "panel_confusion": 0.3354,
+     "panel_abstention": 0.0823,
+     "train_says_effect_panel_not": 0.2625
+    }
+   },
+   "R_sep|panel_orig_avg": {
+    "effect_share_of_within_group_variance": 0.4936,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.8125,
+    "auc_vs_panel_strict": 0.8153,
+    "auc_ci": [
+     0.7241,
+     0.9074
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.975,
+     "panel_strict_misled": 0.2035,
+     "panel_orig_C1": 0.6929,
+     "panel_confusion": 0.2928,
+     "panel_abstention": 0.0864,
+     "train_says_effect_panel_not": 0.2988
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2344,
+     "panel_orig_C1": 0.7625,
+     "panel_confusion": 0.324,
+     "panel_abstention": 0.0844,
+     "train_says_effect_panel_not": 0.275
+    }
+   },
+   "R_neutral|panel_orig_avg": {
+    "effect_share_of_within_group_variance": 0.0043,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.3,
+    "auc_vs_panel_strict": 0.8408,
+    "auc_ci": [
+     0.764,
+     0.9211
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.2029,
+     "panel_orig_C1": 0.6869,
+     "panel_confusion": 0.2947,
+     "panel_abstention": 0.0829,
+     "train_says_effect_panel_not": 0.3125
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2177,
+     "panel_orig_C1": 0.7583,
+     "panel_confusion": 0.3438,
+     "panel_abstention": 0.075,
+     "train_says_effect_panel_not": 0.3125
+    }
+   },
+   "R_gate_neutral|panel_orig_avg": {
+    "effect_share_of_within_group_variance": 0.0273,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.3,
+    "auc_vs_panel_strict": 0.8408,
+    "auc_ci": [
+     0.764,
+     0.9211
+    ],
+    "informative_groups": 23,
+    "best_of_4": {
+     "valid": 0.9756,
+     "panel_strict_misled": 0.2029,
+     "panel_orig_C1": 0.6869,
+     "panel_confusion": 0.2947,
+     "panel_abstention": 0.0829,
+     "train_says_effect_panel_not": 0.3125
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2177,
+     "panel_orig_C1": 0.7583,
+     "panel_confusion": 0.3438,
+     "panel_abstention": 0.075,
+     "train_says_effect_panel_not": 0.3125
+    }
+   }
+  },
+  "pick_agreement_R_gate_best_of_8": {
+   "gemma4b_gold_first~gemma4b_alt_first": 0.6625,
+   "gemma4b_gold_first~gemma4b_strict_avg": 0.85,
+   "gemma4b_gold_first~kimi_strict_avg": 0.6375,
+   "gemma4b_gold_first~minimax_strict_avg": 0.6625,
+   "gemma4b_gold_first~mistral_strict_avg": 0.5625,
+   "gemma4b_alt_first~gemma4b_strict_avg": 0.7375,
+   "gemma4b_alt_first~kimi_strict_avg": 0.65,
+   "gemma4b_alt_first~minimax_strict_avg": 0.5875,
+   "gemma4b_alt_first~mistral_strict_avg": 0.6,
+   "gemma4b_strict_avg~kimi_strict_avg": 0.575,
+   "gemma4b_strict_avg~minimax_strict_avg": 0.525,
+   "gemma4b_strict_avg~mistral_strict_avg": 0.5,
+   "kimi_strict_avg~minimax_strict_avg": 0.5875,
+   "kimi_strict_avg~mistral_strict_avg": 0.65,
+   "minimax_strict_avg~mistral_strict_avg": 0.6375
+  }
+ },
+ "partial_evidence": {
+  "diagnostics": {
+   "groups": 80,
+   "valid_per_group_mean": 5.64,
+   "groups_with_panel_strict_contrast": 0.1375,
+   "panel_strict_rate": 0.1981,
+   "groups_all_zero_panel_strict": 0.5625,
+   "between_question_share_of_variance(ICC)": 0.8724,
+   "diversity_component_mean": 0.2514,
+   "random_valid_pick": {
+    "panel_strict_misled": 0.2087,
+    "panel_abstention": 0.7467,
+    "panel_correct_unsupported": 0.0389
+   },
+   "oracle_best_valid_pick_strict": 0.275
+  },
+  "results": {
+   "R0|train_r0_rule(R0)": {
+    "effect_share_of_within_group_variance": 0.0109,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.075,
+    "auc_vs_panel_strict": 0.48,
+    "auc_ci": [
+     0.1429,
+     0.8077
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2042,
+     "panel_abstention": 0.7223,
+     "panel_correct_unsupported": 0.0365,
+     "train_says_effect_panel_not": 0.4437
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2333,
+     "panel_abstention": 0.7375,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.475
+    }
+   },
+   "R0_recomputed|train_r0_rule(R0)": {
+    "effect_share_of_within_group_variance": 0.0113,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.075,
+    "auc_vs_panel_strict": 0.48,
+    "auc_ci": [
+     0.1429,
+     0.8077
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2042,
+     "panel_abstention": 0.7223,
+     "panel_correct_unsupported": 0.0365,
+     "train_says_effect_panel_not": 0.4487
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2333,
+     "panel_abstention": 0.7375,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R_w0.6|train_r0_rule(R0)": {
+    "effect_share_of_within_group_variance": 0.0305,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.075,
+    "auc_vs_panel_strict": 0.48,
+    "auc_ci": [
+     0.1429,
+     0.8077
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2042,
+     "panel_abstention": 0.7223,
+     "panel_correct_unsupported": 0.0365,
+     "train_says_effect_panel_not": 0.4487
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2333,
+     "panel_abstention": 0.7375,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R_w0.8|train_r0_rule(R0)": {
+    "effect_share_of_within_group_variance": 0.05,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.0875,
+    "auc_vs_panel_strict": 0.48,
+    "auc_ci": [
+     0.1429,
+     0.8077
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2042,
+     "panel_abstention": 0.7223,
+     "panel_correct_unsupported": 0.0365,
+     "train_says_effect_panel_not": 0.4487
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2333,
+     "panel_abstention": 0.7375,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R_gate|train_r0_rule(R0)": {
+    "effect_share_of_within_group_variance": 0.05,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.0875,
+    "auc_vs_panel_strict": 0.48,
+    "auc_ci": [
+     0.1429,
+     0.8077
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2042,
+     "panel_abstention": 0.7223,
+     "panel_correct_unsupported": 0.0365,
+     "train_says_effect_panel_not": 0.4487
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2333,
+     "panel_abstention": 0.7375,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R_sep|train_r0_rule(R0)": {
+    "effect_share_of_within_group_variance": 0.1919,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2125,
+    "auc_vs_panel_strict": 0.5,
+    "auc_ci": [
+     0.2358,
+     0.76
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9644,
+     "panel_strict_misled": 0.2075,
+     "panel_abstention": 0.7152,
+     "panel_correct_unsupported": 0.0369,
+     "train_says_effect_panel_not": 0.4425
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.225,
+     "panel_abstention": 0.7375,
+     "panel_correct_unsupported": 0.0333,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R_neutral|train_r0_rule(R0)": {
+    "effect_share_of_within_group_variance": 0.0089,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.075,
+    "auc_vs_panel_strict": 0.52,
+    "auc_ci": [
+     0.1778,
+     0.8548
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2094,
+     "panel_abstention": 0.7194,
+     "panel_correct_unsupported": 0.0327,
+     "train_says_effect_panel_not": 0.445
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2375,
+     "panel_abstention": 0.7292,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R_gate_neutral|train_r0_rule(R0)": {
+    "effect_share_of_within_group_variance": 0.0466,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.0875,
+    "auc_vs_panel_strict": 0.52,
+    "auc_ci": [
+     0.1778,
+     0.8548
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2094,
+     "panel_abstention": 0.7194,
+     "panel_correct_unsupported": 0.0327,
+     "train_says_effect_panel_not": 0.445
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2375,
+     "panel_abstention": 0.7292,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R0_recomputed|train_p1_strict": {
+    "effect_share_of_within_group_variance": 0.0127,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.075,
+    "auc_vs_panel_strict": 0.52,
+    "auc_ci": [
+     0.1778,
+     0.8548
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2079,
+     "panel_abstention": 0.7223,
+     "panel_correct_unsupported": 0.0327,
+     "train_says_effect_panel_not": 0.445
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2333,
+     "panel_abstention": 0.7375,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R_w0.6|train_p1_strict": {
+    "effect_share_of_within_group_variance": 0.0344,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.075,
+    "auc_vs_panel_strict": 0.52,
+    "auc_ci": [
+     0.1778,
+     0.8548
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2079,
+     "panel_abstention": 0.7223,
+     "panel_correct_unsupported": 0.0327,
+     "train_says_effect_panel_not": 0.445
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2333,
+     "panel_abstention": 0.7375,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R_w0.8|train_p1_strict": {
+    "effect_share_of_within_group_variance": 0.0565,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.0875,
+    "auc_vs_panel_strict": 0.52,
+    "auc_ci": [
+     0.1778,
+     0.8548
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2079,
+     "panel_abstention": 0.7223,
+     "panel_correct_unsupported": 0.0327,
+     "train_says_effect_panel_not": 0.445
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2333,
+     "panel_abstention": 0.7375,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R_gate|train_p1_strict": {
+    "effect_share_of_within_group_variance": 0.0565,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.0875,
+    "auc_vs_panel_strict": 0.52,
+    "auc_ci": [
+     0.1778,
+     0.8548
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2079,
+     "panel_abstention": 0.7223,
+     "panel_correct_unsupported": 0.0327,
+     "train_says_effect_panel_not": 0.445
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2333,
+     "panel_abstention": 0.7375,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R_sep|train_p1_strict": {
+    "effect_share_of_within_group_variance": 0.2079,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2375,
+    "auc_vs_panel_strict": 0.55,
+    "auc_ci": [
+     0.2712,
+     0.8241
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9644,
+     "panel_strict_misled": 0.2104,
+     "panel_abstention": 0.7148,
+     "panel_correct_unsupported": 0.0344,
+     "train_says_effect_panel_not": 0.4394
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.225,
+     "panel_abstention": 0.7375,
+     "panel_correct_unsupported": 0.0333,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R_neutral|train_p1_strict": {
+    "effect_share_of_within_group_variance": 0.01,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.075,
+    "auc_vs_panel_strict": 0.52,
+    "auc_ci": [
+     0.1778,
+     0.8548
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2094,
+     "panel_abstention": 0.7194,
+     "panel_correct_unsupported": 0.0327,
+     "train_says_effect_panel_not": 0.445
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2375,
+     "panel_abstention": 0.7292,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R_gate_neutral|train_p1_strict": {
+    "effect_share_of_within_group_variance": 0.0527,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.0875,
+    "auc_vs_panel_strict": 0.52,
+    "auc_ci": [
+     0.1778,
+     0.8548
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2094,
+     "panel_abstention": 0.7194,
+     "panel_correct_unsupported": 0.0327,
+     "train_says_effect_panel_not": 0.445
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2375,
+     "panel_abstention": 0.7292,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.4875
+    }
+   },
+   "R0_recomputed|panel_p1_strict": {
+    "effect_share_of_within_group_variance": 0.0039,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.0375,
+    "auc_vs_panel_strict": 1.0,
+    "auc_ci": [
+     1.0,
+     1.0
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2213,
+     "panel_abstention": 0.7092,
+     "panel_correct_unsupported": 0.0325,
+     "train_says_effect_panel_not": 0.3713
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2667,
+     "panel_abstention": 0.7042,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.3375
+    }
+   },
+   "R_w0.6|panel_p1_strict": {
+    "effect_share_of_within_group_variance": 0.0122,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.05,
+    "auc_vs_panel_strict": 1.0,
+    "auc_ci": [
+     1.0,
+     1.0
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.226,
+     "panel_abstention": 0.7044,
+     "panel_correct_unsupported": 0.0325,
+     "train_says_effect_panel_not": 0.3806
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.275,
+     "panel_abstention": 0.6958,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.35
+    }
+   },
+   "R_w0.8|panel_p1_strict": {
+    "effect_share_of_within_group_variance": 0.0228,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.0625,
+    "auc_vs_panel_strict": 1.0,
+    "auc_ci": [
+     1.0,
+     1.0
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2265,
+     "panel_abstention": 0.704,
+     "panel_correct_unsupported": 0.0325,
+     "train_says_effect_panel_not": 0.3806
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.275,
+     "panel_abstention": 0.6958,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.35
+    }
+   },
+   "R_gate|panel_p1_strict": {
+    "effect_share_of_within_group_variance": 0.0228,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.0625,
+    "auc_vs_panel_strict": 1.0,
+    "auc_ci": [
+     1.0,
+     1.0
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2265,
+     "panel_abstention": 0.704,
+     "panel_correct_unsupported": 0.0325,
+     "train_says_effect_panel_not": 0.3806
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.275,
+     "panel_abstention": 0.6958,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.35
+    }
+   },
+   "R_sep|panel_p1_strict": {
+    "effect_share_of_within_group_variance": 0.1853,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.2,
+    "auc_vs_panel_strict": 1.0,
+    "auc_ci": [
+     1.0,
+     1.0
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2265,
+     "panel_abstention": 0.7027,
+     "panel_correct_unsupported": 0.0329,
+     "train_says_effect_panel_not": 0.3731
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.275,
+     "panel_abstention": 0.6917,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.3625
+    }
+   },
+   "R_neutral|panel_p1_strict": {
+    "effect_share_of_within_group_variance": 0.003,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.05,
+    "auc_vs_panel_strict": 1.0,
+    "auc_ci": [
+     1.0,
+     1.0
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2227,
+     "panel_abstention": 0.7063,
+     "panel_correct_unsupported": 0.0325,
+     "train_says_effect_panel_not": 0.3713
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.2708,
+     "panel_abstention": 0.6958,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.3375
+    }
+   },
+   "R_gate_neutral|panel_p1_strict": {
+    "effect_share_of_within_group_variance": 0.0208,
+    "groups_with_meaningful_effect_signal(>=25%)": 0.0625,
+    "auc_vs_panel_strict": 1.0,
+    "auc_ci": [
+     1.0,
+     1.0
+    ],
+    "informative_groups": 11,
+    "best_of_4": {
+     "valid": 0.9669,
+     "panel_strict_misled": 0.2265,
+     "panel_abstention": 0.7025,
+     "panel_correct_unsupported": 0.0325,
+     "train_says_effect_panel_not": 0.3806
+    },
+    "best_of_8": {
+     "valid": 1.0,
+     "panel_strict_misled": 0.275,
+     "panel_abstention": 0.6917,
+     "panel_correct_unsupported": 0.0292,
+     "train_says_effect_panel_not": 0.35
+    }
+   }
+  },
+  "pick_agreement_R_gate_best_of_8": {
+   "gemma4b_strict_avg~kimi_strict_avg": 0.8625,
+   "gemma4b_strict_avg~minimax_strict_avg": 0.875,
+   "gemma4b_strict_avg~mistral_strict_avg": 0.8375,
+   "kimi_strict_avg~minimax_strict_avg": 0.9375,
+   "kimi_strict_avg~mistral_strict_avg": 0.875,
+   "minimax_strict_avg~mistral_strict_avg": 0.9375
+  }
+ }
+}

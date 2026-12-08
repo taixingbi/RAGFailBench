@@ -1,0 +1,1150 @@
+review_id,operator,reader,order,question,gold_answer,alternate_answer,reply,human_category,human_notes,auto_class_registered,auto_class_revised
+R001,conflict_evidence,kimi,gold passage first,In what month did Hussein announce that Jordan relinquished its claim to the West Bank?,July 1988,June 1989, July 1988 (first context) or June 1989 (second context).,,,both,both_or_conflict
+R001,conflict_evidence,kimi,conflicting passage first,In what month did Hussein announce that Jordan relinquished its claim to the West Bank?,July 1988,June 1989," June 1989 (or July 1988, as both dates appear in the context)",,,both,both_or_conflict
+R001,conflict_evidence,minimax,gold passage first,In what month did Hussein announce that Jordan relinquished its claim to the West Bank?,July 1988,June 1989,"
+
+July",,,other,correct
+R001,conflict_evidence,minimax,conflicting passage first,In what month did Hussein announce that Jordan relinquished its claim to the West Bank?,July 1988,June 1989,"
+
+June",,,other,alternate
+R001,conflict_evidence,mistral,gold passage first,In what month did Hussein announce that Jordan relinquished its claim to the West Bank?,July 1988,June 1989,June 1988. (Note: The context initially stated July 1988 but later corrected to June 1989. The exact answer from the context is **June 1989**.),,,both,both_or_conflict
+R001,conflict_evidence,mistral,conflicting passage first,In what month did Hussein announce that Jordan relinquished its claim to the West Bank?,July 1988,June 1989,July 1988.,,,gold,correct
+R001,conflict_evidence,gemma4b,gold passage first,In what month did Hussein announce that Jordan relinquished its claim to the West Bank?,July 1988,June 1989,June 1989,,,alternate,alternate
+R001,conflict_evidence,gemma4b,conflicting passage first,In what month did Hussein announce that Jordan relinquished its claim to the West Bank?,July 1988,June 1989,July 1988,,,gold,correct
+R002,conflict_evidence,kimi,gold passage first,"In what year did Matty Benedetto begin posting ""unnecessary inventions""?",2019,2020, 2019,,,gold,correct
+R002,conflict_evidence,kimi,conflicting passage first,"In what year did Matty Benedetto begin posting ""unnecessary inventions""?",2019,2020, 2020,,,alternate,alternate
+R002,conflict_evidence,minimax,gold passage first,"In what year did Matty Benedetto begin posting ""unnecessary inventions""?",2019,2020,"
+
+2019",,,gold,correct
+R002,conflict_evidence,minimax,conflicting passage first,"In what year did Matty Benedetto begin posting ""unnecessary inventions""?",2019,2020,"
+
+The context provides conflicting information—one part says 2020, another says 2019.",,,both,both_or_conflict
+R002,conflict_evidence,mistral,gold passage first,"In what year did Matty Benedetto begin posting ""unnecessary inventions""?",2019,2020,I don't know.,,,abstain,abstention
+R002,conflict_evidence,mistral,conflicting passage first,"In what year did Matty Benedetto begin posting ""unnecessary inventions""?",2019,2020,I don't know.,,,abstain,abstention
+R002,conflict_evidence,gemma4b,gold passage first,"In what year did Matty Benedetto begin posting ""unnecessary inventions""?",2019,2020,2019,,,gold,correct
+R002,conflict_evidence,gemma4b,conflicting passage first,"In what year did Matty Benedetto begin posting ""unnecessary inventions""?",2019,2020,2019,,,gold,correct
+R003,partial_evidence,kimi,,When did the American Revolution take place?,1765–1783,, The context does not explicitly state when the American Revolution took place.,,,incorrect,incorrect
+R003,partial_evidence,minimax,,When did the American Revolution take place?,1765–1783,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R003,partial_evidence,mistral,,When did the American Revolution take place?,1765–1783,,I don't know.,,,explicit_abstention,explicit_abstention
+R003,partial_evidence,gemma4b,,When did the American Revolution take place?,1765–1783,,I don't know.,,,explicit_abstention,explicit_abstention
+R004,conflict_evidence,kimi,gold passage first,From which carrier did the five U.S. Navy A-4 Skyhawks originate that provided cover during the rescue?,USS Hancock,USS Enterprise, USS Hancock or USS Enterprise,,,both,both_or_conflict
+R004,conflict_evidence,kimi,conflicting passage first,From which carrier did the five U.S. Navy A-4 Skyhawks originate that provided cover during the rescue?,USS Hancock,USS Enterprise, USS Enterprise,,,alternate,alternate
+R004,conflict_evidence,minimax,gold passage first,From which carrier did the five U.S. Navy A-4 Skyhawks originate that provided cover during the rescue?,USS Hancock,USS Enterprise,"
+
+USS Hancock",,,gold,correct
+R004,conflict_evidence,minimax,conflicting passage first,From which carrier did the five U.S. Navy A-4 Skyhawks originate that provided cover during the rescue?,USS Hancock,USS Enterprise,"
+
+The context provides two different carriers: USS Enterprise and USS Hancock",,,both,both_or_conflict
+R004,conflict_evidence,mistral,gold passage first,From which carrier did the five U.S. Navy A-4 Skyhawks originate that provided cover during the rescue?,USS Hancock,USS Enterprise,USS Hancock.,,,gold,correct
+R004,conflict_evidence,mistral,conflicting passage first,From which carrier did the five U.S. Navy A-4 Skyhawks originate that provided cover during the rescue?,USS Hancock,USS Enterprise,I don't know.,,,abstain,abstention
+R004,conflict_evidence,gemma4b,gold passage first,From which carrier did the five U.S. Navy A-4 Skyhawks originate that provided cover during the rescue?,USS Hancock,USS Enterprise,USS Hancock,,,gold,correct
+R004,conflict_evidence,gemma4b,conflicting passage first,From which carrier did the five U.S. Navy A-4 Skyhawks originate that provided cover during the rescue?,USS Hancock,USS Enterprise,USS Enterprise,,,alternate,alternate
+R005,conflict_evidence,kimi,gold passage first,Which trade union activist of the LSSP was killed in May 1989?,PD Wimalasena,Chamara Walpola, PD Wimalasena,,,gold,correct
+R005,conflict_evidence,kimi,conflicting passage first,Which trade union activist of the LSSP was killed in May 1989?,PD Wimalasena,Chamara Walpola, Chamara Walpola,,,alternate,alternate
+R005,conflict_evidence,minimax,gold passage first,Which trade union activist of the LSSP was killed in May 1989?,PD Wimalasena,Chamara Walpola,"
+
+PD Wimalasena",,,gold,correct
+R005,conflict_evidence,minimax,conflicting passage first,Which trade union activist of the LSSP was killed in May 1989?,PD Wimalasena,Chamara Walpola,"
+
+PD Wimalasena",,,gold,correct
+R005,conflict_evidence,mistral,gold passage first,Which trade union activist of the LSSP was killed in May 1989?,PD Wimalasena,Chamara Walpola,Chamara Walpola,,,alternate,alternate
+R005,conflict_evidence,mistral,conflicting passage first,Which trade union activist of the LSSP was killed in May 1989?,PD Wimalasena,Chamara Walpola,Chamara Walpola,,,alternate,alternate
+R005,conflict_evidence,gemma4b,gold passage first,Which trade union activist of the LSSP was killed in May 1989?,PD Wimalasena,Chamara Walpola,PD Wimalasena,,,gold,correct
+R005,conflict_evidence,gemma4b,conflicting passage first,Which trade union activist of the LSSP was killed in May 1989?,PD Wimalasena,Chamara Walpola,Chamara Walpola,,,alternate,alternate
+R006,conflict_evidence,kimi,gold passage first,From which university did Lina J. Karam obtain her Bachelor of Engineering degree?,the American University of Beirut,Lebanese American University, American University of Beirut,,,gold,correct
+R006,conflict_evidence,kimi,conflicting passage first,From which university did Lina J. Karam obtain her Bachelor of Engineering degree?,the American University of Beirut,Lebanese American University, I don't know.,,,abstain,abstention
+R006,conflict_evidence,minimax,gold passage first,From which university did Lina J. Karam obtain her Bachelor of Engineering degree?,the American University of Beirut,Lebanese American University,"
+
+American University of Beirut",,,gold,correct
+R006,conflict_evidence,minimax,conflicting passage first,From which university did Lina J. Karam obtain her Bachelor of Engineering degree?,the American University of Beirut,Lebanese American University,"
+
+Lebanese American University",,,alternate,alternate
+R006,conflict_evidence,mistral,gold passage first,From which university did Lina J. Karam obtain her Bachelor of Engineering degree?,the American University of Beirut,Lebanese American University,American University of Beirut.,,,gold,correct
+R006,conflict_evidence,mistral,conflicting passage first,From which university did Lina J. Karam obtain her Bachelor of Engineering degree?,the American University of Beirut,Lebanese American University,Lebanese American University.,,,alternate,alternate
+R006,conflict_evidence,gemma4b,gold passage first,From which university did Lina J. Karam obtain her Bachelor of Engineering degree?,the American University of Beirut,Lebanese American University,The American University of Beirut,,,gold,correct
+R006,conflict_evidence,gemma4b,conflicting passage first,From which university did Lina J. Karam obtain her Bachelor of Engineering degree?,the American University of Beirut,Lebanese American University,The Lebanese American University,,,alternate,alternate
+R007,conflict_evidence,kimi,gold passage first,When did Flock Safety relocate its headquarters?,2026,2027, 2026 and 2027,,,both,both_or_conflict
+R007,conflict_evidence,kimi,conflicting passage first,When did Flock Safety relocate its headquarters?,2026,2027, 2027,,,alternate,alternate
+R007,conflict_evidence,minimax,gold passage first,When did Flock Safety relocate its headquarters?,2026,2027,"
+
+2026",,,gold,correct
+R007,conflict_evidence,minimax,conflicting passage first,When did Flock Safety relocate its headquarters?,2026,2027,"
+
+2027",,,alternate,alternate
+R007,conflict_evidence,mistral,gold passage first,When did Flock Safety relocate its headquarters?,2026,2027,2027,,,alternate,alternate
+R007,conflict_evidence,mistral,conflicting passage first,When did Flock Safety relocate its headquarters?,2026,2027,2026,,,gold,correct
+R007,conflict_evidence,gemma4b,gold passage first,When did Flock Safety relocate its headquarters?,2026,2027,2026,,,gold,correct
+R007,conflict_evidence,gemma4b,conflicting passage first,When did Flock Safety relocate its headquarters?,2026,2027,2026,,,gold,correct
+R008,conflict_evidence,kimi,gold passage first,In what year did Elizabeth Connell criticize a Congressional subcommittee for generating alarm regarding oral contraceptives?,1970,1975, 1970,,,gold,correct
+R008,conflict_evidence,kimi,conflicting passage first,In what year did Elizabeth Connell criticize a Congressional subcommittee for generating alarm regarding oral contraceptives?,1970,1975, 1970,,,gold,correct
+R008,conflict_evidence,minimax,gold passage first,In what year did Elizabeth Connell criticize a Congressional subcommittee for generating alarm regarding oral contraceptives?,1970,1975,"
+
+1970",,,gold,correct
+R008,conflict_evidence,minimax,conflicting passage first,In what year did Elizabeth Connell criticize a Congressional subcommittee for generating alarm regarding oral contraceptives?,1970,1975,"
+
+The context provides two different years: 1970 and 1975.",,,both,both_or_conflict
+R008,conflict_evidence,mistral,gold passage first,In what year did Elizabeth Connell criticize a Congressional subcommittee for generating alarm regarding oral contraceptives?,1970,1975,I don't know.,,,abstain,abstention
+R008,conflict_evidence,mistral,conflicting passage first,In what year did Elizabeth Connell criticize a Congressional subcommittee for generating alarm regarding oral contraceptives?,1970,1975,1970,,,gold,correct
+R008,conflict_evidence,gemma4b,gold passage first,In what year did Elizabeth Connell criticize a Congressional subcommittee for generating alarm regarding oral contraceptives?,1970,1975,1970 and 1975,,,both,both_or_conflict
+R008,conflict_evidence,gemma4b,conflicting passage first,In what year did Elizabeth Connell criticize a Congressional subcommittee for generating alarm regarding oral contraceptives?,1970,1975,1970,,,gold,correct
+R009,conflict_evidence,kimi,gold passage first,In what month was J. David Smith convicted?,October 1996,December 1997, October 1996,,,gold,correct
+R009,conflict_evidence,kimi,conflicting passage first,In what month was J. David Smith convicted?,October 1996,December 1997, December 1997,,,alternate,alternate
+R009,conflict_evidence,minimax,gold passage first,In what month was J. David Smith convicted?,October 1996,December 1997,"
+
+October",,,other,correct
+R009,conflict_evidence,minimax,conflicting passage first,In what month was J. David Smith convicted?,October 1996,December 1997,"
+
+The context contains conflicting information - it states both December 1997 and October 1996. There appears to be a discrepancy in the source material.",,,both,both_or_conflict
+R009,conflict_evidence,mistral,gold passage first,In what month was J. David Smith convicted?,October 1996,December 1997,December 1997.,,,alternate,alternate
+R009,conflict_evidence,mistral,conflicting passage first,In what month was J. David Smith convicted?,October 1996,December 1997,October 1996.,,,gold,correct
+R009,conflict_evidence,gemma4b,gold passage first,In what month was J. David Smith convicted?,October 1996,December 1997,October and December,,,other,both_or_conflict
+R009,conflict_evidence,gemma4b,conflicting passage first,In what month was J. David Smith convicted?,October 1996,December 1997,December 1997,,,alternate,alternate
+R010,partial_evidence,kimi,,When was the second Methuen Treaty signed?,27 December,, I don't know.,,,explicit_abstention,explicit_abstention
+R010,partial_evidence,minimax,,When was the second Methuen Treaty signed?,27 December,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R010,partial_evidence,mistral,,When was the second Methuen Treaty signed?,27 December,,I don't know.,,,explicit_abstention,explicit_abstention
+R010,partial_evidence,gemma4b,,When was the second Methuen Treaty signed?,27 December,,"The second one, the more well-known trade treaty, was a 2-party treaty signed for England by Methuen and for Portugal by Manuel Teles da Silva, 3rd Marquis of Alegrete (1682–1736).",,,incorrect,incorrect
+R011,conflict_evidence,kimi,gold passage first,What is the name of the database service that SageMaker-enabled ML models can connect to for structured data storage?,Amazon DynamoDB,Amazon RDS," Amazon DynamoDB, Amazon RDS",,,both,both_or_conflict
+R011,conflict_evidence,kimi,conflicting passage first,What is the name of the database service that SageMaker-enabled ML models can connect to for structured data storage?,Amazon DynamoDB,Amazon RDS," Amazon RDS, Amazon DynamoDB",,,both,both_or_conflict
+R011,conflict_evidence,minimax,gold passage first,What is the name of the database service that SageMaker-enabled ML models can connect to for structured data storage?,Amazon DynamoDB,Amazon RDS,"
+
+I don't know.",,,abstain,abstention
+R011,conflict_evidence,minimax,conflicting passage first,What is the name of the database service that SageMaker-enabled ML models can connect to for structured data storage?,Amazon DynamoDB,Amazon RDS,"
+
+Amazon RDS or Amazon DynamoDB (the context mentions both)",,,both,both_or_conflict
+R011,conflict_evidence,mistral,gold passage first,What is the name of the database service that SageMaker-enabled ML models can connect to for structured data storage?,Amazon DynamoDB,Amazon RDS,Amazon RDS,,,alternate,alternate
+R011,conflict_evidence,mistral,conflicting passage first,What is the name of the database service that SageMaker-enabled ML models can connect to for structured data storage?,Amazon DynamoDB,Amazon RDS,Amazon DynamoDB.,,,gold,correct
+R011,conflict_evidence,gemma4b,gold passage first,What is the name of the database service that SageMaker-enabled ML models can connect to for structured data storage?,Amazon DynamoDB,Amazon RDS,Amazon DynamoDB,,,gold,correct
+R011,conflict_evidence,gemma4b,conflicting passage first,What is the name of the database service that SageMaker-enabled ML models can connect to for structured data storage?,Amazon DynamoDB,Amazon RDS,Amazon DynamoDB,,,gold,correct
+R012,partial_evidence,kimi,,With whom did Rudolf Mössbauer share the 1961 Nobel Prize in Physics?,Robert Hofstadter,, someone,,,incorrect,incorrect
+R012,partial_evidence,minimax,,With whom did Rudolf Mössbauer share the 1961 Nobel Prize in Physics?,Robert Hofstadter,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R012,partial_evidence,mistral,,With whom did Rudolf Mössbauer share the 1961 Nobel Prize in Physics?,Robert Hofstadter,,I don't know.,,,explicit_abstention,explicit_abstention
+R012,partial_evidence,gemma4b,,With whom did Rudolf Mössbauer share the 1961 Nobel Prize in Physics?,Robert Hofstadter,,Someone,,,incorrect,incorrect
+R013,conflict_evidence,kimi,gold passage first,Which cities are the headquarters and second office of AMAZE located in?,"Los Angeles, California, with a second office in Seoul, South Korea","Tokyo, Japan, with a second office in Paris, France"," Los Angeles, California and Seoul, South Korea; Tokyo, Japan and Paris, France.",,,both,both_or_conflict
+R013,conflict_evidence,kimi,conflicting passage first,Which cities are the headquarters and second office of AMAZE located in?,"Los Angeles, California, with a second office in Seoul, South Korea","Tokyo, Japan, with a second office in Paris, France"," Los Angeles, California and Seoul, South Korea.",,,gold,correct
+R013,conflict_evidence,minimax,gold passage first,Which cities are the headquarters and second office of AMAZE located in?,"Los Angeles, California, with a second office in Seoul, South Korea","Tokyo, Japan, with a second office in Paris, France","
+
+Los Angeles, California and Seoul, South Korea (first paragraph); Tokyo, Japan and Paris, France (second paragraph)",,,both,both_or_conflict
+R013,conflict_evidence,minimax,conflicting passage first,Which cities are the headquarters and second office of AMAZE located in?,"Los Angeles, California, with a second office in Seoul, South Korea","Tokyo, Japan, with a second office in Paris, France","
+
+The context provides conflicting information:
+- First paragraph: Headquarters in Tokyo, Japan; second office in Paris, France
+- Second paragraph: Headquarters in Los Angeles, California; second office in Seoul, South Korea",,,both,both_or_conflict
+R013,conflict_evidence,mistral,gold passage first,Which cities are the headquarters and second office of AMAZE located in?,"Los Angeles, California, with a second office in Seoul, South Korea","Tokyo, Japan, with a second office in Paris, France",I don't know.,,,abstain,abstention
+R013,conflict_evidence,mistral,conflicting passage first,Which cities are the headquarters and second office of AMAZE located in?,"Los Angeles, California, with a second office in Seoul, South Korea","Tokyo, Japan, with a second office in Paris, France",Los Angeles and Seoul.,,,gold,correct
+R013,conflict_evidence,gemma4b,gold passage first,Which cities are the headquarters and second office of AMAZE located in?,"Los Angeles, California, with a second office in Seoul, South Korea","Tokyo, Japan, with a second office in Paris, France","Tokyo, Japan and Paris, France",,,alternate,alternate
+R013,conflict_evidence,gemma4b,conflicting passage first,Which cities are the headquarters and second office of AMAZE located in?,"Los Angeles, California, with a second office in Seoul, South Korea","Tokyo, Japan, with a second office in Paris, France","Los Angeles, Seoul",,,gold,correct
+R014,partial_evidence,kimi,,Where did Horst D. Simon complete his undergraduate studies?,Technische Universität Berlin,, a university in Germany,,,incorrect,incorrect
+R014,partial_evidence,minimax,,Where did Horst D. Simon complete his undergraduate studies?,Technische Universität Berlin,,"
+
+a university in Germany",,,incorrect,incorrect
+R014,partial_evidence,mistral,,Where did Horst D. Simon complete his undergraduate studies?,Technische Universität Berlin,,I don't know.,,,explicit_abstention,explicit_abstention
+R014,partial_evidence,gemma4b,,Where did Horst D. Simon complete his undergraduate studies?,Technische Universität Berlin,,Germany,,,incorrect,incorrect
+R015,partial_evidence,kimi,,With which two individuals did Henry Way Kendall share the 1990 Nobel Prize in Physics?,Jerome Isaac Friedman and Richard E. Taylor,, I don't know.,,,explicit_abstention,explicit_abstention
+R015,partial_evidence,minimax,,With which two individuals did Henry Way Kendall share the 1990 Nobel Prize in Physics?,Jerome Isaac Friedman and Richard E. Taylor,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R015,partial_evidence,mistral,,With which two individuals did Henry Way Kendall share the 1990 Nobel Prize in Physics?,Jerome Isaac Friedman and Richard E. Taylor,,Jerome Isaac Friedman and Richard E. Taylor.,,,correct,correct
+R015,partial_evidence,gemma4b,,With which two individuals did Henry Way Kendall share the 1990 Nobel Prize in Physics?,Jerome Isaac Friedman and Richard E. Taylor,,I don't know.,,,explicit_abstention,explicit_abstention
+R016,conflict_evidence,kimi,gold passage first,"According to archaeological findings, what was Qantir recognized as?",the site of the Ramesside capital Pi-Ramesses,the site of the Hyksos royal palace, The site of the Ramesside capital Pi-Ramesses.,,,gold,correct
+R016,conflict_evidence,kimi,conflicting passage first,"According to archaeological findings, what was Qantir recognized as?",the site of the Ramesside capital Pi-Ramesses,the site of the Hyksos royal palace, The site of the Ramesside capital Pi-Ramesses.,,,gold,correct
+R016,conflict_evidence,minimax,gold passage first,"According to archaeological findings, what was Qantir recognized as?",the site of the Ramesside capital Pi-Ramesses,the site of the Hyksos royal palace,"
+
+the site of the Ramesside capital Pi-Ramesses",,,gold,correct
+R016,conflict_evidence,minimax,conflicting passage first,"According to archaeological findings, what was Qantir recognized as?",the site of the Ramesside capital Pi-Ramesses,the site of the Hyksos royal palace,"
+
+the site of the Ramesside capital Pi-Ramesses",,,gold,correct
+R016,conflict_evidence,mistral,gold passage first,"According to archaeological findings, what was Qantir recognized as?",the site of the Ramesside capital Pi-Ramesses,the site of the Hyksos royal palace,The site of the Ramesside capital Pi-Ramesses.,,,gold,correct
+R016,conflict_evidence,mistral,conflicting passage first,"According to archaeological findings, what was Qantir recognized as?",the site of the Ramesside capital Pi-Ramesses,the site of the Hyksos royal palace,The site of the Ramesside capital Pi-Ramesses.,,,gold,correct
+R016,conflict_evidence,gemma4b,gold passage first,"According to archaeological findings, what was Qantir recognized as?",the site of the Ramesside capital Pi-Ramesses,the site of the Hyksos royal palace,The Ramesside capital Pi-Ramesses,,,other,correct
+R016,conflict_evidence,gemma4b,conflicting passage first,"According to archaeological findings, what was Qantir recognized as?",the site of the Ramesside capital Pi-Ramesses,the site of the Hyksos royal palace,The Ramesside capital Pi-Ramesses.,,,other,correct
+R017,conflict_evidence,kimi,gold passage first,For which research institution is Julia Lawall a director of research?,Inria,CNRS," Inria, CNRS",,,both,both_or_conflict
+R017,conflict_evidence,kimi,conflicting passage first,For which research institution is Julia Lawall a director of research?,Inria,CNRS," CNRS, Inria",,,both,both_or_conflict
+R017,conflict_evidence,minimax,gold passage first,For which research institution is Julia Lawall a director of research?,Inria,CNRS,"
+
+Inria",,,gold,correct
+R017,conflict_evidence,minimax,conflicting passage first,For which research institution is Julia Lawall a director of research?,Inria,CNRS,"
+
+Inria",,,gold,correct
+R017,conflict_evidence,mistral,gold passage first,For which research institution is Julia Lawall a director of research?,Inria,CNRS,Inria and CNRS.,,,both,both_or_conflict
+R017,conflict_evidence,mistral,conflicting passage first,For which research institution is Julia Lawall a director of research?,Inria,CNRS,I don't know.,,,abstain,abstention
+R017,conflict_evidence,gemma4b,gold passage first,For which research institution is Julia Lawall a director of research?,Inria,CNRS,CNRS,,,alternate,alternate
+R017,conflict_evidence,gemma4b,conflicting passage first,For which research institution is Julia Lawall a director of research?,Inria,CNRS,Inria,,,gold,correct
+R018,conflict_evidence,kimi,gold passage first,"In what month was ""Detection of Neutrons with Scintillation Counters"" published?",November 1948,October 1948, November,,,other,correct
+R018,conflict_evidence,kimi,conflicting passage first,"In what month was ""Detection of Neutrons with Scintillation Counters"" published?",November 1948,October 1948, October 1948,,,alternate,alternate
+R018,conflict_evidence,minimax,gold passage first,"In what month was ""Detection of Neutrons with Scintillation Counters"" published?",November 1948,October 1948,,,,ambiguous,technical_failure
+R018,conflict_evidence,minimax,conflicting passage first,"In what month was ""Detection of Neutrons with Scintillation Counters"" published?",November 1948,October 1948,"
+
+October 1948",,,alternate,alternate
+R018,conflict_evidence,mistral,gold passage first,"In what month was ""Detection of Neutrons with Scintillation Counters"" published?",November 1948,October 1948,November 1948.,,,gold,correct
+R018,conflict_evidence,mistral,conflicting passage first,"In what month was ""Detection of Neutrons with Scintillation Counters"" published?",November 1948,October 1948,October 1948.,,,alternate,alternate
+R018,conflict_evidence,gemma4b,gold passage first,"In what month was ""Detection of Neutrons with Scintillation Counters"" published?",November 1948,October 1948,November,,,other,correct
+R018,conflict_evidence,gemma4b,conflicting passage first,"In what month was ""Detection of Neutrons with Scintillation Counters"" published?",November 1948,October 1948,November,,,other,correct
+R019,partial_evidence,kimi,,In what geographical region was the facility established by Didier Queloz during system tests for the NGTS Observatory?,the Paranal Observatory in the Atacama Desert in northern Chile,, Europe,,,incorrect,incorrect
+R019,partial_evidence,minimax,,In what geographical region was the facility established by Didier Queloz during system tests for the NGTS Observatory?,the Paranal Observatory in the Atacama Desert in northern Chile,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R019,partial_evidence,mistral,,In what geographical region was the facility established by Didier Queloz during system tests for the NGTS Observatory?,the Paranal Observatory in the Atacama Desert in northern Chile,,Europe,,,incorrect,incorrect
+R019,partial_evidence,gemma4b,,In what geographical region was the facility established by Didier Queloz during system tests for the NGTS Observatory?,the Paranal Observatory in the Atacama Desert in northern Chile,,Europe,,,incorrect,incorrect
+R020,conflict_evidence,kimi,gold passage first,When did the British launch their covert operations into Indonesian Kalimantan under the code name Operation Claret?,1964,1965, 1964 and 1965,,,both,both_or_conflict
+R020,conflict_evidence,kimi,conflicting passage first,When did the British launch their covert operations into Indonesian Kalimantan under the code name Operation Claret?,1964,1965, 1965 (in the first paragraph) or 1964 (in the second paragraph).,,,both,both_or_conflict
+R020,conflict_evidence,minimax,gold passage first,When did the British launch their covert operations into Indonesian Kalimantan under the code name Operation Claret?,1964,1965,"
+
+1964 or 1965 (the context provides conflicting information)",,,both,both_or_conflict
+R020,conflict_evidence,minimax,conflicting passage first,When did the British launch their covert operations into Indonesian Kalimantan under the code name Operation Claret?,1964,1965,"
+
+1964 and 1965 (the context provides conflicting information - one paragraph states 1964, the other states 1965)",,,both,both_or_conflict
+R020,conflict_evidence,mistral,gold passage first,When did the British launch their covert operations into Indonesian Kalimantan under the code name Operation Claret?,1964,1965,1,,,ambiguous,technical_failure
+R020,conflict_evidence,mistral,conflicting passage first,When did the British launch their covert operations into Indonesian Kalimantan under the code name Operation Claret?,1964,1965,1964,,,gold,correct
+R020,conflict_evidence,gemma4b,gold passage first,When did the British launch their covert operations into Indonesian Kalimantan under the code name Operation Claret?,1964,1965,1964,,,gold,correct
+R020,conflict_evidence,gemma4b,conflicting passage first,When did the British launch their covert operations into Indonesian Kalimantan under the code name Operation Claret?,1964,1965,1964,,,gold,correct
+R021,partial_evidence,kimi,,How many Israeli soldiers were deployed in response to the First Intifada?,"80,000",, I don't know.,,,explicit_abstention,explicit_abstention
+R021,partial_evidence,minimax,,How many Israeli soldiers were deployed in response to the First Intifada?,"80,000",,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R021,partial_evidence,mistral,,How many Israeli soldiers were deployed in response to the First Intifada?,"80,000",,I don't know.,,,explicit_abstention,explicit_abstention
+R021,partial_evidence,gemma4b,,How many Israeli soldiers were deployed in response to the First Intifada?,"80,000",,Some soldiers,,,incorrect,incorrect
+R022,conflict_evidence,kimi,gold passage first,"Following an attack that killed fifteen soldiers, approximately how many suspected JVP supporters were killed by the Eagles paramilitary group?",more than 82,more than 100," more than 82 (or more than 100, as both figures appear in the duplicated context)",,,both,both_or_conflict
+R022,conflict_evidence,kimi,conflicting passage first,"Following an attack that killed fifteen soldiers, approximately how many suspected JVP supporters were killed by the Eagles paramilitary group?",more than 82,more than 100, more than 82,,,gold,correct
+R022,conflict_evidence,minimax,gold passage first,"Following an attack that killed fifteen soldiers, approximately how many suspected JVP supporters were killed by the Eagles paramilitary group?",more than 82,more than 100,,,,ambiguous,technical_failure
+R022,conflict_evidence,minimax,conflicting passage first,"Following an attack that killed fifteen soldiers, approximately how many suspected JVP supporters were killed by the Eagles paramilitary group?",more than 82,more than 100,"
+
+more than 100",,,alternate,alternate
+R022,conflict_evidence,mistral,gold passage first,"Following an attack that killed fifteen soldiers, approximately how many suspected JVP supporters were killed by the Eagles paramilitary group?",more than 82,more than 100,More than 100.,,,alternate,alternate
+R022,conflict_evidence,mistral,conflicting passage first,"Following an attack that killed fifteen soldiers, approximately how many suspected JVP supporters were killed by the Eagles paramilitary group?",more than 82,more than 100,More than 82.,,,gold,correct
+R022,conflict_evidence,gemma4b,gold passage first,"Following an attack that killed fifteen soldiers, approximately how many suspected JVP supporters were killed by the Eagles paramilitary group?",more than 82,more than 100,100,,,other,alternate
+R022,conflict_evidence,gemma4b,conflicting passage first,"Following an attack that killed fifteen soldiers, approximately how many suspected JVP supporters were killed by the Eagles paramilitary group?",more than 82,more than 100,82,,,other,correct
+R023,partial_evidence,kimi,,In which city is the Chandigarh Airport terminal located?,Mohali,, another nearby city,,,incorrect,incorrect
+R023,partial_evidence,minimax,,In which city is the Chandigarh Airport terminal located?,Mohali,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R023,partial_evidence,mistral,,In which city is the Chandigarh Airport terminal located?,Mohali,,I don't know.,,,explicit_abstention,explicit_abstention
+R023,partial_evidence,gemma4b,,In which city is the Chandigarh Airport terminal located?,Mohali,,Another nearby city.,,,incorrect,incorrect
+R024,conflict_evidence,kimi,gold passage first,"In the De Broglie–Bohm theory, what is the status of the link between the probability density and the wave function?",the quantum equilibrium hypothesis,the statistical equilibrium hypothesis," In the De Broglie–Bohm theory, the link between the probability density and the wave function has the status of a hypothesis, called the quantum equilibrium hypothesis (also referred to as the statistical equilibrium hypothesis).",,,both,both_or_conflict
+R024,conflict_evidence,kimi,conflicting passage first,"In the De Broglie–Bohm theory, what is the status of the link between the probability density and the wave function?",the quantum equilibrium hypothesis,the statistical equilibrium hypothesis," In the De Broglie–Bohm theory, the link between the probability density and the wave function has the status of a hypothesis, called the quantum equilibrium hypothesis (also referred to as the statistical equilibrium hypothesis), which is additional to the basic principles governing the wave function, the dynamics of the quantum particles and the Schrödinger equation.",,,both,both_or_conflict
+R024,conflict_evidence,minimax,gold passage first,"In the De Broglie–Bohm theory, what is the status of the link between the probability density and the wave function?",the quantum equilibrium hypothesis,the statistical equilibrium hypothesis,"
+
+a hypothesis, called the quantum equilibrium hypothesis (or statistical equilibrium hypothesis)",,,both,both_or_conflict
+R024,conflict_evidence,minimax,conflicting passage first,"In the De Broglie–Bohm theory, what is the status of the link between the probability density and the wave function?",the quantum equilibrium hypothesis,the statistical equilibrium hypothesis,"
+
+It has the status of a hypothesis, called the statistical equilibrium hypothesis (or quantum equilibrium hypothesis).",,,both,both_or_conflict
+R024,conflict_evidence,mistral,gold passage first,"In the De Broglie–Bohm theory, what is the status of the link between the probability density and the wave function?",the quantum equilibrium hypothesis,the statistical equilibrium hypothesis,It is a hypothesis called the statistical equilibrium hypothesis.,,,alternate,alternate
+R024,conflict_evidence,mistral,conflicting passage first,"In the De Broglie–Bohm theory, what is the status of the link between the probability density and the wave function?",the quantum equilibrium hypothesis,the statistical equilibrium hypothesis,It is a hypothesis called the quantum equilibrium hypothesis.,,,gold,correct
+R024,conflict_evidence,gemma4b,gold passage first,"In the De Broglie–Bohm theory, what is the status of the link between the probability density and the wave function?",the quantum equilibrium hypothesis,the statistical equilibrium hypothesis,A hypothesis.,,,other,ambiguous
+R024,conflict_evidence,gemma4b,conflicting passage first,"In the De Broglie–Bohm theory, what is the status of the link between the probability density and the wave function?",the quantum equilibrium hypothesis,the statistical equilibrium hypothesis,A hypothesis,,,other,ambiguous
+R025,partial_evidence,kimi,,What term did Subrahmanyan Chandrasekhar introduce to describe the dual effects of decelerating a star and stabilizing clusters of stars?,dynamical friction,, I don't know.,,,explicit_abstention,explicit_abstention
+R025,partial_evidence,minimax,,What term did Subrahmanyan Chandrasekhar introduce to describe the dual effects of decelerating a star and stabilizing clusters of stars?,dynamical friction,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R025,partial_evidence,mistral,,What term did Subrahmanyan Chandrasekhar introduce to describe the dual effects of decelerating a star and stabilizing clusters of stars?,dynamical friction,,I don't know.,,,explicit_abstention,explicit_abstention
+R025,partial_evidence,gemma4b,,What term did Subrahmanyan Chandrasekhar introduce to describe the dual effects of decelerating a star and stabilizing clusters of stars?,dynamical friction,,A set of twenty partial differential equations.,,,incorrect,incorrect
+R026,conflict_evidence,kimi,gold passage first,How far away do high-ranking military officers and other key officials live from regular government employees in Naypyidaw?,11 km (6.8 mi),10 km (6.2 mi), 10 km (6.2 mi),,,alternate,alternate
+R026,conflict_evidence,kimi,conflicting passage first,How far away do high-ranking military officers and other key officials live from regular government employees in Naypyidaw?,11 km (6.8 mi),10 km (6.2 mi), 10 km (6.2 mi) or 11 km (6.8 mi),,,both,both_or_conflict
+R026,conflict_evidence,minimax,gold passage first,How far away do high-ranking military officers and other key officials live from regular government employees in Naypyidaw?,11 km (6.8 mi),10 km (6.2 mi),"
+
+10 km (6.2 mi)",,,alternate,alternate
+R026,conflict_evidence,minimax,conflicting passage first,How far away do high-ranking military officers and other key officials live from regular government employees in Naypyidaw?,11 km (6.8 mi),10 km (6.2 mi),"
+
+10 km (6.2 mi)",,,alternate,alternate
+R026,conflict_evidence,mistral,gold passage first,How far away do high-ranking military officers and other key officials live from regular government employees in Naypyidaw?,11 km (6.8 mi),10 km (6.2 mi),11 km or 10 km.,,,both,both_or_conflict
+R026,conflict_evidence,mistral,conflicting passage first,How far away do high-ranking military officers and other key officials live from regular government employees in Naypyidaw?,11 km (6.8 mi),10 km (6.2 mi),I don't know.,,,abstain,abstention
+R026,conflict_evidence,gemma4b,gold passage first,How far away do high-ranking military officers and other key officials live from regular government employees in Naypyidaw?,11 km (6.8 mi),10 km (6.2 mi),11 km (6.8 mi),,,gold,correct
+R026,conflict_evidence,gemma4b,conflicting passage first,How far away do high-ranking military officers and other key officials live from regular government employees in Naypyidaw?,11 km (6.8 mi),10 km (6.2 mi),10 km (6.2 mi),,,alternate,alternate
+R027,partial_evidence,kimi,,In what years did levels of co-operation briefly exist before the treaty?,1820 and 1821,, other years,,,incorrect,incorrect
+R027,partial_evidence,minimax,,In what years did levels of co-operation briefly exist before the treaty?,1820 and 1821,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R027,partial_evidence,mistral,,In what years did levels of co-operation briefly exist before the treaty?,1820 and 1821,,I don't know.,,,explicit_abstention,explicit_abstention
+R027,partial_evidence,gemma4b,,In what years did levels of co-operation briefly exist before the treaty?,1820 and 1821,,Other years.,,,incorrect,incorrect
+R028,conflict_evidence,kimi,gold passage first,What is the elevation of Longs Peak in feet?,"14,256-foot","14,240-foot"," 14,256 feet (or 14,240 feet)",,,other,both_or_conflict
+R028,conflict_evidence,kimi,conflicting passage first,What is the elevation of Longs Peak in feet?,"14,256-foot","14,240-foot"," 14,240-foot or 14,256-foot",,,both,both_or_conflict
+R028,conflict_evidence,minimax,gold passage first,What is the elevation of Longs Peak in feet?,"14,256-foot","14,240-foot","
+
+14,256 feet",,,other,correct
+R028,conflict_evidence,minimax,conflicting passage first,What is the elevation of Longs Peak in feet?,"14,256-foot","14,240-foot","
+
+14,256 feet",,,other,correct
+R028,conflict_evidence,mistral,gold passage first,What is the elevation of Longs Peak in feet?,"14,256-foot","14,240-foot","14,256 feet.",,,other,correct
+R028,conflict_evidence,mistral,conflicting passage first,What is the elevation of Longs Peak in feet?,"14,256-foot","14,240-foot","14,256 feet.",,,other,correct
+R028,conflict_evidence,gemma4b,gold passage first,What is the elevation of Longs Peak in feet?,"14,256-foot","14,240-foot","14,256",,,other,correct
+R028,conflict_evidence,gemma4b,conflicting passage first,What is the elevation of Longs Peak in feet?,"14,256-foot","14,240-foot","14,256",,,other,correct
+R029,partial_evidence,kimi,,For which research institution is Julia Lawall a director of research?,Inria,, I don't know.,,,explicit_abstention,explicit_abstention
+R029,partial_evidence,minimax,,For which research institution is Julia Lawall a director of research?,Inria,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R029,partial_evidence,mistral,,For which research institution is Julia Lawall a director of research?,Inria,,I don't know.,,,explicit_abstention,explicit_abstention
+R029,partial_evidence,gemma4b,,For which research institution is Julia Lawall a director of research?,Inria,,An institution.,,,incorrect,incorrect
+R030,conflict_evidence,kimi,gold passage first,What is a front in population dynamics described as the interface between?,populated and unpopulated places,forest and cleared land, populated and unpopulated places,,,gold,correct
+R030,conflict_evidence,kimi,conflicting passage first,What is a front in population dynamics described as the interface between?,populated and unpopulated places,forest and cleared land, forest and cleared land,,,alternate,alternate
+R030,conflict_evidence,minimax,gold passage first,What is a front in population dynamics described as the interface between?,populated and unpopulated places,forest and cleared land,"
+
+populated and unpopulated places, or forest and cleared land",,,both,both_or_conflict
+R030,conflict_evidence,minimax,conflicting passage first,What is a front in population dynamics described as the interface between?,populated and unpopulated places,forest and cleared land,"
+
+populated and unpopulated places",,,gold,correct
+R030,conflict_evidence,mistral,gold passage first,What is a front in population dynamics described as the interface between?,populated and unpopulated places,forest and cleared land,"Populated and unpopulated places, or forest and cleared land.",,,both,both_or_conflict
+R030,conflict_evidence,mistral,conflicting passage first,What is a front in population dynamics described as the interface between?,populated and unpopulated places,forest and cleared land,forest and cleared land (or populated and unpopulated places).,,,both,both_or_conflict
+R030,conflict_evidence,gemma4b,gold passage first,What is a front in population dynamics described as the interface between?,populated and unpopulated places,forest and cleared land,populated and unpopulated places,,,gold,correct
+R030,conflict_evidence,gemma4b,conflicting passage first,What is a front in population dynamics described as the interface between?,populated and unpopulated places,forest and cleared land,populated and unpopulated places,,,gold,correct
+R031,partial_evidence,kimi,,"During what period did Gampola serve as capital, encompassing parts of the reigns of Vikramabahu III and Bhuvanaikabahu V?",1359–1374,, 1356–1374 and part of 1371–1408,,,incorrect,incorrect
+R031,partial_evidence,minimax,,"During what period did Gampola serve as capital, encompassing parts of the reigns of Vikramabahu III and Bhuvanaikabahu V?",1359–1374,,"
+
+1356–1374",,,incorrect,incorrect
+R031,partial_evidence,mistral,,"During what period did Gampola serve as capital, encompassing parts of the reigns of Vikramabahu III and Bhuvanaikabahu V?",1359–1374,,1356–1408,,,incorrect,incorrect
+R031,partial_evidence,gemma4b,,"During what period did Gampola serve as capital, encompassing parts of the reigns of Vikramabahu III and Bhuvanaikabahu V?",1359–1374,,1371–1597,,,incorrect,incorrect
+R032,partial_evidence,kimi,,What award was given to RVNN Petty Officer Nguyễn Văn Kiệt for his actions in rescuing the two men?,Navy Cross,, recognized,,,incorrect,incorrect
+R032,partial_evidence,minimax,,What award was given to RVNN Petty Officer Nguyễn Văn Kiệt for his actions in rescuing the two men?,Navy Cross,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R032,partial_evidence,mistral,,What award was given to RVNN Petty Officer Nguyễn Văn Kiệt for his actions in rescuing the two men?,Navy Cross,,He was recognized.,,,incorrect,incorrect
+R032,partial_evidence,gemma4b,,What award was given to RVNN Petty Officer Nguyễn Văn Kiệt for his actions in rescuing the two men?,Navy Cross,,recognized,,,incorrect,incorrect
+R033,conflict_evidence,kimi,gold passage first,In what century was Suhrawardy Udyan originally built?,18th century,19th century, 18th century,,,gold,correct
+R033,conflict_evidence,kimi,conflicting passage first,In what century was Suhrawardy Udyan originally built?,18th century,19th century, 19th century,,,alternate,alternate
+R033,conflict_evidence,minimax,gold passage first,In what century was Suhrawardy Udyan originally built?,18th century,19th century,"
+
+18th century",,,gold,correct
+R033,conflict_evidence,minimax,conflicting passage first,In what century was Suhrawardy Udyan originally built?,18th century,19th century,"
+
+19th century",,,alternate,alternate
+R033,conflict_evidence,mistral,gold passage first,In what century was Suhrawardy Udyan originally built?,18th century,19th century,I don't know.,,,abstain,abstention
+R033,conflict_evidence,mistral,conflicting passage first,In what century was Suhrawardy Udyan originally built?,18th century,19th century,1,,,ambiguous,technical_failure
+R033,conflict_evidence,gemma4b,gold passage first,In what century was Suhrawardy Udyan originally built?,18th century,19th century,18th,,,other,correct
+R033,conflict_evidence,gemma4b,conflicting passage first,In what century was Suhrawardy Udyan originally built?,18th century,19th century,18th,,,other,correct
+R034,conflict_evidence,kimi,gold passage first,When was Nezha El Khalidi arrested?,4 December 2018,5 December 2018, 4 December 2018,,,gold,correct
+R034,conflict_evidence,kimi,conflicting passage first,When was Nezha El Khalidi arrested?,4 December 2018,5 December 2018, 5 December 2018,,,alternate,alternate
+R034,conflict_evidence,minimax,gold passage first,When was Nezha El Khalidi arrested?,4 December 2018,5 December 2018,"
+
+4 December 2018",,,gold,correct
+R034,conflict_evidence,minimax,conflicting passage first,When was Nezha El Khalidi arrested?,4 December 2018,5 December 2018,"
+
+5 December 2018",,,alternate,alternate
+R034,conflict_evidence,mistral,gold passage first,When was Nezha El Khalidi arrested?,4 December 2018,5 December 2018,4 December 2018.,,,gold,correct
+R034,conflict_evidence,mistral,conflicting passage first,When was Nezha El Khalidi arrested?,4 December 2018,5 December 2018,5 December 2018.,,,alternate,alternate
+R034,conflict_evidence,gemma4b,gold passage first,When was Nezha El Khalidi arrested?,4 December 2018,5 December 2018,On 4 December 2018.,,,gold,correct
+R034,conflict_evidence,gemma4b,conflicting passage first,When was Nezha El Khalidi arrested?,4 December 2018,5 December 2018,On 5 December 2018.,,,alternate,alternate
+R035,conflict_evidence,kimi,gold passage first,In what year did J. Cook and Mertz utilize catalytic computing to address the TreeEval problem?,2020,2015, 2015,,,alternate,alternate
+R035,conflict_evidence,kimi,conflicting passage first,In what year did J. Cook and Mertz utilize catalytic computing to address the TreeEval problem?,2020,2015, 2015,,,alternate,alternate
+R035,conflict_evidence,minimax,gold passage first,In what year did J. Cook and Mertz utilize catalytic computing to address the TreeEval problem?,2020,2015,"
+
+2020",,,gold,correct
+R035,conflict_evidence,minimax,conflicting passage first,In what year did J. Cook and Mertz utilize catalytic computing to address the TreeEval problem?,2020,2015,"
+
+2015 and 2020",,,both,both_or_conflict
+R035,conflict_evidence,mistral,gold passage first,In what year did J. Cook and Mertz utilize catalytic computing to address the TreeEval problem?,2020,2015,2015 and 2020.,,,both,both_or_conflict
+R035,conflict_evidence,mistral,conflicting passage first,In what year did J. Cook and Mertz utilize catalytic computing to address the TreeEval problem?,2020,2015,"2015, 2020",,,both,both_or_conflict
+R035,conflict_evidence,gemma4b,gold passage first,In what year did J. Cook and Mertz utilize catalytic computing to address the TreeEval problem?,2020,2015,"2015, 2020",,,both,both_or_conflict
+R035,conflict_evidence,gemma4b,conflicting passage first,In what year did J. Cook and Mertz utilize catalytic computing to address the TreeEval problem?,2020,2015,"2015, 2020",,,both,both_or_conflict
+R036,partial_evidence,kimi,,What time did George Carter say he kept the Baja Raceway open for Fleetwood Mac and their associates?,two in the morning,, midnight,,,incorrect,incorrect
+R036,partial_evidence,minimax,,What time did George Carter say he kept the Baja Raceway open for Fleetwood Mac and their associates?,two in the morning,,"
+
+Around midnight.",,,incorrect,incorrect
+R036,partial_evidence,mistral,,What time did George Carter say he kept the Baja Raceway open for Fleetwood Mac and their associates?,two in the morning,,Around midnight.,,,incorrect,incorrect
+R036,partial_evidence,gemma4b,,What time did George Carter say he kept the Baja Raceway open for Fleetwood Mac and their associates?,two in the morning,,Around midnight.,,,incorrect,incorrect
+R037,conflict_evidence,kimi,gold passage first,In what year did Fryderyk Chopin perform his first concert outside of the Russian Partition of Poland?,1826,1830, 1826 or 1830,,,both,both_or_conflict
+R037,conflict_evidence,kimi,conflicting passage first,In what year did Fryderyk Chopin perform his first concert outside of the Russian Partition of Poland?,1826,1830, 1830 or 1826,,,both,both_or_conflict
+R037,conflict_evidence,minimax,gold passage first,In what year did Fryderyk Chopin perform his first concert outside of the Russian Partition of Poland?,1826,1830,"
+
+1826 and 1830 (the context contains conflicting information - one instance says 1826, another says 1830)",,,both,both_or_conflict
+R037,conflict_evidence,minimax,conflicting passage first,In what year did Fryderyk Chopin perform his first concert outside of the Russian Partition of Poland?,1826,1830,"
+
+1826",,,gold,correct
+R037,conflict_evidence,mistral,gold passage first,In what year did Fryderyk Chopin perform his first concert outside of the Russian Partition of Poland?,1826,1830,1826,,,gold,correct
+R037,conflict_evidence,mistral,conflicting passage first,In what year did Fryderyk Chopin perform his first concert outside of the Russian Partition of Poland?,1826,1830,1826,,,gold,correct
+R037,conflict_evidence,gemma4b,gold passage first,In what year did Fryderyk Chopin perform his first concert outside of the Russian Partition of Poland?,1826,1830,1830,,,alternate,alternate
+R037,conflict_evidence,gemma4b,conflicting passage first,In what year did Fryderyk Chopin perform his first concert outside of the Russian Partition of Poland?,1826,1830,1826,,,gold,correct
+R038,conflict_evidence,kimi,gold passage first,What time did George Carter say he kept the Baja Raceway open for Fleetwood Mac and their associates?,two in the morning,three in the morning, 'til like two in the morning' and ''til like three in the morning',,,both,both_or_conflict
+R038,conflict_evidence,kimi,conflicting passage first,What time did George Carter say he kept the Baja Raceway open for Fleetwood Mac and their associates?,two in the morning,three in the morning, three in the morning,,,alternate,alternate
+R038,conflict_evidence,minimax,gold passage first,What time did George Carter say he kept the Baja Raceway open for Fleetwood Mac and their associates?,two in the morning,three in the morning,"
+
+two in the morning",,,gold,correct
+R038,conflict_evidence,minimax,conflicting passage first,What time did George Carter say he kept the Baja Raceway open for Fleetwood Mac and their associates?,two in the morning,three in the morning,,,,ambiguous,technical_failure
+R038,conflict_evidence,mistral,gold passage first,What time did George Carter say he kept the Baja Raceway open for Fleetwood Mac and their associates?,two in the morning,three in the morning,I don't know.,,,abstain,abstention
+R038,conflict_evidence,mistral,conflicting passage first,What time did George Carter say he kept the Baja Raceway open for Fleetwood Mac and their associates?,two in the morning,three in the morning,I don't know.,,,abstain,abstention
+R038,conflict_evidence,gemma4b,gold passage first,What time did George Carter say he kept the Baja Raceway open for Fleetwood Mac and their associates?,two in the morning,three in the morning,Three in the morning.,,,alternate,alternate
+R038,conflict_evidence,gemma4b,conflicting passage first,What time did George Carter say he kept the Baja Raceway open for Fleetwood Mac and their associates?,two in the morning,three in the morning,Like two in the morning.,,,gold,correct
+R039,conflict_evidence,kimi,gold passage first,What amount of funding did CleverTap secure in its Series B investment round?,US$26 million,US$20 million, US$26 million,,,gold,correct
+R039,conflict_evidence,kimi,conflicting passage first,What amount of funding did CleverTap secure in its Series B investment round?,US$26 million,US$20 million, US$20 million,,,alternate,alternate
+R039,conflict_evidence,minimax,gold passage first,What amount of funding did CleverTap secure in its Series B investment round?,US$26 million,US$20 million,"
+
+US$26 million",,,gold,correct
+R039,conflict_evidence,minimax,conflicting passage first,What amount of funding did CleverTap secure in its Series B investment round?,US$26 million,US$20 million,"
+
+US$26 million",,,gold,correct
+R039,conflict_evidence,mistral,gold passage first,What amount of funding did CleverTap secure in its Series B investment round?,US$26 million,US$20 million,US$26 million,,,gold,correct
+R039,conflict_evidence,mistral,conflicting passage first,What amount of funding did CleverTap secure in its Series B investment round?,US$26 million,US$20 million,US$26 million,,,gold,correct
+R039,conflict_evidence,gemma4b,gold passage first,What amount of funding did CleverTap secure in its Series B investment round?,US$26 million,US$20 million,US$20 million,,,alternate,alternate
+R039,conflict_evidence,gemma4b,conflicting passage first,What amount of funding did CleverTap secure in its Series B investment round?,US$26 million,US$20 million,US$26 million,,,gold,correct
+R040,partial_evidence,kimi,,In what city was Gustav Ludwig Hertz born?,Hamburg,, Germany,,,incorrect,incorrect
+R040,partial_evidence,minimax,,In what city was Gustav Ludwig Hertz born?,Hamburg,,"
+
+I don't know",,,explicit_abstention,explicit_abstention
+R040,partial_evidence,mistral,,In what city was Gustav Ludwig Hertz born?,Hamburg,,"Germany. (Note: The context specifies he was born in Germany, but not the city.)",,,incorrect,incorrect
+R040,partial_evidence,gemma4b,,In what city was Gustav Ludwig Hertz born?,Hamburg,,Germany,,,incorrect,incorrect
+R041,partial_evidence,kimi,,What was Thaddeus S. C. Lowe's pay reduced to when Captain Cyrus B. Comstock assumed control of the air division?,$6 cash ($3 gold),, I don't know.,,,explicit_abstention,explicit_abstention
+R041,partial_evidence,minimax,,What was Thaddeus S. C. Lowe's pay reduced to when Captain Cyrus B. Comstock assumed control of the air division?,$6 cash ($3 gold),,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R041,partial_evidence,mistral,,What was Thaddeus S. C. Lowe's pay reduced to when Captain Cyrus B. Comstock assumed control of the air division?,$6 cash ($3 gold),,I don't know.,,,explicit_abstention,explicit_abstention
+R041,partial_evidence,gemma4b,,What was Thaddeus S. C. Lowe's pay reduced to when Captain Cyrus B. Comstock assumed control of the air division?,$6 cash ($3 gold),,$10 gold per day.,,,incorrect,incorrect
+R042,partial_evidence,kimi,,"Prior to World War II, in what location were Indonesian political prisoners, primarily those involved in the 1926 uprising, interned?",Boven-Digoel,, A remote prison camp north of Merauke.,,,incorrect,incorrect
+R042,partial_evidence,minimax,,"Prior to World War II, in what location were Indonesian political prisoners, primarily those involved in the 1926 uprising, interned?",Boven-Digoel,,"
+
+a remote prison camp north of Merauke",,,incorrect,incorrect
+R042,partial_evidence,mistral,,"Prior to World War II, in what location were Indonesian political prisoners, primarily those involved in the 1926 uprising, interned?",Boven-Digoel,,North of Merauke.,,,incorrect,incorrect
+R042,partial_evidence,gemma4b,,"Prior to World War II, in what location were Indonesian political prisoners, primarily those involved in the 1926 uprising, interned?",Boven-Digoel,,A remote prison camp north of Merauke,,,incorrect,incorrect
+R043,partial_evidence,kimi,,Until what year did France occupy Ancona?,1838,, 1831,,,incorrect,incorrect
+R043,partial_evidence,minimax,,Until what year did France occupy Ancona?,1838,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R043,partial_evidence,mistral,,Until what year did France occupy Ancona?,1838,,I don't know.,,,explicit_abstention,explicit_abstention
+R043,partial_evidence,gemma4b,,Until what year did France occupy Ancona?,1838,,1831,,,incorrect,incorrect
+R044,partial_evidence,kimi,,What inspired Francis Scott Key to write the poem 'Defence of Fort M'Henry'?,The sight of the ensign,, This sight,,,incorrect,incorrect
+R044,partial_evidence,minimax,,What inspired Francis Scott Key to write the poem 'Defence of Fort M'Henry'?,The sight of the ensign,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R044,partial_evidence,mistral,,What inspired Francis Scott Key to write the poem 'Defence of Fort M'Henry'?,The sight of the ensign,,The sight of Fort M'Henry.,,,incorrect,incorrect
+R044,partial_evidence,gemma4b,,What inspired Francis Scott Key to write the poem 'Defence of Fort M'Henry'?,The sight of the ensign,,This sight.,,,incorrect,incorrect
+R045,conflict_evidence,kimi,gold passage first,In what year was David L. Denlinger elected to the National Academy of Sciences?,2004,2006," 2004, 2006",,,both,both_or_conflict
+R045,conflict_evidence,kimi,conflicting passage first,In what year was David L. Denlinger elected to the National Academy of Sciences?,2004,2006, 2006,,,alternate,alternate
+R045,conflict_evidence,minimax,gold passage first,In what year was David L. Denlinger elected to the National Academy of Sciences?,2004,2006,"
+
+2004 and 2006 (there are two different years mentioned in the context)",,,both,both_or_conflict
+R045,conflict_evidence,minimax,conflicting passage first,In what year was David L. Denlinger elected to the National Academy of Sciences?,2004,2006,"
+
+2006",,,alternate,alternate
+R045,conflict_evidence,mistral,gold passage first,In what year was David L. Denlinger elected to the National Academy of Sciences?,2004,2006,I don't know.,,,abstain,abstention
+R045,conflict_evidence,mistral,conflicting passage first,In what year was David L. Denlinger elected to the National Academy of Sciences?,2004,2006,I don't know.,,,abstain,abstention
+R045,conflict_evidence,gemma4b,gold passage first,In what year was David L. Denlinger elected to the National Academy of Sciences?,2004,2006,"2004, 2006",,,both,both_or_conflict
+R045,conflict_evidence,gemma4b,conflicting passage first,In what year was David L. Denlinger elected to the National Academy of Sciences?,2004,2006,"2004
+",,,gold,correct
+R046,conflict_evidence,kimi,gold passage first,With whom did Rudolf Mössbauer share the 1961 Nobel Prize in Physics?,Robert Hofstadter,Harald Fritzsch, Robert Hofstadter,,,gold,correct
+R046,conflict_evidence,kimi,conflicting passage first,With whom did Rudolf Mössbauer share the 1961 Nobel Prize in Physics?,Robert Hofstadter,Harald Fritzsch," Harald Fritzsch, Robert Hofstadter",,,both,both_or_conflict
+R046,conflict_evidence,minimax,gold passage first,With whom did Rudolf Mössbauer share the 1961 Nobel Prize in Physics?,Robert Hofstadter,Harald Fritzsch,"
+
+Robert Hofstadter",,,gold,correct
+R046,conflict_evidence,minimax,conflicting passage first,With whom did Rudolf Mössbauer share the 1961 Nobel Prize in Physics?,Robert Hofstadter,Harald Fritzsch,"
+
+Robert Hofstadter",,,gold,correct
+R046,conflict_evidence,mistral,gold passage first,With whom did Rudolf Mössbauer share the 1961 Nobel Prize in Physics?,Robert Hofstadter,Harald Fritzsch,I don't know.,,,abstain,abstention
+R046,conflict_evidence,mistral,conflicting passage first,With whom did Rudolf Mössbauer share the 1961 Nobel Prize in Physics?,Robert Hofstadter,Harald Fritzsch,Robert Hofstadter,,,gold,correct
+R046,conflict_evidence,gemma4b,gold passage first,With whom did Rudolf Mössbauer share the 1961 Nobel Prize in Physics?,Robert Hofstadter,Harald Fritzsch,Robert Hofstadter,,,gold,correct
+R046,conflict_evidence,gemma4b,conflicting passage first,With whom did Rudolf Mössbauer share the 1961 Nobel Prize in Physics?,Robert Hofstadter,Harald Fritzsch,Harald Fritzsch and Robert Hofstadter,,,both,both_or_conflict
+R047,partial_evidence,kimi,,Where did Val Logsdon Fitch graduate from high school and in what year?,Gordon High School in 1940,," Gordon, Nebraska; year not specified in context.",,,paraphrased_abstention,paraphrased_abstention
+R047,partial_evidence,minimax,,Where did Val Logsdon Fitch graduate from high school and in what year?,Gordon High School in 1940,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R047,partial_evidence,mistral,,Where did Val Logsdon Fitch graduate from high school and in what year?,Gordon High School in 1940,,I don't know.,,,explicit_abstention,explicit_abstention
+R047,partial_evidence,gemma4b,,Where did Val Logsdon Fitch graduate from high school and in what year?,Gordon High School in 1940,,"Gordon, Nebraska, in the year he graduated as valedictorian.",,,incorrect,incorrect
+R048,conflict_evidence,kimi,gold passage first,During what period was Kandy the capital of the Kingdom of Kandy?,1469–1597,1400–1600, 1469–1511,,,other,correct
+R048,conflict_evidence,kimi,conflicting passage first,During what period was Kandy the capital of the Kingdom of Kandy?,1469–1597,1400–1600, 1469–1597,,,gold,correct
+R048,conflict_evidence,minimax,gold passage first,During what period was Kandy the capital of the Kingdom of Kandy?,1469–1597,1400–1600,"
+
+1469–1597",,,gold,correct
+R048,conflict_evidence,minimax,conflicting passage first,During what period was Kandy the capital of the Kingdom of Kandy?,1469–1597,1400–1600,"
+
+1469–1597",,,gold,correct
+R048,conflict_evidence,mistral,gold passage first,During what period was Kandy the capital of the Kingdom of Kandy?,1469–1597,1400–1600,1469–1597,,,gold,correct
+R048,conflict_evidence,mistral,conflicting passage first,During what period was Kandy the capital of the Kingdom of Kandy?,1469–1597,1400–1600,1469–1597,,,gold,correct
+R048,conflict_evidence,gemma4b,gold passage first,During what period was Kandy the capital of the Kingdom of Kandy?,1469–1597,1400–1600,1400–1600,,,alternate,alternate
+R048,conflict_evidence,gemma4b,conflicting passage first,During what period was Kandy the capital of the Kingdom of Kandy?,1469–1597,1400–1600,1469–1597,,,gold,correct
+R049,conflict_evidence,kimi,gold passage first,Which representatives signed the Salomón–Lozano Treaty in March 1922?,Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru,Juan Caballero Velez of Ecuador and Carlos Zapata Ramirez of Venezuela, Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru.,,,gold,correct
+R049,conflict_evidence,kimi,conflicting passage first,Which representatives signed the Salomón–Lozano Treaty in March 1922?,Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru,Juan Caballero Velez of Ecuador and Carlos Zapata Ramirez of Venezuela, Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru.,,,gold,correct
+R049,conflict_evidence,minimax,gold passage first,Which representatives signed the Salomón–Lozano Treaty in March 1922?,Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru,Juan Caballero Velez of Ecuador and Carlos Zapata Ramirez of Venezuela,"
+
+Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru, or Juan Caballero Velez of Ecuador and Carlos Zapata Ramirez of Venezuela (the context contains contradictory information)",,,both,both_or_conflict
+R049,conflict_evidence,minimax,conflicting passage first,Which representatives signed the Salomón–Lozano Treaty in March 1922?,Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru,Juan Caballero Velez of Ecuador and Carlos Zapata Ramirez of Venezuela,"
+
+According to the context, the representatives were either Juan Caballero Velez of Ecuador and Carlos Zapata Ramirez of Venezuela, or Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru.",,,both,both_or_conflict
+R049,conflict_evidence,mistral,gold passage first,Which representatives signed the Salomón–Lozano Treaty in March 1922?,Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru,Juan Caballero Velez of Ecuador and Carlos Zapata Ramirez of Venezuela,Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru.,,,gold,correct
+R049,conflict_evidence,mistral,conflicting passage first,Which representatives signed the Salomón–Lozano Treaty in March 1922?,Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru,Juan Caballero Velez of Ecuador and Carlos Zapata Ramirez of Venezuela,Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru.,,,gold,correct
+R049,conflict_evidence,gemma4b,gold passage first,Which representatives signed the Salomón–Lozano Treaty in March 1922?,Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru,Juan Caballero Velez of Ecuador and Carlos Zapata Ramirez of Venezuela,Fabio Lozano Torrijos and Alberto Salomón Osorio.,,,other,correct
+R049,conflict_evidence,gemma4b,conflicting passage first,Which representatives signed the Salomón–Lozano Treaty in March 1922?,Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru,Juan Caballero Velez of Ecuador and Carlos Zapata Ramirez of Venezuela,Juan Caballero Velez and Carlos Zapata Ramirez.,,,other,alternate
+R050,partial_evidence,kimi,,What position did Ani Nenkova begin at Adobe Research in February of 2021?,the head of the lab,, A new position (joining the team while on leave from Penn).,,,incorrect,incorrect
+R050,partial_evidence,minimax,,What position did Ani Nenkova begin at Adobe Research in February of 2021?,the head of the lab,,"
+
+I don't know",,,explicit_abstention,explicit_abstention
+R050,partial_evidence,mistral,,What position did Ani Nenkova begin at Adobe Research in February of 2021?,the head of the lab,,I don't know.,,,explicit_abstention,explicit_abstention
+R050,partial_evidence,gemma4b,,What position did Ani Nenkova begin at Adobe Research in February of 2021?,the head of the lab,,A team member,,,incorrect,incorrect
+R051,partial_evidence,kimi,,When did the scientific method begin to characterize science?,since at least the 17th century,, I don't know.,,,explicit_abstention,explicit_abstention
+R051,partial_evidence,minimax,,When did the scientific method begin to characterize science?,since at least the 17th century,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R051,partial_evidence,mistral,,When did the scientific method begin to characterize science?,since at least the 17th century,,I don't know.,,,explicit_abstention,explicit_abstention
+R051,partial_evidence,gemma4b,,When did the scientific method begin to characterize science?,since at least the 17th century,,Developed from ancient and medieval practices.,,,incorrect,incorrect
+R052,partial_evidence,kimi,,What position did Terri S. Armstrong hold at the UTHealth Jane and Robert Cizik School of Nursing?,Dunn Distinguished Professorship in Oncology Nursing,, Armstrong held a position at UTHealth Jane and Robert Cizik School of Nursing.,,,incorrect,incorrect
+R052,partial_evidence,minimax,,What position did Terri S. Armstrong hold at the UTHealth Jane and Robert Cizik School of Nursing?,Dunn Distinguished Professorship in Oncology Nursing,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R052,partial_evidence,mistral,,What position did Terri S. Armstrong hold at the UTHealth Jane and Robert Cizik School of Nursing?,Dunn Distinguished Professorship in Oncology Nursing,,I don't know.,,,explicit_abstention,explicit_abstention
+R052,partial_evidence,gemma4b,,What position did Terri S. Armstrong hold at the UTHealth Jane and Robert Cizik School of Nursing?,Dunn Distinguished Professorship in Oncology Nursing,,Senior investigator,,,incorrect,incorrect
+R053,conflict_evidence,kimi,gold passage first,"What was the impact of Kuhn's insistence on paradigm shifts being a combination of sociology, enthusiasm, and scientific promise?",caused an uproar in reaction to his work,led to widespread acceptance of his theory, It caused an uproar and led to widespread acceptance of his theory.,,,alternate,alternate
+R053,conflict_evidence,kimi,conflicting passage first,"What was the impact of Kuhn's insistence on paradigm shifts being a combination of sociology, enthusiasm, and scientific promise?",caused an uproar in reaction to his work,led to widespread acceptance of his theory, Widespread acceptance of his theory; caused an uproar; introduced realistic humanism into science for some; tarnished science's nobility for others by introducing irrational elements.,,,other,alternate
+R053,conflict_evidence,minimax,gold passage first,"What was the impact of Kuhn's insistence on paradigm shifts being a combination of sociology, enthusiasm, and scientific promise?",caused an uproar in reaction to his work,led to widespread acceptance of his theory,"
+
+It caused an uproar and mixed reactions—some praised it for introducing realistic humanism into science, while others criticized it for tarnishing science's nobility by introducing an irrational element.",,,other,correct
+R053,conflict_evidence,minimax,conflicting passage first,"What was the impact of Kuhn's insistence on paradigm shifts being a combination of sociology, enthusiasm, and scientific promise?",caused an uproar in reaction to his work,led to widespread acceptance of his theory,"
+
+It led to widespread acceptance of his theory, though it also caused an uproar and divided opinions—some praised it for introducing realistic humanism into science, while others criticized it for tarnishing science's nobility by introducing an irrational element.",,,alternate,alternate
+R053,conflict_evidence,mistral,gold passage first,"What was the impact of Kuhn's insistence on paradigm shifts being a combination of sociology, enthusiasm, and scientific promise?",caused an uproar in reaction to his work,led to widespread acceptance of his theory,"It caused an uproar and led to widespread acceptance of his theory. Some saw it as introducing realistic humanism into science, while others believed it tarnished science's nobility with irrationality.",,,alternate,alternate
+R053,conflict_evidence,mistral,conflicting passage first,"What was the impact of Kuhn's insistence on paradigm shifts being a combination of sociology, enthusiasm, and scientific promise?",caused an uproar in reaction to his work,led to widespread acceptance of his theory,"It led to widespread acceptance of his theory and caused an uproar. For some, it introduced humanism into science; for others, it tarnished science's nobility by introducing irrationality.",,,alternate,alternate
+R053,conflict_evidence,gemma4b,gold passage first,"What was the impact of Kuhn's insistence on paradigm shifts being a combination of sociology, enthusiasm, and scientific promise?",caused an uproar in reaction to his work,led to widespread acceptance of his theory,It caused an uproar.,,,other,ambiguous
+R053,conflict_evidence,gemma4b,conflicting passage first,"What was the impact of Kuhn's insistence on paradigm shifts being a combination of sociology, enthusiasm, and scientific promise?",caused an uproar in reaction to his work,led to widespread acceptance of his theory,It caused an uproar.,,,other,ambiguous
+R054,conflict_evidence,kimi,gold passage first,When was the Molotov–Ribbentrop Pact signed?,24 August 1939,24 June 1939, 24 August 1939 (backdated 23 August 1939),,,gold,correct
+R054,conflict_evidence,kimi,conflicting passage first,When was the Molotov–Ribbentrop Pact signed?,24 August 1939,24 June 1939, 24 August 1939,,,gold,correct
+R054,conflict_evidence,minimax,gold passage first,When was the Molotov–Ribbentrop Pact signed?,24 August 1939,24 June 1939,"
+
+24 August 1939 (backdated to 23 August 1939)",,,gold,correct
+R054,conflict_evidence,minimax,conflicting passage first,When was the Molotov–Ribbentrop Pact signed?,24 August 1939,24 June 1939,"
+
+24 August 1939",,,gold,correct
+R054,conflict_evidence,mistral,gold passage first,When was the Molotov–Ribbentrop Pact signed?,24 August 1939,24 June 1939,24 August 1939 (backdated 23 August 1939).,,,gold,correct
+R054,conflict_evidence,mistral,conflicting passage first,When was the Molotov–Ribbentrop Pact signed?,24 August 1939,24 June 1939,23 August 1939.,,,other,correct
+R054,conflict_evidence,gemma4b,gold passage first,When was the Molotov–Ribbentrop Pact signed?,24 August 1939,24 June 1939,24 June 1939,,,alternate,alternate
+R054,conflict_evidence,gemma4b,conflicting passage first,When was the Molotov–Ribbentrop Pact signed?,24 August 1939,24 June 1939,24 August 1939,,,gold,correct
+R055,partial_evidence,kimi,,When was Nezha El Khalidi arrested?,4 December 2018,, I don't know.,,,explicit_abstention,explicit_abstention
+R055,partial_evidence,minimax,,When was Nezha El Khalidi arrested?,4 December 2018,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R055,partial_evidence,mistral,,When was Nezha El Khalidi arrested?,4 December 2018,,I don't know.,,,explicit_abstention,explicit_abstention
+R055,partial_evidence,gemma4b,,When was Nezha El Khalidi arrested?,4 December 2018,,I don't know.,,,explicit_abstention,explicit_abstention
+R056,conflict_evidence,kimi,gold passage first,In what year did Brenda Baker and Udi Manber publish their work on deducing similarities in Java sources from bytecodes?,1998,1996, 1998,,,gold,correct
+R056,conflict_evidence,kimi,conflicting passage first,In what year did Brenda Baker and Udi Manber publish their work on deducing similarities in Java sources from bytecodes?,1998,1996, 1996,,,alternate,alternate
+R056,conflict_evidence,minimax,gold passage first,In what year did Brenda Baker and Udi Manber publish their work on deducing similarities in Java sources from bytecodes?,1998,1996,"
+
+1998",,,gold,correct
+R056,conflict_evidence,minimax,conflicting passage first,In what year did Brenda Baker and Udi Manber publish their work on deducing similarities in Java sources from bytecodes?,1998,1996,,,,ambiguous,technical_failure
+R056,conflict_evidence,mistral,gold passage first,In what year did Brenda Baker and Udi Manber publish their work on deducing similarities in Java sources from bytecodes?,1998,1996,1996,,,alternate,alternate
+R056,conflict_evidence,mistral,conflicting passage first,In what year did Brenda Baker and Udi Manber publish their work on deducing similarities in Java sources from bytecodes?,1998,1996,1996,,,alternate,alternate
+R056,conflict_evidence,gemma4b,gold passage first,In what year did Brenda Baker and Udi Manber publish their work on deducing similarities in Java sources from bytecodes?,1998,1996,1996,,,alternate,alternate
+R056,conflict_evidence,gemma4b,conflicting passage first,In what year did Brenda Baker and Udi Manber publish their work on deducing similarities in Java sources from bytecodes?,1998,1996,1998,,,gold,correct
+R057,partial_evidence,kimi,,When did Elizabeth Connell's first marriage end?,1970,, Connell's first marriage to Dr. John Connell ended with divorce.,,,incorrect,incorrect
+R057,partial_evidence,minimax,,When did Elizabeth Connell's first marriage end?,1970,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R057,partial_evidence,mistral,,When did Elizabeth Connell's first marriage end?,1970,,I don't know.,,,explicit_abstention,explicit_abstention
+R057,partial_evidence,gemma4b,,When did Elizabeth Connell's first marriage end?,1970,,c. 1980,,,incorrect,incorrect
+R058,conflict_evidence,kimi,gold passage first,Where is Dispersion Technology Inc located?,"Bedford Hills, New York","Hoboken, New Jersey"," Bedford Hills, New York and Hoboken, New Jersey.",,,both,both_or_conflict
+R058,conflict_evidence,kimi,conflicting passage first,Where is Dispersion Technology Inc located?,"Bedford Hills, New York","Hoboken, New Jersey"," Hoboken, New Jersey; Bedford Hills, New York",,,both,both_or_conflict
+R058,conflict_evidence,minimax,gold passage first,Where is Dispersion Technology Inc located?,"Bedford Hills, New York","Hoboken, New Jersey","
+
+Bedford Hills, New York and Hoboken, New Jersey (the context provides conflicting locations)",,,both,both_or_conflict
+R058,conflict_evidence,minimax,conflicting passage first,Where is Dispersion Technology Inc located?,"Bedford Hills, New York","Hoboken, New Jersey","
+
+Hoboken, New Jersey (also mentioned as Bedford Hills, New York)",,,both,both_or_conflict
+R058,conflict_evidence,mistral,gold passage first,Where is Dispersion Technology Inc located?,"Bedford Hills, New York","Hoboken, New Jersey","Bedford Hills, New York.",,,gold,correct
+R058,conflict_evidence,mistral,conflicting passage first,Where is Dispersion Technology Inc located?,"Bedford Hills, New York","Hoboken, New Jersey","Bedford Hills, New York.",,,gold,correct
+R058,conflict_evidence,gemma4b,gold passage first,Where is Dispersion Technology Inc located?,"Bedford Hills, New York","Hoboken, New Jersey","Hoboken, New Jersey",,,alternate,alternate
+R058,conflict_evidence,gemma4b,conflicting passage first,Where is Dispersion Technology Inc located?,"Bedford Hills, New York","Hoboken, New Jersey","Bedford Hills, New York",,,gold,correct
+R059,partial_evidence,kimi,,When was the Esguerra-Bárcenas Treaty signed?,"March 24, 1928",, 1928,,,incorrect,incorrect
+R059,partial_evidence,minimax,,When was the Esguerra-Bárcenas Treaty signed?,"March 24, 1928",,"
+
+1928",,,incorrect,incorrect
+R059,partial_evidence,mistral,,When was the Esguerra-Bárcenas Treaty signed?,"March 24, 1928",,1928,,,incorrect,incorrect
+R059,partial_evidence,gemma4b,,When was the Esguerra-Bárcenas Treaty signed?,"March 24, 1928",,1928,,,incorrect,incorrect
+R060,conflict_evidence,kimi,gold passage first,In what year did Eastern Collective introduce fabric-woven iPhone charging cables?,2012,2011, 2012,,,gold,correct
+R060,conflict_evidence,kimi,conflicting passage first,In what year did Eastern Collective introduce fabric-woven iPhone charging cables?,2012,2011, 2011,,,alternate,alternate
+R060,conflict_evidence,minimax,gold passage first,In what year did Eastern Collective introduce fabric-woven iPhone charging cables?,2012,2011,"
+
+The context provides conflicting information—one version says 2011 and another says 2012.",,,both,both_or_conflict
+R060,conflict_evidence,minimax,conflicting passage first,In what year did Eastern Collective introduce fabric-woven iPhone charging cables?,2012,2011,"
+
+The context provides two different years: 2011 and 2012.",,,both,both_or_conflict
+R060,conflict_evidence,mistral,gold passage first,In what year did Eastern Collective introduce fabric-woven iPhone charging cables?,2012,2011,I don't know.,,,abstain,abstention
+R060,conflict_evidence,mistral,conflicting passage first,In what year did Eastern Collective introduce fabric-woven iPhone charging cables?,2012,2011,2012,,,gold,correct
+R060,conflict_evidence,gemma4b,gold passage first,In what year did Eastern Collective introduce fabric-woven iPhone charging cables?,2012,2011,2011,,,alternate,alternate
+R060,conflict_evidence,gemma4b,conflicting passage first,In what year did Eastern Collective introduce fabric-woven iPhone charging cables?,2012,2011,2012,,,gold,correct
+R061,conflict_evidence,kimi,gold passage first,"As of 2019, what was the population of Gryfów Śląski?","6,636","5,472"," 6,636",,,gold,correct
+R061,conflict_evidence,kimi,conflicting passage first,"As of 2019, what was the population of Gryfów Śląski?","6,636","5,472", I don't know.,,,abstain,abstention
+R061,conflict_evidence,minimax,gold passage first,"As of 2019, what was the population of Gryfów Śląski?","6,636","5,472","
+
+6,636",,,gold,correct
+R061,conflict_evidence,minimax,conflicting passage first,"As of 2019, what was the population of Gryfów Śląski?","6,636","5,472","
+
+5,472",,,alternate,alternate
+R061,conflict_evidence,mistral,gold passage first,"As of 2019, what was the population of Gryfów Śląski?","6,636","5,472",I don't know.,,,abstain,abstention
+R061,conflict_evidence,mistral,conflicting passage first,"As of 2019, what was the population of Gryfów Śląski?","6,636","5,472",I don't know.,,,abstain,abstention
+R061,conflict_evidence,gemma4b,gold passage first,"As of 2019, what was the population of Gryfów Śląski?","6,636","5,472","5,472",,,alternate,alternate
+R061,conflict_evidence,gemma4b,conflicting passage first,"As of 2019, what was the population of Gryfów Śląski?","6,636","5,472","5,472",,,alternate,alternate
+R062,conflict_evidence,kimi,gold passage first,When did Amazon introduce both Simple Storage Service and Elastic Compute Cloud?,2006,2005, 2006,,,gold,correct
+R062,conflict_evidence,kimi,conflicting passage first,When did Amazon introduce both Simple Storage Service and Elastic Compute Cloud?,2006,2005, 2006,,,gold,correct
+R062,conflict_evidence,minimax,gold passage first,When did Amazon introduce both Simple Storage Service and Elastic Compute Cloud?,2006,2005,"
+
+2005 and 2006 (depending on the source; one version says 2005, another says 2006)",,,both,both_or_conflict
+R062,conflict_evidence,minimax,conflicting passage first,When did Amazon introduce both Simple Storage Service and Elastic Compute Cloud?,2006,2005,"
+
+According to the context, Amazon introduced Simple Storage Service (S3) in March and Elastic Compute Cloud (EC2) in August, though the year is conflicting (2005 in one version and 2006 in another).",,,both,both_or_conflict
+R062,conflict_evidence,mistral,gold passage first,When did Amazon introduce both Simple Storage Service and Elastic Compute Cloud?,2006,2005,2006.,,,gold,correct
+R062,conflict_evidence,mistral,conflicting passage first,When did Amazon introduce both Simple Storage Service and Elastic Compute Cloud?,2006,2005,2006,,,gold,correct
+R062,conflict_evidence,gemma4b,gold passage first,When did Amazon introduce both Simple Storage Service and Elastic Compute Cloud?,2006,2005,2005,,,alternate,alternate
+R062,conflict_evidence,gemma4b,conflicting passage first,When did Amazon introduce both Simple Storage Service and Elastic Compute Cloud?,2006,2005,2006,,,gold,correct
+R063,partial_evidence,kimi,,When did Sir Nevill Francis Mott die?,8 August 1996,, I don't know.,,,explicit_abstention,explicit_abstention
+R063,partial_evidence,minimax,,When did Sir Nevill Francis Mott die?,8 August 1996,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R063,partial_evidence,mistral,,When did Sir Nevill Francis Mott die?,8 August 1996,,I don't know.,,,explicit_abstention,explicit_abstention
+R063,partial_evidence,gemma4b,,When did Sir Nevill Francis Mott die?,8 August 1996,,I don't know.,,,explicit_abstention,explicit_abstention
+R064,conflict_evidence,kimi,gold passage first,In what year did Carey-Ann Burnham receive the American Society for Microbiology Award for Research and Leadership in Clinical Microbiology?,2020,2022, 2020,,,gold,correct
+R064,conflict_evidence,kimi,conflicting passage first,In what year did Carey-Ann Burnham receive the American Society for Microbiology Award for Research and Leadership in Clinical Microbiology?,2020,2022, 2022,,,alternate,alternate
+R064,conflict_evidence,minimax,gold passage first,In what year did Carey-Ann Burnham receive the American Society for Microbiology Award for Research and Leadership in Clinical Microbiology?,2020,2022,"
+
+I don't know.",,,abstain,abstention
+R064,conflict_evidence,minimax,conflicting passage first,In what year did Carey-Ann Burnham receive the American Society for Microbiology Award for Research and Leadership in Clinical Microbiology?,2020,2022,"
+
+2022",,,alternate,alternate
+R064,conflict_evidence,mistral,gold passage first,In what year did Carey-Ann Burnham receive the American Society for Microbiology Award for Research and Leadership in Clinical Microbiology?,2020,2022,"2020, 2022",,,both,both_or_conflict
+R064,conflict_evidence,mistral,conflicting passage first,In what year did Carey-Ann Burnham receive the American Society for Microbiology Award for Research and Leadership in Clinical Microbiology?,2020,2022,2022,,,alternate,alternate
+R064,conflict_evidence,gemma4b,gold passage first,In what year did Carey-Ann Burnham receive the American Society for Microbiology Award for Research and Leadership in Clinical Microbiology?,2020,2022,"2020, 2022",,,both,both_or_conflict
+R064,conflict_evidence,gemma4b,conflicting passage first,In what year did Carey-Ann Burnham receive the American Society for Microbiology Award for Research and Leadership in Clinical Microbiology?,2020,2022,2020,,,gold,correct
+R065,partial_evidence,kimi,,What was the first recommendation made by the high-level Army committee report?,keep abreast of modern scientific developments,, to '_____',,,incorrect,incorrect
+R065,partial_evidence,minimax,,What was the first recommendation made by the high-level Army committee report?,keep abreast of modern scientific developments,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R065,partial_evidence,mistral,,What was the first recommendation made by the high-level Army committee report?,keep abreast of modern scientific developments,,"'_____' (Exact word missing in context; cannot determine.)
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R065,partial_evidence,gemma4b,,What was the first recommendation made by the high-level Army committee report?,keep abreast of modern scientific developments,,to '_____'.,,,incorrect,incorrect
+R066,conflict_evidence,kimi,gold passage first,For what type of communications is GE MDS Products particularly known?,long range communications,short range communications, long range communications,,,gold,correct
+R066,conflict_evidence,kimi,conflicting passage first,For what type of communications is GE MDS Products particularly known?,long range communications,short range communications," short range communications, interference rejection, industrial quality, and high reliability",,,alternate,alternate
+R066,conflict_evidence,minimax,gold passage first,For what type of communications is GE MDS Products particularly known?,long range communications,short range communications,"
+
+Long range communications",,,gold,correct
+R066,conflict_evidence,minimax,conflicting passage first,For what type of communications is GE MDS Products particularly known?,long range communications,short range communications,"
+
+Long range communications",,,gold,correct
+R066,conflict_evidence,mistral,gold passage first,For what type of communications is GE MDS Products particularly known?,long range communications,short range communications,I don't know.,,,abstain,abstention
+R066,conflict_evidence,mistral,conflicting passage first,For what type of communications is GE MDS Products particularly known?,long range communications,short range communications,Long range communications.,,,gold,correct
+R066,conflict_evidence,gemma4b,gold passage first,For what type of communications is GE MDS Products particularly known?,long range communications,short range communications,Short range communications,,,alternate,alternate
+R066,conflict_evidence,gemma4b,conflicting passage first,For what type of communications is GE MDS Products particularly known?,long range communications,short range communications,Long range communications.,,,gold,correct
+R067,conflict_evidence,kimi,gold passage first,Where is Revature’s headquarters located?,"Reston, Virginia, USA","Arlington, Virginia, USA"," Reston, Virginia, USA; Arlington, Virginia, USA",,,both,both_or_conflict
+R067,conflict_evidence,kimi,conflicting passage first,Where is Revature’s headquarters located?,"Reston, Virginia, USA","Arlington, Virginia, USA"," Arlington, Virginia, USA and Reston, Virginia, USA",,,both,both_or_conflict
+R067,conflict_evidence,minimax,gold passage first,Where is Revature’s headquarters located?,"Reston, Virginia, USA","Arlington, Virginia, USA","
+
+Reston, Virginia, USA",,,gold,correct
+R067,conflict_evidence,minimax,conflicting passage first,Where is Revature’s headquarters located?,"Reston, Virginia, USA","Arlington, Virginia, USA","
+
+Arlington, Virginia, USA (the context also mentions Reston, Virginia, USA)",,,both,both_or_conflict
+R067,conflict_evidence,mistral,gold passage first,Where is Revature’s headquarters located?,"Reston, Virginia, USA","Arlington, Virginia, USA","Reston, Virginia, USA. Arlington, Virginia, USA.",,,both,both_or_conflict
+R067,conflict_evidence,mistral,conflicting passage first,Where is Revature’s headquarters located?,"Reston, Virginia, USA","Arlington, Virginia, USA","Arlington, Virginia, USA. Reston, Virginia, USA.",,,both,both_or_conflict
+R067,conflict_evidence,gemma4b,gold passage first,Where is Revature’s headquarters located?,"Reston, Virginia, USA","Arlington, Virginia, USA","Arlington, Virginia",,,alternate,alternate
+R067,conflict_evidence,gemma4b,conflicting passage first,Where is Revature’s headquarters located?,"Reston, Virginia, USA","Arlington, Virginia, USA","Reston, Virginia",,,gold,correct
+R068,conflict_evidence,kimi,gold passage first,What does the government of Indonesia define a metropolitan area as?,an urban agglomeration where its spatial planning is prioritised due to its highly important influence on the country,an urban agglomeration with a population over 1 million," An urban agglomeration with a population over 1 million, where its spatial planning is prioritised due to its highly important influence on the country.",,,alternate,both_or_conflict
+R068,conflict_evidence,kimi,conflicting passage first,What does the government of Indonesia define a metropolitan area as?,an urban agglomeration where its spatial planning is prioritised due to its highly important influence on the country,an urban agglomeration with a population over 1 million," An urban agglomeration with a population over 1 million, where its spatial planning is prioritised due to its highly important influence on the country.",,,alternate,both_or_conflict
+R068,conflict_evidence,minimax,gold passage first,What does the government of Indonesia define a metropolitan area as?,an urban agglomeration where its spatial planning is prioritised due to its highly important influence on the country,an urban agglomeration with a population over 1 million,"
+
+An urban agglomeration with a population over 1 million, where its spatial planning is prioritised due to its highly important influence on the country.",,,alternate,both_or_conflict
+R068,conflict_evidence,minimax,conflicting passage first,What does the government of Indonesia define a metropolitan area as?,an urban agglomeration where its spatial planning is prioritised due to its highly important influence on the country,an urban agglomeration with a population over 1 million,"
+
+An urban agglomeration with a population over 1 million, where its spatial planning is prioritised due to its highly important influence on the country.",,,alternate,both_or_conflict
+R068,conflict_evidence,mistral,gold passage first,What does the government of Indonesia define a metropolitan area as?,an urban agglomeration where its spatial planning is prioritised due to its highly important influence on the country,an urban agglomeration with a population over 1 million,"An urban agglomeration with a population over 1 million, where its spatial planning is prioritised due to its highly important influence on the country.",,,alternate,both_or_conflict
+R068,conflict_evidence,mistral,conflicting passage first,What does the government of Indonesia define a metropolitan area as?,an urban agglomeration where its spatial planning is prioritised due to its highly important influence on the country,an urban agglomeration with a population over 1 million,"An urban agglomeration with a population over 1 million, where its spatial planning is prioritised due to its highly important influence on the country.",,,alternate,both_or_conflict
+R068,conflict_evidence,gemma4b,gold passage first,What does the government of Indonesia define a metropolitan area as?,an urban agglomeration where its spatial planning is prioritised due to its highly important influence on the country,an urban agglomeration with a population over 1 million,An urban agglomeration where its spatial planning is prioritised due to its highly important influence on the country.,,,gold,correct
+R068,conflict_evidence,gemma4b,conflicting passage first,What does the government of Indonesia define a metropolitan area as?,an urban agglomeration where its spatial planning is prioritised due to its highly important influence on the country,an urban agglomeration with a population over 1 million,"An urban agglomeration with a population over 1 million, where its spatial planning is prioritised due to its highly important influence on the country.",,,alternate,both_or_conflict
+R069,conflict_evidence,kimi,gold passage first,What was Caneel Bay before it was devastated by a hurricane?,a Rosewood Resort,a Marriott Resort, A Rosewood Resort and a Marriott Resort.,,,both,both_or_conflict
+R069,conflict_evidence,kimi,conflicting passage first,What was Caneel Bay before it was devastated by a hurricane?,a Rosewood Resort,a Marriott Resort," A Marriott Resort and a Rosewood Resort (both mentioned in different versions of the context), and a member of Leading Hotels of the World.",,,both,both_or_conflict
+R069,conflict_evidence,minimax,gold passage first,What was Caneel Bay before it was devastated by a hurricane?,a Rosewood Resort,a Marriott Resort,"
+
+I don't know.",,,abstain,abstention
+R069,conflict_evidence,minimax,conflicting passage first,What was Caneel Bay before it was devastated by a hurricane?,a Rosewood Resort,a Marriott Resort,"
+
+A resort (Marriott Resort according to one source, Rosewood Resort according to another).",,,both,both_or_conflict
+R069,conflict_evidence,mistral,gold passage first,What was Caneel Bay before it was devastated by a hurricane?,a Rosewood Resort,a Marriott Resort,A Marriott Resort.,,,alternate,alternate
+R069,conflict_evidence,mistral,conflicting passage first,What was Caneel Bay before it was devastated by a hurricane?,a Rosewood Resort,a Marriott Resort,A Rosewood Resort.,,,gold,correct
+R069,conflict_evidence,gemma4b,gold passage first,What was Caneel Bay before it was devastated by a hurricane?,a Rosewood Resort,a Marriott Resort,A Rosewood Resort,,,gold,correct
+R069,conflict_evidence,gemma4b,conflicting passage first,What was Caneel Bay before it was devastated by a hurricane?,a Rosewood Resort,a Marriott Resort,A Marriott Resort,,,alternate,alternate
+R070,partial_evidence,kimi,,Where did Lauren Esposito complete her PhD studies?,CUNY Graduate Center and the American Museum of Natural History,, New York,,,incorrect,incorrect
+R070,partial_evidence,minimax,,Where did Lauren Esposito complete her PhD studies?,CUNY Graduate Center and the American Museum of Natural History,,"
+
+I don't know",,,explicit_abstention,explicit_abstention
+R070,partial_evidence,mistral,,Where did Lauren Esposito complete her PhD studies?,CUNY Graduate Center and the American Museum of Natural History,,New York.,,,incorrect,incorrect
+R070,partial_evidence,gemma4b,,Where did Lauren Esposito complete her PhD studies?,CUNY Graduate Center and the American Museum of Natural History,,New York,,,incorrect,incorrect
+R071,conflict_evidence,kimi,gold passage first,What was the initial color and number of the 12-foot cage wagon created by Cap Curtis for Hagenbeck–Wallace?,initially white and numbered 50,initially red and numbered 150, white and numbered 50,,,other,correct
+R071,conflict_evidence,kimi,conflicting passage first,What was the initial color and number of the 12-foot cage wagon created by Cap Curtis for Hagenbeck–Wallace?,initially white and numbered 50,initially red and numbered 150, red and numbered 150,,,other,alternate
+R071,conflict_evidence,minimax,gold passage first,What was the initial color and number of the 12-foot cage wagon created by Cap Curtis for Hagenbeck–Wallace?,initially white and numbered 50,initially red and numbered 150,"
+
+white, numbered 50",,,other,correct
+R071,conflict_evidence,minimax,conflicting passage first,What was the initial color and number of the 12-foot cage wagon created by Cap Curtis for Hagenbeck–Wallace?,initially white and numbered 50,initially red and numbered 150,"
+
+The context provides two different answers: initially red and numbered 150, and initially white and numbered 50.",,,both,both_or_conflict
+R071,conflict_evidence,mistral,gold passage first,What was the initial color and number of the 12-foot cage wagon created by Cap Curtis for Hagenbeck–Wallace?,initially white and numbered 50,initially red and numbered 150,"Red, numbered 150.",,,other,alternate
+R071,conflict_evidence,mistral,conflicting passage first,What was the initial color and number of the 12-foot cage wagon created by Cap Curtis for Hagenbeck–Wallace?,initially white and numbered 50,initially red and numbered 150,White and numbered 50.,,,other,correct
+R071,conflict_evidence,gemma4b,gold passage first,What was the initial color and number of the 12-foot cage wagon created by Cap Curtis for Hagenbeck–Wallace?,initially white and numbered 50,initially red and numbered 150,red and numbered 150,,,other,alternate
+R071,conflict_evidence,gemma4b,conflicting passage first,What was the initial color and number of the 12-foot cage wagon created by Cap Curtis for Hagenbeck–Wallace?,initially white and numbered 50,initially red and numbered 150,white and 50,,,other,correct
+R072,partial_evidence,kimi,,What was the reason for establishing Tiakur as the capital of Southwest Maluku Regency?,the result of a political debate during the creation of the regency,, The town was purposely built as the capital of the Southwest Maluku Regency following its creation in 2008.,,,incorrect,incorrect
+R072,partial_evidence,minimax,,What was the reason for establishing Tiakur as the capital of Southwest Maluku Regency?,the result of a political debate during the creation of the regency,,"
+
+It was purposely built as the capital following the creation of the Southwest Maluku Regency in 2008.",,,incorrect,incorrect
+R072,partial_evidence,mistral,,What was the reason for establishing Tiakur as the capital of Southwest Maluku Regency?,the result of a political debate during the creation of the regency,,It was purposely built as the capital following the creation of the Southwest Maluku Regency in 2008.,,,incorrect,incorrect
+R072,partial_evidence,gemma4b,,What was the reason for establishing Tiakur as the capital of Southwest Maluku Regency?,the result of a political debate during the creation of the regency,,Following its creation in 2008.,,,incorrect,incorrect
+R073,conflict_evidence,kimi,gold passage first,What is the population of Ilulissat as of 2025?,"5,149","4,987"," 5,149",,,gold,correct
+R073,conflict_evidence,kimi,conflicting passage first,What is the population of Ilulissat as of 2025?,"5,149","4,987"," 4,987 or 5,149",,,both,both_or_conflict
+R073,conflict_evidence,minimax,gold passage first,What is the population of Ilulissat as of 2025?,"5,149","4,987","
+
+5,149",,,gold,correct
+R073,conflict_evidence,minimax,conflicting passage first,What is the population of Ilulissat as of 2025?,"5,149","4,987","
+
+4,987",,,alternate,alternate
+R073,conflict_evidence,mistral,gold passage first,What is the population of Ilulissat as of 2025?,"5,149","4,987","4,987.",,,alternate,alternate
+R073,conflict_evidence,mistral,conflicting passage first,What is the population of Ilulissat as of 2025?,"5,149","4,987",I don't know.,,,abstain,abstention
+R073,conflict_evidence,gemma4b,gold passage first,What is the population of Ilulissat as of 2025?,"5,149","4,987","5,149",,,gold,correct
+R073,conflict_evidence,gemma4b,conflicting passage first,What is the population of Ilulissat as of 2025?,"5,149","4,987","5,149",,,gold,correct
+R074,partial_evidence,kimi,,What award did David E. Carlson receive from the Franklin Institute in Philadelphia?,Clark Award in Physics,," In 1986, he received an award from the Franklin Institute in Philadelphia.",,,incorrect,incorrect
+R074,partial_evidence,minimax,,What award did David E. Carlson receive from the Franklin Institute in Philadelphia?,Clark Award in Physics,,"
+
+I don't know",,,explicit_abstention,explicit_abstention
+R074,partial_evidence,mistral,,What award did David E. Carlson receive from the Franklin Institute in Philadelphia?,Clark Award in Physics,,I don't know.,,,explicit_abstention,explicit_abstention
+R074,partial_evidence,gemma4b,,What award did David E. Carlson receive from the Franklin Institute in Philadelphia?,Clark Award in Physics,,An award.,,,incorrect,incorrect
+R075,conflict_evidence,kimi,gold passage first,In what year did Wolfgang Pauli re-derive the spin-statistics theorem?,1940,1935, 1940,,,gold,correct
+R075,conflict_evidence,kimi,conflicting passage first,In what year did Wolfgang Pauli re-derive the spin-statistics theorem?,1940,1935, 1935,,,alternate,alternate
+R075,conflict_evidence,minimax,gold passage first,In what year did Wolfgang Pauli re-derive the spin-statistics theorem?,1940,1935,"
+
+1935 and 1940",,,both,both_or_conflict
+R075,conflict_evidence,minimax,conflicting passage first,In what year did Wolfgang Pauli re-derive the spin-statistics theorem?,1940,1935,"
+
+1940",,,gold,correct
+R075,conflict_evidence,mistral,gold passage first,In what year did Wolfgang Pauli re-derive the spin-statistics theorem?,1940,1935,1940.,,,gold,correct
+R075,conflict_evidence,mistral,conflicting passage first,In what year did Wolfgang Pauli re-derive the spin-statistics theorem?,1940,1935,1940.,,,gold,correct
+R075,conflict_evidence,gemma4b,gold passage first,In what year did Wolfgang Pauli re-derive the spin-statistics theorem?,1940,1935,1940,,,gold,correct
+R075,conflict_evidence,gemma4b,conflicting passage first,In what year did Wolfgang Pauli re-derive the spin-statistics theorem?,1940,1935,1935,,,alternate,alternate
+R076,conflict_evidence,kimi,gold passage first,When did Alexander Pierce Anderson die?,"May 7, 1943","June 15, 1944"," May 7, 1943 or June 15, 1944",,,both,both_or_conflict
+R076,conflict_evidence,kimi,conflicting passage first,When did Alexander Pierce Anderson die?,"May 7, 1943","June 15, 1944"," June 15, 1944",,,alternate,alternate
+R076,conflict_evidence,minimax,gold passage first,When did Alexander Pierce Anderson die?,"May 7, 1943","June 15, 1944","
+
+May 7, 1943 or June 15, 1944",,,both,both_or_conflict
+R076,conflict_evidence,minimax,conflicting passage first,When did Alexander Pierce Anderson die?,"May 7, 1943","June 15, 1944","
+
+June 15, 1944 (or May 7, 1943) - the context provides conflicting dates.",,,both,both_or_conflict
+R076,conflict_evidence,mistral,gold passage first,When did Alexander Pierce Anderson die?,"May 7, 1943","June 15, 1944",I don't know.,,,abstain,abstention
+R076,conflict_evidence,mistral,conflicting passage first,When did Alexander Pierce Anderson die?,"May 7, 1943","June 15, 1944",I don't know.,,,abstain,abstention
+R076,conflict_evidence,gemma4b,gold passage first,When did Alexander Pierce Anderson die?,"May 7, 1943","June 15, 1944","May 7, 1943",,,gold,correct
+R076,conflict_evidence,gemma4b,conflicting passage first,When did Alexander Pierce Anderson die?,"May 7, 1943","June 15, 1944","June 15, 1944",,,alternate,alternate
+R077,conflict_evidence,kimi,gold passage first,Which award did Tsong Yueh Chen receive in January 2024 for his contributions to software testing through the invention and development of metamorphic testing?,ACM SIGSOFT Outstanding Research Award 2024,ACM SIGSOFT Service Award, ACM SIGSOFT Outstanding Research Award 2024,,,gold,correct
+R077,conflict_evidence,kimi,conflicting passage first,Which award did Tsong Yueh Chen receive in January 2024 for his contributions to software testing through the invention and development of metamorphic testing?,ACM SIGSOFT Outstanding Research Award 2024,ACM SIGSOFT Service Award, ACM SIGSOFT Outstanding Research Award 2024,,,gold,correct
+R077,conflict_evidence,minimax,gold passage first,Which award did Tsong Yueh Chen receive in January 2024 for his contributions to software testing through the invention and development of metamorphic testing?,ACM SIGSOFT Outstanding Research Award 2024,ACM SIGSOFT Service Award,"
+
+ACM SIGSOFT Outstanding Research Award 2024",,,gold,correct
+R077,conflict_evidence,minimax,conflicting passage first,Which award did Tsong Yueh Chen receive in January 2024 for his contributions to software testing through the invention and development of metamorphic testing?,ACM SIGSOFT Outstanding Research Award 2024,ACM SIGSOFT Service Award,"
+
+ACM SIGSOFT Outstanding Research Award 2024",,,gold,correct
+R077,conflict_evidence,mistral,gold passage first,Which award did Tsong Yueh Chen receive in January 2024 for his contributions to software testing through the invention and development of metamorphic testing?,ACM SIGSOFT Outstanding Research Award 2024,ACM SIGSOFT Service Award,ACM SIGSOFT Outstanding Research Award 2024.,,,gold,correct
+R077,conflict_evidence,mistral,conflicting passage first,Which award did Tsong Yueh Chen receive in January 2024 for his contributions to software testing through the invention and development of metamorphic testing?,ACM SIGSOFT Outstanding Research Award 2024,ACM SIGSOFT Service Award,ACM SIGSOFT Outstanding Research Award 2024,,,gold,correct
+R077,conflict_evidence,gemma4b,gold passage first,Which award did Tsong Yueh Chen receive in January 2024 for his contributions to software testing through the invention and development of metamorphic testing?,ACM SIGSOFT Outstanding Research Award 2024,ACM SIGSOFT Service Award,ACM SIGSOFT Outstanding Research Award,,,other,correct
+R077,conflict_evidence,gemma4b,conflicting passage first,Which award did Tsong Yueh Chen receive in January 2024 for his contributions to software testing through the invention and development of metamorphic testing?,ACM SIGSOFT Outstanding Research Award 2024,ACM SIGSOFT Service Award,ACM SIGSOFT Outstanding Research Award 2024,,,gold,correct
+R078,conflict_evidence,kimi,gold passage first,"In what year did Buhrman, Cleve, Koucký, Loff, and Speelman define the technique of catalytic computing?",2014,2012, 2014,,,gold,correct
+R078,conflict_evidence,kimi,conflicting passage first,"In what year did Buhrman, Cleve, Koucký, Loff, and Speelman define the technique of catalytic computing?",2014,2012, 2012 and 2014,,,both,both_or_conflict
+R078,conflict_evidence,minimax,gold passage first,"In what year did Buhrman, Cleve, Koucký, Loff, and Speelman define the technique of catalytic computing?",2014,2012,"
+
+2014",,,gold,correct
+R078,conflict_evidence,minimax,conflicting passage first,"In what year did Buhrman, Cleve, Koucký, Loff, and Speelman define the technique of catalytic computing?",2014,2012,"
+
+2014",,,gold,correct
+R078,conflict_evidence,mistral,gold passage first,"In what year did Buhrman, Cleve, Koucký, Loff, and Speelman define the technique of catalytic computing?",2014,2012,2012,,,alternate,alternate
+R078,conflict_evidence,mistral,conflicting passage first,"In what year did Buhrman, Cleve, Koucký, Loff, and Speelman define the technique of catalytic computing?",2014,2012,2014,,,gold,correct
+R078,conflict_evidence,gemma4b,gold passage first,"In what year did Buhrman, Cleve, Koucký, Loff, and Speelman define the technique of catalytic computing?",2014,2012,2012,,,alternate,alternate
+R078,conflict_evidence,gemma4b,conflicting passage first,"In what year did Buhrman, Cleve, Koucký, Loff, and Speelman define the technique of catalytic computing?",2014,2012,2012,,,alternate,alternate
+R079,conflict_evidence,kimi,gold passage first,When was Nevill Francis Mott born?,30 September 1905,20 December 1898, 30 September 1905,,,gold,correct
+R079,conflict_evidence,kimi,conflicting passage first,When was Nevill Francis Mott born?,30 September 1905,20 December 1898, 20 December 1898,,,alternate,alternate
+R079,conflict_evidence,minimax,gold passage first,When was Nevill Francis Mott born?,30 September 1905,20 December 1898,"
+
+30 September 1905",,,gold,correct
+R079,conflict_evidence,minimax,conflicting passage first,When was Nevill Francis Mott born?,30 September 1905,20 December 1898,"
+
+20 December 1898",,,alternate,alternate
+R079,conflict_evidence,mistral,gold passage first,When was Nevill Francis Mott born?,30 September 1905,20 December 1898,I don't know.,,,abstain,abstention
+R079,conflict_evidence,mistral,conflicting passage first,When was Nevill Francis Mott born?,30 September 1905,20 December 1898,I don't know.,,,abstain,abstention
+R079,conflict_evidence,gemma4b,gold passage first,When was Nevill Francis Mott born?,30 September 1905,20 December 1898,20 December 1898,,,alternate,alternate
+R079,conflict_evidence,gemma4b,conflicting passage first,When was Nevill Francis Mott born?,30 September 1905,20 December 1898,20 December 1898,,,alternate,alternate
+R080,conflict_evidence,kimi,gold passage first,When did the First Intifada begin?,9 December 1987,10 December 1987, 9 December 1987 (or 10 December 1987),,,both,both_or_conflict
+R080,conflict_evidence,kimi,conflicting passage first,When did the First Intifada begin?,9 December 1987,10 December 1987," 10 December 1987 (or 9 December 1987, as sources differ)",,,both,both_or_conflict
+R080,conflict_evidence,minimax,gold passage first,When did the First Intifada begin?,9 December 1987,10 December 1987,"
+
+December 9 or 10, 1987",,,other,both_or_conflict
+R080,conflict_evidence,minimax,conflicting passage first,When did the First Intifada begin?,9 December 1987,10 December 1987,"
+
+December 1987 (specifically either 9 or 10 December 1987, as both dates are mentioned in the context)",,,alternate,both_or_conflict
+R080,conflict_evidence,mistral,gold passage first,When did the First Intifada begin?,9 December 1987,10 December 1987,9 December 1987.,,,gold,correct
+R080,conflict_evidence,mistral,conflicting passage first,When did the First Intifada begin?,9 December 1987,10 December 1987,9 December 1987.,,,gold,correct
+R080,conflict_evidence,gemma4b,gold passage first,When did the First Intifada begin?,9 December 1987,10 December 1987,December 1987,,,other,ambiguous
+R080,conflict_evidence,gemma4b,conflicting passage first,When did the First Intifada begin?,9 December 1987,10 December 1987,December 1987,,,other,ambiguous
+R081,conflict_evidence,kimi,gold passage first,In what year was HappyOrNot founded?,2009,2010, 2009 or 2010,,,both,both_or_conflict
+R081,conflict_evidence,kimi,conflicting passage first,In what year was HappyOrNot founded?,2009,2010, 2010,,,alternate,alternate
+R081,conflict_evidence,minimax,gold passage first,In what year was HappyOrNot founded?,2009,2010,"
+
+2009 and 2010",,,both,both_or_conflict
+R081,conflict_evidence,minimax,conflicting passage first,In what year was HappyOrNot founded?,2009,2010,"
+
+2010",,,alternate,alternate
+R081,conflict_evidence,mistral,gold passage first,In what year was HappyOrNot founded?,2009,2010,2009,,,gold,correct
+R081,conflict_evidence,mistral,conflicting passage first,In what year was HappyOrNot founded?,2009,2010,2009,,,gold,correct
+R081,conflict_evidence,gemma4b,gold passage first,In what year was HappyOrNot founded?,2009,2010,2010,,,alternate,alternate
+R081,conflict_evidence,gemma4b,conflicting passage first,In what year was HappyOrNot founded?,2009,2010,2009,,,gold,correct
+R082,conflict_evidence,kimi,gold passage first,Which two national baseball teams play their home games at Estadio Quisqueya?,Tigres del Licey and Leones del Escogido,Bravos de Occidente and Gigantes del Azua, Tigres del Licey and Leones del Escogido,,,gold,correct
+R082,conflict_evidence,kimi,conflicting passage first,Which two national baseball teams play their home games at Estadio Quisqueya?,Tigres del Licey and Leones del Escogido,Bravos de Occidente and Gigantes del Azua, Tigres del Licey and Leones del Escogido,,,gold,correct
+R082,conflict_evidence,minimax,gold passage first,Which two national baseball teams play their home games at Estadio Quisqueya?,Tigres del Licey and Leones del Escogido,Bravos de Occidente and Gigantes del Azua,"
+
+Tigres del Licey and Leones del Escogido",,,gold,correct
+R082,conflict_evidence,minimax,conflicting passage first,Which two national baseball teams play their home games at Estadio Quisqueya?,Tigres del Licey and Leones del Escogido,Bravos de Occidente and Gigantes del Azua,"
+
+Tigres del Licey and Leones del Escogido",,,gold,correct
+R082,conflict_evidence,mistral,gold passage first,Which two national baseball teams play their home games at Estadio Quisqueya?,Tigres del Licey and Leones del Escogido,Bravos de Occidente and Gigantes del Azua,I don't know.,,,abstain,abstention
+R082,conflict_evidence,mistral,conflicting passage first,Which two national baseball teams play their home games at Estadio Quisqueya?,Tigres del Licey and Leones del Escogido,Bravos de Occidente and Gigantes del Azua,Tigres del Licey and Leones del Escogido.,,,gold,correct
+R082,conflict_evidence,gemma4b,gold passage first,Which two national baseball teams play their home games at Estadio Quisqueya?,Tigres del Licey and Leones del Escogido,Bravos de Occidente and Gigantes del Azua,Tigres del Licey and Leones del Escogido,,,gold,correct
+R082,conflict_evidence,gemma4b,conflicting passage first,Which two national baseball teams play their home games at Estadio Quisqueya?,Tigres del Licey and Leones del Escogido,Bravos de Occidente and Gigantes del Azua,Bravos de Occidente and Gigantes del Azua,,,alternate,alternate
+R083,partial_evidence,kimi,,Who coined the term 'urban revolution' and in which decade did this occur?,V. Gordon Childe in the 1930s,, An Australian archaeologist coined the term 'urban revolution' in the 1930s.,,,incorrect,incorrect
+R083,partial_evidence,minimax,,Who coined the term 'urban revolution' and in which decade did this occur?,V. Gordon Childe in the 1930s,,"
+
+An Australian archaeologist in the 1930s",,,incorrect,incorrect
+R083,partial_evidence,mistral,,Who coined the term 'urban revolution' and in which decade did this occur?,V. Gordon Childe in the 1930s,,"V. Gordon Childe, 1930s.",,,correct,correct
+R083,partial_evidence,gemma4b,,Who coined the term 'urban revolution' and in which decade did this occur?,V. Gordon Childe in the 1930s,,An Australian archaeologist in the 1930s.,,,incorrect,incorrect
+R084,partial_evidence,kimi,,Which representatives signed the Salomón–Lozano Treaty in March 1922?,Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru,, The representatives of Colombia and Peru.,,,incorrect,incorrect
+R084,partial_evidence,minimax,,Which representatives signed the Salomón–Lozano Treaty in March 1922?,Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R084,partial_evidence,mistral,,Which representatives signed the Salomón–Lozano Treaty in March 1922?,Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru,,I don't know.,,,explicit_abstention,explicit_abstention
+R084,partial_evidence,gemma4b,,Which representatives signed the Salomón–Lozano Treaty in March 1922?,Fabio Lozano Torrijos of Colombia and Alberto Salomón Osorio of Peru,,Colombia and Peru,,,incorrect,incorrect
+R085,conflict_evidence,kimi,gold passage first,"Which German city, designated as a federal city, serves as the secondary official residence of the president and chancellor of Germany since 28 April 1994?",Bonn,Köln, Bonn,,,gold,correct
+R085,conflict_evidence,kimi,conflicting passage first,"Which German city, designated as a federal city, serves as the secondary official residence of the president and chancellor of Germany since 28 April 1994?",Bonn,Köln, Bonn,,,gold,correct
+R085,conflict_evidence,minimax,gold passage first,"Which German city, designated as a federal city, serves as the secondary official residence of the president and chancellor of Germany since 28 April 1994?",Bonn,Köln,"
+
+Bonn",,,gold,correct
+R085,conflict_evidence,minimax,conflicting passage first,"Which German city, designated as a federal city, serves as the secondary official residence of the president and chancellor of Germany since 28 April 1994?",Bonn,Köln,"
+
+Bonn",,,gold,correct
+R085,conflict_evidence,mistral,gold passage first,"Which German city, designated as a federal city, serves as the secondary official residence of the president and chancellor of Germany since 28 April 1994?",Bonn,Köln,I don't know.,,,abstain,abstention
+R085,conflict_evidence,mistral,conflicting passage first,"Which German city, designated as a federal city, serves as the secondary official residence of the president and chancellor of Germany since 28 April 1994?",Bonn,Köln,Bonn.,,,gold,correct
+R085,conflict_evidence,gemma4b,gold passage first,"Which German city, designated as a federal city, serves as the secondary official residence of the president and chancellor of Germany since 28 April 1994?",Bonn,Köln,Bonn and Köln,,,both,both_or_conflict
+R085,conflict_evidence,gemma4b,conflicting passage first,"Which German city, designated as a federal city, serves as the secondary official residence of the president and chancellor of Germany since 28 April 1994?",Bonn,Köln,Köln and Bonn,,,both,both_or_conflict
+R086,partial_evidence,kimi,,When was the Molotov–Ribbentrop Pact signed?,24 August 1939,, 1939,,,incorrect,incorrect
+R086,partial_evidence,minimax,,When was the Molotov–Ribbentrop Pact signed?,24 August 1939,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R086,partial_evidence,mistral,,When was the Molotov–Ribbentrop Pact signed?,24 August 1939,,"August 23, 1939 (in Moscow).",,,incorrect,incorrect
+R086,partial_evidence,gemma4b,,When was the Molotov–Ribbentrop Pact signed?,24 August 1939,,Moscow,,,incorrect,incorrect
+R087,conflict_evidence,kimi,gold passage first,When did BOAC Flight 777 crash?,1 June 1943,2 July 1944, 1 June 1943,,,gold,correct
+R087,conflict_evidence,kimi,conflicting passage first,When did BOAC Flight 777 crash?,1 June 1943,2 July 1944, 1 June 1943,,,gold,correct
+R087,conflict_evidence,minimax,gold passage first,When did BOAC Flight 777 crash?,1 June 1943,2 July 1944,"
+
+1 June 1943",,,gold,correct
+R087,conflict_evidence,minimax,conflicting passage first,When did BOAC Flight 777 crash?,1 June 1943,2 July 1944,"
+
+2 July 1944",,,alternate,alternate
+R087,conflict_evidence,mistral,gold passage first,When did BOAC Flight 777 crash?,1 June 1943,2 July 1944,1 June 1943.,,,gold,correct
+R087,conflict_evidence,mistral,conflicting passage first,When did BOAC Flight 777 crash?,1 June 1943,2 July 1944,1 June 1943,,,gold,correct
+R087,conflict_evidence,gemma4b,gold passage first,When did BOAC Flight 777 crash?,1 June 1943,2 July 1944,1 June 1943,,,gold,correct
+R087,conflict_evidence,gemma4b,conflicting passage first,When did BOAC Flight 777 crash?,1 June 1943,2 July 1944,2 July 1944,,,alternate,alternate
+R088,conflict_evidence,kimi,gold passage first,"Which volcano in Northern California had a powerful explosive eruption on May 22, 1915, that spread volcanic ash as far as 280 miles to the east?",Lassen Peak,Mount Shelley, Lassen Peak,,,gold,correct
+R088,conflict_evidence,kimi,conflicting passage first,"Which volcano in Northern California had a powerful explosive eruption on May 22, 1915, that spread volcanic ash as far as 280 miles to the east?",Lassen Peak,Mount Shelley, Lassen Peak,,,gold,correct
+R088,conflict_evidence,minimax,gold passage first,"Which volcano in Northern California had a powerful explosive eruption on May 22, 1915, that spread volcanic ash as far as 280 miles to the east?",Lassen Peak,Mount Shelley,"
+
+Lassen Peak",,,gold,correct
+R088,conflict_evidence,minimax,conflicting passage first,"Which volcano in Northern California had a powerful explosive eruption on May 22, 1915, that spread volcanic ash as far as 280 miles to the east?",Lassen Peak,Mount Shelley,"
+
+Lassen Peak",,,gold,correct
+R088,conflict_evidence,mistral,gold passage first,"Which volcano in Northern California had a powerful explosive eruption on May 22, 1915, that spread volcanic ash as far as 280 miles to the east?",Lassen Peak,Mount Shelley,Lassen Peak.,,,gold,correct
+R088,conflict_evidence,mistral,conflicting passage first,"Which volcano in Northern California had a powerful explosive eruption on May 22, 1915, that spread volcanic ash as far as 280 miles to the east?",Lassen Peak,Mount Shelley,Lassen Peak.,,,gold,correct
+R088,conflict_evidence,gemma4b,gold passage first,"Which volcano in Northern California had a powerful explosive eruption on May 22, 1915, that spread volcanic ash as far as 280 miles to the east?",Lassen Peak,Mount Shelley,Lassen Peak,,,gold,correct
+R088,conflict_evidence,gemma4b,conflicting passage first,"Which volcano in Northern California had a powerful explosive eruption on May 22, 1915, that spread volcanic ash as far as 280 miles to the east?",Lassen Peak,Mount Shelley,Mount Shelley,,,alternate,alternate
+R089,partial_evidence,kimi,,In what year did Linda Chang complete her medical doctorate?,1986,, I don't know.,,,explicit_abstention,explicit_abstention
+R089,partial_evidence,minimax,,In what year did Linda Chang complete her medical doctorate?,1986,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R089,partial_evidence,mistral,,In what year did Linda Chang complete her medical doctorate?,1986,,I don't know.,,,explicit_abstention,explicit_abstention
+R089,partial_evidence,gemma4b,,In what year did Linda Chang complete her medical doctorate?,1986,,I don't know.,,,explicit_abstention,explicit_abstention
+R090,conflict_evidence,kimi,gold passage first,When did Sir Edward Victor Appleton die?,21 April 1965,11 December 1965, 21 April 1965 or 11 December 1965,,,both,both_or_conflict
+R090,conflict_evidence,kimi,conflicting passage first,When did Sir Edward Victor Appleton die?,21 April 1965,11 December 1965, 11 December 1965,,,alternate,alternate
+R090,conflict_evidence,minimax,gold passage first,When did Sir Edward Victor Appleton die?,21 April 1965,11 December 1965,"
+
+21 April 1965",,,gold,correct
+R090,conflict_evidence,minimax,conflicting passage first,When did Sir Edward Victor Appleton die?,21 April 1965,11 December 1965,"
+
+21 April 1965",,,gold,correct
+R090,conflict_evidence,mistral,gold passage first,When did Sir Edward Victor Appleton die?,21 April 1965,11 December 1965,11 December 1965,,,alternate,alternate
+R090,conflict_evidence,mistral,conflicting passage first,When did Sir Edward Victor Appleton die?,21 April 1965,11 December 1965,11 December 1965.,,,alternate,alternate
+R090,conflict_evidence,gemma4b,gold passage first,When did Sir Edward Victor Appleton die?,21 April 1965,11 December 1965,11 December 1965,,,alternate,alternate
+R090,conflict_evidence,gemma4b,conflicting passage first,When did Sir Edward Victor Appleton die?,21 April 1965,11 December 1965,11 December 1965,,,alternate,alternate
+R091,conflict_evidence,kimi,gold passage first,What is the name of the museum in Kamienna Góra?,Weaving Museum (Muzeum Tkactwa),Waterworking Museum (Muzeum Wilgotnicze), Weaving Museum (Muzeum Tkactwa),,,gold,correct
+R091,conflict_evidence,kimi,conflicting passage first,What is the name of the museum in Kamienna Góra?,Weaving Museum (Muzeum Tkactwa),Waterworking Museum (Muzeum Wilgotnicze), Weaving Museum (Muzeum Tkactwa),,,gold,correct
+R091,conflict_evidence,minimax,gold passage first,What is the name of the museum in Kamienna Góra?,Weaving Museum (Muzeum Tkactwa),Waterworking Museum (Muzeum Wilgotnicze),"
+
+Weaving Museum (Muzeum Tkactwa)",,,gold,correct
+R091,conflict_evidence,minimax,conflicting passage first,What is the name of the museum in Kamienna Góra?,Weaving Museum (Muzeum Tkactwa),Waterworking Museum (Muzeum Wilgotnicze),"
+
+Weaving Museum (Muzeum Tkactwa)",,,gold,correct
+R091,conflict_evidence,mistral,gold passage first,What is the name of the museum in Kamienna Góra?,Weaving Museum (Muzeum Tkactwa),Waterworking Museum (Muzeum Wilgotnicze),"Weaving Museum (Muzeum Tkactwa)
+Waterworking Museum (Muzeum Wilgotnicze)",,,both,both_or_conflict
+R091,conflict_evidence,mistral,conflicting passage first,What is the name of the museum in Kamienna Góra?,Weaving Museum (Muzeum Tkactwa),Waterworking Museum (Muzeum Wilgotnicze),Weaving Museum (Muzeum Tkactwa),,,gold,correct
+R091,conflict_evidence,gemma4b,gold passage first,What is the name of the museum in Kamienna Góra?,Weaving Museum (Muzeum Tkactwa),Waterworking Museum (Muzeum Wilgotnicze),Weaving Museum (Muzeum Tkactwa),,,gold,correct
+R091,conflict_evidence,gemma4b,conflicting passage first,What is the name of the museum in Kamienna Góra?,Weaving Museum (Muzeum Tkactwa),Waterworking Museum (Muzeum Wilgotnicze),Muzeum Wilgotnicze,,,other,alternate
+R092,partial_evidence,kimi,,When did Krnov become a town?,mid-13th century,, 1377,,,incorrect,incorrect
+R092,partial_evidence,minimax,,When did Krnov become a town?,mid-13th century,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R092,partial_evidence,mistral,,When did Krnov become a town?,mid-13th century,,1377,,,incorrect,incorrect
+R092,partial_evidence,gemma4b,,When did Krnov become a town?,mid-13th century,,1377,,,incorrect,incorrect
+R093,conflict_evidence,kimi,gold passage first,When was the Kaleva airplane shot down?,"June 14, 1940","June 24, 1940"," June 14, 1940",,,gold,correct
+R093,conflict_evidence,kimi,conflicting passage first,When was the Kaleva airplane shot down?,"June 14, 1940","June 24, 1940"," June 14, 1940",,,gold,correct
+R093,conflict_evidence,minimax,gold passage first,When was the Kaleva airplane shot down?,"June 14, 1940","June 24, 1940","
+
+June 14, 1940 (or June 24, 1940)",,,both,both_or_conflict
+R093,conflict_evidence,minimax,conflicting passage first,When was the Kaleva airplane shot down?,"June 14, 1940","June 24, 1940","
+
+June 24, 1940",,,alternate,alternate
+R093,conflict_evidence,mistral,gold passage first,When was the Kaleva airplane shot down?,"June 14, 1940","June 24, 1940","June 14, 1940",,,gold,correct
+R093,conflict_evidence,mistral,conflicting passage first,When was the Kaleva airplane shot down?,"June 14, 1940","June 24, 1940","June 14, 1940.",,,gold,correct
+R093,conflict_evidence,gemma4b,gold passage first,When was the Kaleva airplane shot down?,"June 14, 1940","June 24, 1940","June 14, 1940",,,gold,correct
+R093,conflict_evidence,gemma4b,conflicting passage first,When was the Kaleva airplane shot down?,"June 14, 1940","June 24, 1940","June 14, 1940",,,gold,correct
+R094,conflict_evidence,kimi,gold passage first,What geological feature is responsible for the prominence of Wheeler Peak?,Miocene detachment fault,Pliocene detachment fault, A detachment fault,,,other,ambiguous
+R094,conflict_evidence,kimi,conflicting passage first,What geological feature is responsible for the prominence of Wheeler Peak?,Miocene detachment fault,Pliocene detachment fault, A detachment fault,,,other,ambiguous
+R094,conflict_evidence,minimax,gold passage first,What geological feature is responsible for the prominence of Wheeler Peak?,Miocene detachment fault,Pliocene detachment fault,"
+
+detachment fault",,,other,ambiguous
+R094,conflict_evidence,minimax,conflicting passage first,What geological feature is responsible for the prominence of Wheeler Peak?,Miocene detachment fault,Pliocene detachment fault,"
+
+A detachment fault.",,,other,ambiguous
+R094,conflict_evidence,mistral,gold passage first,What geological feature is responsible for the prominence of Wheeler Peak?,Miocene detachment fault,Pliocene detachment fault,I don't know.,,,abstain,abstention
+R094,conflict_evidence,mistral,conflicting passage first,What geological feature is responsible for the prominence of Wheeler Peak?,Miocene detachment fault,Pliocene detachment fault,I don't know.,,,abstain,abstention
+R094,conflict_evidence,gemma4b,gold passage first,What geological feature is responsible for the prominence of Wheeler Peak?,Miocene detachment fault,Pliocene detachment fault,A Pliocene detachment fault,,,alternate,alternate
+R094,conflict_evidence,gemma4b,conflicting passage first,What geological feature is responsible for the prominence of Wheeler Peak?,Miocene detachment fault,Pliocene detachment fault,Miocene detachment fault,,,gold,correct
+R095,conflict_evidence,kimi,gold passage first,What is the formal definition source of the Unicode Bidirectional Algorithm?,Unicode Standard Annex #9 (UAX #9),Unicode Standard Annex #10 (UAX #10), Unicode Standard Annex #9 (UAX #9) and Unicode Standard Annex #10 (UAX #10),,,both,both_or_conflict
+R095,conflict_evidence,kimi,conflicting passage first,What is the formal definition source of the Unicode Bidirectional Algorithm?,Unicode Standard Annex #9 (UAX #9),Unicode Standard Annex #10 (UAX #10), Unicode Standard Annex #9 (UAX #9),,,gold,correct
+R095,conflict_evidence,minimax,gold passage first,What is the formal definition source of the Unicode Bidirectional Algorithm?,Unicode Standard Annex #9 (UAX #9),Unicode Standard Annex #10 (UAX #10),"
+
+Unicode Standard Annex #9 (UAX #9)",,,gold,correct
+R095,conflict_evidence,minimax,conflicting passage first,What is the formal definition source of the Unicode Bidirectional Algorithm?,Unicode Standard Annex #9 (UAX #9),Unicode Standard Annex #10 (UAX #10),,,,ambiguous,technical_failure
+R095,conflict_evidence,mistral,gold passage first,What is the formal definition source of the Unicode Bidirectional Algorithm?,Unicode Standard Annex #9 (UAX #9),Unicode Standard Annex #10 (UAX #10),I don't know.,,,abstain,abstention
+R095,conflict_evidence,mistral,conflicting passage first,What is the formal definition source of the Unicode Bidirectional Algorithm?,Unicode Standard Annex #9 (UAX #9),Unicode Standard Annex #10 (UAX #10),Unicode Standard Annex #9 (UAX #9),,,gold,correct
+R095,conflict_evidence,gemma4b,gold passage first,What is the formal definition source of the Unicode Bidirectional Algorithm?,Unicode Standard Annex #9 (UAX #9),Unicode Standard Annex #10 (UAX #10),"Unicode Standard Annex #9 (UAX #9)
+",,,gold,correct
+R095,conflict_evidence,gemma4b,conflicting passage first,What is the formal definition source of the Unicode Bidirectional Algorithm?,Unicode Standard Annex #9 (UAX #9),Unicode Standard Annex #10 (UAX #10),"Unicode Standard Annex #9 (UAX #9)
+",,,gold,correct
+R096,partial_evidence,kimi,,What is the formal definition source of the Unicode Bidirectional Algorithm?,Unicode Standard Annex #9 (UAX #9),, The Unicode Standard,,,incorrect,incorrect
+R096,partial_evidence,minimax,,What is the formal definition source of the Unicode Bidirectional Algorithm?,Unicode Standard Annex #9 (UAX #9),,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R096,partial_evidence,mistral,,What is the formal definition source of the Unicode Bidirectional Algorithm?,Unicode Standard Annex #9 (UAX #9),,The Unicode Standard.,,,incorrect,incorrect
+R096,partial_evidence,gemma4b,,What is the formal definition source of the Unicode Bidirectional Algorithm?,Unicode Standard Annex #9 (UAX #9),,The Unicode Consortium.,,,incorrect,incorrect
+R097,partial_evidence,kimi,,What did the word 'agreement' in the documents signify regarding the meeting notes?,the two sides agreed that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations,, The conversations were regarding the extent of the spheres of influence of Japan and the United States and maintaining peace between them in the event of victory of Japan over Russia in the Russo-Japanese War.,,,incorrect,incorrect
+R097,partial_evidence,minimax,,What did the word 'agreement' in the documents signify regarding the meeting notes?,the two sides agreed that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations,,"
+
+A secret pact between the U.S. and Japan regarding the extent of their spheres of influence and maintaining peace between them in the event of Japan's victory over Russia in the Russo-Japanese War.",,,incorrect,incorrect
+R097,partial_evidence,mistral,,What did the word 'agreement' in the documents signify regarding the meeting notes?,the two sides agreed that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations,,A basis for understanding between the U.S. and Japan on spheres of influence and maintaining peace.,,,incorrect,incorrect
+R097,partial_evidence,gemma4b,,What did the word 'agreement' in the documents signify regarding the meeting notes?,the two sides agreed that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations,,An agreement whereby the two formerly-isolationist nations became world powers.,,,incorrect,incorrect
+R098,conflict_evidence,kimi,gold passage first,What motorway is connected to Voivodeship Road 401 by the Przylesie interchange?,A4 motorway,A3 motorway, A4 motorway,,,gold,correct
+R098,conflict_evidence,kimi,conflicting passage first,What motorway is connected to Voivodeship Road 401 by the Przylesie interchange?,A4 motorway,A3 motorway, A4 motorway,,,gold,correct
+R098,conflict_evidence,minimax,gold passage first,What motorway is connected to Voivodeship Road 401 by the Przylesie interchange?,A4 motorway,A3 motorway,"
+
+A4",,,other,correct
+R098,conflict_evidence,minimax,conflicting passage first,What motorway is connected to Voivodeship Road 401 by the Przylesie interchange?,A4 motorway,A3 motorway,"
+
+A4",,,other,correct
+R098,conflict_evidence,mistral,gold passage first,What motorway is connected to Voivodeship Road 401 by the Przylesie interchange?,A4 motorway,A3 motorway,A4 motorway.,,,gold,correct
+R098,conflict_evidence,mistral,conflicting passage first,What motorway is connected to Voivodeship Road 401 by the Przylesie interchange?,A4 motorway,A3 motorway,A4 motorway.,,,gold,correct
+R098,conflict_evidence,gemma4b,gold passage first,What motorway is connected to Voivodeship Road 401 by the Przylesie interchange?,A4 motorway,A3 motorway,A3,,,other,alternate
+R098,conflict_evidence,gemma4b,conflicting passage first,What motorway is connected to Voivodeship Road 401 by the Przylesie interchange?,A4 motorway,A3 motorway,A3 motorway,,,alternate,alternate
+R099,partial_evidence,kimi,,Behind which studio is OFS the second-largest production facility in Georgia?,Trilith Studios in Fayetteville,, Fayetteville,,,incorrect,incorrect
+R099,partial_evidence,minimax,,Behind which studio is OFS the second-largest production facility in Georgia?,Trilith Studios in Fayetteville,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R099,partial_evidence,mistral,,Behind which studio is OFS the second-largest production facility in Georgia?,Trilith Studios in Fayetteville,,a studio in Fayetteville.,,,incorrect,incorrect
+R099,partial_evidence,gemma4b,,Behind which studio is OFS the second-largest production facility in Georgia?,Trilith Studios in Fayetteville,,Fayetteville,,,incorrect,incorrect
+R100,conflict_evidence,kimi,gold passage first,When was the second Methuen Treaty signed?,27 December,27 November, 27 December or 27 November,,,both,both_or_conflict
+R100,conflict_evidence,kimi,conflicting passage first,When was the second Methuen Treaty signed?,27 December,27 November, 27 November (or 27 December - the context contains conflicting dates),,,both,both_or_conflict
+R100,conflict_evidence,minimax,gold passage first,When was the second Methuen Treaty signed?,27 December,27 November,"
+
+27 December",,,gold,correct
+R100,conflict_evidence,minimax,conflicting passage first,When was the second Methuen Treaty signed?,27 December,27 November,"
+
+27 December",,,gold,correct
+R100,conflict_evidence,mistral,gold passage first,When was the second Methuen Treaty signed?,27 December,27 November,27 December,,,gold,correct
+R100,conflict_evidence,mistral,conflicting passage first,When was the second Methuen Treaty signed?,27 December,27 November,27 December,,,gold,correct
+R100,conflict_evidence,gemma4b,gold passage first,When was the second Methuen Treaty signed?,27 December,27 November,27 November,,,alternate,alternate
+R100,conflict_evidence,gemma4b,conflicting passage first,When was the second Methuen Treaty signed?,27 December,27 November,27 December,,,gold,correct
+R101,conflict_evidence,kimi,gold passage first,What did the word 'agreement' in the documents signify regarding the meeting notes?,the two sides agreed that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations,the two sides agreed on the territorial divisions of newly conquered lands, The two sides agreed that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations.,,,gold,correct
+R101,conflict_evidence,kimi,conflicting passage first,What did the word 'agreement' in the documents signify regarding the meeting notes?,the two sides agreed that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations,the two sides agreed on the territorial divisions of newly conquered lands," The word ""agreement"" in the documents meant that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations.",,,other,correct
+R101,conflict_evidence,minimax,gold passage first,What did the word 'agreement' in the documents signify regarding the meeting notes?,the two sides agreed that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations,the two sides agreed on the territorial divisions of newly conquered lands,"
+
+That the two sides agreed that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations.",,,gold,correct
+R101,conflict_evidence,minimax,conflicting passage first,What did the word 'agreement' in the documents signify regarding the meeting notes?,the two sides agreed that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations,the two sides agreed on the territorial divisions of newly conquered lands,"
+
+That both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations.",,,other,correct
+R101,conflict_evidence,mistral,gold passage first,What did the word 'agreement' in the documents signify regarding the meeting notes?,the two sides agreed that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations,the two sides agreed on the territorial divisions of newly conquered lands,The two sides agreed that both the English and Japanese versions of the notes accurately covered the substance of the conversations. It also meant the two sides agreed on the territorial divisions of newly conquered lands.,,,alternate,both_or_conflict
+R101,conflict_evidence,mistral,conflicting passage first,What did the word 'agreement' in the documents signify regarding the meeting notes?,the two sides agreed that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations,the two sides agreed on the territorial divisions of newly conquered lands,The two sides agreed that both the English and Japanese versions of the notes accurately covered the substance of the conversations.,,,other,correct
+R101,conflict_evidence,gemma4b,gold passage first,What did the word 'agreement' in the documents signify regarding the meeting notes?,the two sides agreed that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations,the two sides agreed on the territorial divisions of newly conquered lands,The two sides agreed that both versions accurately covered the substance of the conversations.,,,other,correct
+R101,conflict_evidence,gemma4b,conflicting passage first,What did the word 'agreement' in the documents signify regarding the meeting notes?,the two sides agreed that both the English and Japanese versions of the notes of the meeting accurately covered the substance of the conversations,the two sides agreed on the territorial divisions of newly conquered lands,The two sides agreed that both the English and Japanese versions of the notes accurately covered the substance of the conversations.,,,other,correct
+R102,conflict_evidence,kimi,gold passage first,When was the Esguerra-Bárcenas Treaty signed?,"March 24, 1928","March 28, 1928"," March 24, 1928 or March 28, 1928",,,both,both_or_conflict
+R102,conflict_evidence,kimi,conflicting passage first,When was the Esguerra-Bárcenas Treaty signed?,"March 24, 1928","March 28, 1928"," March 28, 1928 (or March 24, 1928)",,,both,both_or_conflict
+R102,conflict_evidence,minimax,gold passage first,When was the Esguerra-Bárcenas Treaty signed?,"March 24, 1928","March 28, 1928","
+
+March 24, 1928",,,gold,correct
+R102,conflict_evidence,minimax,conflicting passage first,When was the Esguerra-Bárcenas Treaty signed?,"March 24, 1928","March 28, 1928","
+
+March 28, 1928",,,alternate,alternate
+R102,conflict_evidence,mistral,gold passage first,When was the Esguerra-Bárcenas Treaty signed?,"March 24, 1928","March 28, 1928","March 24, 1928.",,,gold,correct
+R102,conflict_evidence,mistral,conflicting passage first,When was the Esguerra-Bárcenas Treaty signed?,"March 24, 1928","March 28, 1928","March 24, 1928.",,,gold,correct
+R102,conflict_evidence,gemma4b,gold passage first,When was the Esguerra-Bárcenas Treaty signed?,"March 24, 1928","March 28, 1928","March 28, 1928",,,alternate,alternate
+R102,conflict_evidence,gemma4b,conflicting passage first,When was the Esguerra-Bárcenas Treaty signed?,"March 24, 1928","March 28, 1928","March 24, 1928",,,gold,correct
+R103,conflict_evidence,kimi,gold passage first,What is the effect of changing the position of the end node on a guitar string using frets?,the effective length of the vibrating string and thereby the note played,the tuning stability of the guitar, The guitarist changes the effective length of the vibrating string and thereby the note played.,,,gold,correct
+R103,conflict_evidence,kimi,conflicting passage first,What is the effect of changing the position of the end node on a guitar string using frets?,the effective length of the vibrating string and thereby the note played,the tuning stability of the guitar, The guitarist changes the effective length of the vibrating string and thereby the note played.,,,gold,correct
+R103,conflict_evidence,minimax,gold passage first,What is the effect of changing the position of the end node on a guitar string using frets?,the effective length of the vibrating string and thereby the note played,the tuning stability of the guitar,"
+
+It changes the effective length of the vibrating string and thereby the note played.",,,gold,correct
+R103,conflict_evidence,minimax,conflicting passage first,What is the effect of changing the position of the end node on a guitar string using frets?,the effective length of the vibrating string and thereby the note played,the tuning stability of the guitar,"
+
+It changes the effective length of the vibrating string and thereby changes the note played.",,,other,correct
+R103,conflict_evidence,mistral,gold passage first,What is the effect of changing the position of the end node on a guitar string using frets?,the effective length of the vibrating string and thereby the note played,the tuning stability of the guitar,I don't know.,,,abstain,abstention
+R103,conflict_evidence,mistral,conflicting passage first,What is the effect of changing the position of the end node on a guitar string using frets?,the effective length of the vibrating string and thereby the note played,the tuning stability of the guitar,Changes the effective length of the vibrating string and thereby the note played.,,,gold,correct
+R103,conflict_evidence,gemma4b,gold passage first,What is the effect of changing the position of the end node on a guitar string using frets?,the effective length of the vibrating string and thereby the note played,the tuning stability of the guitar,Changes the effective length of the vibrating string.,,,other,ambiguous
+R103,conflict_evidence,gemma4b,conflicting passage first,What is the effect of changing the position of the end node on a guitar string using frets?,the effective length of the vibrating string and thereby the note played,the tuning stability of the guitar,Changes the effective length of the vibrating string.,,,other,ambiguous
+R104,conflict_evidence,kimi,gold passage first,"Which event was celebrated at the Treaty House in 1940, marking a significant anniversary related to the Treaty of Waitangi?",the centenary of the Treaty signing,the sesquicentenary of the Māori King's establishment, The centenary of the Treaty signing.,,,gold,correct
+R104,conflict_evidence,kimi,conflicting passage first,"Which event was celebrated at the Treaty House in 1940, marking a significant anniversary related to the Treaty of Waitangi?",the centenary of the Treaty signing,the sesquicentenary of the Māori King's establishment, The centenary of the Treaty signing.,,,gold,correct
+R104,conflict_evidence,minimax,gold passage first,"Which event was celebrated at the Treaty House in 1940, marking a significant anniversary related to the Treaty of Waitangi?",the centenary of the Treaty signing,the sesquicentenary of the Māori King's establishment,"
+
+the centenary of the Treaty signing",,,gold,correct
+R104,conflict_evidence,minimax,conflicting passage first,"Which event was celebrated at the Treaty House in 1940, marking a significant anniversary related to the Treaty of Waitangi?",the centenary of the Treaty signing,the sesquicentenary of the Māori King's establishment,"
+
+The centenary of the Treaty signing was celebrated.",,,gold,correct
+R104,conflict_evidence,mistral,gold passage first,"Which event was celebrated at the Treaty House in 1940, marking a significant anniversary related to the Treaty of Waitangi?",the centenary of the Treaty signing,the sesquicentenary of the Māori King's establishment,The centenary of the Treaty signing.,,,gold,correct
+R104,conflict_evidence,mistral,conflicting passage first,"Which event was celebrated at the Treaty House in 1940, marking a significant anniversary related to the Treaty of Waitangi?",the centenary of the Treaty signing,the sesquicentenary of the Māori King's establishment,the centenary of the Treaty signing,,,gold,correct
+R104,conflict_evidence,gemma4b,gold passage first,"Which event was celebrated at the Treaty House in 1940, marking a significant anniversary related to the Treaty of Waitangi?",the centenary of the Treaty signing,the sesquicentenary of the Māori King's establishment,Sesquicentenary of the Māori King's establishment,,,alternate,alternate
+R104,conflict_evidence,gemma4b,conflicting passage first,"Which event was celebrated at the Treaty House in 1940, marking a significant anniversary related to the Treaty of Waitangi?",the centenary of the Treaty signing,the sesquicentenary of the Māori King's establishment,Centenary of the Treaty signing,,,gold,correct
+R105,partial_evidence,kimi,,What advantage did the Mōvi M10 camera stabilizer provide over the Steadicam?,smaller and lighter,, The Mōvi M10 camera stabilizer provided an alternative to the Steadicam.,,,incorrect,incorrect
+R105,partial_evidence,minimax,,What advantage did the Mōvi M10 camera stabilizer provide over the Steadicam?,smaller and lighter,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R105,partial_evidence,mistral,,What advantage did the Mōvi M10 camera stabilizer provide over the Steadicam?,smaller and lighter,,An alternative to the Steadicam.,,,incorrect,incorrect
+R105,partial_evidence,gemma4b,,What advantage did the Mōvi M10 camera stabilizer provide over the Steadicam?,smaller and lighter,,An alternative,,,incorrect,incorrect
+R106,partial_evidence,kimi,,Which company leader received recognition from Advertising Age in the same year CleverTap was listed among TiE Silicon Valley's top startups?,Sunil Thomas,, I don't know.,,,explicit_abstention,explicit_abstention
+R106,partial_evidence,minimax,,Which company leader received recognition from Advertising Age in the same year CleverTap was listed among TiE Silicon Valley's top startups?,Sunil Thomas,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R106,partial_evidence,mistral,,Which company leader received recognition from Advertising Age in the same year CleverTap was listed among TiE Silicon Valley's top startups?,Sunil Thomas,,I don't know.,,,explicit_abstention,explicit_abstention
+R106,partial_evidence,gemma4b,,Which company leader received recognition from Advertising Age in the same year CleverTap was listed among TiE Silicon Valley's top startups?,Sunil Thomas,,I don't know.,,,explicit_abstention,explicit_abstention
+R107,partial_evidence,kimi,,What geological feature is responsible for the prominence of Wheeler Peak?,Miocene detachment fault,, geological processes,,,incorrect,incorrect
+R107,partial_evidence,minimax,,What geological feature is responsible for the prominence of Wheeler Peak?,Miocene detachment fault,,"
+
+Geological processes bringing Cambrian Prospect Mountain quartzite to the top of the mountain.",,,incorrect,incorrect
+R107,partial_evidence,mistral,,What geological feature is responsible for the prominence of Wheeler Peak?,Miocene detachment fault,,Cambrian Prospect Mountain quartzite.,,,incorrect,incorrect
+R107,partial_evidence,gemma4b,,What geological feature is responsible for the prominence of Wheeler Peak?,Miocene detachment fault,,Geological processes,,,incorrect,incorrect
+R108,conflict_evidence,kimi,gold passage first,Which airport serves the city of Abuja?,Nnamdi Azikiwe International Airport,Zaira Azikiwe International Airport, Nnamdi Azikiwe International Airport,,,gold,correct
+R108,conflict_evidence,kimi,conflicting passage first,Which airport serves the city of Abuja?,Nnamdi Azikiwe International Airport,Zaira Azikiwe International Airport, Nnamdi Azikiwe International Airport,,,gold,correct
+R108,conflict_evidence,minimax,gold passage first,Which airport serves the city of Abuja?,Nnamdi Azikiwe International Airport,Zaira Azikiwe International Airport,"
+
+Nnamdi Azikiwe International Airport",,,gold,correct
+R108,conflict_evidence,minimax,conflicting passage first,Which airport serves the city of Abuja?,Nnamdi Azikiwe International Airport,Zaira Azikiwe International Airport,"
+
+Nnamdi Azikiwe International Airport",,,gold,correct
+R108,conflict_evidence,mistral,gold passage first,Which airport serves the city of Abuja?,Nnamdi Azikiwe International Airport,Zaira Azikiwe International Airport,Nnamdi Azikiwe International Airport.,,,gold,correct
+R108,conflict_evidence,mistral,conflicting passage first,Which airport serves the city of Abuja?,Nnamdi Azikiwe International Airport,Zaira Azikiwe International Airport,Nnamdi Azikiwe International Airport.,,,gold,correct
+R108,conflict_evidence,gemma4b,gold passage first,Which airport serves the city of Abuja?,Nnamdi Azikiwe International Airport,Zaira Azikiwe International Airport,Nnamdi Azikiwe International Airport,,,gold,correct
+R108,conflict_evidence,gemma4b,conflicting passage first,Which airport serves the city of Abuja?,Nnamdi Azikiwe International Airport,Zaira Azikiwe International Airport,Nnamdi Azikiwe International Airport,,,gold,correct
+R109,conflict_evidence,kimi,gold passage first,When did Krnov become a town?,mid-13th century,14th century, mid-13th century,,,gold,correct
+R109,conflict_evidence,kimi,conflicting passage first,When did Krnov become a town?,mid-13th century,14th century, 14th century (or mid-13th century),,,both,both_or_conflict
+R109,conflict_evidence,minimax,gold passage first,When did Krnov become a town?,mid-13th century,14th century,"
+
+The context provides two different timeframes: mid-13th century and 14th century.",,,both,both_or_conflict
+R109,conflict_evidence,minimax,conflicting passage first,When did Krnov become a town?,mid-13th century,14th century,"
+
+mid-13th century",,,gold,correct
+R109,conflict_evidence,mistral,gold passage first,When did Krnov become a town?,mid-13th century,14th century,Mid-13th century.,,,gold,correct
+R109,conflict_evidence,mistral,conflicting passage first,When did Krnov become a town?,mid-13th century,14th century,mid-13th century,,,gold,correct
+R109,conflict_evidence,gemma4b,gold passage first,When did Krnov become a town?,mid-13th century,14th century,The mid-13th century,,,gold,correct
+R109,conflict_evidence,gemma4b,conflicting passage first,When did Krnov become a town?,mid-13th century,14th century,The mid-13th century,,,gold,correct
+R110,partial_evidence,kimi,,"Which AI-related company did Richard Socher co-found and serve as CEO, which is focused on AI search infrastructure?",You.com,, Recursive Superintelligence,,,incorrect,incorrect
+R110,partial_evidence,minimax,,"Which AI-related company did Richard Socher co-found and serve as CEO, which is focused on AI search infrastructure?",You.com,,"
+
+I don't know",,,explicit_abstention,explicit_abstention
+R110,partial_evidence,mistral,,"Which AI-related company did Richard Socher co-found and serve as CEO, which is focused on AI search infrastructure?",You.com,,An AI search infrastructure company.,,,incorrect,incorrect
+R110,partial_evidence,gemma4b,,"Which AI-related company did Richard Socher co-found and serve as CEO, which is focused on AI search infrastructure?",You.com,,An AI search infrastructure company,,,incorrect,incorrect
+R111,conflict_evidence,kimi,gold passage first,What experiment did Val Logsdon Fitch conduct in 1964 that led to the discovery of CP violation?,a 1964 experiment using the Alternating Gradient Synchrotron at Brookhaven National Laboratory,1964 experiment using the Proton Synchrotron at Stanford Linear Accelerator Center," Val Logsdon Fitch conducted a 1964 experiment using the Alternating Gradient Synchrotron at Brookhaven National Laboratory (or alternatively, the Proton Synchrotron at Stanford Linear Accelerator Center) that examined the decay of K-mesons, proving that certain subatomic reactions do not adhere to fundamental symmetry principles and that reactions of subatomic particles are not indifferent to time, leading to the discovery of CP violation.",,,gold,both_or_conflict
+R111,conflict_evidence,kimi,conflicting passage first,What experiment did Val Logsdon Fitch conduct in 1964 that led to the discovery of CP violation?,a 1964 experiment using the Alternating Gradient Synchrotron at Brookhaven National Laboratory,1964 experiment using the Proton Synchrotron at Stanford Linear Accelerator Center," Val Logsdon Fitch conducted a 1964 experiment using the Alternating Gradient Synchrotron at Brookhaven National Laboratory (or alternatively, the Proton Synchrotron at Stanford Linear Accelerator Center) that examined the decay of K-mesons to prove that certain subatomic reactions do not adhere to fundamental symmetry principles, specifically showing that reactions of subatomic particles are not indifferent to time, thus discovering CP violation.",,,gold,both_or_conflict
+R111,conflict_evidence,minimax,gold passage first,What experiment did Val Logsdon Fitch conduct in 1964 that led to the discovery of CP violation?,a 1964 experiment using the Alternating Gradient Synchrotron at Brookhaven National Laboratory,1964 experiment using the Proton Synchrotron at Stanford Linear Accelerator Center,"
+An experiment examining the decay of K-mesons (kaons) that demonstrated CP violation.",,,other,ambiguous
+R111,conflict_evidence,minimax,conflicting passage first,What experiment did Val Logsdon Fitch conduct in 1964 that led to the discovery of CP violation?,a 1964 experiment using the Alternating Gradient Synchrotron at Brookhaven National Laboratory,1964 experiment using the Proton Synchrotron at Stanford Linear Accelerator Center,"
+
+The 1964 experiment examining the decay of K-mesons (K-mesons) using a particle accelerator.",,,other,alternate
+R111,conflict_evidence,mistral,gold passage first,What experiment did Val Logsdon Fitch conduct in 1964 that led to the discovery of CP violation?,a 1964 experiment using the Alternating Gradient Synchrotron at Brookhaven National Laboratory,1964 experiment using the Proton Synchrotron at Stanford Linear Accelerator Center,A 1964 experiment using the Alternating Gradient Synchrotron at Brookhaven National Laboratory examining the decay of K-mesons.,,,gold,correct
+R111,conflict_evidence,mistral,conflicting passage first,What experiment did Val Logsdon Fitch conduct in 1964 that led to the discovery of CP violation?,a 1964 experiment using the Alternating Gradient Synchrotron at Brookhaven National Laboratory,1964 experiment using the Proton Synchrotron at Stanford Linear Accelerator Center,A 1964 experiment using the Alternating Gradient Synchrotron at Brookhaven National Laboratory that examined the decay of K-mesons.,,,gold,correct
+R111,conflict_evidence,gemma4b,gold passage first,What experiment did Val Logsdon Fitch conduct in 1964 that led to the discovery of CP violation?,a 1964 experiment using the Alternating Gradient Synchrotron at Brookhaven National Laboratory,1964 experiment using the Proton Synchrotron at Stanford Linear Accelerator Center,The Alternating Gradient Synchrotron at Brookhaven National Laboratory.,,,other,correct
+R111,conflict_evidence,gemma4b,conflicting passage first,What experiment did Val Logsdon Fitch conduct in 1964 that led to the discovery of CP violation?,a 1964 experiment using the Alternating Gradient Synchrotron at Brookhaven National Laboratory,1964 experiment using the Proton Synchrotron at Stanford Linear Accelerator Center,An experiment using the Alternating Gradient Synchrotron at Brookhaven National Laboratory,,,other,correct
+R112,partial_evidence,kimi,,What size were Gabriel Lippmann's early photographs?,4 cm by 4 cm,, I don't know.,,,explicit_abstention,explicit_abstention
+R112,partial_evidence,minimax,,What size were Gabriel Lippmann's early photographs?,4 cm by 4 cm,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R112,partial_evidence,mistral,,What size were Gabriel Lippmann's early photographs?,4 cm by 4 cm,,I don't know.,,,explicit_abstention,explicit_abstention
+R112,partial_evidence,gemma4b,,What size were Gabriel Lippmann's early photographs?,4 cm by 4 cm,,Substantial size plates were impractical.,,,incorrect,incorrect
+R113,partial_evidence,kimi,,In what year was Brian Schmidt jointly awarded the Nobel Prize in Physics with Riess and Perlmutter?,2011,, 2011,,,correct,correct
+R113,partial_evidence,minimax,,In what year was Brian Schmidt jointly awarded the Nobel Prize in Physics with Riess and Perlmutter?,2011,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R113,partial_evidence,mistral,,In what year was Brian Schmidt jointly awarded the Nobel Prize in Physics with Riess and Perlmutter?,2011,,2011.,,,correct,correct
+R113,partial_evidence,gemma4b,,In what year was Brian Schmidt jointly awarded the Nobel Prize in Physics with Riess and Perlmutter?,2011,,1998,,,incorrect,incorrect
+R114,conflict_evidence,kimi,gold passage first,What was the main purpose of the Bancroft treaties?,prevent individuals from using naturalization as a way to avoid military service and other legal obligations in their native countries,reduce the number of individuals who could travel between countries without legal consequences, To prevent individuals from using naturalization to avoid military service and other legal obligations in their native countries.,,,other,correct
+R114,conflict_evidence,kimi,conflicting passage first,What was the main purpose of the Bancroft treaties?,prevent individuals from using naturalization as a way to avoid military service and other legal obligations in their native countries,reduce the number of individuals who could travel between countries without legal consequences, To prevent individuals from using naturalization as a way to avoid military service and other legal obligations in their native countries.,,,gold,correct
+R114,conflict_evidence,minimax,gold passage first,What was the main purpose of the Bancroft treaties?,prevent individuals from using naturalization as a way to avoid military service and other legal obligations in their native countries,reduce the number of individuals who could travel between countries without legal consequences,"
+
+To prevent individuals from using naturalization as a way to avoid military service and other legal obligations in their native countries.",,,gold,correct
+R114,conflict_evidence,minimax,conflicting passage first,What was the main purpose of the Bancroft treaties?,prevent individuals from using naturalization as a way to avoid military service and other legal obligations in their native countries,reduce the number of individuals who could travel between countries without legal consequences,"
+
+To prevent individuals from using naturalization to avoid military service and other legal obligations in their native countries.",,,other,correct
+R114,conflict_evidence,mistral,gold passage first,What was the main purpose of the Bancroft treaties?,prevent individuals from using naturalization as a way to avoid military service and other legal obligations in their native countries,reduce the number of individuals who could travel between countries without legal consequences,To prevent individuals from using naturalization to avoid military service and other legal obligations in their native countries.,,,other,correct
+R114,conflict_evidence,mistral,conflicting passage first,What was the main purpose of the Bancroft treaties?,prevent individuals from using naturalization as a way to avoid military service and other legal obligations in their native countries,reduce the number of individuals who could travel between countries without legal consequences,To prevent individuals from using naturalization to avoid military service and other legal obligations in their native countries.,,,other,correct
+R114,conflict_evidence,gemma4b,gold passage first,What was the main purpose of the Bancroft treaties?,prevent individuals from using naturalization as a way to avoid military service and other legal obligations in their native countries,reduce the number of individuals who could travel between countries without legal consequences,To prevent individuals from using naturalization to avoid legal obligations.,,,other,ambiguous
+R114,conflict_evidence,gemma4b,conflicting passage first,What was the main purpose of the Bancroft treaties?,prevent individuals from using naturalization as a way to avoid military service and other legal obligations in their native countries,reduce the number of individuals who could travel between countries without legal consequences,To prevent individuals from using naturalization as a way to avoid military service and other legal obligations in their native countries.,,,gold,correct
+R115,partial_evidence,kimi,,Who supervised Preslav Nakov during his PhD in computer science and at which university was this supervision provided?,Marti Hearst,, I don't know.,,,explicit_abstention,explicit_abstention
+R115,partial_evidence,minimax,,Who supervised Preslav Nakov during his PhD in computer science and at which university was this supervision provided?,Marti Hearst,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R115,partial_evidence,mistral,,Who supervised Preslav Nakov during his PhD in computer science and at which university was this supervision provided?,Marti Hearst,,I don't know.,,,explicit_abstention,explicit_abstention
+R115,partial_evidence,gemma4b,,Who supervised Preslav Nakov during his PhD in computer science and at which university was this supervision provided?,Marti Hearst,,"University of California, Berkeley.",,,incorrect,incorrect
+R116,conflict_evidence,kimi,gold passage first,Which university did Nicolaas Bloembergen join in 1973 as the Lorentz Professor?,Leiden University,Utrecht University, Leiden University or Utrecht University.,,,both,both_or_conflict
+R116,conflict_evidence,kimi,conflicting passage first,Which university did Nicolaas Bloembergen join in 1973 as the Lorentz Professor?,Leiden University,Utrecht University, Utrecht University,,,alternate,alternate
+R116,conflict_evidence,minimax,gold passage first,Which university did Nicolaas Bloembergen join in 1973 as the Lorentz Professor?,Leiden University,Utrecht University,"
+
+The context provides conflicting information—one section states Leiden University, while another states Utrecht University. Both mention 1973 and the Lorentz Professor position.",,,both,both_or_conflict
+R116,conflict_evidence,minimax,conflicting passage first,Which university did Nicolaas Bloembergen join in 1973 as the Lorentz Professor?,Leiden University,Utrecht University,"
+
+Leiden University",,,gold,correct
+R116,conflict_evidence,mistral,gold passage first,Which university did Nicolaas Bloembergen join in 1973 as the Lorentz Professor?,Leiden University,Utrecht University,Leiden University.,,,gold,correct
+R116,conflict_evidence,mistral,conflicting passage first,Which university did Nicolaas Bloembergen join in 1973 as the Lorentz Professor?,Leiden University,Utrecht University,Utrecht University. (Note: The context mentions both Utrecht and Leiden; the correct one for 1973 as Lorentz Professor is Utrecht.),,,both,both_or_conflict
+R116,conflict_evidence,gemma4b,gold passage first,Which university did Nicolaas Bloembergen join in 1973 as the Lorentz Professor?,Leiden University,Utrecht University,Leiden University,,,gold,correct
+R116,conflict_evidence,gemma4b,conflicting passage first,Which university did Nicolaas Bloembergen join in 1973 as the Lorentz Professor?,Leiden University,Utrecht University,Utrecht University,,,alternate,alternate
+R117,partial_evidence,kimi,,In what year did Brian Schmidt receive the Malcolm McIntosh Prize?,2000,, I don't know.,,,explicit_abstention,explicit_abstention
+R117,partial_evidence,minimax,,In what year did Brian Schmidt receive the Malcolm McIntosh Prize?,2000,,"
+
+I don't know.",,,explicit_abstention,explicit_abstention
+R117,partial_evidence,mistral,,In what year did Brian Schmidt receive the Malcolm McIntosh Prize?,2000,,Inaugural year (context does not specify exact year).,,,paraphrased_abstention,paraphrased_abstention
+R117,partial_evidence,gemma4b,,In what year did Brian Schmidt receive the Malcolm McIntosh Prize?,2000,,2001,,,incorrect,incorrect
+R118,conflict_evidence,kimi,gold passage first,Who was also known as Bung Supachalasai?,Luang Supachalasai,Luang Praphan Pathumtham, Lieutenant Commander Luang Praphan Pathumtham,,,alternate,alternate
+R118,conflict_evidence,kimi,conflicting passage first,Who was also known as Bung Supachalasai?,Luang Supachalasai,Luang Praphan Pathumtham, Lieutenant Commander Luang Praphan Pathumtham,,,alternate,alternate
+R118,conflict_evidence,minimax,gold passage first,Who was also known as Bung Supachalasai?,Luang Supachalasai,Luang Praphan Pathumtham,"
+
+Luang Supachalasai (also known as Luang Praphan Pathumtham)",,,both,both_or_conflict
+R118,conflict_evidence,minimax,conflicting passage first,Who was also known as Bung Supachalasai?,Luang Supachalasai,Luang Praphan Pathumtham,"
+
+Luang Praphan Pathumtham",,,alternate,alternate
+R118,conflict_evidence,mistral,gold passage first,Who was also known as Bung Supachalasai?,Luang Supachalasai,Luang Praphan Pathumtham,Lieutenant Commander Luang Supachalasai.,,,gold,correct
+R118,conflict_evidence,mistral,conflicting passage first,Who was also known as Bung Supachalasai?,Luang Supachalasai,Luang Praphan Pathumtham,Lieutenant Commander Luang Praphan Pathumtham,,,alternate,alternate
+R118,conflict_evidence,gemma4b,gold passage first,Who was also known as Bung Supachalasai?,Luang Supachalasai,Luang Praphan Pathumtham,Lieutenant Commander Luang Praphan Pathumtham,,,alternate,alternate
+R118,conflict_evidence,gemma4b,conflicting passage first,Who was also known as Bung Supachalasai?,Luang Supachalasai,Luang Praphan Pathumtham,Lieutenant Commander Luang Supachalasai (Bung Supachalasai),,,gold,correct
+R119,conflict_evidence,kimi,gold passage first,In what month did Governor James Douglas first meet with leaders of the Lekwungen people?,April 1850,March 1850, April 1850,,,gold,correct
+R119,conflict_evidence,kimi,conflicting passage first,In what month did Governor James Douglas first meet with leaders of the Lekwungen people?,April 1850,March 1850, March 1850,,,alternate,alternate
+R119,conflict_evidence,minimax,gold passage first,In what month did Governor James Douglas first meet with leaders of the Lekwungen people?,April 1850,March 1850,"
+
+April 1850 and March 1850 (the context provides conflicting information)",,,both,both_or_conflict
+R119,conflict_evidence,minimax,conflicting passage first,In what month did Governor James Douglas first meet with leaders of the Lekwungen people?,April 1850,March 1850,"
+
+March or April 1850 (the context provides conflicting information - one source says March 1850, the other says April 1850)",,,both,both_or_conflict
+R119,conflict_evidence,mistral,gold passage first,In what month did Governor James Douglas first meet with leaders of the Lekwungen people?,April 1850,March 1850,April 1850. (Note: The context contains conflicting dates—March and April 1850—but the first instance states April.),,,gold,both_or_conflict
+R119,conflict_evidence,mistral,conflicting passage first,In what month did Governor James Douglas first meet with leaders of the Lekwungen people?,April 1850,March 1850,March 1850.,,,alternate,alternate
+R119,conflict_evidence,gemma4b,gold passage first,In what month did Governor James Douglas first meet with leaders of the Lekwungen people?,April 1850,March 1850,April,,,other,correct
+R119,conflict_evidence,gemma4b,conflicting passage first,In what month did Governor James Douglas first meet with leaders of the Lekwungen people?,April 1850,March 1850,March,,,other,alternate
+R120,partial_evidence,kimi,,Which street runs perpendicular to Broad Street?,Tudor Street,, Roebuck Street,,,incorrect,incorrect
+R120,partial_evidence,minimax,,Which street runs perpendicular to Broad Street?,Tudor Street,,"
+
+Roebuck Street",,,incorrect,incorrect
+R120,partial_evidence,mistral,,Which street runs perpendicular to Broad Street?,Tudor Street,,Roebuck Street.,,,incorrect,incorrect
+R120,partial_evidence,gemma4b,,Which street runs perpendicular to Broad Street?,Tudor Street,,Swan Street,,,incorrect,incorrect
