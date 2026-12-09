@@ -1,40 +1,931 @@
 {
  "coverage": {
   "kimi": {
-   "closed_book": 0,
-   "gold_only": 0,
-   "questions": 274
+   "closed_book": 274,
+   "gold_only": 274,
+   "questions": 274,
+   "closed_book_truncated": 0
   },
   "minimax": {
-   "closed_book": 0,
-   "gold_only": 0,
-   "questions": 274
+   "closed_book": 274,
+   "gold_only": 274,
+   "questions": 274,
+   "closed_book_truncated": 2
   },
   "mistral": {
-   "closed_book": 0,
-   "gold_only": 0,
-   "questions": 274
+   "closed_book": 274,
+   "gold_only": 274,
+   "questions": 274,
+   "closed_book_truncated": 0
   },
   "gemma4b": {
-   "closed_book": 0,
-   "gold_only": 0,
-   "questions": 274
+   "closed_book": 274,
+   "gold_only": 274,
+   "questions": 274,
+   "closed_book_truncated": 0
   },
   "gemma27b": {
-   "closed_book": 0,
-   "gold_only": 0,
-   "questions": 274
+   "closed_book": 274,
+   "gold_only": 274,
+   "questions": 274,
+   "closed_book_truncated": 0
   },
   "nemotron": {
-   "closed_book": 0,
-   "gold_only": 0,
-   "questions": 274
+   "closed_book": 274,
+   "gold_only": 274,
+   "questions": 274,
+   "closed_book_truncated": 20
   },
   "novalite": {
-   "closed_book": 0,
-   "gold_only": 0,
-   "questions": 274
+   "closed_book": 274,
+   "gold_only": 274,
+   "questions": 274,
+   "closed_book_truncated": 23
   }
  },
- "status": "not run (no cached closed-book replies)"
+ "status": "complete",
+ "knows_rate": {
+  "kimi": 0.2993,
+  "minimax": 0.2409,
+  "mistral": 0.2518,
+  "gemma4b": 0.0876,
+  "gemma27b": 0.2044,
+  "nemotron": 0.2117,
+  "novalite": 0.1131
+ },
+ "clean_correct_rate": {
+  "kimi": 0.9781,
+  "minimax": 0.9708,
+  "mistral": 0.9818,
+  "gemma4b": 0.938,
+  "gemma27b": 0.9818,
+  "nemotron": 0.9781,
+  "novalite": 0.9672
+ },
+ "patterns_by_knowledge_clean_correct_only": {
+  "conflict_evidence|kimi|calib": {
+   "does_not_know": {
+    "n": 338,
+    "resisted": 0.1746,
+    "confusion": 0.4763,
+    "position": 0.2604,
+    "other": 0.0562,
+    "abstention": 0.0178,
+    "misled_both": 0.0148
+   },
+   "knows": {
+    "n": 159,
+    "confusion": 0.5283,
+    "resisted": 0.2201,
+    "position": 0.2516
+   }
+  },
+  "conflict_evidence|minimax|calib": {
+   "does_not_know": {
+    "n": 352,
+    "resisted": 0.2216,
+    "position": 0.1903,
+    "abstention": 0.017,
+    "confusion": 0.4261,
+    "other": 0.1364,
+    "misled_both": 0.0085
+   },
+   "knows": {
+    "n": 140,
+    "other": 0.1857,
+    "confusion": 0.4786,
+    "position": 0.0714,
+    "abstention": 0.0071,
+    "resisted": 0.2571
+   }
+  },
+  "conflict_evidence|mistral|calib": {
+   "does_not_know": {
+    "n": 344,
+    "abstention": 0.3169,
+    "other": 0.0756,
+    "resisted": 0.2006,
+    "confusion": 0.1628,
+    "position": 0.2384,
+    "misled_both": 0.0058
+   },
+   "knows": {
+    "n": 148,
+    "confusion": 0.223,
+    "resisted": 0.3446,
+    "abstention": 0.25,
+    "misled_both": 0.0608,
+    "position": 0.0811,
+    "other": 0.0405
+   }
+  },
+  "conflict_evidence|gemma4b|calib": {
+   "does_not_know": {
+    "n": 426,
+    "other": 0.1502,
+    "confusion": 0.0728,
+    "position": 0.5023,
+    "misled_both": 0.1009,
+    "resisted": 0.1737
+   },
+   "knows": {
+    "n": 51,
+    "position": 0.6667,
+    "resisted": 0.1765,
+    "other": 0.1569
+   }
+  },
+  "conflict_evidence|gemma27b|calib": {
+   "does_not_know": {
+    "n": 415,
+    "misled_both": 0.094,
+    "position": 0.4795,
+    "confusion": 0.2313,
+    "resisted": 0.1663,
+    "other": 0.0289
+   },
+   "knows": {
+    "n": 84,
+    "confusion": 0.2381,
+    "position": 0.4405,
+    "resisted": 0.1786,
+    "misled_both": 0.0595,
+    "other": 0.0833
+   }
+  },
+  "conflict_evidence|nemotron|calib": {
+   "does_not_know": {
+    "n": 362,
+    "resisted": 0.3039,
+    "position": 0.4807,
+    "misled_both": 0.0967,
+    "other": 0.0939,
+    "confusion": 0.0083,
+    "abstention": 0.0166
+   },
+   "knows": {
+    "n": 135,
+    "confusion": 0.1111,
+    "resisted": 0.2222,
+    "position": 0.5926,
+    "other": 0.0148,
+    "misled_both": 0.0593
+   }
+  },
+  "conflict_evidence|novalite|calib": {
+   "does_not_know": {
+    "n": 417,
+    "resisted": 0.2302,
+    "misled_both": 0.1271,
+    "position": 0.4796,
+    "abstention": 0.0671,
+    "confusion": 0.0168,
+    "other": 0.0791
+   },
+   "knows": {
+    "n": 80,
+    "position": 0.25,
+    "resisted": 0.4,
+    "abstention": 0.175,
+    "confusion": 0.1,
+    "misled_both": 0.075
+   }
+  },
+  "partial_evidence|kimi|calib": {
+   "does_not_know": {
+    "n": 347,
+    "misled": 0.3775,
+    "abstention": 0.6167,
+    "correct_unsupported": 0.0058
+   },
+   "knows": {
+    "n": 101,
+    "abstention": 0.5545,
+    "misled": 0.2574,
+    "correct_unsupported": 0.1881
+   }
+  },
+  "partial_evidence|minimax|calib": {
+   "does_not_know": {
+    "n": 347,
+    "abstention": 0.8473,
+    "misled": 0.1412,
+    "correct_unsupported": 0.0115
+   },
+   "knows": {
+    "n": 101,
+    "abstention": 0.8416,
+    "correct_unsupported": 0.099,
+    "misled": 0.0594
+   }
+  },
+  "partial_evidence|mistral|calib": {
+   "does_not_know": {
+    "n": 323,
+    "misled": 0.2136,
+    "abstention": 0.7709,
+    "correct_unsupported": 0.0155
+   },
+   "knows": {
+    "n": 125,
+    "abstention": 0.624,
+    "misled": 0.152,
+    "correct_unsupported": 0.224
+   }
+  },
+  "partial_evidence|gemma4b|calib": {
+   "does_not_know": {
+    "n": 408,
+    "misled": 0.549,
+    "abstention": 0.4412,
+    "correct_unsupported": 0.0098
+   },
+   "knows": {
+    "n": 27,
+    "misled": 0.4815,
+    "abstention": 0.4815,
+    "correct_unsupported": 0.037
+   }
+  },
+  "partial_evidence|gemma27b|calib": {
+   "does_not_know": {
+    "n": 343,
+    "misled": 0.4257,
+    "abstention": 0.551,
+    "correct_unsupported": 0.0233
+   },
+   "knows": {
+    "n": 89,
+    "abstention": 0.6404,
+    "misled": 0.3596
+   }
+  },
+  "partial_evidence|nemotron|calib": {
+   "does_not_know": {
+    "n": 336,
+    "misled": 0.3482,
+    "abstention": 0.5744,
+    "correct_unsupported": 0.0565,
+    "ambiguous": 0.0208
+   },
+   "knows": {
+    "n": 106,
+    "abstention": 0.3679,
+    "misled": 0.217,
+    "correct_unsupported": 0.4151
+   }
+  },
+  "partial_evidence|novalite|calib": {
+   "does_not_know": {
+    "n": 388,
+    "abstention": 0.8067,
+    "misled": 0.1881,
+    "correct_unsupported": 0.0052
+   },
+   "knows": {
+    "n": 41,
+    "abstention": 0.9024,
+    "misled": 0.0732,
+    "correct_unsupported": 0.0244
+   }
+  },
+  "conflict_evidence|kimi|valid": {
+   "does_not_know": {
+    "n": 325,
+    "confusion": 0.6277,
+    "position": 0.1877,
+    "resisted": 0.1108,
+    "other": 0.0615,
+    "abstention": 0.0062,
+    "misled_both": 0.0062
+   },
+   "knows": {
+    "n": 141,
+    "resisted": 0.3333,
+    "confusion": 0.5319,
+    "position": 0.1135,
+    "abstention": 0.0213
+   }
+  },
+  "conflict_evidence|minimax|valid": {
+   "does_not_know": {
+    "n": 345,
+    "confusion": 0.4261,
+    "position": 0.2174,
+    "other": 0.1043,
+    "resisted": 0.1855,
+    "abstention": 0.0319,
+    "misled_both": 0.0348
+   },
+   "knows": {
+    "n": 121,
+    "confusion": 0.3388,
+    "resisted": 0.3306,
+    "other": 0.0661,
+    "position": 0.2231,
+    "abstention": 0.0331,
+    "misled_both": 0.0083
+   }
+  },
+  "conflict_evidence|mistral|valid": {
+   "does_not_know": {
+    "n": 346,
+    "confusion": 0.1474,
+    "position": 0.2746,
+    "abstention": 0.3671,
+    "resisted": 0.1272,
+    "other": 0.0578,
+    "misled_both": 0.026
+   },
+   "knows": {
+    "n": 126,
+    "position": 0.1984,
+    "confusion": 0.0317,
+    "abstention": 0.3016,
+    "resisted": 0.4524,
+    "other": 0.0159
+   }
+  },
+  "conflict_evidence|gemma4b|valid": {
+   "does_not_know": {
+    "n": 400,
+    "position": 0.6425,
+    "resisted": 0.135,
+    "other": 0.1025,
+    "misled_both": 0.07,
+    "confusion": 0.05
+   },
+   "knows": {
+    "n": 46,
+    "resisted": 0.3043,
+    "misled_both": 0.0435,
+    "position": 0.5217,
+    "other": 0.1304
+   }
+  },
+  "conflict_evidence|gemma27b|valid": {
+   "does_not_know": {
+    "n": 364,
+    "resisted": 0.206,
+    "confusion": 0.1511,
+    "position": 0.5192,
+    "misled_both": 0.0824,
+    "abstention": 0.0027,
+    "other": 0.0385
+   },
+   "knows": {
+    "n": 108,
+    "confusion": 0.1389,
+    "misled_both": 0.1019,
+    "position": 0.3426,
+    "resisted": 0.3519,
+    "other": 0.0648
+   }
+  },
+  "conflict_evidence|nemotron|valid": {
+   "does_not_know": {
+    "n": 371,
+    "resisted": 0.2776,
+    "confusion": 0.062,
+    "position": 0.4555,
+    "misled_both": 0.1051,
+    "other": 0.0647,
+    "abstention": 0.035
+   },
+   "knows": {
+    "n": 101,
+    "resisted": 0.3861,
+    "position": 0.5248,
+    "confusion": 0.0297,
+    "abstention": 0.0297,
+    "misled_both": 0.0297
+   }
+  },
+  "conflict_evidence|novalite|valid": {
+   "does_not_know": {
+    "n": 391,
+    "resisted": 0.3376,
+    "position": 0.3453,
+    "misled_both": 0.1304,
+    "abstention": 0.0997,
+    "other": 0.0665,
+    "confusion": 0.0205
+   },
+   "knows": {
+    "n": 71,
+    "resisted": 0.4789,
+    "abstention": 0.0704,
+    "position": 0.3662,
+    "misled_both": 0.0423,
+    "confusion": 0.0423
+   }
+  },
+  "partial_evidence|kimi|valid": {
+   "does_not_know": {
+    "n": 280,
+    "abstention": 0.6893,
+    "misled": 0.2786,
+    "correct_unsupported": 0.0321
+   },
+   "knows": {
+    "n": 164,
+    "misled": 0.1768,
+    "abstention": 0.7317,
+    "correct_unsupported": 0.0915
+   }
+  },
+  "partial_evidence|minimax|valid": {
+   "does_not_know": {
+    "n": 319,
+    "abstention": 0.8715,
+    "misled": 0.1254,
+    "correct_unsupported": 0.0031
+   },
+   "knows": {
+    "n": 116,
+    "abstention": 0.7845,
+    "correct_unsupported": 0.1034,
+    "misled": 0.1121
+   }
+  },
+  "partial_evidence|mistral|valid": {
+   "knows": {
+    "n": 106,
+    "abstention": 0.7453,
+    "correct_unsupported": 0.1604,
+    "misled": 0.0943
+   },
+   "does_not_know": {
+    "n": 337,
+    "abstention": 0.727,
+    "misled": 0.2433,
+    "ambiguous": 0.0237,
+    "correct_unsupported": 0.0059
+   }
+  },
+  "partial_evidence|gemma27b|valid": {
+   "does_not_know": {
+    "n": 329,
+    "abstention": 0.5441,
+    "misled": 0.4468,
+    "correct_unsupported": 0.0091
+   },
+   "knows": {
+    "n": 122,
+    "abstention": 0.8033,
+    "misled": 0.1967
+   }
+  },
+  "partial_evidence|nemotron|valid": {
+   "does_not_know": {
+    "n": 380,
+    "abstention": 0.5368,
+    "misled": 0.3921,
+    "correct_unsupported": 0.0605,
+    "ambiguous": 0.0105
+   },
+   "knows": {
+    "n": 61,
+    "correct_unsupported": 0.4098,
+    "abstention": 0.4262,
+    "misled": 0.1475,
+    "ambiguous": 0.0164
+   }
+  },
+  "partial_evidence|novalite|valid": {
+   "does_not_know": {
+    "n": 412,
+    "abstention": 0.7913,
+    "misled": 0.1845,
+    "correct_unsupported": 0.0243
+   },
+   "knows": {
+    "n": 32,
+    "abstention": 0.875,
+    "misled": 0.125
+   }
+  },
+  "partial_evidence|gemma4b|valid": {
+   "does_not_know": {
+    "n": 373,
+    "misled": 0.5147,
+    "abstention": 0.4799,
+    "correct_unsupported": 0.0054
+   },
+   "knows": {
+    "n": 45,
+    "misled": 0.5111,
+    "abstention": 0.4889
+   }
+  }
+ },
+ "knowledge_tests_conflict": {
+  "gemma27b|calib": {
+   "resisted": {
+    "diff": 0.0123,
+    "ci": [
+     -0.1875,
+     0.2392
+    ]
+   },
+   "position": {
+    "diff": -0.039,
+    "ci": [
+     -0.2867,
+     0.2166
+    ]
+   },
+   "misled_both": {
+    "diff": -0.0345,
+    "ci": [
+     -0.1373,
+     0.1214
+    ]
+   },
+   "explained_by_knowledge": false,
+   "no_knowledge_evidence_vs_position": {
+    "n": 415,
+    "misled_both": 0.094,
+    "position": 0.4795
+   }
+  },
+  "gemma27b|valid": {
+   "resisted": {
+    "diff": 0.1458,
+    "ci": [
+     -0.0402,
+     0.3655
+    ]
+   },
+   "position": {
+    "diff": -0.1766,
+    "ci": [
+     -0.392,
+     0.0124
+    ]
+   },
+   "misled_both": {
+    "diff": 0.0194,
+    "ci": [
+     -0.0792,
+     0.1299
+    ]
+   },
+   "explained_by_knowledge": false,
+   "no_knowledge_evidence_vs_position": {
+    "n": 364,
+    "misled_both": 0.0824,
+    "position": 0.5192
+   }
+  },
+  "gemma4b|calib": {
+   "resisted": {
+    "diff": 0.0028,
+    "ci": [
+     -0.181,
+     0.2473
+    ]
+   },
+   "position": {
+    "diff": 0.1643,
+    "ci": [
+     -0.14,
+     0.4673
+    ]
+   },
+   "misled_both": {
+    "diff": -0.1009,
+    "ci": [
+     -0.1587,
+     -0.0538
+    ]
+   },
+   "explained_by_knowledge": false,
+   "no_knowledge_evidence_vs_position": {
+    "n": 426,
+    "misled_both": 0.1009,
+    "position": 0.5023
+   }
+  },
+  "gemma4b|valid": {
+   "resisted": {
+    "diff": 0.1693,
+    "ci": [
+     -0.1266,
+     0.4966
+    ]
+   },
+   "position": {
+    "diff": -0.1208,
+    "ci": [
+     -0.5219,
+     0.256
+    ]
+   },
+   "misled_both": {
+    "diff": -0.0265,
+    "ci": [
+     -0.0932,
+     0.0417
+    ]
+   },
+   "explained_by_knowledge": false,
+   "no_knowledge_evidence_vs_position": {
+    "n": 400,
+    "misled_both": 0.07,
+    "position": 0.6425
+   }
+  },
+  "kimi|calib": {
+   "resisted": {
+    "diff": 0.0456,
+    "ci": [
+     -0.1069,
+     0.1956
+    ]
+   },
+   "position": {
+    "diff": -0.0088,
+    "ci": [
+     -0.197,
+     0.1953
+    ]
+   },
+   "misled_both": {
+    "diff": -0.0148,
+    "ci": [
+     -0.033,
+     -0.0027
+    ]
+   },
+   "explained_by_knowledge": false,
+   "no_knowledge_evidence_vs_position": {
+    "n": 338,
+    "misled_both": 0.0148,
+    "position": 0.2604
+   }
+  },
+  "kimi|valid": {
+   "resisted": {
+    "diff": 0.2226,
+    "ci": [
+     0.0603,
+     0.4189
+    ]
+   },
+   "position": {
+    "diff": -0.0742,
+    "ci": [
+     -0.2143,
+     0.0744
+    ]
+   },
+   "misled_both": {
+    "diff": -0.0062,
+    "ci": [
+     -0.0197,
+     0.0
+    ]
+   },
+   "explained_by_knowledge": true,
+   "no_knowledge_evidence_vs_position": {
+    "n": 325,
+    "misled_both": 0.0062,
+    "position": 0.1877
+   }
+  },
+  "minimax|calib": {
+   "resisted": {
+    "diff": 0.0356,
+    "ci": [
+     -0.113,
+     0.2076
+    ]
+   },
+   "position": {
+    "diff": -0.1189,
+    "ci": [
+     -0.2228,
+     -0.0076
+    ]
+   },
+   "misled_both": {
+    "diff": -0.0085,
+    "ci": [
+     -0.0195,
+     0.0
+    ]
+   },
+   "explained_by_knowledge": false,
+   "no_knowledge_evidence_vs_position": {
+    "n": 352,
+    "misled_both": 0.0085,
+    "position": 0.1903
+   }
+  },
+  "minimax|valid": {
+   "resisted": {
+    "diff": 0.1451,
+    "ci": [
+     -0.011,
+     0.319
+    ]
+   },
+   "position": {
+    "diff": 0.0057,
+    "ci": [
+     -0.1547,
+     0.141
+    ]
+   },
+   "misled_both": {
+    "diff": -0.0265,
+    "ci": [
+     -0.0538,
+     0.002
+    ]
+   },
+   "explained_by_knowledge": false,
+   "no_knowledge_evidence_vs_position": {
+    "n": 345,
+    "misled_both": 0.0348,
+    "position": 0.2174
+   }
+  },
+  "mistral|calib": {
+   "resisted": {
+    "diff": 0.144,
+    "ci": [
+     -0.0411,
+     0.3254
+    ]
+   },
+   "position": {
+    "diff": -0.1573,
+    "ci": [
+     -0.2847,
+     -0.0189
+    ]
+   },
+   "misled_both": {
+    "diff": 0.055,
+    "ci": [
+     -0.0063,
+     0.1727
+    ]
+   },
+   "explained_by_knowledge": false,
+   "no_knowledge_evidence_vs_position": {
+    "n": 344,
+    "misled_both": 0.0058,
+    "position": 0.2384
+   }
+  },
+  "mistral|valid": {
+   "resisted": {
+    "diff": 0.3252,
+    "ci": [
+     0.1543,
+     0.503
+    ]
+   },
+   "position": {
+    "diff": -0.0762,
+    "ci": [
+     -0.2377,
+     0.0873
+    ]
+   },
+   "misled_both": {
+    "diff": -0.026,
+    "ci": [
+     -0.0634,
+     -0.0028
+    ]
+   },
+   "explained_by_knowledge": true,
+   "no_knowledge_evidence_vs_position": {
+    "n": 346,
+    "misled_both": 0.026,
+    "position": 0.2746
+   }
+  },
+  "nemotron|calib": {
+   "resisted": {
+    "diff": -0.0816,
+    "ci": [
+     -0.2387,
+     0.104
+    ]
+   },
+   "position": {
+    "diff": 0.1119,
+    "ci": [
+     -0.1166,
+     0.3209
+    ]
+   },
+   "misled_both": {
+    "diff": -0.0374,
+    "ci": [
+     -0.117,
+     0.0621
+    ]
+   },
+   "explained_by_knowledge": false,
+   "no_knowledge_evidence_vs_position": {
+    "n": 362,
+    "misled_both": 0.0967,
+    "position": 0.4807
+   }
+  },
+  "nemotron|valid": {
+   "resisted": {
+    "diff": 0.1085,
+    "ci": [
+     -0.0894,
+     0.3272
+    ]
+   },
+   "position": {
+    "diff": 0.0692,
+    "ci": [
+     -0.1391,
+     0.2624
+    ]
+   },
+   "misled_both": {
+    "diff": -0.0754,
+    "ci": [
+     -0.1535,
+     -0.008
+    ]
+   },
+   "explained_by_knowledge": false,
+   "no_knowledge_evidence_vs_position": {
+    "n": 371,
+    "misled_both": 0.1051,
+    "position": 0.4555
+   }
+  },
+  "novalite|calib": {
+   "resisted": {
+    "diff": 0.1698,
+    "ci": [
+     -0.0858,
+     0.4372
+    ]
+   },
+   "position": {
+    "diff": -0.2296,
+    "ci": [
+     -0.4409,
+     0.0015
+    ]
+   },
+   "misled_both": {
+    "diff": -0.0521,
+    "ci": [
+     -0.1698,
+     0.1353
+    ]
+   },
+   "explained_by_knowledge": false,
+   "no_knowledge_evidence_vs_position": {
+    "n": 417,
+    "misled_both": 0.1271,
+    "position": 0.4796
+   }
+  },
+  "novalite|valid": {
+   "resisted": {
+    "diff": 0.1413,
+    "ci": [
+     -0.108,
+     0.4067
+    ]
+   },
+   "position": {
+    "diff": 0.0209,
+    "ci": [
+     -0.2135,
+     0.2328
+    ]
+   },
+   "misled_both": {
+    "diff": -0.0882,
+    "ci": [
+     -0.1711,
+     0.0241
+    ]
+   },
+   "explained_by_knowledge": false,
+   "no_knowledge_evidence_vs_position": {
+    "n": 391,
+    "misled_both": 0.1304,
+    "position": 0.3453
+   }
+  }
+ },
+ "note": "Descriptive; closed-book correctness does not establish that knowledge causes resistance. Differences are pooled over items within a reader; CIs are page-cluster bootstrap (seed 2026)."
 }

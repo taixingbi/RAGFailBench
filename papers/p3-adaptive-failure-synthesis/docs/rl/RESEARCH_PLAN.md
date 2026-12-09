@@ -4,8 +4,8 @@
 Failure Injection.
 
 **Status (2026-12-08):** **`Paper 3 / RL-P4R4`** (candidate diversity and effectiveness learnability, CPU only): awaiting
-the author's review ([RL_P4R4_PROTOCOL.md](RL_P4R4_PROTOCOL.md)). The revised closed-book probe is approved and
-scheduled for P3.1's Wed Dec 9 window. The controlled diversity experiment is planned but not approved.
+the author's review ([RL_P4R4_PROTOCOL.md](RL_P4R4_PROTOCOL.md)). The revised closed-book probe ran on Dec 8 (23:36–23:44 ET,
+$0.32, D090): prior knowledge does not meet the pre-specified criterion on C. The controlled diversity experiment is planned but not approved.
 
 **`Paper 3 / RL-P4R3`** (effectiveness definition and reward structure, CPU only): awaiting the author's review
 ([RL_P4R3_PROTOCOL.md](RL_P4R3_PROTOCOL.md)).

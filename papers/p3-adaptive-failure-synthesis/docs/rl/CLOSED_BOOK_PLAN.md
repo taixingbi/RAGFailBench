@@ -1,12 +1,14 @@
 # Paper 3 / RL-P4R3: Revised Closed-Book Experiment (plan and cost estimate)
 
-**Status (2026-12-08, RL-P4R4):**
-- **Approved by the author** with a hard cap of $1.50 including retries (D089). **Not run yet.**
-- **P3.1 released one window for this job only:** Wed Dec 9, from P3.1's "day 2 finished" message (expected about
-  01:30 ET) until 20:00 ET; ≤ 1.5M tokens.
-- Nothing runs before that message, and nothing during the P3.1 campaign (from about Thu Dec 10, 01:00 ET).
-- **Runner:** `scripts/rl_p4r4_closed_book.py`. It refuses to run outside the window, without `--p31-released` or
-  without a deadline. Phase ledger `RL-P4R3`; one shared BudgetGuard; token cap 1.5M.
+**Status (2026-12-08 / 09, RL-P4R4): run and analysed (D090). Results in section 6.**
+- Approved by the author with a hard cap of $1.50 including retries (D089).
+- **P3.1 moved its release window** at 23:34 ET Tue Dec 8: open from then until 03:00 ET Wed Dec 9, for this job only,
+  ≤ 1.5M tokens. The earlier Wed 01:00–20:00 ET window was withdrawn. The runner's fixed window was changed to match
+  before any call.
+- **Run:** P3.1 notified before the first call (≈ 23:36 ET) and after the last (≈ 23:44 ET). Preflight 20 questions,
+  then the full run. **3,836 calls, 0 errors, 706,722 tokens, $0.3226** (ledger `data/ledger/RL-P4R3.jsonl`).
+- **Runner:** `scripts/rl_p4r4_closed_book.py` (refuses outside the window, without `--p31-released` or without a
+  deadline; phase ledger `RL-P4R3`; one shared BudgetGuard; token cap 1.5M).
 
 Cost estimate: `scripts/rl_p4r3_analysis.py plan` → `reports/rl_p4r3/closed_book_plan.json`.
 
@@ -85,3 +87,54 @@ From cached token usage (RL-P4R / RL-P4R2 ledgers); 274 closed-book plus 274 gol
 - No conflict reads under the neutral prompt. They would change the measurement condition; a later option if the
   definition discussion calls for it.
 - No validation-set selection, sealed data, GPU or training.
+
+
+## 6. Results (2026-12-09; descriptive; C primary, V exploratory)
+
+Output: `reports/rl_p4r4/closed_book.json` (`python scripts/rl_p4r4_closed_book.py analyse`, $0).
+
+**Deviation:** the preflight stop rule (truncation > 2%) was written for MiniMax. The preflight replies were not
+inspected before the full run. In the closed-book condition, the 64-token limit truncated **Nemotron 20 / 274
+(7.3%)** and **Nova Lite 23 / 274 (8.4%)** replies, which were verbose explanations, mostly scored "does not know".
+MiniMax returned 2 empty replies (length); the gold-only condition had no truncation. A sensitivity run that drops
+truncated replies leaves every conclusion below unchanged (Nova Lite C: +18.7 pp, CI −6.8 to +46.9; Nemotron C:
+−8.4 pp).
+
+| Reader | Knows (closed book) | Correct with gold passage only |
+|---|---|---|
+| Kimi K2.5 | 29.9% | 97.8% |
+| MiniMax M2.5 | 24.1% | 97.1% |
+| Mistral Large 3 | 25.2% | 98.2% |
+| gemma-3-4b (R0) | 8.8% | 93.8% |
+| gemma-3-27b | 20.4% | 98.2% |
+| Nemotron 120B | 21.2% | 97.8% |
+| Nova Lite | 11.3% | 96.7% |
+
+**Pre-specified test**: P(resisted in both orders | knows) − P(… | does not know), on clean-correct items.
+"Explained by knowledge" requires ≥ 15 pp with a page-bootstrap CI that excludes 0.
+
+| Reader | C: diff (95% CI) | V (exploratory): diff (95% CI) |
+|---|---|---|
+| Kimi | +4.6 pp (−10.7, +19.6) | **+22.3 pp (+6.0, +41.9)** |
+| MiniMax | +3.6 pp (−11.3, +20.8) | +14.5 pp (−1.1, +31.9) |
+| Mistral | +14.4 pp (−4.1, +32.5) | **+32.5 pp (+15.4, +50.3)** |
+| gemma-3-4b | +0.3 pp (−18.1, +24.7) | +16.9 pp (−12.7, +49.7) |
+| gemma-3-27b | +1.2 pp (−18.8, +23.9) | +14.6 pp (−4.0, +36.6) |
+| Nemotron | −8.2 pp (−23.9, +10.4) | +10.9 pp (−8.9, +32.7) |
+| Nova Lite | +17.0 pp (−8.6, +43.7) | +14.1 pp (−10.8, +40.7) |
+
+Findings:
+1. **On C (primary), no reader meets the criterion.** The direction is mostly positive: readers that know the answer
+   resist somewhat more often. The CIs are wide because only 8–30% of questions are known. On V, Kimi and Mistral
+   meet it. Prior knowledge is therefore **not established** as the explanation for resistance; at most it is a
+   modest, reader-dependent contributor. This does not test causality.
+2. **When the reader does not know the answer, the conflict outcome is still mostly not evidence-driven.**
+   Misleading in both orders is 0.6–13% of reads. Position-following is 19–64%, and confusion/abstention makes up
+   most of the rest. Knowing the answer lowers position-following for some readers on C (MiniMax −11.9 pp, CI −22.3 to −0.8;
+   Mistral −15.7 pp, CI −28.5 to −1.9), but not consistently (other CIs include 0; none on V excludes 0). Knowledge
+   does not remove position bias.
+3. **Partial evidence: "correct without support" is answering from memory.** When the reader knows the answer, it is
+   10–42% of reads (Kimi 19%, Mistral 22%, Nemotron 42%), against 0.5–6% when it does not. Knowledge also lowers the
+   partial misleading rate (for example, Kimi 38% → 26%, Nemotron 35% → 22%), consistent with RL-P4R2.
+4. **The gold-only baseline is near ceiling** (94–98%). Almost all conflict and partial outcomes are therefore
+   changes caused by the generated passage, not baseline failures.

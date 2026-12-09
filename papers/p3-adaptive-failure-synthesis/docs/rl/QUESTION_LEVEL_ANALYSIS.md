@@ -136,8 +136,11 @@ Spearman with the "contains" outcome; page-bootstrap CIs. Only features whose CI
    misleads and where partial evidence does not.
 3. **For conflict evidence, susceptibility is reader-specific even at the question level.** A benchmark or reward
    that ranks questions by one reader will not transfer to others.
-4. **Prior knowledge is not yet tested.** The available proxy is confounded. The revised closed-book probe is
-   approved and scheduled for P3.1's release window.
+4. **Prior knowledge was tested afterwards with the neutral closed-book probe (D090; `CLOSED_BOOK_PLAN.md` §6).** On
+   C, no reader meets the pre-specified criterion (≥ 15 pp more resistance when the reader knows the answer, CI > 0);
+   on V, Kimi and Mistral do. Knowledge is at most a modest, reader-dependent factor. Even for unknown answers, conflict
+   outcomes are dominated by position and confusion rather than content. For partial evidence, knowledge explains most
+   "correct without support" reads.
 
 ## 6. Limitations
 

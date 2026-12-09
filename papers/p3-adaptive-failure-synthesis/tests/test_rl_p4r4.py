@@ -109,8 +109,9 @@ def test_closed_book_requests_and_window():
     assert "system" not in reqs[1] and "Context:\nP." in reqs[1]["prompt"]       # gold only, R0's prompt
     et = lambda s: datetime.fromisoformat(s)  # noqa: E731
     assert not CB.window_ok(et("2026-12-08T21:00-05:00"), et("2026-12-08T22:00-05:00"))     # before the release
-    assert CB.window_ok(et("2026-12-09T02:00-05:00"), et("2026-12-09T19:30-05:00"))
-    assert not CB.window_ok(et("2026-12-09T02:00-05:00"), et("2026-12-09T21:00-05:00"))     # deadline past 20:00
+    assert CB.window_ok(et("2026-12-09T00:00-05:00"), et("2026-12-09T02:45-05:00"))
+    assert not CB.window_ok(et("2026-12-09T00:00-05:00"), et("2026-12-09T04:00-05:00"))     # deadline past 03:00
+    assert not CB.window_ok(et("2026-12-09T10:00-05:00"), et("2026-12-09T19:30-05:00"))     # withdrawn day window
     assert not CB.window_ok(et("2026-12-10T02:00-05:00"), et("2026-12-10T03:00-05:00"))     # campaign
     assert CB.CAPS["phase:RL-P4R3"] == 1.50 and CB.TOKEN_CAP == 1_500_000
 
