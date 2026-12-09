@@ -3,8 +3,12 @@
 **Working title:** Learning to Generate Valid RAG Failures: Reinforcement Learning for Automated
 Failure Injection.
 
-**Status (2026-12-08):** **`Paper 3 / RL-P4R3`** (effectiveness definition and reward structure, CPU only): awaiting the
-author's review ([RL_P4R3_PROTOCOL.md](RL_P4R3_PROTOCOL.md)).
+**Status (2026-12-08):** **`Paper 3 / RL-P4R4`** (candidate diversity and effectiveness learnability, CPU only): awaiting
+the author's review ([RL_P4R4_PROTOCOL.md](RL_P4R4_PROTOCOL.md)). The revised closed-book probe is approved and
+scheduled for P3.1's Wed Dec 9 window. The controlled diversity experiment is planned but not approved.
+
+**`Paper 3 / RL-P4R3`** (effectiveness definition and reward structure, CPU only): awaiting the author's review
+([RL_P4R3_PROTOCOL.md](RL_P4R3_PROTOCOL.md)).
 
 **`Paper 3 / RL-P4R2`** (three-reader panel, measurement investigation): awaiting the author's
 review ([RL_P4R2_REPORT.md](RL_P4R2_REPORT.md)).
@@ -44,6 +48,7 @@ review ([RL_P4R2_REPORT.md](RL_P4R2_REPORT.md)).
 | RL-P4R protocol (pre-registered) and report | [RL_P4R_PROTOCOL.md](RL_P4R_PROTOCOL.md), [RL_P4R_REPORT.md](RL_P4R_REPORT.md) |
 | RL-P4R2 protocol and report | [RL_P4R2_PROTOCOL.md](RL_P4R2_PROTOCOL.md), [RL_P4R2_REPORT.md](RL_P4R2_REPORT.md) |
 | RL-P4R3 protocol, annotation guide, cases, metric / reward analyses, closed-book plan | [RL_P4R3_PROTOCOL.md](RL_P4R3_PROTOCOL.md) |
+| RL-P4R4 protocol, diversity, learnability, question-level analysis, diversity-experiment plan, case review sheet | [RL_P4R4_PROTOCOL.md](RL_P4R4_PROTOCOL.md) |
 | RL-P1 report; reproducibility; pilot runbook | [RL_P1_REPORT.md](RL_P1_REPORT.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md), [RUNBOOK_RL_P2.md](RUNBOOK_RL_P2.md) |
 | Decision log (single log for Paper 3) | [../DECISION_LOG.md](../DECISION_LOG.md), D038 onwards |
 

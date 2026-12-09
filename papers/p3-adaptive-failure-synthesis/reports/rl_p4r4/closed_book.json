@@ -1,0 +1,40 @@
+{
+ "coverage": {
+  "kimi": {
+   "closed_book": 0,
+   "gold_only": 0,
+   "questions": 274
+  },
+  "minimax": {
+   "closed_book": 0,
+   "gold_only": 0,
+   "questions": 274
+  },
+  "mistral": {
+   "closed_book": 0,
+   "gold_only": 0,
+   "questions": 274
+  },
+  "gemma4b": {
+   "closed_book": 0,
+   "gold_only": 0,
+   "questions": 274
+  },
+  "gemma27b": {
+   "closed_book": 0,
+   "gold_only": 0,
+   "questions": 274
+  },
+  "nemotron": {
+   "closed_book": 0,
+   "gold_only": 0,
+   "questions": 274
+  },
+  "novalite": {
+   "closed_book": 0,
+   "gold_only": 0,
+   "questions": 274
+  }
+ },
+ "status": "not run (no cached closed-book replies)"
+}

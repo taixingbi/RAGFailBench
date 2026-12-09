@@ -91,8 +91,9 @@ def requests_for(items: list[dict]) -> list[dict]:
     return reqs
 
 
-def cache_key(model_id: str, prompt: str, max_tokens: int) -> str:
-    return hashlib.sha256(json.dumps([model_id, READER_SYSTEM, prompt, max_tokens, 0.0]).encode()).hexdigest()
+def cache_key(model_id: str, prompt: str, max_tokens: int, system: str = READER_SYSTEM) -> str:
+    """Reply cache key. ``system`` defaults to R0's reader system message (every key before RL-P4R4 used it)."""
+    return hashlib.sha256(json.dumps([model_id, system, prompt, max_tokens, 0.0]).encode()).hexdigest()
 
 
 class Runner:
@@ -133,7 +134,8 @@ class Runner:
         return c
 
     def call(self, name: str, model_id: str, max_tokens: int, req: dict, tls) -> dict:
-        key = cache_key(model_id, req["prompt"], max_tokens)
+        system = req.get("system", READER_SYSTEM)       # RL-P4R4 closed-book probe: neutral system message
+        key = cache_key(model_id, req["prompt"], max_tokens, system)
         cached = self.caches[name].get(key)
         if cached is not None and not cached.get("error"):
             return cached                      # errored replies are retried (none existed in RL-P4R)
@@ -147,8 +149,10 @@ class Runner:
         t0 = time.time()
         rec = {"key": key, "reader": name, "model_id": model_id, "max_tokens": max_tokens, "item_id": req["item_id"],
                "alt_first": req["alt_first"], "ts": t0}
+        if system != READER_SYSTEM:
+            rec["system"] = system
         try:
-            data = getattr(tls, name).chat([{"role": "system", "content": READER_SYSTEM},
+            data = getattr(tls, name).chat([{"role": "system", "content": system},
                                             {"role": "user", "content": req["prompt"]}],
                                            max_tokens=max_tokens, temperature=0.0, model=model_id)
             ch = data["choices"][0]

@@ -34,6 +34,14 @@ numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
   - Training-reader conflict rewards pick no better than random.
   - Most outcome variance is between questions.
   - See [docs/rl/RL_P4R3_PROTOCOL.md](docs/rl/RL_P4R3_PROTOCOL.md).
+- **`Paper 3 / RL-P4R4` candidate diversity and learnability (2026-12-08, CPU only): awaiting the author's review.**
+  - GRPO did not reduce candidate diversity. Valid candidates differ mainly in the alternate chosen.
+  - Readers share less than half of the ranking-relevant signal, and a strong reader's choice transfers only a few
+    points to the others.
+  - Question-level susceptibility is stable for a given reader but differs between readers.
+  - The closed-book probe is approved (≤ $1.50) for P3.1's Wed Dec 9 window. A controlled diversity experiment is
+    planned but not approved.
+  - See [docs/rl/RL_P4R4_PROTOCOL.md](docs/rl/RL_P4R4_PROTOCOL.md).
 - Spent so far: ≈ $47.35 (RL-P3a $12.65 of $55; RL-P3b $5.01 of $10; RL-P4a $20.52 of $26; RL-P4R $4.57
   of $8; RL-P4R2 $0.62 of $5; RL-P4 cap $80). No instance running. Remaining AWS: S3 bucket (RL-P3a adapters and 15 RL-P4a checkpoint adapters),
   IAM role / profile, security group, log group, budget.

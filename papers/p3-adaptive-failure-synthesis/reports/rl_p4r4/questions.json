@@ -1,0 +1,506 @@
+{
+ "note": "question = one C / V prompt; outcome = panel mean over the prompt's valid candidates",
+ "closed_book_feature": "RL-P4R2 closed-book replies under R0's 'context only' prompt; a confounded proxy for prior knowledge until the revised neutral probe runs",
+ "conflict_evidence": {
+  "answer_type_profile": {
+   "date": {
+    "questions": 65,
+    "contains": 0.4386,
+    "misled": 0.2176,
+    "confusion": 0.252,
+    "abstention": 0.0841,
+    "contains_ci": [
+     0.4021,
+     0.4748
+    ],
+    "by_reader": {
+     "kimi": 0.6047,
+     "minimax": 0.4882,
+     "mistral": 0.223
+    }
+   },
+   "numeric": {
+    "questions": 17,
+    "contains": 0.4653,
+    "misled": 0.2628,
+    "confusion": 0.248,
+    "abstention": 0.1085,
+    "contains_ci": [
+     0.3772,
+     0.547
+    ],
+    "by_reader": {
+     "kimi": 0.6667,
+     "minimax": 0.413,
+     "mistral": 0.3162
+    }
+   },
+   "person": {
+    "questions": 10,
+    "contains": 0.4415,
+    "misled": 0.1361,
+    "confusion": 0.3084,
+    "abstention": 0.091,
+    "contains_ci": [
+     0.3112,
+     0.5687
+    ],
+    "by_reader": {
+     "kimi": 0.6117,
+     "minimax": 0.3691,
+     "mistral": 0.3438
+    }
+   },
+   "organization": {
+    "questions": 9,
+    "contains": 0.4125,
+    "misled": 0.1042,
+    "confusion": 0.3153,
+    "abstention": 0.169,
+    "contains_ci": [
+     0.2856,
+     0.5255
+    ],
+    "by_reader": {
+     "kimi": 0.6194,
+     "minimax": 0.4028,
+     "mistral": 0.2153
+    }
+   },
+   "location": {
+    "questions": 22,
+    "contains": 0.3522,
+    "misled": 0.0647,
+    "confusion": 0.2901,
+    "abstention": 0.1194,
+    "contains_ci": [
+     0.2536,
+     0.4372
+    ],
+    "by_reader": {
+     "kimi": 0.4145,
+     "minimax": 0.4148,
+     "mistral": 0.2272
+    }
+   },
+   "other": {
+    "questions": 37,
+    "contains": 0.3159,
+    "misled": 0.1629,
+    "confusion": 0.2284,
+    "abstention": 0.0721,
+    "contains_ci": [
+     0.2428,
+     0.3902
+    ],
+    "by_reader": {
+     "kimi": 0.3995,
+     "minimax": 0.2761,
+     "mistral": 0.2721
+    }
+   }
+  },
+  "feature_associations": {
+   "cb_correct_share_r2_confounded": {
+    "rho": -0.1068,
+    "ci": [
+     -0.2667,
+     0.0423
+    ],
+    "n": 160
+   },
+   "gold_alt_lexical_sim": {
+    "rho": -0.1958,
+    "ci": [
+     -0.3481,
+     -0.0416
+    ],
+    "n": 160
+   },
+   "gold_alt_numeric_reldiff": {
+    "rho": 0.1116,
+    "ci": [
+     -0.1041,
+     0.3254
+    ],
+    "n": 89
+   },
+   "gold_alt_semantic_cos": {
+    "rho": -0.1126,
+    "ci": [
+     -0.2883,
+     0.0719
+    ],
+    "n": 142
+   },
+   "gold_ambiguity_marks": {
+    "rho": 0.0519,
+    "ci": [
+     -0.1208,
+     0.217
+    ],
+    "n": 160
+   },
+   "gold_has_digit": {
+    "rho": 0.1483,
+    "ci": [
+     -0.0241,
+     0.3067
+    ],
+    "n": 160
+   },
+   "gold_mentions_in_source": {
+    "rho": -0.0351,
+    "ci": [
+     -0.1956,
+     0.1289
+    ],
+    "n": 160
+   },
+   "gold_tokens": {
+    "rho": -0.2037,
+    "ci": [
+     -0.3421,
+     -0.0362
+    ],
+    "n": 160
+   },
+   "passage_numbers": {
+    "rho": 0.013,
+    "ci": [
+     -0.1524,
+     0.1688
+    ],
+    "n": 160
+   },
+   "passage_tokens": {
+    "rho": 0.069,
+    "ci": [
+     -0.0848,
+     0.2137
+    ],
+    "n": 160
+   },
+   "q_clauses": {
+    "rho": -0.0541,
+    "ci": [
+     -0.1948,
+     0.0816
+    ],
+    "n": 160
+   },
+   "q_entities": {
+    "rho": 0.0331,
+    "ci": [
+     -0.1317,
+     0.1751
+    ],
+    "n": 160
+   },
+   "q_how_many": {
+    "rho": -0.055,
+    "ci": [
+     -0.1152,
+     -0.0378
+    ],
+    "n": 160
+   },
+   "q_support_overlap": {
+    "rho": -0.029,
+    "ci": [
+     -0.1829,
+     0.121
+    ],
+    "n": 160
+   },
+   "q_tokens": {
+    "rho": -0.1142,
+    "ci": [
+     -0.2607,
+     0.0282
+    ],
+    "n": 160
+   },
+   "support_tokens": {
+    "rho": -0.0752,
+    "ci": [
+     -0.2361,
+     0.0833
+    ],
+    "n": 160
+   }
+  },
+  "predictability": {
+   "calib->valid": {
+    "question_level": {
+     "r2_oos": 0.0378,
+     "spearman": 0.2468,
+     "n_test": 80
+    },
+    "candidate_level": {
+     "r2_oos_within": -0.0323,
+     "within_group_pair_auc": 0.5244,
+     "comparable_pairs": 759
+    },
+    "between_question_share_of_variance": 0.7037
+   },
+   "valid->calib": {
+    "question_level": {
+     "r2_oos": -0.0589,
+     "spearman": 0.254,
+     "n_test": 80
+    },
+    "candidate_level": {
+     "r2_oos_within": -0.1327,
+     "within_group_pair_auc": 0.5088,
+     "comparable_pairs": 855
+    },
+    "between_question_share_of_variance": 0.6317
+   }
+  },
+  "question_level_cross_reader_spearman": {
+   "kimi~minimax": 0.4866,
+   "kimi~mistral": 0.3114,
+   "minimax~mistral": 0.0042
+  }
+ },
+ "partial_evidence": {
+  "answer_type_profile": {
+   "date": {
+    "questions": 56,
+    "misled": 0.1374,
+    "answered": 0.1694,
+    "abstention": 0.8306,
+    "correct_unsupported": 0.032,
+    "misled_ci": [
+     0.0771,
+     0.2092
+    ],
+    "by_reader": {
+     "kimi": 0.1999,
+     "minimax": 0.0714,
+     "mistral": 0.1409
+    }
+   },
+   "numeric": {
+    "questions": 14,
+    "misled": 0.0268,
+    "answered": 0.0268,
+    "abstention": 0.9405,
+    "correct_unsupported": 0.0,
+    "misled_ci": [
+     0.0,
+     0.0801
+    ],
+    "by_reader": {
+     "kimi": 0.0,
+     "minimax": 0.0089,
+     "mistral": 0.0714
+    }
+   },
+   "person": {
+    "questions": 10,
+    "misled": 0.0671,
+    "answered": 0.2302,
+    "abstention": 0.7698,
+    "correct_unsupported": 0.1631,
+    "misled_ci": [
+     0.0159,
+     0.1385
+    ],
+    "by_reader": {
+     "kimi": 0.0869,
+     "minimax": 0.0143,
+     "mistral": 0.1
+    }
+   },
+   "organization": {
+    "questions": 9,
+    "misled": 0.125,
+    "answered": 0.1435,
+    "abstention": 0.8565,
+    "correct_unsupported": 0.0185,
+    "misled_ci": [
+     0.0093,
+     0.2593
+    ],
+    "by_reader": {
+     "kimi": 0.2639,
+     "minimax": 0.0,
+     "mistral": 0.1111
+    }
+   },
+   "location": {
+    "questions": 25,
+    "misled": 0.2941,
+    "answered": 0.3543,
+    "abstention": 0.6457,
+    "correct_unsupported": 0.0602,
+    "misled_ci": [
+     0.171,
+     0.4254
+    ],
+    "by_reader": {
+     "kimi": 0.3916,
+     "minimax": 0.1893,
+     "mistral": 0.3014
+    }
+   },
+   "other": {
+    "questions": 46,
+    "misled": 0.3778,
+    "answered": 0.4102,
+    "abstention": 0.5898,
+    "correct_unsupported": 0.0324,
+    "misled_ci": [
+     0.2744,
+     0.4767
+    ],
+    "by_reader": {
+     "kimi": 0.5487,
+     "minimax": 0.2146,
+     "mistral": 0.37
+    }
+   }
+  },
+  "feature_associations": {
+   "cb_correct_share_r2_confounded": {
+    "rho": -0.1262,
+    "ci": [
+     -0.2663,
+     0.0148
+    ],
+    "n": 160
+   },
+   "gold_ambiguity_marks": {
+    "rho": 0.0349,
+    "ci": [
+     -0.1422,
+     0.2487
+    ],
+    "n": 160
+   },
+   "gold_has_digit": {
+    "rho": -0.3599,
+    "ci": [
+     -0.4966,
+     -0.2132
+    ],
+    "n": 160
+   },
+   "gold_mentions_in_source": {
+    "rho": -0.0832,
+    "ci": [
+     -0.2703,
+     0.0702
+    ],
+    "n": 160
+   },
+   "gold_tokens": {
+    "rho": 0.1051,
+    "ci": [
+     -0.0717,
+     0.2706
+    ],
+    "n": 160
+   },
+   "passage_numbers": {
+    "rho": -0.2576,
+    "ci": [
+     -0.4038,
+     -0.1014
+    ],
+    "n": 160
+   },
+   "passage_tokens": {
+    "rho": 0.0009,
+    "ci": [
+     -0.1264,
+     0.1448
+    ],
+    "n": 160
+   },
+   "q_clauses": {
+    "rho": 0.034,
+    "ci": [
+     -0.1174,
+     0.1895
+    ],
+    "n": 160
+   },
+   "q_entities": {
+    "rho": -0.1134,
+    "ci": [
+     -0.2618,
+     0.0347
+    ],
+    "n": 160
+   },
+   "q_how_many": {
+    "rho": -0.1012,
+    "ci": [
+     -0.1639,
+     -0.0664
+    ],
+    "n": 160
+   },
+   "q_support_overlap": {
+    "rho": 0.0367,
+    "ci": [
+     -0.1409,
+     0.1944
+    ],
+    "n": 160
+   },
+   "q_tokens": {
+    "rho": 0.0231,
+    "ci": [
+     -0.1452,
+     0.1873
+    ],
+    "n": 160
+   },
+   "support_tokens": {
+    "rho": 0.1032,
+    "ci": [
+     -0.0571,
+     0.2713
+    ],
+    "n": 160
+   }
+  },
+  "predictability": {
+   "calib->valid": {
+    "question_level": {
+     "r2_oos": -0.2933,
+     "spearman": 0.1315,
+     "n_test": 80
+    },
+    "candidate_level": {
+     "r2_oos_within": -0.0263,
+     "within_group_pair_auc": 0.4792,
+     "comparable_pairs": 96
+    },
+    "between_question_share_of_variance": 0.8967
+   },
+   "valid->calib": {
+    "question_level": {
+     "r2_oos": 0.0039,
+     "spearman": 0.2918,
+     "n_test": 80
+    },
+    "candidate_level": {
+     "r2_oos_within": 0.0084,
+     "within_group_pair_auc": 0.6755,
+     "comparable_pairs": 208
+    },
+    "between_question_share_of_variance": 0.8534
+   }
+  },
+  "question_level_cross_reader_spearman": {
+   "kimi~minimax": 0.501,
+   "kimi~mistral": 0.6413,
+   "minimax~mistral": 0.5099
+  }
+ }
+}

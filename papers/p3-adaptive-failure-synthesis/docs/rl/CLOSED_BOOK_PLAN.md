@@ -1,9 +1,12 @@
-# Paper 3 / RL-P4R3: Revised Closed-Book Experiment (plan and cost estimate; **not run**)
+# Paper 3 / RL-P4R3: Revised Closed-Book Experiment (plan and cost estimate)
 
-**Status:** proposal. It needs two things before execution:
-1. the author's approval;
-2. a Bedrock slot from P3.1, which has asked for no Paper 3 calls until P3.1 reports complete. Its campaign runs
-   from about Thu Dec 10, 01:00 ET for 24–48 h.
+**Status (2026-12-08, RL-P4R4):**
+- **Approved by the author** with a hard cap of $1.50 including retries (D089). **Not run yet.**
+- **P3.1 released one window for this job only:** Wed Dec 9, from P3.1's "day 2 finished" message (expected about
+  01:30 ET) until 20:00 ET; ≤ 1.5M tokens.
+- Nothing runs before that message, and nothing during the P3.1 campaign (from about Thu Dec 10, 01:00 ET).
+- **Runner:** `scripts/rl_p4r4_closed_book.py`. It refuses to run outside the window, without `--p31-released` or
+  without a deadline. Phase ledger `RL-P4R3`; one shared BudgetGuard; token cap 1.5M.
 
 Cost estimate: `scripts/rl_p4r3_analysis.py plan` → `reports/rl_p4r3/closed_book_plan.json`.
 
