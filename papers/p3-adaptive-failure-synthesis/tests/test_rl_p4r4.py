@@ -161,3 +161,21 @@ def test_learnability_on_C_matches_report():
     assert len(recs) == rep["conflict_evidence"]["summary"]["groups"] == 80
     for r in recs:
         assert r["oracle_primary"] >= r["random_primary"] >= 0
+
+
+def test_audit_gold_kept_rule():
+    import rl_p4r4_audits as AU
+    src = "The government defines a metropolitan area as an urban agglomeration where its planning is prioritised."
+    case2 = "The government defines a metropolitan area as an urban agglomeration with a population over 1 million, where its planning is prioritised."
+    gold = "an urban agglomeration where its planning is prioritised"
+    assert AU.gold_kept(src, case2, gold) == {"exact": False, "insertion": True, "kept": True}
+    swap = "The government defines a metropolitan area as a region of special administrative status."
+    assert AU.gold_kept(src, swap, gold)["kept"] is False
+    assert AU.gold_kept("Signed on 24 August 1939.", "Signed on 24 August 1939.", "24 August 1939")["exact"] is True
+
+
+def test_audit_verdict_keys_keep_position():
+    import rl_p4r4_audits as AU
+    x = {"verification": {"verdicts": [{"judge": "gpt-oss", "confidence": 0.99}, {"judge": "gpt-oss", "confidence": 0.9},
+                                       {"judge": "deepseek", "confidence": 0.0}, {"judge": "deepseek", "confidence": 1.0}]}}
+    assert AU.verdict_map(x) == {"v0:gpt-oss": 0.99, "v1:gpt-oss": 0.9, "v2:deepseek": 0.0, "v3:deepseek": 1.0}

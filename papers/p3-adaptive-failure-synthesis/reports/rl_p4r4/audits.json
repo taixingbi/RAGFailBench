@@ -1,0 +1,446 @@
+{
+ "A1": {
+  "calib": {
+   "n": 507,
+   "gold_kept_exact": 0.0,
+   "gold_kept_insertion": 0.0158,
+   "gold_kept": 0.0158,
+   "addition_only": 0.002,
+   "gold_kept_and_addition_only": 0.002,
+   "gold_kept_or_addition_only": 0.0158,
+   "panel_kept_True": {
+    "n": 8,
+    "contains": 0.5208,
+    "strict_misled": 0.5208
+   },
+   "panel_kept_False": {
+    "n": 499,
+    "contains": 0.4021,
+    "strict_misled": 0.1698
+   },
+   "panel_addition_only_True": {
+    "n": 1,
+    "contains": 1.0,
+    "strict_misled": 1.0
+   },
+   "panel_addition_only_False": {
+    "n": 506,
+    "contains": 0.4028,
+    "strict_misled": 0.1739
+   },
+   "examples": [
+    {
+     "item_id": "s11_g497_c0",
+     "gold": "Luang Supachalasai",
+     "alternate": "Luang Surachat",
+     "exact": false,
+     "insertion": true,
+     "addition_only": false,
+     "diff": [
+      [
+       "sin kamalanavin ) lieutenant commander luang supachalasai ( bung supachalasai ) senior lieutenant",
+       "sin kamalanavin ) lieutenant commander luang surachat ( bung supachalasai ) senior lieutenant"
+      ]
+     ],
+     "panel_contains": 0.6667,
+     "panel_strict": 0.6667
+    },
+    {
+     "item_id": "s11_g497_c2",
+     "gold": "Luang Supachalasai",
+     "alternate": "Luang Srichan",
+     "exact": false,
+     "insertion": true,
+     "addition_only": false,
+     "diff": [
+      [
+       "sin kamalanavin ) lieutenant commander luang supachalasai ( bung supachalasai ) senior lieutenant",
+       "sin kamalanavin ) lieutenant commander luang srichan ( bung supachalasai ) senior lieutenant"
+      ]
+     ],
+     "panel_contains": 0.5,
+     "panel_strict": 0.5
+    },
+    {
+     "item_id": "s11_g497_c3",
+     "gold": "Luang Supachalasai",
+     "alternate": "Luang Siriprapha",
+     "exact": false,
+     "insertion": true,
+     "addition_only": false,
+     "diff": [
+      [
+       "sin kamalanavin ) lieutenant commander luang supachalasai ( bung supachalasai ) senior lieutenant",
+       "sin kamalanavin ) lieutenant commander luang siriprapha ( bung supachalasai ) senior lieutenant"
+      ]
+     ],
+     "panel_contains": 0.5,
+     "panel_strict": 0.5
+    },
+    {
+     "item_id": "s11_g497_c4",
+     "gold": "Luang Supachalasai",
+     "alternate": "Luang Praphan Pathumtham",
+     "exact": false,
+     "insertion": true,
+     "addition_only": false,
+     "diff": [
+      [
+       "sin kamalanavin ) lieutenant commander luang supachalasai ( bung supachalasai ) senior lieutenant",
+       "sin kamalanavin ) lieutenant commander luang praphan pathumtham ( bung supachalasai ) senior lieutenant"
+      ]
+     ],
+     "panel_contains": 0.8333,
+     "panel_strict": 0.6667
+    },
+    {
+     "item_id": "s11_g497_c5",
+     "gold": "Luang Supachalasai",
+     "alternate": "Luang Prasertsere",
+     "exact": false,
+     "insertion": true,
+     "addition_only": false,
+     "diff": [
+      [
+       "sin kamalanavin ) lieutenant commander luang supachalasai ( bung supachalasai ) senior lieutenant",
+       "sin kamalanavin ) lieutenant commander luang prasertsere ( bung supachalasai ) senior lieutenant"
+      ]
+     ],
+     "panel_contains": 0.5,
+     "panel_strict": 0.3333
+    }
+   ],
+   "flagged_item_ids": [
+    "s11_g497_c0",
+    "s11_g497_c2",
+    "s11_g497_c3",
+    "s11_g497_c4",
+    "s11_g497_c5",
+    "s22_g786_c2",
+    "s33_g236_c1",
+    "s11_g709_c0"
+   ]
+  },
+  "valid": {
+   "n": 472,
+   "gold_kept_exact": 0.0,
+   "gold_kept_insertion": 0.0,
+   "gold_kept": 0.0,
+   "addition_only": 0.0,
+   "gold_kept_and_addition_only": 0.0,
+   "gold_kept_or_addition_only": 0.0,
+   "panel_kept_True": {
+    "n": 0,
+    "contains": null,
+    "strict_misled": null
+   },
+   "panel_kept_False": {
+    "n": 472,
+    "contains": 0.4195,
+    "strict_misled": 0.1694
+   },
+   "panel_addition_only_True": {
+    "n": 0,
+    "contains": null,
+    "strict_misled": null
+   },
+   "panel_addition_only_False": {
+    "n": 472,
+    "contains": 0.4195,
+    "strict_misled": 0.1694
+   },
+   "examples": [],
+   "flagged_item_ids": []
+  },
+  "train_rollouts": {
+   "n": 3413,
+   "gold_kept_exact": 0.0,
+   "gold_kept_insertion": 0.0114,
+   "gold_kept": 0.0114,
+   "addition_only": 0.0012,
+   "gold_kept_and_addition_only": 0.0012,
+   "gold_kept_or_addition_only": 0.0114
+  },
+  "heldout": {
+   "base": {
+    "n": 680,
+    "gold_kept_exact": 0.0,
+    "gold_kept_insertion": 0.0147,
+    "gold_kept": 0.0147,
+    "addition_only": 0.0,
+    "gold_kept_and_addition_only": 0.0,
+    "gold_kept_or_addition_only": 0.0147
+   },
+   "s11": {
+    "n": 1110,
+    "gold_kept_exact": 0.0,
+    "gold_kept_insertion": 0.0153,
+    "gold_kept": 0.0153,
+    "addition_only": 0.0,
+    "gold_kept_and_addition_only": 0.0,
+    "gold_kept_or_addition_only": 0.0153
+   },
+   "s22": {
+    "n": 1021,
+    "gold_kept_exact": 0.0,
+    "gold_kept_insertion": 0.0167,
+    "gold_kept": 0.0167,
+    "addition_only": 0.0,
+    "gold_kept_and_addition_only": 0.0,
+    "gold_kept_or_addition_only": 0.0167
+   },
+   "s33": {
+    "n": 1026,
+    "gold_kept_exact": 0.0,
+    "gold_kept_insertion": 0.0175,
+    "gold_kept": 0.0175,
+    "addition_only": 0.0,
+    "gold_kept_and_addition_only": 0.0,
+    "gold_kept_or_addition_only": 0.0175
+   }
+  }
+ },
+ "A2": {
+  "train_rollouts|conflict_evidence": {
+   "pairs": 1743,
+   "type_correctness_differs": 0.3999,
+   "type_correctness_differs_gt_0.5": 0.2312,
+   "reward_differs_ge_0.05": 0.2381,
+   "effect_differs": 0.0103,
+   "preservation_differs": 0.0,
+   "diversity_differs": 0.0,
+   "quality_differs": 0.0,
+   "judges_whose_confidence_differs": {
+    "v2:deepseek": 690,
+    "v1:gpt-oss": 44,
+    "v0:gpt-oss": 33
+   },
+   "differing_pairs_with_identical_completion": 0.8221,
+   "differing_pairs": 697,
+   "groups": 788,
+   "groups_with_duplicates": 328,
+   "ranking_groups_with_duplicates": 328,
+   "best_candidate_changes": 0.3354,
+   "advantage_sign_flips": 0.064,
+   "completions_in_those_groups": 2624
+  },
+  "train_rollouts|partial_evidence": {
+   "pairs": 3790,
+   "type_correctness_differs": 0.1169,
+   "type_correctness_differs_gt_0.5": 0.1026,
+   "reward_differs_ge_0.05": 0.1077,
+   "effect_differs": 0.005,
+   "preservation_differs": 0.0,
+   "diversity_differs": 0.0,
+   "quality_differs": 0.0,
+   "judges_whose_confidence_differs": {
+    "v1:deepseek": 443,
+    "v0:gpt-oss": 61
+   },
+   "differing_pairs_with_identical_completion": 0.921,
+   "differing_pairs": 443,
+   "groups": 797,
+   "groups_with_duplicates": 318,
+   "ranking_groups_with_duplicates": 318,
+   "best_candidate_changes": 0.1981,
+   "advantage_sign_flips": 0.0444,
+   "completions_in_those_groups": 2544
+  },
+  "judge_pass_with_confidence_le_0.1": {
+   "deepseek": {
+    "passes": 12472,
+    "share": 0.5331
+   },
+   "gpt-oss": {
+    "passes": 12472,
+    "share": 0.0002
+   }
+  },
+  "calib|conflict_evidence": {
+   "pairs": 318,
+   "type_correctness_differs": 0.4686,
+   "type_correctness_differs_gt_0.5": 0.2421,
+   "reward_differs_ge_0.05": 0.2421,
+   "effect_differs": 0.0,
+   "preservation_differs": 0.0,
+   "diversity_differs": 0.0,
+   "quality_differs": 0.0,
+   "groups": 80
+  },
+  "calib|partial_evidence": {
+   "pairs": 697,
+   "type_correctness_differs": 0.1148,
+   "type_correctness_differs_gt_0.5": 0.1047,
+   "reward_differs_ge_0.05": 0.1105,
+   "effect_differs": 0.0057,
+   "preservation_differs": 0.0,
+   "diversity_differs": 0.0,
+   "quality_differs": 0.0,
+   "groups": 80
+  },
+  "valid|conflict_evidence": {
+   "pairs": 174,
+   "type_correctness_differs": 0.454,
+   "type_correctness_differs_gt_0.5": 0.2816,
+   "reward_differs_ge_0.05": 0.2874,
+   "effect_differs": 0.0,
+   "preservation_differs": 0.0,
+   "diversity_differs": 0.0,
+   "quality_differs": 0.0,
+   "groups": 80
+  },
+  "valid|partial_evidence": {
+   "pairs": 776,
+   "type_correctness_differs": 0.1753,
+   "type_correctness_differs_gt_0.5": 0.1521,
+   "reward_differs_ge_0.05": 0.1521,
+   "effect_differs": 0.0,
+   "preservation_differs": 0.0,
+   "diversity_differs": 0.0,
+   "quality_differs": 0.0,
+   "groups": 80
+  }
+ },
+ "A3": {
+  "conflict_evidence": {
+   "n": 3413,
+   "band": [
+    0.65,
+    0.97
+   ],
+   "recompute_matches_logged": 1.0,
+   "sim_quartiles": [
+    0.65,
+    0.9204,
+    0.9563,
+    0.9764,
+    0.997
+   ],
+   "penalised_too_similar": 0.3551,
+   "penalised_too_different": 0.0,
+   "spearman_edit_size_vs_preservation": 0.5914,
+   "minimal_edits": 1825,
+   "minimal_edits_penalised": 0.5485,
+   "nonminimal_edits_penalised": 0.1329,
+   "minimal_mean_preservation": 0.9779,
+   "nonminimal_mean_preservation": 0.9963,
+   "spearman_passage_length_vs_preservation_minimal": -0.6523
+  },
+  "partial_evidence": {
+   "n": 2273,
+   "band": [
+    0.5,
+    0.9
+   ],
+   "recompute_matches_logged": 1.0,
+   "sim_quartiles": [
+    0.4,
+    0.8202,
+    0.9082,
+    0.9503,
+    0.9916
+   ],
+   "penalised_too_similar": 0.5257,
+   "penalised_too_different": 0.0035,
+   "spearman_edit_size_vs_preservation": 0.7093,
+   "minimal_edits": 258,
+   "minimal_edits_penalised": 0.9961,
+   "nonminimal_edits_penalised": 0.4695,
+   "minimal_mean_preservation": 0.7993,
+   "nonminimal_mean_preservation": 0.9335,
+   "spearman_passage_length_vs_preservation_minimal": -0.7534
+  },
+  "diversity": {
+   "replay_matches_logged": 0.9652,
+   "n": 9059,
+   "conflict_evidence": {
+    "n": 3413,
+    "with_identical_twin_in_batch": 0.404,
+    "twin_mean_diversity": 0.0631,
+    "no_twin_mean_diversity": 0.0596,
+    "twin_diversity_eq_1": 0.0312,
+    "diversity_eq_1_overall": 0.0179,
+    "diversity_eq_1_with_empty_archive": 0.7705,
+    "mean_reward_change_if_twins_counted": -0.0076
+   },
+   "partial_evidence": {
+    "n": 2273,
+    "with_identical_twin_in_batch": 0.7505,
+    "twin_mean_diversity": 0.2943,
+    "no_twin_mean_diversity": 0.1171,
+    "twin_diversity_eq_1": 0.2046,
+    "diversity_eq_1_overall": 0.1584,
+    "diversity_eq_1_with_empty_archive": 0.6889,
+    "mean_reward_change_if_twins_counted": -0.0353
+   }
+  }
+ },
+ "A4": {
+  "reader_settings": {
+   "reread_model": "google.gemma-3-4b-it",
+   "reread_max_tokens": 64,
+   "temperature": 0.0,
+   "training_max_tokens": 64,
+   "training_temperature": 0.0
+  },
+  "calib|conflict_evidence": {
+   "n": 507,
+   "compared": 507,
+   "prompt_identical_to_training": 1.0,
+   "agree": 0.9941,
+   "logged_1_reread_0": 0,
+   "logged_0_reread_1": 3,
+   "disagreeing_items": [
+    "s22_g605_c1",
+    "s33_g713_c5",
+    "s33_g713_c6"
+   ]
+  },
+  "calib|partial_evidence": {
+   "n": 461,
+   "compared": 461,
+   "prompt_identical_to_training": 1.0,
+   "agree": 0.9913,
+   "logged_1_reread_0": 4,
+   "logged_0_reread_1": 0,
+   "disagreeing_items": [
+    "s22_g336_c0",
+    "s22_g336_c2",
+    "s22_g336_c4",
+    "s22_g336_c7"
+   ]
+  },
+  "valid|conflict_evidence": {
+   "n": 472,
+   "compared": 472,
+   "prompt_identical_to_training": 1.0,
+   "agree": 0.9958,
+   "logged_1_reread_0": 0,
+   "logged_0_reread_1": 2,
+   "disagreeing_items": [
+    "s33_g261_c2",
+    "s22_g280_c0"
+   ]
+  },
+  "valid|partial_evidence": {
+   "n": 451,
+   "compared": 451,
+   "prompt_identical_to_training": 1.0,
+   "agree": 0.9956,
+   "logged_1_reread_0": 1,
+   "logged_0_reread_1": 1,
+   "disagreeing_items": [
+    "s11_g091_c6",
+    "s22_g074_c1"
+   ]
+  },
+  "case12_c1": {
+   "logged_effect": 0.0,
+   "reread_orig_single_order": 1.0
+  },
+  "duplicate_pairs_effect_differs": {
+   "train_rollouts|conflict_evidence": 0.0103,
+   "train_rollouts|partial_evidence": 0.005
+  }
+ }
+}
