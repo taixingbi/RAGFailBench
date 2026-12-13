@@ -34,7 +34,15 @@ numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
   - Training-reader conflict rewards pick no better than random.
   - Most outcome variance is between questions.
   - See [docs/rl/RL_P4R3_PROTOCOL.md](docs/rl/RL_P4R3_PROTOCOL.md).
-- **`Paper 3 / RL-P4R6` validation of matcher v3 (2026-12-13, CPU only): evaluated; awaiting the author's review.**
+- **`Paper 3 / RL-P4R7` matcher v4 and candidate R1 (2026-12-13, CPU only): awaiting the author's review.**
+  - Matcher v4: operator-specific (conflict from v2 without v3's descriptive rule; partial from v3 with
+    question-aware under-specification). Development results only.
+  - Candidate R1 specified (not adopted); fresh validation on the confirmation set pre-registered, not run.
+  - See [docs/rl/MATCHER_V4_DESIGN.md](docs/rl/MATCHER_V4_DESIGN.md),
+    [docs/rl/R1_CANDIDATE_SPEC.md](docs/rl/R1_CANDIDATE_SPEC.md) and
+    [docs/rl/RL_P4R7_VALIDATION_PROTOCOL.md](docs/rl/RL_P4R7_VALIDATION_PROTOCOL.md).
+- **`Paper 3 / RL-P4R6` validation of matcher v3 (2026-12-13, CPU only): reviewed; reference labels AI-drafted and
+  author-accepted, not independent human annotation.**
   - 80 reader replies from C outside the reviewed cases; labels AI-drafted and accepted unchanged by the author (a
     deviation from the registered blind human labels).
   - v3's partial `under_specified` category is supported (15 / 16 where v2 and v3 disagree); on conflict replies v3

@@ -1,0 +1,69 @@
+{
+ "note": "development results only (in-sample); see RL_P4R7_VALIDATION_PROTOCOL.md",
+ "dev_checks_19_cases": {
+  "n": 52,
+  "v3_pass": 52,
+  "v4_pass": 52,
+  "v4_failures": []
+ },
+ "p4r6_rows": {
+  "conflict_evidence": {
+   "n": 40,
+   "strict_acc": {
+    "v2": 1.0,
+    "v3": 0.925,
+    "v4": 1.0
+   },
+   "fine_acc": {
+    "v3": 0.875,
+    "v4": 1.0
+   },
+   "v4_errors": []
+  },
+  "partial_evidence": {
+   "n": 39,
+   "strict_acc": {
+    "v2": 0.5128205128205128,
+    "v3": 0.8974358974358975,
+    "v4": 0.9743589743589743
+   },
+   "fine_acc": {
+    "v3": 0.8974358974358975,
+    "v4": 0.9743589743589743
+   },
+   "v4_errors": [
+    {
+     "annotation_id": "MV70",
+     "stratum": "random",
+     "label": "under_specified",
+     "v3": "incorrect",
+     "v4": "incorrect",
+     "reply": "New York"
+    }
+   ]
+  }
+ },
+ "change_rates_C": {
+  "conflict_evidence": {
+   "reads": 7027,
+   "strict_changes_v3_to_v4": 31,
+   "strict_change_share": 0.0044,
+   "v3_to_v4_changed": {
+    "both_unflagged -> both_ack": 50,
+    "both_unflagged -> misled": 27,
+    "correct -> other": 5,
+    "misled -> both_unflagged": 4,
+    "other -> correct": 3
+   }
+  },
+  "partial_evidence": {
+   "reads": 3220,
+   "strict_changes_v3_to_v4": 38,
+   "strict_change_share": 0.0118,
+   "v3_to_v4_changed": {
+    "incorrect -> under_specified": 34,
+    "under_specified -> incorrect": 4
+   }
+  }
+ }
+}
