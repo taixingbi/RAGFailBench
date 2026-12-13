@@ -34,7 +34,13 @@ numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
   - Training-reader conflict rewards pick no better than random.
   - Most outcome variance is between questions.
   - See [docs/rl/RL_P4R3_PROTOCOL.md](docs/rl/RL_P4R3_PROTOCOL.md).
-- **`Paper 3 / RL-P4R5` offline reward ablation (2026-12-13, CPU only): awaiting the author's review.**
+- **`Paper 3 / RL-P4R6` blind validation of matcher v3 (2026-12-13, CPU only): sheet prepared, awaiting the
+  author's annotation.**
+  - 80 reader replies from C outside the reviewed cases (40 conflict, 40 partial), a random and an enriched stratum
+    per operator; reader, matcher labels and stratum hidden.
+  - Evaluation frozen before annotation. See [docs/rl/RL_P4R6_PROTOCOL.md](docs/rl/RL_P4R6_PROTOCOL.md) and the
+    [annotation guide](docs/rl/MATCHER_V3_ANNOTATION_GUIDE.md).
+- **`Paper 3 / RL-P4R5` offline reward ablation (2026-12-13, CPU only): reviewed; matcher v3 validation in RL-P4R6.**
   - Neutral `type_correctness` removes the duplicate-reward artefact without changing ranking quality.
   - Revised preservation / diversity are near-constant on near-copy candidates.
   - Matcher v3 and the revised taxonomies are candidates; the v3 effect's gain on C does not replicate on V.
