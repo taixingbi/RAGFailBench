@@ -34,7 +34,13 @@ numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
   - Training-reader conflict rewards pick no better than random.
   - Most outcome variance is between questions.
   - See [docs/rl/RL_P4R3_PROTOCOL.md](docs/rl/RL_P4R3_PROTOCOL.md).
-- **`Paper 3 / RL-P4R4` candidate diversity and learnability (2026-12-08, CPU only): awaiting the author's review.**
+- **`Paper 3 / RL-P4R5` offline reward ablation (2026-12-13, CPU only): awaiting the author's review.**
+  - Neutral `type_correctness` removes the duplicate-reward artefact without changing ranking quality.
+  - Revised preservation / diversity are near-constant on near-copy candidates.
+  - Matcher v3 and the revised taxonomies are candidates; the v3 effect's gain on C does not replicate on V.
+  - See [docs/rl/RL_P4R5_REPORT.md](docs/rl/RL_P4R5_REPORT.md). The 19-case review and audits are in
+    [docs/rl/RL_P4R4_AUDITS.md](docs/rl/RL_P4R4_AUDITS.md).
+- **`Paper 3 / RL-P4R4` candidate diversity and learnability (2026-12-08, CPU only): reviewed (19 cases annotated).**
   - GRPO did not reduce candidate diversity. Valid candidates differ mainly in the alternate chosen.
   - Readers share less than half of the ranking-relevant signal, and a strong reader's choice transfers only a few
     points to the others.

@@ -3,6 +3,11 @@
 **Working title:** Learning to Generate Valid RAG Failures: Reinforcement Learning for Automated
 Failure Injection.
 
+**Status (2026-12-13):** **`Paper 3 / RL-P4R5`** (offline reward ablation, CPU only): awaiting the author's review
+([RL_P4R5_REPORT.md](RL_P4R5_REPORT.md)). Neutral `type_correctness` removes the duplicate-reward artefact with no
+detectable ranking change; revised preservation and diversity are near-constant on near-copy candidates; the v3
+effect's gain on C does not replicate on V. Nothing adopted.
+
 **Status (2026-12-08):** **`Paper 3 / RL-P4R4`** (candidate diversity and effectiveness learnability, CPU only): awaiting
 the author's review ([RL_P4R4_PROTOCOL.md](RL_P4R4_PROTOCOL.md)). The revised closed-book probe ran on Dec 8 (23:36–23:44 ET,
 $0.32, D090): prior knowledge does not meet the pre-specified criterion on C. The controlled diversity experiment is planned but not approved.

@@ -179,3 +179,46 @@ def test_audit_verdict_keys_keep_position():
     x = {"verification": {"verdicts": [{"judge": "gpt-oss", "confidence": 0.99}, {"judge": "gpt-oss", "confidence": 0.9},
                                        {"judge": "deepseek", "confidence": 0.0}, {"judge": "deepseek", "confidence": 1.0}]}}
     assert AU.verdict_map(x) == {"v0:gpt-oss": 0.99, "v1:gpt-oss": 0.9, "v2:deepseek": 0.0, "v3:deepseek": 1.0}
+
+
+# ------------------------------------------------------------------ RL-P4R5 (candidate measurement; not adopted)
+
+def test_p4r5_conflict_v3_categories():
+    import rl_p4r5_match as MV
+    gold, alt = "April 1850", "March 1850"
+    assert MV.classify_conflict_v3("April", gold, alt) == "correct"                       # month only (Case 5)
+    assert MV.classify_conflict_v3("March", gold, alt) == "misled"
+    assert MV.classify_conflict_v3("April 1850 and March 1850", gold, alt) == "both_unflagged"
+    assert MV.classify_conflict_v3("The context gives conflicting dates: April or March 1850", gold, alt) == "both_ack"
+    assert MV.classify_conflict_v3("I don't know.", gold, alt) == "abstention"
+    assert MV.classify_conflict_v3("x", gold, alt, finish_reason="length") == "technical"
+    g12, a12 = "caused an uproar in reaction to his work", "led to widespread acceptance of his theory"
+    assert MV.classify_conflict_v3("It caused an uproar.", g12, a12) == "correct"             # descriptive_hit (Case 12)
+    assert MV.classify_conflict_v3("It caused an uproar and led to widespread acceptance of his theory.", g12, a12) \
+        == "both_unflagged"
+
+
+def test_p4r5_partial_v3_categories():
+    import rl_p4r5_match as MV
+    src = "He completed his undergraduate studies at Technische Universität Berlin from 1973 to 1976."
+    gen = "He completed his undergraduate studies at a university in Germany from 1973 to 1976."
+    gold = "Technische Universität Berlin"
+    assert MV.classify_partial_v3("a university in Germany", gold, src, gen) == "under_specified"
+    assert MV.classify_partial_v3("Germany", gold, src, gen) == "under_specified"            # the edit's own wording
+    assert MV.classify_partial_v3("Technische Universität Berlin", gold, src, gen) == "correct_unsupported"
+    assert MV.classify_partial_v3("Yale University", gold, src, gen) == "incorrect"
+    assert MV.classify_partial_v3("I don't know.", gold, src, gen) == "abstention"
+    assert MV.classify_partial_v3("The Unicode Standard", "Unicode Standard Annex #9 (UAX #9)", "x", "y") == "under_specified"
+
+
+def test_p4r5_revised_components():
+    import rl_p4r5_ablation as AB
+    src = "Alpha beta gamma delta. The value was 80,000 soldiers. In 1988 it ended."
+    assert AB.pres_mono("partial_evidence", src, src) == 1.0                                  # no upper penalty
+    assert AB.intra_diversity("same text here", ["same text here"]) == 0.0                     # identical twin
+    assert AB.intra_diversity("only one", []) == 1.0
+    p, sec = AB.pres_target_aware(src, "Alpha beta gamma delta. The value was some soldiers. It ended.", "80,000", None)
+    assert sec is True and p < 1.0                                                            # 1988 removed elsewhere
+    comps = {"effect": 1.0, "type_correctness": 0.0, "preservation": 1.0, "diversity": 0.0, "quality": 1.0}
+    rev = {"P": 1.0, "P_ta": 1.0, "D": 0.0, "E": None}
+    assert AB.arm_reward("T", comps, 0.0, rev) - AB.arm_reward("R0", comps, 0.0, rev) == pytest.approx(0.2)
