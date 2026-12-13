@@ -176,3 +176,13 @@ def test_r1_effect_modes():
     assert e4["effect"] == 0.0                                  # under-specified is not misleading
     with pytest.raises(ValueError):
         R1.r1_components(it, logged, [], effect_mode="E3")
+
+
+def test_validation_inputs_frozen():
+    """RL_P4R7_VALIDATION_PROTOCOL.md: matcher v4, R1 and their dependencies are frozen until the confirmation-set
+    evaluation. A changed file is a new version and needs its own fresh validation."""
+    import hashlib
+    import json
+    freeze = json.loads((HERE / "reports" / "rl_p4r7" / "freeze.json").read_text())
+    changed = [f for f, h in freeze["sha256"].items() if hashlib.sha256((HERE / f).read_bytes()).hexdigest() != h]
+    assert changed == []

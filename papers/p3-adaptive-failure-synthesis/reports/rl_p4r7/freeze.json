@@ -1,0 +1,19 @@
+{
+ "frozen_on": "2026-12-13",
+ "protocol": "docs/rl/RL_P4R7_VALIDATION_PROTOCOL.md",
+ "sha256": {
+  "scripts/rl_p4r7_match.py": "b70eefff9b143510bdce103c42f04b034ded7f576f990891224c8cb30c919ed3",
+  "scripts/rl_p4r7_r1.py": "8f7e1cc6811732ebf31b68e03f0a20efb057730b1f702c8cf18e8bbd62426651",
+  "scripts/rl_p4r5_match.py": "17bbae8902b68e2b65b27e9efdc53aac8128604608326b0cc357bb188dca646a",
+  "scripts/rl_p4r5_ablation.py": "c768f21e87cb26d87a92e13faf41f1d999785044fb0ac26c63d08312b5341c5a",
+  "scripts/rl_p4r4_diversity.py": "e354c20c606e2613f2a8f12256b661b663402f861047d8f448ea2d3740cb2d00",
+  "scripts/rl_p4r4_audits.py": "f737c856c6ff95078886557dbec0392967f0700469d1b301fa1017c035ade501",
+  "scripts/rl_p4r6_blind.py": "b4878747c74230fc7b23596eb59c4bb5c703383d3c44a393132d6dc1b0e30b01",
+  "training/answer_match.py": "5a8d117603b814e6cb26fce89fc0e47c5f9a3fe8a84aa928c21c1b607ebd6aac",
+  "training/reader_effect.py": "e3edbc132a8410254874faf228c55cd593690da70d027b85f0caf34f7c5965a8"
+ },
+ "platform": {
+  "commit": "7b011e009e29e3c451ccc32c9f8ee6c8a2031cc0",
+  "note": "R1 uses ragfailbench.rl.rewards.final_reward / RewardWeights and ragfailbench.utils.char_ngrams / jaccard at this commit; platform changes must stay backward compatible (CLAUDE.md), and any change to these functions before the confirmation evaluation is recorded as a deviation."
+ }
+}
