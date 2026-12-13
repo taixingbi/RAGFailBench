@@ -12,7 +12,7 @@ Each case shows:
 
 Outcomes use the registered matcher (see HUMAN_ANNOTATION_GUIDE.md): correct · misled · confusion_ack / confusion_unresolved · abstention · ambiguous · technical. The closed-book column used R0's 'context only' prompt, so it is a confounded knowledge proxy. The revised neutral probe replaces it after it runs.
 
-Your notes go in `reports/rl_p4r4/case_review.csv`; every human field there is empty.
+Your notes go in `reports/rl_p4r4/case_review.csv`. Regenerating this sheet keeps filled human fields.
 
 ## Case 1 · R034 · Pure position-following
 

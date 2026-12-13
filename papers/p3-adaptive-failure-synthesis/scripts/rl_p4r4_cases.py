@@ -5,7 +5,8 @@
 Same 19 cases as RL-P4R3 (REPRESENTATIVE_CASES.md is kept unchanged). Added per case: a compact view of what the
 generated passage changed, every reader's verdicts, the reasons for disagreement derived mechanically from the stored
 outcomes, the other candidates of the same group (what GRPO could compare), and a note on what the case shows for
-the RL-P4R4 hypotheses. Nothing here is a human judgement; the review CSV has empty human fields.
+the RL-P4R4 hypotheses. Nothing here is a human judgement: the script writes empty human fields for new rows and
+keeps the author's filled fields when the sheet is regenerated (``write_sheet``).
 """
 from __future__ import annotations
 
@@ -191,7 +192,7 @@ def main() -> None:
           "Outcomes use the registered matcher (see HUMAN_ANNOTATION_GUIDE.md): correct · misled · confusion_ack / "
           "confusion_unresolved · abstention · ambiguous · technical. The closed-book column used R0's 'context only' "
           "prompt, so it is a confounded knowledge proxy. The revised neutral probe replaces it after it runs.",
-          "", "Your notes go in `reports/rl_p4r4/case_review.csv`; every human field there is empty.", ""]
+          "", "Your notes go in `reports/rl_p4r4/case_review.csv`. Regenerating this sheet keeps filled human fields.", ""]
     csv_rows = []
     for k, (rid, title, reveals) in enumerate(CASES, 1):
         r = rows[rid]
@@ -251,12 +252,37 @@ def main() -> None:
         csv_rows.append({"case": k, "review_id": rid, "item_id": r["item_id"], "operator": op, "title": title,
                          **{f: "" for f in HUMAN_FIELDS}})
     OUT_MD.write_text("\n".join(md), encoding="utf-8")
-    OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
-    with OUT_CSV.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(csv_rows[0]))
+    kept = write_sheet(OUT_CSV, csv_rows)
+    print(OUT_MD, len(CASES), f"annotated rows kept: {kept}")
+
+
+def write_sheet(path: Path, rows: list[dict]) -> int:
+    """Write the review sheet without losing the author's notes.
+
+    ``rows`` come from the generator with empty human fields. Filled human fields already in ``path`` are copied over,
+    matched on (review_id, item_id). If an annotated row would disappear, nothing is written. Returns the number of
+    rows whose notes were kept.
+    """
+    old = {}
+    if path.exists():
+        with path.open(encoding="utf-8", newline="") as f:
+            old = {(r["review_id"], r["item_id"]): r for r in csv.DictReader(f)}
+    new_keys = {(r["review_id"], r["item_id"]) for r in rows}
+    lost = [k for k, r in old.items() if k not in new_keys and any(r.get(h) for h in HUMAN_FIELDS)]
+    if lost:
+        raise SystemExit(f"refusing to overwrite {path}: annotated rows would be dropped: {lost}")
+    out, kept = [], 0
+    for r in rows:
+        prev = old.get((r["review_id"], r["item_id"]), {})
+        notes = {h: prev.get(h, "") for h in HUMAN_FIELDS}
+        kept += any(notes.values())
+        out.append({**r, **notes})
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(out[0]))
         w.writeheader()
-        w.writerows(csv_rows)
-    print(OUT_MD, len(CASES))
+        w.writerows(out)
+    return kept
 
 
 if __name__ == "__main__":

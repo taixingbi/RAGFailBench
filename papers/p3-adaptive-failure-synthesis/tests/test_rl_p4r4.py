@@ -116,12 +116,35 @@ def test_closed_book_requests_and_window():
     assert CB.CAPS["phase:RL-P4R3"] == 1.50 and CB.TOKEN_CAP == 1_500_000
 
 
-def test_case_review_sheet_has_empty_human_fields():
+def test_case_review_sheet_structure():
+    import rl_p4r4_cases as CS
     p = HERE / "reports" / "rl_p4r4" / "case_review.csv"
     rows = list(csv.DictReader(p.open(encoding="utf-8")))
-    assert len(rows) == 19
-    human = [k for k in rows[0] if k.startswith("human_")]
-    assert human and all(r[k] == "" for r in rows for k in human)
+    assert len(rows) == 19 == len(CS.CASES)
+    assert [r["review_id"] for r in rows] == [c[0] for c in CS.CASES]
+    assert all(h in rows[0] for h in CS.HUMAN_FIELDS)
+
+
+def test_case_sheet_regeneration_keeps_notes(tmp_path):
+    import rl_p4r4_cases as CS
+    p = tmp_path / "sheet.csv"
+    blank = lambda rid, iid: {"case": 1, "review_id": rid, "item_id": iid, "operator": "op", "title": "t",  # noqa: E731
+                              **{h: "" for h in CS.HUMAN_FIELDS}}
+    assert CS.write_sheet(p, [blank("R1", "a"), blank("R2", "b")]) == 0          # fresh sheet: generator writes empty
+    rows = list(csv.DictReader(p.open(encoding="utf-8")))
+    assert all(r[h] == "" for r in rows for h in CS.HUMAN_FIELDS)
+    rows[0]["human_notes"] = "author's note, with a comma"
+    with p.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    assert CS.write_sheet(p, [blank("R1", "a"), blank("R2", "b"), blank("R3", "c")]) == 1
+    rows = {r["review_id"]: r for r in csv.DictReader(p.open(encoding="utf-8"))}
+    assert rows["R1"]["human_notes"] == "author's note, with a comma"            # kept
+    assert rows["R2"]["human_notes"] == rows["R3"]["human_notes"] == ""          # untouched / new rows empty
+    with pytest.raises(SystemExit):                                              # dropping an annotated row
+        CS.write_sheet(p, [blank("R2", "b")])
+    assert rows["R1"]["human_notes"] == list(csv.DictReader(p.open(encoding="utf-8")))[0]["human_notes"]
 
 
 def test_historical_review_and_annotation_sheets_untouched():
