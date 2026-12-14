@@ -34,6 +34,11 @@ numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
   - Training-reader conflict rewards pick no better than random.
   - Most outcome variance is between questions.
   - See [docs/rl/RL_P4R3_PROTOCOL.md](docs/rl/RL_P4R3_PROTOCOL.md).
+- **`Paper 3 / RL-P4R8` candidate strategy and reward learnability (2026-12-13, offline, $0): validity dominates the
+  signal; held-out effectiveness headroom is small (+0.02 conflict, +0.04 partial). No conflict effectiveness RL
+  recommended; a partial-only controlled generation experiment is proposed, not run.**
+  - See [docs/rl/RL_P4R8_REPORT.md](docs/rl/RL_P4R8_REPORT.md) and
+    [docs/rl/CONTROLLED_GENERATION_EXPERIMENT_PLAN.md](docs/rl/CONTROLLED_GENERATION_EXPERIMENT_PLAN.md).
 - **`Paper 3 / RL-P4R7` matcher v4, candidate R1 and confirmation validation (2026-12-13): evaluated on
   AI-assisted labels; v4 not validated (partial misses M1), R1 shows no ranking or best-of-N gain, no GRPO pilot.**
   - Results and exploratory analyses: [docs/rl/RL_P4R7_REPORT.md](docs/rl/RL_P4R7_REPORT.md).
