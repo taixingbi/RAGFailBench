@@ -1,0 +1,42 @@
+{
+ "definition": "RL_P4R3_PROTOCOL.md section 5; group draw as rl_p4r_data (seed 2026, same stream)",
+ "summary": {
+  "partial_evidence": {
+   "prompts": 44,
+   "pages": 42,
+   "valid_candidates": 249
+  },
+  "conflict_evidence": {
+   "prompts": 106,
+   "pages": 94,
+   "valid_candidates": 626
+  }
+ },
+ "published_counts_RL_P4R3": {
+  "conflict_evidence": {
+   "prompts": 106,
+   "pages": 94,
+   "valid": 618
+  },
+  "partial_evidence": {
+   "prompts": 44,
+   "pages": 42,
+   "valid": 240
+  },
+  "note": "the published valid counts equal the mean over each prompt's eligible groups (617.5 / 240.5), not a fixed draw"
+ },
+ "page_overlap": {
+  "calib_valid": 0,
+  "dev_rl_p3b": 0
+ },
+ "source_rollouts": {
+  "s11": "bde7979f05a6941e87e47096eebcc27a1b313f2f475958d1472e8266e95dbbe1",
+  "s22": "03b19d18891bf80686dd404f32f063ffc163e0b83089b6b3a0e4db12863d33ec",
+  "s33": "8601f21abcfe84f2def9f562bdd2ee895ad8f2e0ee7af563f61354f6aab58d09"
+ },
+ "files": {
+  "items_confirm.jsonl": "d931de5a8a37506dee02c01b3e14e41e96f58444452290286ce585af2715675c",
+  "groups_confirm.jsonl": "5709f4b15946abf6811542adc4ebcd1f3f39deef746708d9d23793dbf20aa795"
+ },
+ "replies_read": false
+}
