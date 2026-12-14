@@ -77,3 +77,22 @@ def test_sheet_blind_and_key_frozen():
     assert not hidden & set(rows[0])
     readers = ("gemma", "kimi", "minimax", "mistral")
     assert not any(r.lower() in json.dumps(list(rows[0])).lower() for r in readers)
+
+
+def test_explore_sensitivity_drops_unsure_and_counts_confusions():
+    import rl_p4r7_explore as EX
+
+    def row(i, op, stratum, hs, v4s, conf, fine="under_specified", v4="incorrect"):
+        return {"annotation_id": i, "operator": op, "stratum": stratum, "group_id": i, "human_fine": fine,
+                "human_strict": hs, "human_coarse": "x", "v2_strict": hs, "v3_strict": v4s, "v4_strict": v4s,
+                "v2_coarse": "x", "v3_coarse": "x", "v4_coarse": "x", "v3": v4, "v4": v4, "_conf": conf}
+    used = [row("A", "partial_evidence", "random", 0, 1, "unsure"),
+            row("B", "partial_evidence", "random", 1, 1, "sure", "incorrect", "incorrect"),
+            row("C", "partial_evidence", "random", 0, 0, "sure", "abstention", "abstention")]
+    sheet = [{"annotation_id": r["annotation_id"], "h_confidence": r["_conf"]} for r in used]
+    s = EX.sensitivity(used, sheet)
+    assert s["unsure_ids"] == ["A"]
+    assert s["partial_evidence"]["excluded"] == 1 and s["partial_evidence"]["random"]["n"] == 2
+    assert s["partial_evidence"]["random"]["v4"]["strict_accuracy"] == 1.0
+    c = EX.confusions(used)
+    assert c["strict_errors"] == 1 and c["human_vs_v4"] == {"under_specified -> incorrect": 1} and c["ids"] == ["A"]
