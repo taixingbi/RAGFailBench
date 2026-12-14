@@ -34,7 +34,8 @@ numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
   - Training-reader conflict rewards pick no better than random.
   - Most outcome variance is between questions.
   - See [docs/rl/RL_P4R3_PROTOCOL.md](docs/rl/RL_P4R3_PROTOCOL.md).
-- **`Paper 3 / RL-P4R7` matcher v4 and candidate R1 (2026-12-13, CPU only): awaiting the author's review.**
+- **`Paper 3 / RL-P4R7` matcher v4, candidate R1 and confirmation validation (2026-12-13): confirmation set read
+  ($1.68), blind sheet of 154 replies awaiting the author's independent human annotation.**
   - Matcher v4: operator-specific (conflict from v2 without v3's descriptive rule; partial from v3 with
     question-aware under-specification). Development results only.
   - Candidate R1 specified (not adopted); fresh validation on the confirmation set pre-registered, not run.
