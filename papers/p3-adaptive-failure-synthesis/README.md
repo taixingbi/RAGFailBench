@@ -34,6 +34,10 @@ numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
   - Training-reader conflict rewards pick no better than random.
   - Most outcome variance is between questions.
   - See [docs/rl/RL_P4R3_PROTOCOL.md](docs/rl/RL_P4R3_PROTOCOL.md).
+- **`Paper 3 / RL-P4R9` partial-evidence controlled generation experiment (approved 2026-12-14; final gated
+  investigation of effectiveness-focused RL): protocol frozen, CPU preparation done, nothing generated or read.**
+  GPU generation and Bedrock evaluation wait for a P3.1-confirmed window after 2026-12-17 (caps: Bedrock $9, GPU $7).
+  - See [docs/rl/RL_P4R9_PROTOCOL.md](docs/rl/RL_P4R9_PROTOCOL.md) and `reports/rl_p4r9/power.json`.
 - **`Paper 3 / RL-P4R8` candidate strategy and reward learnability (2026-12-13, offline, $0): validity dominates the
   signal; held-out effectiveness headroom is small (+0.02 conflict, +0.04 partial). No conflict effectiveness RL
   recommended; a partial-only controlled generation experiment is proposed, not run.**
