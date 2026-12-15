@@ -263,6 +263,8 @@ def stage1(per_arm: dict) -> dict:
         c["gates"] = g
         res["comparisons"][a] = c
     res["sheet_arms"] = ["A0", *[a for a in TREATED if a in res["comparisons"] and res["comparisons"][a]["gates"]["passes_g1_g4"]]]
+    # Author's rule (2026-12-14): no arm passes G1-G4 -> stage 1 has failed without G5; the human sheet is not requested.
+    res["human_annotation_needed"] = len(res["sheet_arms"]) > 1
     res["interpretation_if_no_arm_passes"] = interpretation(res, stage2=None)
     return res
 
@@ -305,6 +307,14 @@ def decide_stage1(s1: dict, human: dict) -> dict:
         out["conditional_power_stage2_at_0.05"] = conditional_power(p["sd"], 72)
         out["conditional_power_note"] = "reported only; the stage-2 size (72) is not changed without approval"
         out["outcome_so_far"] = "stage 2 to run"
+    elif len(s1["sheet_arms"]) > 1:
+        # Author's rule (2026-12-14): G1-G4 passed but G5 failed -> stop and report whether a larger, separately
+        # approved independent annotation study is justified. The G5 threshold and sample are not changed.
+        out["outcome_so_far"] = "stops at G5 (G1-G4 passed)"
+        out["g5_only_failure"] = True
+        out["note"] = ("stop and report; no automatic sample expansion; a larger independent annotation study needs "
+                       "separate approval and its own protocol")
+        out["interpretation"] = interpretation(s1, None)
     else:
         out["outcome_so_far"] = "fails at stage 1"
         out["interpretation"] = interpretation(s1, None)

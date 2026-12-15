@@ -273,6 +273,27 @@ If the new arms raise the per-question SD by 20% (50%), stage-2 power at +0.05 d
 7. **"Does not help"** uses the Bonferroni-level CI, the same multiplicity level as G2.
 8. **No Bedrock call before 2026-12-18 00:00 ET.**
 
+## 12. Addendum: execution approval (author, 2026-12-14, before any data)
+
+Nothing in sections 1–11 changes: thresholds, sample sizes and caps stay frozen.
+
+- **G5 sample kept** at 120 replies per stage. The author accepts G5's limited reliability (section 9).
+- **G5-only failure:** if an arm passes G1–G4 but no arm passes G5, the run **stops** and the report says whether a
+  larger independent annotation study would be justified. It is not expanded automatically; an expansion needs
+  separate approval and its own statistically valid protocol (`decide_stage1` → `g5_only_failure`).
+- **No unnecessary annotation:** if no arm passes G1–G4, stage 1 has failed without G5, and the human sheet is not
+  requested (`stage1` → `human_annotation_needed: false`). It may still be built for the record.
+- **Power accepted:** about 0.43 joint probability of passing both stages at a true +0.05; the aim is a strong,
+  reproducible effect, not ruling out smaller ones.
+- **Execution approved:** one GPU launch (≤ $7), Bedrock ≤ $9, combined ≤ $16, $1.80 stage-2 reservation, shared
+  ledger, RL-P4e $18 protected, no local GPU; only after explicit P3.1 confirmation of a window on or after
+  2026-12-18 00:00 ET. Stage-2 outputs of all arms stay sealed until the stage-2 arm is frozen.
+- **P3.1 window (confirmed 2026-12-14 by the P3.1 session):** stage 1 Bedrock in Fri 2026-12-18 00:00 ET – Sun
+  2026-12-20 23:59 ET, token cap 12M (`--token-cap 12000000`), no quiet hours; GPU launch any time on or after
+  Dec 18. P3.1 will say by Thu Dec 17 12:00 ET if its campaign slips into Dec 18. Stage 2 needs a new window.
+- **A failed result** reports insufficient statistical evidence (inconclusive) separately from evidence of no
+  meaningful effect (does not help), as section 6 defines.
+
 ## 11. Not done
 
 - No generation, Bedrock call, GPU use or training.

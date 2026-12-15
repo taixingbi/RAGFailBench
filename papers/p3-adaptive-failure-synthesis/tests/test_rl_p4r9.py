@@ -167,7 +167,11 @@ def test_stage1_gates_and_decision():
     dec = R.decide_stage1(s1, {"A0": {"incorrect_share_random": 0.15}, "A3": {"incorrect_share_random": 0.12}})
     assert dec["stage2_arm"] == "A3" and dec["conditional_power_stage2_at_0.05"] is not None
     dec = R.decide_stage1(s1, {"A0": {"incorrect_share_random": 0.15}, "A3": {"incorrect_share_random": 0.09}})
-    assert dec["stage2_arm"] is None and dec["outcome_so_far"] == "fails at stage 1"
+    assert dec["stage2_arm"] is None and dec["outcome_so_far"] == "stops at G5 (G1-G4 passed)"
+    assert dec["g5_only_failure"] and s1["human_annotation_needed"]
+    s1_none = R.stage1(per_arm(0.0))
+    assert s1_none["sheet_arms"] == ["A0"] and not s1_none["human_annotation_needed"]
+    assert R.decide_stage1(s1_none, {})["outcome_so_far"] == "fails at stage 1"
 
 
 def test_does_not_help_reading_and_stage2_replication():
