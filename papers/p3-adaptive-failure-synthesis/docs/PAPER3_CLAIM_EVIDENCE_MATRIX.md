@@ -1,0 +1,152 @@
+# Paper 3 — Claim-to-evidence matrix
+
+One row per manuscript claim.
+
+**Paths:** relative to `papers/p3-adaptive-failure-synthesis/`.
+
+**CIs:** 95% page-cluster bootstrap unless noted. "hier." means seed + page hierarchical.
+
+**Status codes:**
+
+| Code | Meaning |
+|---|---|
+| **PR** | pre-registered (protocol committed before the data were read) |
+| **PH** | post hoc |
+| **C** | confirmatory |
+| **X** | exploratory |
+| **DEV** | development data (questions or groups inspected before) |
+| **HO** | held-out evaluation data (never used for training or selection; not the sealed test) |
+| **AUTO** | automatic labels (LLM judges / evaluators / matchers) |
+| **AI** | AI-assisted labels, author-accepted |
+| **HUM** | independent human labels. **No row has HUM: none exist** |
+
+**Verification tags:**
+
+| Tag | Meaning |
+|---|---|
+| **V-JSON** | value in the named JSON key |
+| **V-RECOMP** | recomputed from raw JSONL |
+| **NEW** | computed for this consolidation; no committed artifact yet; must be committed before use |
+| **DOC** | markdown only |
+
+---
+
+## Claim 1 — RL improves the validity of generated RAG failure evidence
+
+| # | Proposed manuscript claim | Experiment / artifact | Data, n | Metric, effect | CI | Status | Limitations | Recommended wording |
+|---|---|---|---|---|---|---|---|---|
+| 1.1 | GRPO improves valid-and-effective (VE) output reproducibly across seeds | RL-P4a; `reports/rl_p4a/results.json` → `multi_seed.primary_hierarchical`, `gate` (V-JSON) | replication set: 585 prompts, 115 pages, 3 seeds, 8 candidates per prompt | VE GRPO@4 − original@8 = **+6.78 pp** (45.41% vs 38.63%); seeds +7.78 / +6.32 / +6.24; seed SD 0.86 | hier. **[3.61, 9.95]** | PR, C, HO, AUTO; gate G-P4a PASS (A1–A6) | one generator, one corpus (Wikipedia, 3 page categories); replication set reused from RL-P3b, not the sealed test; 3 seeds | "Across three independent seeds, GRPO best-of-4 exceeded original best-of-8 by 6.8 pp VE (95% CI 3.6–10.0)." |
+| 1.2 | The gain replicates on fresh pages from a single run | RL-P3b; `reports/rl_p3b/results.json` → `primary` (V-JSON, V-RECOMP) | 585 prompts, 115 never-used pages, 1 adapter | +5.90 pp | [2.58, 9.15] | PR, C (single test), HO, AUTO | the adapter came from RL-P3a, whose gate was NO-GO; the single-cache re-analysis gives +6.41 [3.00, 9.78] (D073) | report the registered number; footnote the re-analysis |
+| 1.3 | Most of the VE gain is validity | RL-P4a, RL-P3b held-out JSONL (`data/rl_p4a/heldout/*.jsonl`, `data/rl_p3b/heldout/*.jsonl`) | as 1.1 / 1.2 | held-out validity @1: **+19.9 pp** (seed mean); RL-P3b +22.5; @4 vs @8 +13.1 | [17.1, 22.8]; [19.4, 25.7]; [9.4, 16.7] | **PH**, X, HO, AUTO; **NEW** (decomposition CIs not committed) | the pre-registered endpoint was VE, not validity; eval-only bootstrap (seeds fixed) | "A post-hoc decomposition attributes the gain mainly to validity (+20 pp at one sample)", after committing the analysis |
+| 1.4 | Format errors drop sharply | same | as 1.3 | format-invalid −16.0 pp (@1) | [−19.3, −12.8] | PH, X, NEW | format is a large part of validity; "validity" ≠ semantic correctness only | state both format and semantic validity |
+| 1.5 | Per operator | RL-P4a `multi_seed.per_operator` (V-JSON) | 195 prompts per operator | VE Δ: conflict **+12.48**, partial **+5.64**, SHN +2.22 | [7.91, 17.28]; [1.28, 10.25]; [−3.39, 7.94] | PR (reported), C for the pooled gate only; per-operator values are secondary | SHN lenient metric: 95–99% of valid SHN pass | report per-operator values as secondary |
+| 1.6 | The SHN gain appears on the strict metric | RL-P4a `multi_seed.primary_strict_hierarchical` | as 1.1 | strict VE +7.35 pp | hier. [4.18, 10.42] | PR secondary, HO, AUTO | strict definition = 2 of 3 held-out retrievers; RL-P3b used a different (1 of 2) definition | do not combine with RL-P3b's strict values |
+| 1.7 | GRPO does not replace best-of-N | RL-P4a `by_N_vs_base_8.1` | as 1.1 | GRPO@1 − original@8 = −4.71 pp | [−7.80, −1.68] | PR (reported), HO | — | "a single GRPO sample remains below best-of-8 filtering" |
+| 1.8 | The first GRPO gate failed | RL-P3a; `reports/rl_p3a/final.json` → `gate` (V-JSON, V-RECOMP) | dev_eval 264 prompts, 88 pages, 1 seed | GRPO − best-of-8 = −3.6 pp (gate 2 fail); vs optimised prompt +12.1 | [−8.1, +0.8]; [+7.9, +16.5] | PR, X by its own protocol (one seed, DEV) | SHN effect scored with training retrievers; held-out evaluator not cached (±1 pp) | report as the motivating NO-GO |
+| 1.9 | Overfitting checks | RL-P4a `gate.A5_tolerances`, `log_history.json` | as 1.1 | leakage s33 +4.62 pp (limit +5); max KL 0.436 (limit 0.5) | — | PR tolerances | near-threshold values | report as near-threshold |
+
+## Claim 2 — Validity dominates the within-group reward signal under the current reward
+
+| # | Proposed claim | Experiment / artifact | Data, n | Metric, effect | CI | Status | Limitations | Recommended wording |
+|---|---|---|---|---|---|---|---|---|
+| 2.1 | Validity tier explains almost all within-group reward variance in training | RL-P4R Phase 1; `reports/rl_p4r/phase1_audit.json` → `B_training_groups` (V-JSON) | RL-P4a training groups: conflict 788, partial 797, SHN 815 | validity share **0.969 / 0.985 / 0.990**; effect share 0.0181 / 0.0083 / 0.0026 | none (descriptive) | PH audit, X, DEV (training rollouts), AUTO | descriptive; R0 only | "Under R0, the valid/invalid split accounted for 97–99% of within-group reward variance and the effect term for at most 1.8%." |
+| 2.2 | The same holds on DEV groups for R0 and R1 | RL-P4R8; `reports/rl_p4r8/analysis.json` → `DEV.<op>.learnability.validity_vs_effectiveness` | 101 conflict / 99 partial mixed groups | R0 0.966 / 0.973; R1 0.979 / 0.981 | none | PR protocol (descriptive part), X, DEV | — | as 2.1 |
+| 2.3 | The effect term stays small under alternative effect measures | RL-P4R2; `reports/rl_p4r2/panel_calib.json` → `learning_signal` | calibration set, 80 groups per operator | effect share 1.4–2.8% (panel-majority and logged); **single-evaluator MiniMax up to 3.98%** | none | X, DEV, AUTO | the report's "≤ 2.8% for every measure" is wrong (MiniMax) | "≤ 2.8% for panel-majority measures; up to 4% for one evaluator" |
+| 2.4 | Dominance is a design property | RL-P4R3; `reports/rl_p4r3/rewards_calib.json` | calibration set | separate objectives: effect share 33.7–55.5% (conflict), 21.8–30.1% (partial); re-weighting leaves rankings unchanged | none | X, DEV, offline | not trained; offline re-scoring only | "dominance is a property of the tiered reward, not of the task" |
+| 2.5 | Structural reason | `docs/rl/REWARD_DESIGN.md`, `src/ragfailbench/rl/rewards.py` | — | valid–invalid gap ≥ 0.6–0.7; effect contribution ≤ 0.28 | — | design fact | — | state in the method section |
+| 2.6 | Reward noise from the judge exceeds noise from the effect | RL-P4R4 audits; `reports/rl_p4r4/audits.json` → `A2` | training rollouts | identical completions with different `type_correctness`: 40.0% of conflict pairs (11.7% partial); equalising changes the best candidate in 33.5% of conflict groups | none | X, DEV; rules committed with the results (not verifiable as pre-registered) | — | appendix (reward audits) |
+
+## Claim 3 — Behavioural effectiveness is substantially harder to optimise reproducibly than validity
+
+| # | Proposed claim | Experiment / artifact | Data, n | Metric, effect | CI | Status | Limitations | Recommended wording |
+|---|---|---|---|---|---|---|---|---|
+| 3.1 | RL does not raise the effect per valid output | RL-P4a / RL-P3b held-out JSONL | as 1.1 / 1.2 | effect given valid: RL-P4a −1.9 pp (@4 vs @8), −1.0 (@1); RL-P3b @4 vs @8 −4.5 | [−5.5, +1.6]; [−3.6, +1.4]; [−8.3, −0.7] | **PH**, X, HO, AUTO, **NEW** | not pre-registered; conditional on validity (selection effect possible) | "effect per valid output did not improve (−1.9 pp, CI −5.5 to +1.6)" |
+| 3.2 | The training evaluator disagrees with the held-out evaluator | RL-P4a `operator_diagnostics.json` (V-JSON) | all candidates | partial: training evaluator effect 47–55% vs held-out 25–30%, κ 0.46–0.50; conflict κ −0.04 to +0.02 | none | report-only (not PR), X, HO | two evaluators only | "for conflict evidence the training evaluator's effect was unrelated to the held-out evaluator's (κ ≈ 0)" |
+| 3.3 | Reference evaluators fail a pre-registered reliability bar | RL-P4R; `reports/rl_p4r/diagnostics.json`, `selection.json` | calibration: conflict 507 items / 75 pages, partial 461 / 75 | κ(Kimi, MiniMax): conflict **0.272**, partial 0.3995 (gate ≥ 0.40) | [0.141, 0.398]; [0.219, 0.587] | **PR, C → G-P4R-1 FAIL**, DEV (training rollouts), AUTO | the reference panel shares a family with a held-out judge (Mistral) | "a pre-registered reliability gate failed" |
+| 3.4 | Three-evaluator agreement is low for conflict, moderate for partial | RL-P4R2 `panel_calib.json` → `fleiss_binary` | calibration set | conflict Fleiss κ 0.124 (C1) – 0.222 (C5); partial 0.483 | [0.019, 0.220]; [0.098, 0.338]; [0.315, 0.632] | X, DEV, AUTO | matcher v2 developed on the same replies | — |
+| 3.5 | Passage order, not content, drives many conflict reads | RL-P4R4 `learnability_calib.json` | calibration set | 38.5% of reads flip with order; only 0.63% of disagreements are content splits (RL-P4R2) | none | X, DEV | — | "order sensitivity" |
+| 3.6 | Effect rankings transfer poorly across evaluators | RL-P4R4 `learnability_*.json` → variance decomposition, `leave_one_reader_out_selection` | calibration / validation | rank-relevant shared share 0.448 / 0.408; training evaluator transferable selection gain +1.1 [−0.6, 2.8] (contains), +0.01 [−1.1, 0.95] (misled) | as shown | X, DEV | — | — |
+| 3.7 | Training-reward selection for conflict is no better than chance | RL-P4R / RL-P4R3 | calibration / validation | R0 best-of-group effect 0.55 vs random 0.604 (calibration); AUC vs panel 0.42 [0.25, 0.60] (calibration), 0.58 [0.42, 0.71] (validation) | as shown | PR (RL-P4R), X (RL-P4R3), DEV | **not** below chance: the CI includes 0.5 and validation points the other way | "no better than chance" |
+| 3.8 | Contrary: partial and SHN effects do improve somewhat | 1.5, 1.6; RL-P4R4 partial transferable gain (calibration +1.9 to +3.8) | — | partial VE +5.6; SHN strict +7.35 | as in 1.5 / 1.6 | PR secondary | — | state as a qualification of the claim |
+
+## Claim 4 — Improving automatic answer matching alone does not resolve effectiveness reward learnability
+
+| # | Proposed claim | Experiment / artifact | Data, n | Metric, effect | CI | Status | Limitations | Recommended wording |
+|---|---|---|---|---|---|---|---|---|
+| 4.1 | The conflict target hardly depends on the matcher | RL-P4R8 `analysis.json` → `DEV.<op>.matcher_dependence` | DEV 160 groups per operator | conflict κ(effective) v2\|registered 0.892, v2\|v4 0.965; **partial v2\|v4 0.741** (mean target 0.212 → 0.143) | none | X, DEV, AUTO | — | "matcher choice barely affects the conflict target but moves the partial one" |
+| 4.2 | Matcher revisions change reads, not agreement | RL-P4R2 `matcher_audit_summary.json`; RL-P4R5 `ablation.json` | calibration / validation | v2 changes 7.8% of conflict reads, partial κ 0.483 → 0.483; v3 effect arm +0.086 [0.029, 0.150] on calibration (v3 target), +0.006 (registered), +0.003 on validation | as shown | X, DEV; v3 in-sample; the RL-P4R5 protocol was committed 6 min before its results | in-sample development | "did not replicate" |
+| 4.3 | A pre-registered confirmation of reward R1 (v2 target) | RL-P4R7; `reports/rl_p4r7/validation.json` → `reward.<op>.arms.R1-E0` | confirmation set: **106 conflict groups / 94 pages; 44 partial / 42 pages** | Δconcordance conflict **−0.001**; partial **+0.219**; best-of-N +0.003 / +0.023 | [−0.074, +0.071]; [−0.022, +0.437]; [−0.017, +0.024] / [−0.019, +0.071] | **PR, C**, HO (fresh pages), AUTO targets | the partial n is small; the confirmation set is now consumed | conflict: "no ranking or selection gain; CI excludes gains above 0.07". Partial: "inconclusive" |
+| 4.4 | Matcher v4 was not validated | RL-P4R7 `validation.json` → `matcher` | 154 replies, 60 random per operator | v4 accuracy partial 0.817 [0.701, 0.894], conflict 1.000 [0.940, 1] | Wilson | PR, but labels **AI** → criteria not met by rule | no independent human labels | "agreement with AI-assisted, author-accepted labels" |
+| 4.5 | Effect estimates for partial evidence depend on the matcher | RL-P4R8 `best_of_n.v4.8` vs `v2.8`; RL-P4R9 v4 target | DEV; stage 1 | R1 partial gain +0.035 (v2) vs +0.013 (v4); A4 ΔXR2 +0.059 (v2) vs +0.017 (v4) | [+0.014, +0.058] vs [−0.009, +0.033]; [Bonf 0.020, 0.103] vs [−0.008, +0.042] | X / PR (RL-P4R9 v4 is exploratory) | neither target is human-validated | "partial effect estimates are sensitive to the unvalidated under-specified boundary" |
+
+## Claim 5 — Candidate diversity and behavioural reproducibility constrain the effectiveness-learning opportunity
+
+| # | Proposed claim | Experiment / artifact | Data, n | Metric, effect | CI | Status | Limitations | Recommended wording |
+|---|---|---|---|---|---|---|---|---|
+| 5.1 | In-sample oracle headroom mostly does not transfer | RL-P4R8 `DEV.<op>.best_of_n.v2.8.<selector>.strict_rate_vs_random_vb(_ci)` | DEV 160 + 160 groups, N = 8 | conflict PO oracle **+0.117** vs held-out XR2 **+0.021**; partial +0.078 vs +0.039 | [0.098, 0.136] vs [0.003, 0.042]; [0.054, 0.103] vs [0.019, 0.061] | **PH** baseline (random valid pick) and PH held-out selectors; X, DEV | the oracle is an upper bound by construction (same panel defines and scores it) | "of the same-panel headroom, roughly 80–85% (conflict) did not survive held-out selection" |
+| 5.2 | Partial candidates are near-copies | RL-P4R8 `strategy.diversity_per_group` | DEV | distinct valid passages per 8: conflict 4.49, **partial 2.44**; strategy effective number 1.16 / 1.48 | none | PR descriptive, X, DEV | heuristic strategy labels | — |
+| 5.3 | Partial strategy associates with evaluator behaviour; conflict strategy does not | RL-P4R8 `strategy.eta2_*` | DEV | partial η² 0.490 vs null 0.177; conflict 0.024 vs 0.030 | [0.333, 0.637]; [0.011, 0.041] | PH null, X, DEV | association, not causation; labels heuristic | "associated with", not "causes" |
+| 5.4 | Effect variance is mostly between questions | RL-P4R3 `rewards_*.json` | calibration / validation | between-question share: conflict 78% / 64%, partial 87% / 87% | none | X, DEV | — | — |
+| 5.5 | GRPO did not reduce diversity on one measure but increased similarity on another | RL-P4R4 `diversity.json`; RL-P3b / RL-P4a `diversity_candidates` | replication set | identical-pair share no change; char-5 Jaccard +0.05 to +0.07 | — | X | the two measures conflict | report both |
+| 5.6 | A controlled diversity intervention was inconclusive | RL-P4R9; `reports/rl_p4r9/stage1_analysis.json` (V-JSON; means recomputed) | stage 1: 160 DEV partial questions / 149 pages, 8 candidates per arm; stage 2 (72 prompts / 60 pages) **sealed, not evaluated** | ΔXR2 v2: A1 +0.029, A3 +0.035, **A4 +0.059**; A4 v4 +0.017; A4 uniform +0.098 | A4 Bonferroni **[0.020, 0.103]**; A4 v4 [−0.008, +0.042] | **PR, C design, stage 1 failed G1–G4 → inconclusive**; DEV questions; base generator (no RL); AUTO | A4 failed the manipulation check (median 5 of 8 vs A0's 6); paired SD 0.19–0.22 vs ≈ 0.16 assumed; no human gate reached | see the wording box below |
+
+**Required wording for 5.6 (RL-P4R9):**
+- "Stage 1 did not pass the pre-registered combined gates; under the frozen rules the outcome is inconclusive."
+- "Arm A4 showed a held-out selection gain of +0.059 (Bonferroni-adjusted 95% CI 0.020 to 0.103) but failed the
+  pre-registered strategy-manipulation check; the gain therefore cannot be attributed to the designed strategy."
+- "Under the exploratory v4 answer-matching target the gain was +0.017."
+- "Observed variance exceeded the power assumptions; stage 2 remains sealed, and no human annotation or GRPO pilot was
+  performed."
+- "This is not evidence that targeted generation cannot help."
+
+---
+
+## Required distinctions
+
+### Pre-registered vs post hoc
+
+| Pre-registered (protocol before data) | Post hoc |
+|---|---|
+| P2 Gate 2 (bandit), RL-P3a gate, RL-P3b H2, RL-P4a G-P4a, RL-P4R G-P4R-1, RL-P4R7 matcher and reward criteria, RL-P4R8 H1–H4 and the decision table, RL-P4R9 G1–G5 and the interpretation rule | validity / effect decompositions (Claims 1.3, 3.1), RL-P3a best-of-N exploration (later confirmed in RL-P3b), RL-P4R8 random-valid baseline, XR2 and order-split selectors, η² null, RL-P4R diagnostics, RL-P4R4 audit rules (committed with the results), RL-P4R5 (protocol 6 min before the results), RL-P4R7 exploratory v4 targets |
+
+### Development vs held-out evaluation
+
+- **Held-out:**
+  - RL-P3b / RL-P4a replication set (115 fresh pages; never trained on or used for selection);
+  - RL-P4R7 confirmation set (now consumed);
+  - RL-P4R9 stage 2 (sealed).
+- **Development:**
+  - RL-P3a dev_eval;
+  - RL-P4R calibration and validation sets (both from RL-P4a training rollouts);
+  - DEV = calibration ∪ validation;
+  - RL-P4R9 stage 1 questions.
+- The sealed test sets (`test_in`, `test_x`; RL-P4e) were never built, so **no result is a final test-set
+  result**.
+
+### AI-assisted vs independent human annotation
+
+- **There are no independent human labels anywhere in Paper 3.**
+  - RL-P4R6 (80 rows) and RL-P4R7 (154 rows) are AI-drafted and author-accepted.
+  - The 19 RL-P4R4 case notes are author-written, non-blind and qualitative.
+  - The prepared sheets of P2, RL-P4R2 and RL-P4R3 were never filled.
+- Every "accuracy" of a matcher means agreement with AI-assisted labels.
+
+### Same-panel oracle vs held-out selection
+
+- **Panel oracle (PO / SR):**
+  - picks and scores with the same evaluators;
+  - an upper bound with in-sample noise;
+  - never report it as an achievable gain.
+- **Held-out selection (XR, XR2, order splits):** picks with some evaluators or orders and scores with the
+  disjoint rest.
+- **Achievable selection:** R0, R1 and the training evaluator.
+
+### Statistical inconclusiveness vs evidence of no meaningful improvement
+
+| Result | Classification |
+|---|---|
+| RL-P4R7 conflict R1 (Δconcordance −0.001, CI ±0.07; best-of-N CI ±0.02) | **evidence of no meaningful improvement**, at the width of that CI |
+| RL-P3a gate 2 (−3.6 [−8.1, +0.8]) | no evidence of a gain; CI too wide to rule out +0.8 |
+| RL-P4R7 partial R1 (+0.219 [−0.022, +0.437]) | **inconclusive** (underpowered; about 146 groups needed) |
+| RL-P4R9 | **inconclusive** (the manipulation failed; stage 2 sealed) |
+| P2 within-task complementarity | **inconclusive** (wide CIs) |

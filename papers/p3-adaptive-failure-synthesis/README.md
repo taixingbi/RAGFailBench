@@ -34,6 +34,8 @@ numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
   - Training-evaluator conflict rewards pick no better than random.
   - Most outcome variance is between questions.
   - See [docs/rl/RL_P4R3_PROTOCOL.md](docs/rl/RL_P4R3_PROTOCOL.md).
+- **Paper 3 consolidation (2026-12-19, CPU, $0): effectiveness-focused RL closed; findings consolidated for the
+  manuscript; awaiting the author's review.** See [docs/PAPER3_RESEARCH_STATUS.md](docs/PAPER3_RESEARCH_STATUS.md).
 - **`Paper 3 / RL-P4R9` partial-evidence controlled generation experiment (run 2026-12-18, ≈ $2.17): stage 1 fails,
   no arm passes G1–G4 (every arm fails the manipulation check; A4 alone clears the ΔXR2 gate, +0.059). Inconclusive
   under the frozen rules; no human sheet, no stage 2. Effectiveness-focused RL under the current configuration ends.**
