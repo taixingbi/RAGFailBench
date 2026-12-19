@@ -1,4 +1,7 @@
-"""Paper 3 / RL-P4R2: three-evaluator reference panel (Kimi K2.5, MiniMax M2.5, Claude Sonnet 5.5).
+"""Paper 3 / RL-P4R2: three-evaluator reference panel (Kimi K2.5, MiniMax M2.5, Mistral Large 3).
+
+The third evaluator is Mistral Large 3 (D086); Claude Sonnet was planned but blocked on the account (D085). The
+name here was corrected on 2026-12-19 (D107); the docstring previously said "Claude Sonnet 5.5".
 
 Investigation tooling only. It does not change R0, the RL-P4R gate (G-P4R-1 FAIL stands) or any threshold, and
 a panel majority is **not** treated as ground truth: it is one more measurement, to be checked by human review.

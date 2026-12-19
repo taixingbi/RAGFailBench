@@ -133,11 +133,14 @@ Best-of-8 pick agreement under R_gate when the effect comes from different evalu
    - What weighting changes is the effect's **share of within-group variance**: 2% under R0, 7–12% with weight
      0.8. The −0.5 / −1 validity tiers dominate the group's variance, so GRPO's normalised advantage gives effect
      differences little weight.
-   - Separating the objectives (**R_sep**) raises the effect's share to **34–55%**, with 36–86% of groups
+   - Separating the objectives (**R_sep**) raises the effect's share to **34–55% for conflict** (C; V 33–49%) and
+     **22–30% for partial** (C; V 19–21%) *(Corrected 2026-12-19, D107: the range was stated without the operator; it is conflict-only;
+     `rewards_<set>.json` → `<op>.results.R_sep|*`)*, with 36–86% of groups
      carrying a meaningful effect signal, without changing validity.
 2. **Measurement quality is the binding constraint for conflict evidence.**
-   - The training evaluator's single-order effect ranks valid candidates **below chance** against the panel strict
-     label: AUC 0.42 [0.25, 0.60] for R0 as logged (0.40 recomputed from
+   - The training evaluator's single-order effect ranks valid candidates **no better than chance** against the panel
+     strict label: AUC 0.42 [0.25, 0.60] for R0 as logged on C, a CI that includes 0.5; on V the point estimate is
+     0.58 [0.42, 0.71] *(Corrected 2026-12-19, D107: previously "below chance")* (0.40 recomputed from
      components), and 0.38 [0.26, 0.49] under R_sep on C.
    - Both-order measures reach 0.48–0.58.
    - So every production-feasible conflict reward picks **no better than a random valid candidate**:
@@ -177,8 +180,8 @@ Best-of-8 pick agreement under R_gate when the effect comes from different evalu
 
 | Candidate source | Evidence | Verdict |
 |---|---|---|
-| Reward weighting | ranking unchanged by weight; variance share 2% → 12% (weights) or 34–55% (separate objectives) | **Contributes**: it limits the *magnitude* of the effect advantage under GRPO, not its direction |
-| Measurement quality | training-evaluator AUC vs. panel 0.30–0.58 (conflict); best-of-8 ≤ random | **Primary for conflict** |
+| Reward weighting | ranking unchanged by weight; variance share 2% → 12% (weights) or 34–55% conflict / 19–30% partial (separate objectives) | **Contributes**: it limits the *magnitude* of the effect advantage under GRPO, not its direction |
+| Measurement quality | training-evaluator AUC vs. panel 0.30–0.58 (conflict); best-of-8 ≤ random (conflict only; for partial, production-feasible picks are 3–5 pp above random) *(Corrected 2026-12-19, D107)* | **Primary for conflict** |
 | Candidate diversity | 17–29% of groups with any outcome contrast; diversity component 0.08 | **Contributes** |
 | Intrinsic question characteristics | 64–87% of outcome variance between questions; oracle headroom +9 to +12 pp | **Primary ceiling** |
 

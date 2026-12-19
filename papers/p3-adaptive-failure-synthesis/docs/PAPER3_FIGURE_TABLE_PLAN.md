@@ -1,6 +1,27 @@
 # Paper 3 — Figure and table plan
 
-This is a plan only; nothing is drawn yet. Every figure must come from a committed artifact and a committed plotting
+**Status (D107): built.**
+- `python scripts/paper3_figures.py` writes Figures 1–7 (PDF, PNG, data CSV) to `reports/paper3/figures/` and
+  Tables 2–6 (Markdown, LaTeX) to `reports/paper3/tables/`.
+- It reads only committed JSON. The data CSVs and tables are byte-checked by `tests/test_paper3_manuscript.py`.
+- The palette (Okabe–Ito subset) passes the colour-vision check: normal ΔE ≥ 15, simulated protan / deutan / tritan
+  ΔE ≥ 8 (`palette_check.json`).
+- Placement recommendation: [PAPER3_MANUSCRIPT_OUTLINE.md](PAPER3_MANUSCRIPT_OUTLINE.md).
+
+| Built item | File | Planned as | Placement |
+|---|---|---|---|
+| Fig 1 architecture | `fig1_architecture` | F1 | main |
+| Fig 2 VE by sampling budget | `fig2_budget_curves` | F2 | main |
+| Fig 3 validity vs effectiveness given validity | `fig3_validity_vs_effect` | F3 | main |
+| Fig 4 within-group reward-signal decomposition | `fig4_reward_signal` | (new) | appendix; Table 4 in main |
+| Fig 5 cross-evaluator agreement and reproducibility | `fig5_evaluator_agreement` | (new; T5 as figure) | main |
+| Fig 6 in-sample vs held-out selection | `fig6_selection_transfer` | F4 | main |
+| Fig 7 RL-P4R9 controlled generation and gates | `fig7_rl_p4r9_controlled_generation` | F5 | appendix; Table 6 in main |
+| Tables 2, 3, 4, 5, 6 | `tables/T*_*.{md,tex}` | T2–T6 | T2, T4, T6 main; T3, T5 appendix |
+| Table 1 components and data | text table, drafted with §4 | T1 | main |
+
+The original plan follows.
+ Every figure must come from a committed artifact and a committed plotting
 script, under the new terminology: evaluator, evaluator panel, cross-evaluator. The existing `rl_p4r8_figures.py`
 still says "reader" because its committed outputs are frozen, so build new paper figures.
 
@@ -49,10 +70,12 @@ still says "reader" because its committed outputs are frozen, so build new paper
 | A-F1 | Training curves (reward, KL, zero-variance groups) for the 3 seeds | `data/rl_p4a/instance_run/s*/log_history.json` (use raw logs, not the pre-smoothed `curves.json`) |
 | A-F2 | Checkpoint selection on dev (VE by step, 3 seeds) | `reports/rl_p4a/selection.json` |
 
-## Work needed before drawing (CPU, $0, after approval)
+## Work needed before drawing (done in D107)
 
-1. Commit the decomposition analysis behind T3 and F3: validity, format-invalid and effect-given-valid with CIs,
-   per seed and operator.
-2. Write one plotting script under `scripts/` that reads only committed artifacts and writes to
-   `reports/paper3_figures/`, with a test that rebuilds byte-stable data tables.
-3. Pin the interpreter (Python 3.11 or 3.12) for the figure build and record it.
+1. ~~Commit the decomposition analysis behind T3 and F3.~~ Done: `scripts/paper3_decomposition.py` →
+   `reports/paper3/decomposition.json`.
+2. ~~Write one plotting script with a byte-stable data test.~~ Done: `scripts/paper3_figures.py`; the output folder
+   is `reports/paper3/` (not `reports/paper3_figures/`).
+3. ~~Pin the interpreter.~~ The paper3 scripts are interpreter-independent: `math.fsum` and numpy. Byte-checked under
+   Python 3.11.15 and 3.12 with numpy 2.4.6, matplotlib 3.11.2. The PDF metadata carries no creation date.
+4. The A-T / A-F appendix items not listed above are drafted with the appendices.

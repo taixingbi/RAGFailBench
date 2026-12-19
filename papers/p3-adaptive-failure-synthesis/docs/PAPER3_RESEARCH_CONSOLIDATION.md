@@ -1,5 +1,10 @@
 # Paper 3 — Research consolidation
 
+**D107 update (2026-12-19):**
+- The decomposition is now a committed artifact (`reports/paper3/decomposition.json`). Its CIs are the seed + page
+  hierarchical intervals of the primary analysis, so some CIs below are updated (marked "hier.").
+- The ten documentation corrections are listed in [PAPER3_DOC_CORRECTIONS.md](PAPER3_DOC_CORRECTIONS.md).
+
 Status: **effectiveness-focused RL under the current generator, evaluator and reward configuration is closed**
 (D104, accepted by the author 2026-12-19). This document turns the completed experiments into one evidence-based
 narrative. It does not add experiments.
@@ -58,8 +63,10 @@ The findings below are limited to this configuration.
 
 **Where the gain comes from:**
 - **Mostly validity.**
-  - Held-out validity at N = 1 rises +19.9 pp [17.1, 22.8] (seed mean, RL-P4a) and +22.5 [19.4, 25.7] in RL-P3b.
+  - Held-out validity at N = 1 rises +19.9 pp, hier. [16.1, 23.7] (seed mean, RL-P4a), and +22.5 [19.4, 25.7] in
+    RL-P3b.
   - Format-invalid output falls by about 16 pp.
+  - In the primary contrast (+6.78), the validity part is +8.1 and the effect-given-valid part −1.3 (Shapley split).
   - These decompositions are post-hoc; see the matrix.
 - **The relative gain:** the pre-registered "≥ 10% relative" holds only as a point estimate (+17.6%); its CI lower
   bound is 8.9%.
@@ -87,7 +94,7 @@ gain +7.35 pp [4.18, 10.42].
 - **Structure.** A valid sample sits at least 0.6–0.7 reward units above an invalid one, while the effect term can
   move a valid sample by at most 0.28.
 - **The training outcome matches this.** Effect given valid is flat or slightly negative:
-  - RL-P4a seed mean −1.9 pp [−5.5, +1.6] at N = 4 vs N = 8;
+  - RL-P4a seed mean −1.9 pp, hier. [−5.9, +2.0] at N = 4 vs N = 8;
   - RL-P3b best-of-4 vs best-of-8 −4.5 [−8.3, −0.7].
   - Both are post-hoc decompositions.
 - **This is a property of the configuration, not of the task.** In offline re-weighting, separate objectives raise
@@ -172,7 +179,7 @@ inconclusive.
 
 | # | Claim | Verdict | Strongest support | Main limitation / contrary evidence |
 |---|---|---|---|---|
-| 1 | RL improves the validity of generated failure evidence | **Supported** (confirmatory for VE; validity decomposition post hoc) | RL-P4a G-P4a PASS, 3 seeds, +6.78 [3.61, 9.95] VE; validity +19.9 [17.1, 22.8] at N = 1 | one generator, one corpus, development-stage replication set (sealed test never built); validity CIs not yet in a committed artifact |
+| 1 | RL improves the validity of generated failure evidence | **Supported** (confirmatory for VE; validity decomposition post hoc) | RL-P4a G-P4a PASS, 3 seeds, +6.78 [3.61, 9.95] VE; validity +19.9 hier. [16.1, 23.7] at N = 1 | one generator, one corpus, development-stage replication set (sealed test never built); judge-assessed validity, no human labels |
 | 2 | Validity dominates the within-group reward signal under the current reward | **Supported** (descriptive, configuration-specific) | 0.969–0.990 validity share (RL-P4a groups), 0.966–0.981 (DEV) | an offline analysis; one MiniMax-only measure reaches 3.2–4.0% effect share; a different reward structure raises the effect share to 19–55% |
 | 3 | Behavioural effectiveness is substantially harder to optimise reproducibly than validity | **Supported for conflict; partially for partial** | effect given valid flat; conflict cross-evaluator κ 0.12–0.27, training evaluator κ ≈ 0 with held-out; selection ≤ random | partial VE did improve (+5.6 [1.3, 10.3]); semantic-hard-negative strict effect improved (+7.35); all labels automatic |
 | 4 | Improving automatic answer matching alone does not resolve effectiveness reward learnability | **Supported for conflict; inconclusive for partial** | matcher-invariant conflict target (κ 0.89–0.97); R1 conflict Δconcordance −0.001 [−0.074, +0.071] | partial is matcher-sensitive; no matcher validated with independent humans; partial R1 +0.219 inconclusive |
@@ -271,11 +278,10 @@ must be completed before any "first" or novelty wording.
   - RL-P4R4 / P4R5 / P4R8 reports: Python 3.11;
   - RL-P4R9 per-question file: Python 3.12.
 - **Numbers that must not go into the manuscript until fixed or added as an artifact:**
-  - the validity and effect-given-valid decomposition CIs for RL-P3b / RL-P4a (computed post hoc for this
-    consolidation, not committed);
+  - ~~the validity and effect-given-valid decomposition CIs~~: committed in D107;
   - the RL-P3a gate-5 cost criterion (doc-only);
   - the RL-P2 VE change (no CI);
-  - the RL-P4R2 matcher-audit size (docs say 137, the file has 110);
+  - the RL-P4R2 matcher-audit size (docs said 137, the file has 110; corrected in D107);
   - the matcher development counts "13/52, 32/52" (doc-only).
 - **Wording corrections required in the manuscript:**
 
@@ -291,4 +297,4 @@ must be completed before any "first" or novelty wording.
   | Hacking proxy | not comparable between RL-P3b (share of train-valid) and RL-P4a (share of all) |
   | Strict SHN metric | not comparable between RL-P3b (1 of 2) and RL-P4a (2 of 3) |
   | Diversity | RL-P3b / RL-P4a show higher within-prompt similarity for GRPO; RL-P4R4 shows no diversity loss on another measure |
-  | Panel docstring | the evaluator-panel module docstring names "Claude Sonnet 5.5"; the panel used Mistral Large 3 |
+  | Panel docstring | the evaluator-panel module docstring named "Claude Sonnet 5.5"; the panel used Mistral Large 3 (corrected in D107) |

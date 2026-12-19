@@ -1,0 +1,28 @@
+panel,measure,operator,est,lo,hi
+agreement,"Reference pair kappa (Kimi, MiniMax), calibration",conflict_evidence,0.2724,0.1411,0.3979
+agreement,"Reference pair kappa (Kimi, MiniMax), validation",conflict_evidence,0.3659,0.2238,0.4974
+agreement,"Three-evaluator Fleiss kappa, calibration",conflict_evidence,0.1241,0.0194,0.2196
+agreement,"Three-evaluator Fleiss kappa, validation",conflict_evidence,0.1642,0.0473,0.2737
+agreement,Training vs held-out evaluator kappa (base),conflict_evidence,-0.0355,,
+agreement,Training vs held-out evaluator kappa (s11),conflict_evidence,-0.0002,,
+agreement,Training vs held-out evaluator kappa (s22),conflict_evidence,0.0173,,
+agreement,Training vs held-out evaluator kappa (s33),conflict_evidence,-0.0103,,
+agreement,"Reference pair kappa (Kimi, MiniMax), calibration",partial_evidence,0.3995,0.2187,0.5865
+agreement,"Reference pair kappa (Kimi, MiniMax), validation",partial_evidence,0.4456,0.2161,0.6441
+agreement,"Three-evaluator Fleiss kappa, calibration",partial_evidence,0.4832,0.3149,0.6318
+agreement,"Three-evaluator Fleiss kappa, validation",partial_evidence,0.4835,0.2648,0.6634
+agreement,Training vs held-out evaluator kappa (base),partial_evidence,0.4821,,
+agreement,Training vs held-out evaluator kappa (s11),partial_evidence,0.4946,,
+agreement,Training vs held-out evaluator kappa (s22),partial_evidence,0.4925,,
+agreement,Training vs held-out evaluator kappa (s33),partial_evidence,0.4568,,
+order,"Conflict reads that flip with passage order, calibration",conflict_evidence,0.3849,,
+order,"Rank-relevant variance shared across evaluators, calibration",conflict_evidence,0.4477,,
+order,"Conflict reads that flip with passage order, validation",conflict_evidence,0.3992,,
+order,"Rank-relevant variance shared across evaluators, validation",conflict_evidence,0.4083,,
+within,"Same evaluator, two passage orders: pair concordance (gemma27b)",conflict_evidence,0.5519,,
+within,"Same evaluator, two passage orders: pair concordance (gemma4b)",conflict_evidence,0.5345,,
+within,"Same evaluator, two passage orders: pair concordance (kimi)",conflict_evidence,0.4941,,
+within,"Same evaluator, two passage orders: pair concordance (minimax)",conflict_evidence,0.5187,,
+within,"Same evaluator, two passage orders: pair concordance (mistral)",conflict_evidence,0.5902,,
+within,"Same evaluator, two passage orders: pair concordance (nemotron)",conflict_evidence,0.5607,,
+within,"Same evaluator, two passage orders: pair concordance (novalite)",conflict_evidence,0.5916,,

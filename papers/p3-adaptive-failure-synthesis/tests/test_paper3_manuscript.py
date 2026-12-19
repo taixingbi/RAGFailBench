@@ -1,0 +1,132 @@
+"""Paper 3 manuscript preparation (D107): decomposition, claim registry, figure data and tables are reproducible
+from the committed artifacts, and the decomposition reproduces the registered headline numbers."""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+HERE = Path(__file__).resolve().parent.parent
+for p in (HERE.parent.parent / "src", HERE, HERE / "scripts"):
+    sys.path.insert(0, str(p))
+
+import paper3_claims as CL  # noqa: E402
+import paper3_decomposition as DE  # noqa: E402
+import paper3_figures as FI  # noqa: E402
+
+DEC = json.loads(DE.OUT.read_text())
+P4A = json.loads((HERE / "reports/rl_p4a/results.json").read_text())
+P3B = json.loads((HERE / "reports/rl_p3b/results.json").read_text())
+AUDIT = json.loads((HERE / "reports/rl_p4r/phase1_audit.json").read_text())["B_training_groups"]
+A = DEC["validity_effectiveness"]
+
+
+def _ve(node):
+    return node["delta_ve_pp"]["est"], node["delta_ve_pp"]["ci95"]
+
+
+# ------------------------------------------------------------------ decomposition
+
+def test_decomposition_reproduces_registered_headlines():
+    h = P4A["multi_seed"]["primary_hierarchical"]
+    assert _ve(A["rl_p4a"]["grpo4_vs_base8"]["hierarchical"]) == (h["mean_diff_pp"], h["ci95_pp"])
+    e = P4A["multi_seed"]["primary_eval_only"]
+    assert _ve(A["rl_p4a"]["grpo4_vs_base8"]["eval_only"]) == (e["mean_diff_pp"], e["ci95_pp"])
+    for op, n in P4A["multi_seed"]["per_operator"].items():
+        assert _ve(A["rl_p4a"]["grpo4_vs_base8"]["per_operator"][op]) == (n["mean_diff_pp"], n["ci95_pp"])
+    for n_, node in P4A["multi_seed"]["by_N_vs_base_same_N"].items():
+        assert _ve(A["rl_p4a"]["by_N_same_budget"][n_]) == (node["mean_diff_pp"], node["ci95_pp"])
+    for s in ("s11", "s22", "s33"):
+        p = P4A["per_seed"][s]["primary"]
+        assert _ve(A["rl_p4a"]["grpo4_vs_base8"]["per_seed"][s]) == (p["diff_pp"], p["ci95_pp"])
+    p = P4A["per_seed"]["p3a"]["primary"]          # D073 single-cache re-analysis: +6.41
+    assert _ve(A["rl_p4a"]["p3a_adapter_reanalysis_grpo4_vs_base8"]) == (p["diff_pp"], p["ci95_pp"])
+    assert _ve(A["rl_p3b"]["B06_minus_B03"]["overall"]) == (P3B["primary"]["diff_pp"], P3B["primary"]["ci95_pp"])
+    assert P3B["primary"]["diff_pp"] == 5.9 and p["diff_pp"] == 6.41   # registered vs re-analysis, both kept
+
+
+def _nodes(d):
+    if isinstance(d, dict):
+        if "delta_ve_pp" in d:
+            yield d
+        for v in d.values():
+            yield from _nodes(v)
+
+
+def test_shapley_split_is_exact_and_ve_is_validity_times_effect():
+    nodes = list(_nodes(A))
+    assert len(nodes) >= 40
+    for n in nodes:
+        assert n["identity_check_max_abs_error"] < 1e-12
+        parts = n["ve_validity_part_pp"]["est"] + n["ve_effect_given_valid_part_pp"]["est"]
+        assert abs(parts - n["delta_ve_pp"]["est"]) <= 0.011
+        b = n["base"]
+        assert abs(b["V"] * b["EV"] - b["VE"]) <= 1e-3
+        share = n["validity_share_of_delta_ve"]
+        assert (share["est"] is None) == (n["delta_ve_pp"]["ci95"][0] <= 0)
+
+
+def test_reward_signal_matches_the_phase1_audit():
+    rs = DEC["reward_signal"]
+    assert rs["available"]
+    for op, a in AUDIT.items():
+        assert rs[op]["groups"] == a["groups"]
+        assert round(rs[op]["validity_tier_share"]["est"], 3) == a["validity_tier_share"]
+        assert round(rs[op]["effect_share"]["est"], 4) == a["effect_share_of_within_group_variance"]
+        assert round(rs[op]["type_correctness_share"]["est"], 4) == a["type_correctness_share_of_within_group_variance"]
+        lo, hi = rs[op]["validity_tier_share"]["ci95"]
+        assert lo <= rs[op]["validity_tier_share"]["est"] <= hi
+
+
+def test_provenance_hashes_match_committed_inputs():
+    for rel, sha in DEC["provenance"]["inputs"].items():
+        assert hashlib.sha256((HERE / rel).read_bytes()).hexdigest() == sha, rel
+    man = json.loads(DE.ROLLOUT_MANIFEST.read_text())["source_rollouts"]
+    assert {Path(k).stem: v for k, v in DEC["reward_signal"]["inputs"].items()} == man
+
+
+def test_decomposition_rebuilds_identically():
+    new = json.loads(json.dumps(DE.build(), sort_keys=True))
+    old = json.loads(DE.OUT.read_text())
+    for o in (old, new):
+        o["provenance"].pop("python_used", None)
+    assert new == old
+
+
+# ------------------------------------------------------------------ claims, figures, tables
+
+def test_every_registered_claim_matches_its_artifact():
+    bad = [r for r in map(CL.check, CL.REGISTRY) if not r["ok"]]
+    assert not bad, bad
+    assert len({c["id"] for c in CL.REGISTRY}) == len(CL.REGISTRY)
+
+
+def test_claim_checker_rejects_a_wrong_value():
+    c = dict(next(c for c in CL.REGISTRY if c["id"] == "1.1"))
+    assert CL.check(c)["ok"]
+    assert not CL.check({**c, "expected": 6.79})["ok"]
+    g = dict(next(c for c in CL.REGISTRY if c["id"] == "5.6g1"))
+    assert not CL.check({**g, "expected": True})["ok"]
+
+
+@pytest.mark.parametrize("name", sorted(FI.FIGDATA))
+def test_figure_data_is_byte_stable(name):
+    assert FI.write_csv(name, FI.FIGDATA[name]()) == (FI.FIG / f"{name}.csv").read_text()
+
+
+def test_tables_are_byte_stable_and_keep_failed_thresholds_visible():
+    for name, (h, r, cap) in FI.tables().items():
+        assert FI.md_table(h, r, cap) == (FI.TAB / f"{name}.md").read_text()
+        assert FI.tex_table(h, r, cap) == (FI.TAB / f"{name}.tex").read_text()
+    t5 = (FI.TAB / "T5_evaluator_agreement.md").read_text()
+    assert "0.3995" in t5 and "| 0.400 [" not in t5          # partial kappa failed the 0.40 bar
+    t6 = (FI.TAB / "T6_repair_tests.md").read_text()
+    assert "inconclusive" in t6 and "G1:FAIL G2:pass G3:pass G4:pass" in t6
+
+
+def test_palette_passes_the_colour_vision_check():
+    assert FI.palette_check()["pass"]
+    assert FI.rnd(0.4365, 3) == "+0.437" and FI.rnd(-0.0004, 3) == "0.000"

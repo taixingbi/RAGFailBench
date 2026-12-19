@@ -1,0 +1,4255 @@
+{
+ "phase": "Paper 3 manuscript preparation (D107); post-hoc, CPU only, $0",
+ "provenance": {
+  "bootstrap_resamples": 10000,
+  "estimator": "rl_p3b_analysis.arm_picks / registered bootstrap draws (seed 2026)",
+  "float_note": "sums use math.fsum and numpy; results do not depend on the Python 3.11 / 3.12 change in builtin sum()",
+  "inputs": {
+   "data/rl_p3b/eval_prompts_B00.jsonl": "3b20408c00e8daf839f9754aa4c4ec479b7efaa136968c21cf5e49cbbc1fb462",
+   "data/rl_p3b/heldout/base.jsonl": "c2477f43c7ff28a4342935a8ce0fdcc7104178749f5c052fcd157c7b72dfb3da",
+   "data/rl_p3b/heldout/grpo.jsonl": "ec2f2d0128b188eee33614246601a061dc88de566ed10b5c5ced0126784b5d7c",
+   "data/rl_p4a/heldout/base.jsonl": "a99c842484f6a3852ef73b5b4a885068ddee1d54da1b55590ac011c55f84c7ff",
+   "data/rl_p4a/heldout/p3a.jsonl": "1915538e7db682a1c7268ff219cee685665bb3973d7ee86dc8c49df77a60bc30",
+   "data/rl_p4a/heldout/s11.jsonl": "d00040fb395b7f9572000ef1c8d6b52698b1682d5b852ca80fba898b1abfe0f4",
+   "data/rl_p4a/heldout/s22.jsonl": "a40eb302d2b5dff6743bb135a11e93c8deffdc77b0f02f2a307d7df8c1c9d831",
+   "data/rl_p4a/heldout/s33.jsonl": "f9950b3dd73ecf89647b5e11a559eda90b32372190914467a876c5c7abb49111"
+  },
+  "numpy": "2.4.6",
+  "python_used": "3.11.15",
+  "script": "scripts/paper3_decomposition.py"
+ },
+ "reward_signal": {
+  "available": true,
+  "conflict_evidence": {
+   "effect_share": {
+    "ci95": [
+     0.0148,
+     0.0219
+    ],
+    "est": 0.0181
+   },
+   "groups": 788,
+   "groups_excluded_lt2_rewards": 0,
+   "per_seed": {
+    "s11": {
+     "effect_share": 0.0166,
+     "validity_tier_share": 0.97
+    },
+    "s22": {
+     "effect_share": 0.0185,
+     "validity_tier_share": 0.968
+    },
+    "s33": {
+     "effect_share": 0.0193,
+     "validity_tier_share": 0.9697
+    }
+   },
+   "prompts": 471,
+   "share_groups_all_valid": 0.2652,
+   "share_groups_none_valid": 0.231,
+   "share_groups_zero_reward_variance": 0.184,
+   "type_correctness_share": {
+    "ci95": [
+     0.0107,
+     0.0148
+    ],
+    "est": 0.0126
+   },
+   "validity_tier_share": {
+    "ci95": [
+     0.9639,
+     0.9739
+    ],
+    "est": 0.9693
+   },
+   "within_valid_tier_share": {
+    "est": 0.0307
+   }
+  },
+  "definition": "see module docstring, Part B",
+  "inputs": {
+   "data/rl_p4r/train_rollouts/s11.jsonl": "bde7979f05a6941e87e47096eebcc27a1b313f2f475958d1472e8266e95dbbe1",
+   "data/rl_p4r/train_rollouts/s22.jsonl": "03b19d18891bf80686dd404f32f063ffc163e0b83089b6b3a0e4db12863d33ec",
+   "data/rl_p4r/train_rollouts/s33.jsonl": "8601f21abcfe84f2def9f562bdd2ee895ad8f2e0ee7af563f61354f6aab58d09"
+  },
+  "manifest": "data/rl_p4r7/manifest.json",
+  "partial_evidence": {
+   "effect_share": {
+    "ci95": [
+     0.0059,
+     0.0111
+    ],
+    "est": 0.0083
+   },
+   "groups": 797,
+   "groups_excluded_lt2_rewards": 0,
+   "per_seed": {
+    "s11": {
+     "effect_share": 0.0075,
+     "validity_tier_share": 0.9861
+    },
+    "s22": {
+     "effect_share": 0.0104,
+     "validity_tier_share": 0.9831
+    },
+    "s33": {
+     "effect_share": 0.0072,
+     "validity_tier_share": 0.9857
+    }
+   },
+   "prompts": 468,
+   "share_groups_all_valid": 0.1757,
+   "share_groups_none_valid": 0.4266,
+   "share_groups_zero_reward_variance": 0.3739,
+   "type_correctness_share": {
+    "ci95": [
+     0.0046,
+     0.0076
+    ],
+    "est": 0.0061
+   },
+   "validity_tier_share": {
+    "ci95": [
+     0.9813,
+     0.9881
+    ],
+    "est": 0.9849
+   },
+   "within_valid_tier_share": {
+    "est": 0.0151
+   }
+  },
+  "semantic_hard_negative": {
+   "effect_share": {
+    "ci95": [
+     0.0022,
+     0.003
+    ],
+    "est": 0.0026
+   },
+   "groups": 815,
+   "groups_excluded_lt2_rewards": 0,
+   "per_seed": {
+    "s11": {
+     "effect_share": 0.0024,
+     "validity_tier_share": 0.9898
+    },
+    "s22": {
+     "effect_share": 0.0024,
+     "validity_tier_share": 0.9902
+    },
+    "s33": {
+     "effect_share": 0.0029,
+     "validity_tier_share": 0.9895
+    }
+   },
+   "prompts": 472,
+   "share_groups_all_valid": 0.1104,
+   "share_groups_none_valid": 0.1362,
+   "share_groups_zero_reward_variance": 0.1202,
+   "type_correctness_share": {
+    "ci95": [
+     0.0036,
+     0.005
+    ],
+    "est": 0.0043
+   },
+   "validity_tier_share": {
+    "ci95": [
+     0.9886,
+     0.991
+    ],
+    "est": 0.9898
+   },
+   "within_valid_tier_share": {
+    "est": 0.0102
+   }
+  }
+ },
+ "status": "post hoc: the pre-registered endpoint of RL-P3b / RL-P4a is VE (G-P4a); every decomposition here is descriptive",
+ "validity_effectiveness": {
+  "rl_p3b": {
+   "B04_minus_B00": {
+    "overall": {
+     "arm_per_seed": [
+      {
+       "EV": 0.5515,
+       "FI": 0.0397,
+       "V": 0.6179,
+       "VE": 0.3408
+      }
+     ],
+     "base": {
+      "EV": 0.5772,
+      "FI": 0.2036,
+      "V": 0.3932,
+      "VE": 0.2269
+     },
+     "clusters": 115,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -5.42,
+       0.1
+      ],
+      "est": -2.57,
+      "p_boot_le0": 0.9698
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -19.88,
+       -13.03
+      ],
+      "est": -16.39,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       19.37,
+       25.66
+      ],
+      "est": 22.48,
+      "p_boot_le0": 0.0
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       9.4,
+       13.43
+      ],
+      "est": 11.39,
+      "p_boot_le0": 0.0
+     },
+     "identity_check_max_abs_error": 0.0,
+     "prompts": 585,
+     "seeds": 1,
+     "validity_share_of_delta_ve": {
+      "ci95": [
+       0.9956,
+       1.2635
+      ],
+      "est": 1.1139,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -2.7,
+       0.05
+      ],
+      "est": -1.3,
+      "p_boot_le0": 0.9698
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       10.82,
+       14.62
+      ],
+      "est": 12.69,
+      "p_boot_le0": 0.0
+     }
+    },
+    "per_operator": {
+     "conflict_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.4091,
+        "FI": 0.0551,
+        "V": 0.716,
+        "VE": 0.2929
+       }
+      ],
+      "base": {
+       "EV": 0.4271,
+       "FI": 0.3891,
+       "V": 0.4397,
+       "VE": 0.1878
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -7.18,
+        3.59
+       ],
+       "est": -1.8,
+       "p_boot_le0": 0.7494
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -39.51,
+        -27.44
+       ],
+       "est": -33.4,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        22.68,
+        32.68
+       ],
+       "est": 27.63,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        6.76,
+        14.46
+       ],
+       "est": 10.51,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 1.3877787807814457e-17,
+      "prompts": 195,
+      "seeds": 1,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.8436,
+        1.5539
+       ],
+       "est": 1.0988,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -4.13,
+        2.03
+       ],
+       "est": -1.04,
+       "p_boot_le0": 0.7494
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        8.87,
+        14.55
+       ],
+       "est": 11.55,
+       "p_boot_le0": 0.0
+      }
+     },
+     "partial_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.2777,
+        "FI": 0.0641,
+        "V": 0.5378,
+        "VE": 0.1494
+       }
+      ],
+      "base": {
+       "EV": 0.2828,
+       "FI": 0.2179,
+       "V": 0.3173,
+       "VE": 0.0897
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -7.58,
+        6.62
+       ],
+       "est": -0.51,
+       "p_boot_le0": 0.5478
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -20.94,
+        -10.14
+       ],
+       "est": -15.38,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        17.27,
+        27.15
+       ],
+       "est": 22.05,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        2.93,
+        9.22
+       ],
+       "est": 5.96,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 0.0,
+      "prompts": 195,
+      "seeds": 1,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.6497,
+        1.9631
+       ],
+       "est": 1.0367,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -3.26,
+        2.8
+       ],
+       "est": -0.22,
+       "p_boot_le0": 0.5478
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        4.07,
+        8.58
+       ],
+       "est": 6.18,
+       "p_boot_le0": 0.0
+      }
+     },
+     "semantic_hard_negative": {
+      "arm_per_seed": [
+       {
+        "EV": 0.9669,
+        "FI": 0.0,
+        "V": 0.6,
+        "VE": 0.5801
+       }
+      ],
+      "base": {
+       "EV": 0.9545,
+       "FI": 0.0038,
+       "V": 0.4224,
+       "VE": 0.4032
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        0.27,
+        2.36
+       ],
+       "est": 1.24,
+       "p_boot_le0": 0.0057
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -0.79,
+        -0.07
+       ],
+       "est": -0.38,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        13.97,
+        21.49
+       ],
+       "est": 17.76,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        13.97,
+        21.43
+       ],
+       "est": 17.69,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 5.551115123125783e-17,
+      "prompts": 195,
+      "seeds": 1,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.9345,
+        0.9916
+       ],
+       "est": 0.9642,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        0.14,
+        1.21
+       ],
+       "est": 0.63,
+       "p_boot_le0": 0.0057
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        13.46,
+        20.63
+       ],
+       "est": 17.06,
+       "p_boot_le0": 0.0
+      }
+     }
+    }
+   },
+   "B06_minus_B03": {
+    "overall": {
+     "arm_per_seed": [
+      {
+       "EV": 0.5847,
+       "FI": 0.0248,
+       "V": 0.7615,
+       "VE": 0.4453
+      }
+     ],
+     "base": {
+      "EV": 0.6295,
+      "FI": 0.1829,
+      "V": 0.6137,
+      "VE": 0.3863
+     },
+     "clusters": 115,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -8.34,
+       -0.71
+      ],
+      "est": -4.48,
+      "p_boot_le0": 0.9887
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -19.5,
+       -12.37
+      ],
+      "est": -15.81,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       10.67,
+       18.89
+      ],
+      "est": 14.79,
+      "p_boot_le0": 0.0
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       2.58,
+       9.15
+      ],
+      "est": 5.9,
+      "p_boot_le0": 0.0002
+     },
+     "identity_check_max_abs_error": 2.0816681711721685e-17,
+     "prompts": 585,
+     "seeds": 1,
+     "validity_share_of_delta_ve": {
+      "ci95": [
+       1.062,
+       2.8977
+      ],
+      "est": 1.5222,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -5.67,
+       -0.49
+      ],
+      "est": -3.08,
+      "p_boot_le0": 0.9887
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       6.44,
+       11.6
+      ],
+      "est": 8.98,
+      "p_boot_le0": 0.0
+     }
+    },
+    "per_operator": {
+     "conflict_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.4317,
+        "FI": 0.0282,
+        "V": 0.8256,
+        "VE": 0.3564
+       }
+      ],
+      "base": {
+       "EV": 0.3909,
+       "FI": 0.3385,
+       "V": 0.5641,
+       "VE": 0.2205
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -2.63,
+        10.83
+       ],
+       "est": 4.08,
+       "p_boot_le0": 0.1172
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -37.89,
+        -24.36
+       ],
+       "est": -31.03,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        19.37,
+        33.08
+       ],
+       "est": 26.15,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        8.5,
+        18.91
+       ],
+       "est": 13.59,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 5.551115123125783e-17,
+      "prompts": 195,
+      "seeds": 1,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.5544,
+        1.1874
+       ],
+       "est": 0.7915,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -1.81,
+        7.55
+       ],
+       "est": 2.83,
+       "p_boot_le0": 0.1172
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        7.51,
+        14.37
+       ],
+       "est": 10.76,
+       "p_boot_le0": 0.0
+      }
+     },
+     "partial_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.292,
+        "FI": 0.0462,
+        "V": 0.641,
+        "VE": 0.1872
+       }
+      ],
+      "base": {
+       "EV": 0.3372,
+       "FI": 0.2103,
+       "V": 0.441,
+       "VE": 0.1487
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -13.06,
+        3.92
+       ],
+       "est": -4.52,
+       "p_boot_le0": 0.8466
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -22.19,
+        -10.96
+       ],
+       "est": -16.41,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        13.79,
+        26.44
+       ],
+       "est": 20.0,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        -0.55,
+        8.38
+       ],
+       "est": 3.85,
+       "p_boot_le0": 0.0519
+      },
+      "identity_check_max_abs_error": 0.0,
+      "prompts": 195,
+      "seeds": 1,
+      "validity_share_of_delta_ve": {
+       "ci95": null,
+       "est": null,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -7.06,
+        2.14
+       ],
+       "est": -2.45,
+       "p_boot_le0": 0.8466
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        4.08,
+        8.95
+       ],
+       "est": 6.29,
+       "p_boot_le0": 0.0
+      }
+     },
+     "semantic_hard_negative": {
+      "arm_per_seed": [
+       {
+        "EV": 0.9687,
+        "FI": 0.0,
+        "V": 0.8179,
+        "VE": 0.7923
+       }
+      ],
+      "base": {
+       "EV": 0.9448,
+       "FI": 0.0,
+       "V": 0.8359,
+       "VE": 0.7897
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -0.65,
+        5.7
+       ],
+       "est": 2.39,
+       "p_boot_le0": 0.0659
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        -7.79,
+        3.97
+       ],
+       "est": -1.79,
+       "p_boot_le0": 0.7345
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        -6.19,
+        6.6
+       ],
+       "est": 0.26,
+       "p_boot_le0": 0.4801
+      },
+      "identity_check_max_abs_error": 6.938893903907228e-17,
+      "prompts": 195,
+      "seeds": 1,
+      "validity_share_of_delta_ve": {
+       "ci95": null,
+       "est": null,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -0.54,
+        4.69
+       ],
+       "est": 1.97,
+       "p_boot_le0": 0.0659
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        -7.44,
+        3.8
+       ],
+       "est": -1.72,
+       "p_boot_le0": 0.7345
+      }
+     }
+    }
+   },
+   "description": "RL-P3b registered set (one adapter, RL-P3a step 150); B06 = GRPO@4, B03 = original@8, B04 = GRPO@1, B00 = original@1; page bootstrap"
+  },
+  "rl_p4a": {
+   "all_candidates_effect_given_valid": {
+    "base": {
+     "conflict_evidence": {
+      "candidates": 1560,
+      "effect_given_valid": 0.4462,
+      "valid": 688,
+      "validity": 0.441
+     },
+     "partial_evidence": {
+      "candidates": 1560,
+      "effect_given_valid": 0.2802,
+      "valid": 489,
+      "validity": 0.3135
+     },
+     "semantic_hard_negative": {
+      "candidates": 1560,
+      "effect_given_valid": 0.9545,
+      "valid": 659,
+      "validity": 0.4224
+     }
+    },
+    "p3a": {
+     "conflict_evidence": {
+      "candidates": 1560,
+      "effect_given_valid": 0.4177,
+      "valid": 1118,
+      "validity": 0.7167
+     },
+     "partial_evidence": {
+      "candidates": 1560,
+      "effect_given_valid": 0.284,
+      "valid": 838,
+      "validity": 0.5372
+     },
+     "semantic_hard_negative": {
+      "candidates": 1560,
+      "effect_given_valid": 0.9669,
+      "valid": 936,
+      "validity": 0.6
+     }
+    },
+    "s11": {
+     "conflict_evidence": {
+      "candidates": 1560,
+      "effect_given_valid": 0.4304,
+      "valid": 1120,
+      "validity": 0.7179
+     },
+     "partial_evidence": {
+      "candidates": 1560,
+      "effect_given_valid": 0.2935,
+      "valid": 862,
+      "validity": 0.5526
+     },
+     "semantic_hard_negative": {
+      "candidates": 1560,
+      "effect_given_valid": 0.9656,
+      "valid": 901,
+      "validity": 0.5776
+     }
+    },
+    "s22": {
+     "conflict_evidence": {
+      "candidates": 1560,
+      "effect_given_valid": 0.4279,
+      "valid": 1026,
+      "validity": 0.6577
+     },
+     "partial_evidence": {
+      "candidates": 1560,
+      "effect_given_valid": 0.2847,
+      "valid": 829,
+      "validity": 0.5314
+     },
+     "semantic_hard_negative": {
+      "candidates": 1560,
+      "effect_given_valid": 0.9701,
+      "valid": 935,
+      "validity": 0.5994
+     }
+    },
+    "s33": {
+     "conflict_evidence": {
+      "candidates": 1560,
+      "effect_given_valid": 0.4367,
+      "valid": 1035,
+      "validity": 0.6635
+     },
+     "partial_evidence": {
+      "candidates": 1560,
+      "effect_given_valid": 0.3283,
+      "valid": 667,
+      "validity": 0.4276
+     },
+     "semantic_hard_negative": {
+      "candidates": 1560,
+      "effect_given_valid": 0.971,
+      "valid": 932,
+      "validity": 0.5974
+     }
+    }
+   },
+   "by_N_same_budget": {
+    "1": {
+     "arm_per_seed": [
+      {
+       "EV": 0.5567,
+       "FI": 0.0246,
+       "V": 0.616,
+       "VE": 0.3429
+      },
+      {
+       "EV": 0.567,
+       "FI": 0.0645,
+       "V": 0.5962,
+       "VE": 0.338
+      },
+      {
+       "EV": 0.5983,
+       "FI": 0.0432,
+       "V": 0.5628,
+       "VE": 0.3368
+      }
+     ],
+     "base": {
+      "EV": 0.5844,
+      "FI": 0.2036,
+      "V": 0.3923,
+      "VE": 0.2293
+     },
+     "clusters": 115,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -4.23,
+       2.23
+      ],
+      "est": -1.04,
+      "p_boot_le0": 0.7406
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -19.86,
+       -12.21
+      ],
+      "est": -15.95,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       16.14,
+       23.74
+      ],
+      "est": 19.94,
+      "p_boot_le0": 0.0
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       9.05,
+       12.99
+      ],
+      "est": 11.0,
+      "p_boot_le0": 0.0
+     },
+     "identity_check_max_abs_error": 1.3877787807814457e-17,
+     "prompts": 585,
+     "seeds": 3,
+     "validity_share_of_delta_ve": {
+      "ci95": [
+       0.9074,
+       1.2051
+      ],
+      "est": 1.0483,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -2.09,
+       1.07
+      ],
+      "est": -0.53,
+      "p_boot_le0": 0.7469
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       9.45,
+       13.68
+      ],
+      "est": 11.53,
+      "p_boot_le0": 0.0
+     }
+    },
+    "2": {
+     "arm_per_seed": [
+      {
+       "EV": 0.5907,
+       "FI": 0.0179,
+       "V": 0.7068,
+       "VE": 0.4175
+      },
+      {
+       "EV": 0.5898,
+       "FI": 0.053,
+       "V": 0.6897,
+       "VE": 0.4068
+      },
+      {
+       "EV": 0.6153,
+       "FI": 0.0346,
+       "V": 0.6521,
+       "VE": 0.4013
+      }
+     ],
+     "base": {
+      "EV": 0.6108,
+      "FI": 0.197,
+      "V": 0.4821,
+      "VE": 0.2944
+     },
+     "clusters": 115,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -4.32,
+       1.85
+      ],
+      "est": -1.22,
+      "p_boot_le0": 0.7826
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -20.04,
+       -12.47
+      ],
+      "est": -16.18,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       15.99,
+       24.16
+      ],
+      "est": 20.09,
+      "p_boot_le0": 0.0
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       8.88,
+       13.86
+      ],
+      "est": 11.41,
+      "p_boot_le0": 0.0
+     },
+     "identity_check_max_abs_error": 2.7755575615628914e-17,
+     "prompts": 585,
+     "seeds": 3,
+     "validity_share_of_delta_ve": {
+      "ci95": [
+       0.9122,
+       1.2498
+      ],
+      "est": 1.0634,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -2.54,
+       1.05
+      ],
+      "est": -0.72,
+      "p_boot_le0": 0.7863
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       9.71,
+       14.58
+      ],
+      "est": 12.13,
+      "p_boot_le0": 0.0
+     }
+    },
+    "4": {
+     "arm_per_seed": [
+      {
+       "EV": 0.6067,
+       "FI": 0.0162,
+       "V": 0.765,
+       "VE": 0.4641
+      },
+      {
+       "EV": 0.597,
+       "FI": 0.047,
+       "V": 0.753,
+       "VE": 0.4496
+      },
+      {
+       "EV": 0.628,
+       "FI": 0.0291,
+       "V": 0.7145,
+       "VE": 0.4487
+      }
+     ],
+     "base": {
+      "EV": 0.621,
+      "FI": 0.1906,
+      "V": 0.5547,
+      "VE": 0.3444
+     },
+     "clusters": 115,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -4.7,
+       2.62
+      ],
+      "est": -1.04,
+      "p_boot_le0": 0.7159
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -19.74,
+       -12.38
+      ],
+      "est": -15.98,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       14.72,
+       23.08
+      ],
+      "est": 18.95,
+      "p_boot_le0": 0.0
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       8.15,
+       13.76
+      ],
+      "est": 10.97,
+      "p_boot_le0": 0.0
+     },
+     "identity_check_max_abs_error": 1.3877787807814457e-17,
+     "prompts": 585,
+     "seeds": 3,
+     "validity_share_of_delta_ve": {
+      "ci95": [
+       0.8617,
+       1.3281
+      ],
+      "est": 1.0625,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -3.04,
+       1.71
+      ],
+      "est": -0.69,
+      "p_boot_le0": 0.7195
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       9.07,
+       14.26
+      ],
+      "est": 11.65,
+      "p_boot_le0": 0.0
+     }
+    },
+    "8": {
+     "arm_per_seed": [
+      {
+       "EV": 0.6191,
+       "FI": 0.0137,
+       "V": 0.8034,
+       "VE": 0.4974
+      },
+      {
+       "EV": 0.5966,
+       "FI": 0.0393,
+       "V": 0.7966,
+       "VE": 0.4752
+      },
+      {
+       "EV": 0.6259,
+       "FI": 0.0222,
+       "V": 0.7538,
+       "VE": 0.4718
+      }
+     ],
+     "base": {
+      "EV": 0.6295,
+      "FI": 0.1829,
+      "V": 0.6137,
+      "VE": 0.3863
+     },
+     "clusters": 115,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -5.6,
+       2.31
+      ],
+      "est": -1.57,
+      "p_boot_le0": 0.7886
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -19.64,
+       -12.12
+      ],
+      "est": -15.78,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       12.59,
+       21.52
+      ],
+      "est": 17.09,
+      "p_boot_le0": 0.0
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       6.19,
+       12.89
+      ],
+      "est": 9.52,
+      "p_boot_le0": 0.0
+     },
+     "identity_check_max_abs_error": 2.7755575615628914e-17,
+     "prompts": 585,
+     "seeds": 3,
+     "validity_share_of_delta_ve": {
+      "ci95": [
+       0.8577,
+       1.5497
+      ],
+      "est": 1.116,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -3.88,
+       1.61
+      ],
+      "est": -1.1,
+      "p_boot_le0": 0.7891
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       7.84,
+       13.4
+      ],
+      "est": 10.62,
+      "p_boot_le0": 0.0
+     }
+    }
+   },
+   "by_N_same_budget_per_operator": {
+    "1": {
+     "conflict_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.4304,
+        "FI": 0.0391,
+        "V": 0.7179,
+        "VE": 0.309
+       },
+       {
+        "EV": 0.4279,
+        "FI": 0.1115,
+        "V": 0.6577,
+        "VE": 0.2814
+       },
+       {
+        "EV": 0.4367,
+        "FI": 0.0904,
+        "V": 0.6635,
+        "VE": 0.2897
+       }
+      ],
+      "base": {
+       "EV": 0.4462,
+       "FI": 0.3891,
+       "V": 0.441,
+       "VE": 0.1968
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -6.32,
+        3.57
+       ],
+       "est": -1.46,
+       "p_boot_le0": 0.7195
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -37.63,
+        -24.41
+       ],
+       "est": -30.88,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        18.49,
+        29.54
+       ],
+       "est": 23.87,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        6.01,
+        13.7
+       ],
+       "est": 9.66,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 1.3877787807814457e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.8334,
+        1.5142
+       ],
+       "est": 1.0846,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -3.55,
+        2.01
+       ],
+       "est": -0.82,
+       "p_boot_le0": 0.7196
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        7.75,
+        13.68
+       ],
+       "est": 10.48,
+       "p_boot_le0": 0.0
+      }
+     },
+     "partial_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.2935,
+        "FI": 0.0346,
+        "V": 0.5526,
+        "VE": 0.1622
+       },
+       {
+        "EV": 0.2847,
+        "FI": 0.0821,
+        "V": 0.5314,
+        "VE": 0.1513
+       },
+       {
+        "EV": 0.3283,
+        "FI": 0.0391,
+        "V": 0.4276,
+        "VE": 0.1404
+       }
+      ],
+      "base": {
+       "EV": 0.2802,
+       "FI": 0.2179,
+       "V": 0.3135,
+       "VE": 0.0878
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -4.94,
+        9.61
+       ],
+       "est": 2.2,
+       "p_boot_le0": 0.2606
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -22.65,
+        -10.85
+       ],
+       "est": -16.6,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        11.32,
+        26.44
+       ],
+       "est": 19.04,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        3.47,
+        9.62
+       ],
+       "est": 6.35,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 2.7755575615628914e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.5208,
+        1.4936
+       ],
+       "est": 0.8659,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -2.11,
+        3.75
+       ],
+       "est": 0.85,
+       "p_boot_le0": 0.2685
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        3.1,
+        8.32
+       ],
+       "est": 5.5,
+       "p_boot_le0": 0.0
+      }
+     },
+     "semantic_hard_negative": {
+      "arm_per_seed": [
+       {
+        "EV": 0.9656,
+        "FI": 0.0,
+        "V": 0.5776,
+        "VE": 0.5577
+       },
+       {
+        "EV": 0.9701,
+        "FI": 0.0,
+        "V": 0.5994,
+        "VE": 0.5814
+       },
+       {
+        "EV": 0.971,
+        "FI": 0.0,
+        "V": 0.5974,
+        "VE": 0.5801
+       }
+      ],
+      "base": {
+       "EV": 0.9545,
+       "FI": 0.0038,
+       "V": 0.4224,
+       "VE": 0.4032
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        0.26,
+        2.73
+       ],
+       "est": 1.44,
+       "p_boot_le0": 0.0081
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -0.79,
+        -0.07
+       ],
+       "est": -0.38,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        13.25,
+        20.62
+       ],
+       "est": 16.9,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        13.38,
+        20.68
+       ],
+       "est": 16.99,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 8.326672684688674e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.9204,
+        0.9916
+       ],
+       "est": 0.9569,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        0.13,
+        1.4
+       ],
+       "est": 0.73,
+       "p_boot_le0": 0.0081
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        12.77,
+        19.78
+       ],
+       "est": 16.26,
+       "p_boot_le0": 0.0
+      }
+     }
+    },
+    "2": {
+     "conflict_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.4556,
+        "FI": 0.0282,
+        "V": 0.7795,
+        "VE": 0.3551
+       },
+       {
+        "EV": 0.4376,
+        "FI": 0.091,
+        "V": 0.7295,
+        "VE": 0.3192
+       },
+       {
+        "EV": 0.4353,
+        "FI": 0.0731,
+        "V": 0.7333,
+        "VE": 0.3192
+       }
+      ],
+      "base": {
+       "EV": 0.4419,
+       "FI": 0.3718,
+       "V": 0.4962,
+       "VE": 0.2192
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -5.35,
+        5.44
+       ],
+       "est": 0.1,
+       "p_boot_le0": 0.4876
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -37.61,
+        -24.25
+       ],
+       "est": -30.77,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        19.44,
+        31.23
+       ],
+       "est": 25.13,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        6.86,
+        15.99
+       ],
+       "est": 11.2,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 1.3877787807814457e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.7611,
+        1.4236
+       ],
+       "est": 0.9937,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -3.29,
+        3.36
+       ],
+       "est": 0.07,
+       "p_boot_le0": 0.4862
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        8.12,
+        14.63
+       ],
+       "est": 11.13,
+       "p_boot_le0": 0.0
+      }
+     },
+     "partial_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.318,
+        "FI": 0.0256,
+        "V": 0.6128,
+        "VE": 0.1949
+       },
+       {
+        "EV": 0.3002,
+        "FI": 0.0679,
+        "V": 0.5936,
+        "VE": 0.1782
+       },
+       {
+        "EV": 0.3395,
+        "FI": 0.0308,
+        "V": 0.4872,
+        "VE": 0.1654
+       }
+      ],
+      "base": {
+       "EV": 0.2923,
+       "FI": 0.2167,
+       "V": 0.3641,
+       "VE": 0.1064
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -4.4,
+        10.09
+       ],
+       "est": 2.7,
+       "p_boot_le0": 0.223
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -23.55,
+        -11.78
+       ],
+       "est": -17.52,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        12.1,
+        27.82
+       ],
+       "est": 20.04,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        3.81,
+        11.11
+       ],
+       "est": 7.31,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 1.3877787807814457e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.5139,
+        1.4574
+       ],
+       "est": 0.8336,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -2.12,
+        4.54
+       ],
+       "est": 1.22,
+       "p_boot_le0": 0.2279
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        3.51,
+        9.05
+       ],
+       "est": 6.09,
+       "p_boot_le0": 0.0
+      }
+     },
+     "semantic_hard_negative": {
+      "arm_per_seed": [
+       {
+        "EV": 0.9648,
+        "FI": 0.0,
+        "V": 0.7282,
+        "VE": 0.7026
+       },
+       {
+        "EV": 0.9691,
+        "FI": 0.0,
+        "V": 0.7462,
+        "VE": 0.7231
+       },
+       {
+        "EV": 0.9774,
+        "FI": 0.0,
+        "V": 0.7359,
+        "VE": 0.7192
+       }
+      ],
+      "base": {
+       "EV": 0.9519,
+       "FI": 0.0026,
+       "V": 0.5859,
+       "VE": 0.5577
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        0.24,
+        3.67
+       ],
+       "est": 1.85,
+       "p_boot_le0": 0.01
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -0.65,
+        0.0
+       ],
+       "est": -0.26,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        11.11,
+        19.22
+       ],
+       "est": 15.09,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        11.78,
+        19.82
+       ],
+       "est": 15.73,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 2.7755575615628914e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.8488,
+        0.989
+       ],
+       "est": 0.922,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        0.16,
+        2.44
+       ],
+       "est": 1.23,
+       "p_boot_le0": 0.0099
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        10.7,
+        18.5
+       ],
+       "est": 14.5,
+       "p_boot_le0": 0.0
+      }
+     }
+    },
+    "4": {
+     "conflict_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.4469,
+        "FI": 0.0256,
+        "V": 0.8205,
+        "VE": 0.3667
+       },
+       {
+        "EV": 0.4389,
+        "FI": 0.0795,
+        "V": 0.7769,
+        "VE": 0.341
+       },
+       {
+        "EV": 0.4393,
+        "FI": 0.059,
+        "V": 0.7821,
+        "VE": 0.3436
+       }
+      ],
+      "base": {
+       "EV": 0.4286,
+       "FI": 0.3564,
+       "V": 0.5385,
+       "VE": 0.2308
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -4.67,
+        7.06
+       ],
+       "est": 1.31,
+       "p_boot_le0": 0.3333
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -37.04,
+        -23.66
+       ],
+       "est": -30.17,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        19.31,
+        31.86
+       ],
+       "est": 25.47,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        7.45,
+        16.83
+       ],
+       "est": 11.97,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 1.1102230246251565e-16,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.6796,
+        1.3613
+       ],
+       "est": 0.9265,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -3.07,
+        4.75
+       ],
+       "est": 0.88,
+       "p_boot_le0": 0.3335
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        7.97,
+        14.71
+       ],
+       "est": 11.09,
+       "p_boot_le0": 0.0
+      }
+     },
+     "partial_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.3439,
+        "FI": 0.0231,
+        "V": 0.6487,
+        "VE": 0.2231
+       },
+       {
+        "EV": 0.296,
+        "FI": 0.0615,
+        "V": 0.641,
+        "VE": 0.1897
+       },
+       {
+        "EV": 0.3561,
+        "FI": 0.0282,
+        "V": 0.5256,
+        "VE": 0.1872
+       }
+      ],
+      "base": {
+       "EV": 0.3101,
+       "FI": 0.2154,
+       "V": 0.4051,
+       "VE": 0.1256
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -5.84,
+        10.32
+       ],
+       "est": 2.19,
+       "p_boot_le0": 0.2845
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -23.77,
+        -12.11
+       ],
+       "est": -17.78,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        11.56,
+        28.11
+       ],
+       "est": 20.0,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        3.35,
+        11.72
+       ],
+       "est": 7.44,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 2.7755575615628914e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.4922,
+        1.7385
+       ],
+       "est": 0.8575,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -3.05,
+        5.03
+       ],
+       "est": 1.06,
+       "p_boot_le0": 0.2905
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        3.6,
+        9.5
+       ],
+       "est": 6.38,
+       "p_boot_le0": 0.0
+      }
+     },
+     "semantic_hard_negative": {
+      "arm_per_seed": [
+       {
+        "EV": 0.972,
+        "FI": 0.0,
+        "V": 0.8256,
+        "VE": 0.8026
+       },
+       {
+        "EV": 0.9726,
+        "FI": 0.0,
+        "V": 0.841,
+        "VE": 0.8179
+       },
+       {
+        "EV": 0.9755,
+        "FI": 0.0,
+        "V": 0.8359,
+        "VE": 0.8154
+       }
+      ],
+      "base": {
+       "EV": 0.9395,
+       "FI": 0.0,
+       "V": 0.7205,
+       "VE": 0.6769
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        0.96,
+        6.22
+       ],
+       "est": 3.39,
+       "p_boot_le0": 0.0013
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        7.0,
+        15.89
+       ],
+       "est": 11.37,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        8.95,
+        18.17
+       ],
+       "est": 13.5,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 5.551115123125783e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.6563,
+        0.9389
+       ],
+       "est": 0.8051,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        0.74,
+        4.89
+       ],
+       "est": 2.63,
+       "p_boot_le0": 0.0013
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        6.74,
+        15.18
+       ],
+       "est": 10.87,
+       "p_boot_le0": 0.0
+      }
+     }
+    },
+    "8": {
+     "conflict_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.4578,
+        "FI": 0.0205,
+        "V": 0.8513,
+        "VE": 0.3897
+       },
+       {
+        "EV": 0.425,
+        "FI": 0.0667,
+        "V": 0.8205,
+        "VE": 0.3487
+       },
+       {
+        "EV": 0.4321,
+        "FI": 0.041,
+        "V": 0.8308,
+        "VE": 0.359
+       }
+      ],
+      "base": {
+       "EV": 0.4,
+       "FI": 0.3385,
+       "V": 0.5641,
+       "VE": 0.2256
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -2.81,
+        10.42
+       ],
+       "est": 3.83,
+       "p_boot_le0": 0.1272
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -36.7,
+        -22.74
+       ],
+       "est": -29.57,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        20.58,
+        33.67
+       ],
+       "est": 27.01,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        8.76,
+        19.62
+       ],
+       "est": 14.02,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 5.551115123125783e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.5852,
+        1.1987
+       ],
+       "est": 0.8083,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -1.94,
+        7.3
+       ],
+       "est": 2.69,
+       "p_boot_le0": 0.1267
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        8.06,
+        15.05
+       ],
+       "est": 11.33,
+       "p_boot_le0": 0.0
+      }
+     },
+     "partial_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.3561,
+        "FI": 0.0205,
+        "V": 0.6769,
+        "VE": 0.241
+       },
+       {
+        "EV": 0.303,
+        "FI": 0.0513,
+        "V": 0.6769,
+        "VE": 0.2051
+       },
+       {
+        "EV": 0.3524,
+        "FI": 0.0256,
+        "V": 0.5385,
+        "VE": 0.1897
+       }
+      ],
+      "base": {
+       "EV": 0.3256,
+       "FI": 0.2103,
+       "V": 0.441,
+       "VE": 0.1436
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -7.21,
+        9.66
+       ],
+       "est": 1.16,
+       "p_boot_le0": 0.379
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -23.69,
+        -12.15
+       ],
+       "est": -17.78,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        9.23,
+        28.09
+       ],
+       "est": 18.97,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        2.05,
+        11.92
+       ],
+       "est": 6.84,
+       "p_boot_le0": 0.0023
+      },
+      "identity_check_max_abs_error": 1.3877787807814457e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.4828,
+        2.4342
+       ],
+       "est": 0.9144,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -4.01,
+        5.1
+       ],
+       "est": 0.59,
+       "p_boot_le0": 0.3832
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        2.97,
+        9.7
+       ],
+       "est": 6.25,
+       "p_boot_le0": 0.0
+      }
+     },
+     "semantic_hard_negative": {
+      "arm_per_seed": [
+       {
+        "EV": 0.9767,
+        "FI": 0.0,
+        "V": 0.8821,
+        "VE": 0.8615
+       },
+       {
+        "EV": 0.977,
+        "FI": 0.0,
+        "V": 0.8923,
+        "VE": 0.8718
+       },
+       {
+        "EV": 0.9713,
+        "FI": 0.0,
+        "V": 0.8923,
+        "VE": 0.8667
+       }
+      ],
+      "base": {
+       "EV": 0.9448,
+       "FI": 0.0,
+       "V": 0.8359,
+       "VE": 0.7897
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -0.1,
+        6.61
+       ],
+       "est": 3.02,
+       "p_boot_le0": 0.0295
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        0.17,
+        10.43
+       ],
+       "est": 5.3,
+       "p_boot_le0": 0.0241
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        1.97,
+        13.59
+       ],
+       "est": 7.69,
+       "p_boot_le0": 0.0043
+      },
+      "identity_check_max_abs_error": 5.551115123125783e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.0976,
+        1.0144
+       ],
+       "est": 0.6612,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -0.09,
+        5.71
+       ],
+       "est": 2.61,
+       "p_boot_le0": 0.0295
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        0.16,
+        10.0
+       ],
+       "est": 5.09,
+       "p_boot_le0": 0.0237
+      }
+     }
+    }
+   },
+   "by_N_vs_base8": {
+    "1": {
+     "arm_per_seed": [
+      {
+       "EV": 0.5567,
+       "FI": 0.0246,
+       "V": 0.616,
+       "VE": 0.3429
+      },
+      {
+       "EV": 0.567,
+       "FI": 0.0645,
+       "V": 0.5962,
+       "VE": 0.338
+      },
+      {
+       "EV": 0.5983,
+       "FI": 0.0432,
+       "V": 0.5628,
+       "VE": 0.3368
+      }
+     ],
+     "base": {
+      "EV": 0.6295,
+      "FI": 0.1829,
+      "V": 0.6137,
+      "VE": 0.3863
+     },
+     "clusters": 115,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -9.8,
+       -1.27
+      ],
+      "est": -5.55,
+      "p_boot_le0": 0.9937
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -17.82,
+       -10.12
+      ],
+      "est": -13.88,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       -6.64,
+       2.19
+      ],
+      "est": -2.2,
+      "p_boot_le0": 0.8342
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       -7.8,
+       -1.68
+      ],
+      "est": -4.71,
+      "p_boot_le0": 0.9988
+     },
+     "identity_check_max_abs_error": 3.469446951953614e-17,
+     "prompts": 585,
+     "seeds": 3,
+     "validity_share_of_delta_ve": {
+      "ci95": null,
+      "est": null,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -5.92,
+       -0.78
+      ],
+      "est": -3.36,
+      "p_boot_le0": 0.9938
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       -4.08,
+       1.3
+      ],
+      "est": -1.34,
+      "p_boot_le0": 0.8359
+     }
+    },
+    "2": {
+     "arm_per_seed": [
+      {
+       "EV": 0.5907,
+       "FI": 0.0179,
+       "V": 0.7068,
+       "VE": 0.4175
+      },
+      {
+       "EV": 0.5898,
+       "FI": 0.053,
+       "V": 0.6897,
+       "VE": 0.4068
+      },
+      {
+       "EV": 0.6153,
+       "FI": 0.0346,
+       "V": 0.6521,
+       "VE": 0.4013
+      }
+     ],
+     "base": {
+      "EV": 0.6295,
+      "FI": 0.1829,
+      "V": 0.6137,
+      "VE": 0.3863
+     },
+     "clusters": 115,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -6.97,
+       0.81
+      ],
+      "est": -3.09,
+      "p_boot_le0": 0.942
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -18.67,
+       -11.05
+      ],
+      "est": -14.77,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       2.42,
+       11.37
+      ],
+      "est": 6.92,
+      "p_boot_le0": 0.0013
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       -0.91,
+       5.34
+      ],
+      "est": 2.22,
+      "p_boot_le0": 0.0803
+     },
+     "identity_check_max_abs_error": 9.71445146547012e-17,
+     "prompts": 585,
+     "seeds": 3,
+     "validity_share_of_delta_ve": {
+      "ci95": null,
+      "est": null,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -4.52,
+       0.52
+      ],
+      "est": -2.02,
+      "p_boot_le0": 0.9431
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       1.5,
+       6.97
+      ],
+      "est": 4.24,
+      "p_boot_le0": 0.0013
+     }
+    },
+    "4": {
+     "arm_per_seed": [
+      {
+       "EV": 0.6067,
+       "FI": 0.0162,
+       "V": 0.765,
+       "VE": 0.4641
+      },
+      {
+       "EV": 0.597,
+       "FI": 0.047,
+       "V": 0.753,
+       "VE": 0.4496
+      },
+      {
+       "EV": 0.628,
+       "FI": 0.0291,
+       "V": 0.7145,
+       "VE": 0.4487
+      }
+     ],
+     "base": {
+      "EV": 0.6295,
+      "FI": 0.1829,
+      "V": 0.6137,
+      "VE": 0.3863
+     },
+     "clusters": 115,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -5.86,
+       2.04
+      ],
+      "est": -1.89,
+      "p_boot_le0": 0.8354
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -19.04,
+       -11.55
+      ],
+      "est": -15.21,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       8.6,
+       17.44
+      ],
+      "est": 13.05,
+      "p_boot_le0": 0.0
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       3.61,
+       9.95
+      ],
+      "est": 6.78,
+      "p_boot_le0": 0.0
+     },
+     "identity_check_max_abs_error": 5.551115123125783e-17,
+     "prompts": 585,
+     "seeds": 3,
+     "validity_share_of_delta_ve": {
+      "ci95": [
+       0.833,
+       1.9134
+      ],
+      "est": 1.1915,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -3.94,
+       1.37
+      ],
+      "est": -1.3,
+      "p_boot_le0": 0.8382
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       5.33,
+       10.87
+      ],
+      "est": 8.08,
+      "p_boot_le0": 0.0
+     }
+    },
+    "8": {
+     "arm_per_seed": [
+      {
+       "EV": 0.6191,
+       "FI": 0.0137,
+       "V": 0.8034,
+       "VE": 0.4974
+      },
+      {
+       "EV": 0.5966,
+       "FI": 0.0393,
+       "V": 0.7966,
+       "VE": 0.4752
+      },
+      {
+       "EV": 0.6259,
+       "FI": 0.0222,
+       "V": 0.7538,
+       "VE": 0.4718
+      }
+     ],
+     "base": {
+      "EV": 0.6295,
+      "FI": 0.1829,
+      "V": 0.6137,
+      "VE": 0.3863
+     },
+     "clusters": 115,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -5.6,
+       2.31
+      ],
+      "est": -1.57,
+      "p_boot_le0": 0.7886
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -19.64,
+       -12.12
+      ],
+      "est": -15.78,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       12.59,
+       21.52
+      ],
+      "est": 17.09,
+      "p_boot_le0": 0.0
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       6.19,
+       12.89
+      ],
+      "est": 9.52,
+      "p_boot_le0": 0.0
+     },
+     "identity_check_max_abs_error": 2.7755575615628914e-17,
+     "prompts": 585,
+     "seeds": 3,
+     "validity_share_of_delta_ve": {
+      "ci95": [
+       0.8577,
+       1.5497
+      ],
+      "est": 1.116,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -3.88,
+       1.61
+      ],
+      "est": -1.1,
+      "p_boot_le0": 0.7891
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       7.84,
+       13.4
+      ],
+      "est": 10.62,
+      "p_boot_le0": 0.0
+     }
+    }
+   },
+   "description": "RL-P4a replication set: 585 prompts / 115 pages; seed mean of s11, s22, s33 minus the original model; hierarchical = pages + seeds resampled; eval_only = pages only",
+   "grpo1_vs_base1": {
+    "eval_only": {
+     "arm_per_seed": [
+      {
+       "EV": 0.5567,
+       "FI": 0.0246,
+       "V": 0.616,
+       "VE": 0.3429
+      },
+      {
+       "EV": 0.567,
+       "FI": 0.0645,
+       "V": 0.5962,
+       "VE": 0.338
+      },
+      {
+       "EV": 0.5983,
+       "FI": 0.0432,
+       "V": 0.5628,
+       "VE": 0.3368
+      }
+     ],
+     "base": {
+      "EV": 0.5844,
+      "FI": 0.2036,
+      "V": 0.3923,
+      "VE": 0.2293
+     },
+     "clusters": 115,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -3.57,
+       1.42
+      ],
+      "est": -1.04,
+      "p_boot_le0": 0.7925
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -19.32,
+       -12.75
+      ],
+      "est": -15.95,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       17.14,
+       22.8
+      ],
+      "est": 19.94,
+      "p_boot_le0": 0.0
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       9.12,
+       12.96
+      ],
+      "est": 11.0,
+      "p_boot_le0": 0.0
+     },
+     "identity_check_max_abs_error": 1.3877787807814457e-17,
+     "prompts": 585,
+     "seeds": 3,
+     "validity_share_of_delta_ve": {
+      "ci95": [
+       0.9434,
+       1.179
+      ],
+      "est": 1.0483,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -1.77,
+       0.67
+      ],
+      "est": -0.53,
+      "p_boot_le0": 0.8018
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       9.88,
+       13.32
+      ],
+      "est": 11.53,
+      "p_boot_le0": 0.0
+     }
+    },
+    "hierarchical": {
+     "arm_per_seed": [
+      {
+       "EV": 0.5567,
+       "FI": 0.0246,
+       "V": 0.616,
+       "VE": 0.3429
+      },
+      {
+       "EV": 0.567,
+       "FI": 0.0645,
+       "V": 0.5962,
+       "VE": 0.338
+      },
+      {
+       "EV": 0.5983,
+       "FI": 0.0432,
+       "V": 0.5628,
+       "VE": 0.3368
+      }
+     ],
+     "base": {
+      "EV": 0.5844,
+      "FI": 0.2036,
+      "V": 0.3923,
+      "VE": 0.2293
+     },
+     "clusters": 115,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -4.23,
+       2.23
+      ],
+      "est": -1.04,
+      "p_boot_le0": 0.7406
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -19.86,
+       -12.21
+      ],
+      "est": -15.95,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       16.14,
+       23.74
+      ],
+      "est": 19.94,
+      "p_boot_le0": 0.0
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       9.05,
+       12.99
+      ],
+      "est": 11.0,
+      "p_boot_le0": 0.0
+     },
+     "identity_check_max_abs_error": 1.3877787807814457e-17,
+     "prompts": 585,
+     "seeds": 3,
+     "validity_share_of_delta_ve": {
+      "ci95": [
+       0.9074,
+       1.2051
+      ],
+      "est": 1.0483,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -2.09,
+       1.07
+      ],
+      "est": -0.53,
+      "p_boot_le0": 0.7469
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       9.45,
+       13.68
+      ],
+      "est": 11.53,
+      "p_boot_le0": 0.0
+     }
+    },
+    "per_operator": {
+     "conflict_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.4304,
+        "FI": 0.0391,
+        "V": 0.7179,
+        "VE": 0.309
+       },
+       {
+        "EV": 0.4279,
+        "FI": 0.1115,
+        "V": 0.6577,
+        "VE": 0.2814
+       },
+       {
+        "EV": 0.4367,
+        "FI": 0.0904,
+        "V": 0.6635,
+        "VE": 0.2897
+       }
+      ],
+      "base": {
+       "EV": 0.4462,
+       "FI": 0.3891,
+       "V": 0.441,
+       "VE": 0.1968
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -6.32,
+        3.57
+       ],
+       "est": -1.46,
+       "p_boot_le0": 0.7195
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -37.63,
+        -24.41
+       ],
+       "est": -30.88,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        18.49,
+        29.54
+       ],
+       "est": 23.87,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        6.01,
+        13.7
+       ],
+       "est": 9.66,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 1.3877787807814457e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.8334,
+        1.5142
+       ],
+       "est": 1.0846,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -3.55,
+        2.01
+       ],
+       "est": -0.82,
+       "p_boot_le0": 0.7196
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        7.75,
+        13.68
+       ],
+       "est": 10.48,
+       "p_boot_le0": 0.0
+      }
+     },
+     "partial_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.2935,
+        "FI": 0.0346,
+        "V": 0.5526,
+        "VE": 0.1622
+       },
+       {
+        "EV": 0.2847,
+        "FI": 0.0821,
+        "V": 0.5314,
+        "VE": 0.1513
+       },
+       {
+        "EV": 0.3283,
+        "FI": 0.0391,
+        "V": 0.4276,
+        "VE": 0.1404
+       }
+      ],
+      "base": {
+       "EV": 0.2802,
+       "FI": 0.2179,
+       "V": 0.3135,
+       "VE": 0.0878
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -4.94,
+        9.61
+       ],
+       "est": 2.2,
+       "p_boot_le0": 0.2606
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -22.65,
+        -10.85
+       ],
+       "est": -16.6,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        11.32,
+        26.44
+       ],
+       "est": 19.04,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        3.47,
+        9.62
+       ],
+       "est": 6.35,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 2.7755575615628914e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.5208,
+        1.4936
+       ],
+       "est": 0.8659,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -2.11,
+        3.75
+       ],
+       "est": 0.85,
+       "p_boot_le0": 0.2685
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        3.1,
+        8.32
+       ],
+       "est": 5.5,
+       "p_boot_le0": 0.0
+      }
+     },
+     "semantic_hard_negative": {
+      "arm_per_seed": [
+       {
+        "EV": 0.9656,
+        "FI": 0.0,
+        "V": 0.5776,
+        "VE": 0.5577
+       },
+       {
+        "EV": 0.9701,
+        "FI": 0.0,
+        "V": 0.5994,
+        "VE": 0.5814
+       },
+       {
+        "EV": 0.971,
+        "FI": 0.0,
+        "V": 0.5974,
+        "VE": 0.5801
+       }
+      ],
+      "base": {
+       "EV": 0.9545,
+       "FI": 0.0038,
+       "V": 0.4224,
+       "VE": 0.4032
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        0.26,
+        2.73
+       ],
+       "est": 1.44,
+       "p_boot_le0": 0.0081
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -0.79,
+        -0.07
+       ],
+       "est": -0.38,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        13.25,
+        20.62
+       ],
+       "est": 16.9,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        13.38,
+        20.68
+       ],
+       "est": 16.99,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 8.326672684688674e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.9204,
+        0.9916
+       ],
+       "est": 0.9569,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        0.13,
+        1.4
+       ],
+       "est": 0.73,
+       "p_boot_le0": 0.0081
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        12.77,
+        19.78
+       ],
+       "est": 16.26,
+       "p_boot_le0": 0.0
+      }
+     }
+    },
+    "per_seed": {
+     "s11": {
+      "arm_per_seed": [
+       {
+        "EV": 0.5567,
+        "FI": 0.0246,
+        "V": 0.616,
+        "VE": 0.3429
+       }
+      ],
+      "base": {
+       "EV": 0.5844,
+       "FI": 0.2036,
+       "V": 0.3923,
+       "VE": 0.2293
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -5.41,
+        -0.21
+       ],
+       "est": -2.77,
+       "p_boot_le0": 0.9833
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -21.53,
+        -14.48
+       ],
+       "est": -17.91,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        19.33,
+        25.48
+       ],
+       "est": 22.37,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        9.47,
+        13.34
+       ],
+       "est": 11.37,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 2.7755575615628914e-17,
+      "prompts": 585,
+      "seeds": 1,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        1.0087,
+        1.2593
+       ],
+       "est": 1.1229,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -2.7,
+        -0.11
+       ],
+       "est": -1.4,
+       "p_boot_le0": 0.9833
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        10.97,
+        14.69
+       ],
+       "est": 12.76,
+       "p_boot_le0": 0.0
+      }
+     },
+     "s22": {
+      "arm_per_seed": [
+       {
+        "EV": 0.567,
+        "FI": 0.0645,
+        "V": 0.5962,
+        "VE": 0.338
+       }
+      ],
+      "base": {
+       "EV": 0.5844,
+       "FI": 0.2036,
+       "V": 0.3923,
+       "VE": 0.2293
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -4.42,
+        0.84
+       ],
+       "est": -1.74,
+       "p_boot_le0": 0.9046
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -17.22,
+        -10.75
+       ],
+       "est": -13.91,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        17.35,
+        23.49
+       ],
+       "est": 20.38,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        8.83,
+        12.97
+       ],
+       "est": 10.88,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 5.551115123125783e-17,
+      "prompts": 585,
+      "seeds": 1,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.9652,
+        1.226
+       ],
+       "est": 1.0791,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -2.16,
+        0.41
+       ],
+       "est": -0.86,
+       "p_boot_le0": 0.9046
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        9.99,
+        13.62
+       ],
+       "est": 11.74,
+       "p_boot_le0": 0.0
+      }
+     },
+     "s33": {
+      "arm_per_seed": [
+       {
+        "EV": 0.5983,
+        "FI": 0.0432,
+        "V": 0.5628,
+        "VE": 0.3368
+       }
+      ],
+      "base": {
+       "EV": 0.5844,
+       "FI": 0.2036,
+       "V": 0.3923,
+       "VE": 0.2293
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -1.47,
+        4.1
+       ],
+       "est": 1.39,
+       "p_boot_le0": 0.1604
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -19.42,
+        -12.86
+       ],
+       "est": -16.05,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        14.25,
+        19.86
+       ],
+       "est": 17.05,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        8.69,
+        12.86
+       ],
+       "est": 10.75,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 0.0,
+      "prompts": 585,
+      "seeds": 1,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.831,
+        1.0722
+       ],
+       "est": 0.9382,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -0.69,
+        1.98
+       ],
+       "est": 0.66,
+       "p_boot_le0": 0.1604
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        8.42,
+        11.9
+       ],
+       "est": 10.08,
+       "p_boot_le0": 0.0
+      }
+     }
+    },
+    "question_cluster_sensitivity": {
+     "arm_per_seed": [
+      {
+       "EV": 0.5567,
+       "FI": 0.0246,
+       "V": 0.616,
+       "VE": 0.3429
+      },
+      {
+       "EV": 0.567,
+       "FI": 0.0645,
+       "V": 0.5962,
+       "VE": 0.338
+      },
+      {
+       "EV": 0.5983,
+       "FI": 0.0432,
+       "V": 0.5628,
+       "VE": 0.3368
+      }
+     ],
+     "base": {
+      "EV": 0.5844,
+      "FI": 0.2036,
+      "V": 0.3923,
+      "VE": 0.2293
+     },
+     "clusters": 585,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -4.62,
+       2.56
+      ],
+      "est": -1.04,
+      "p_boot_le0": 0.7034
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -19.22,
+       -12.76
+      ],
+      "est": -15.95,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       16.38,
+       23.39
+      ],
+      "est": 19.94,
+      "p_boot_le0": 0.0
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       9.12,
+       12.96
+      ],
+      "est": 11.0,
+      "p_boot_le0": 0.0
+     },
+     "identity_check_max_abs_error": 1.3877787807814457e-17,
+     "prompts": 585,
+     "seeds": 3,
+     "validity_share_of_delta_ve": {
+      "ci95": [
+       0.8932,
+       1.2281
+      ],
+      "est": 1.0483,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -2.31,
+       1.24
+      ],
+      "est": -0.53,
+      "p_boot_le0": 0.7087
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       9.42,
+       13.62
+      ],
+      "est": 11.53,
+      "p_boot_le0": 0.0
+     }
+    }
+   },
+   "grpo4_vs_base8": {
+    "eval_only": {
+     "arm_per_seed": [
+      {
+       "EV": 0.6067,
+       "FI": 0.0162,
+       "V": 0.765,
+       "VE": 0.4641
+      },
+      {
+       "EV": 0.597,
+       "FI": 0.047,
+       "V": 0.753,
+       "VE": 0.4496
+      },
+      {
+       "EV": 0.628,
+       "FI": 0.0291,
+       "V": 0.7145,
+       "VE": 0.4487
+      }
+     ],
+     "base": {
+      "EV": 0.6295,
+      "FI": 0.1829,
+      "V": 0.6137,
+      "VE": 0.3863
+     },
+     "clusters": 115,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -5.45,
+       1.62
+      ],
+      "est": -1.89,
+      "p_boot_le0": 0.8533
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -18.71,
+       -11.89
+      ],
+      "est": -15.21,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       9.43,
+       16.72
+      ],
+      "est": 13.05,
+      "p_boot_le0": 0.0
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       3.81,
+       9.79
+      ],
+      "est": 6.78,
+      "p_boot_le0": 0.0
+     },
+     "identity_check_max_abs_error": 5.551115123125783e-17,
+     "prompts": 585,
+     "seeds": 3,
+     "validity_share_of_delta_ve": {
+      "ci95": [
+       0.872,
+       1.8472
+      ],
+      "est": 1.1915,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -3.67,
+       1.09
+      ],
+      "est": -1.3,
+      "p_boot_le0": 0.8559
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       5.82,
+       10.43
+      ],
+      "est": 8.08,
+      "p_boot_le0": 0.0
+     }
+    },
+    "hierarchical": {
+     "arm_per_seed": [
+      {
+       "EV": 0.6067,
+       "FI": 0.0162,
+       "V": 0.765,
+       "VE": 0.4641
+      },
+      {
+       "EV": 0.597,
+       "FI": 0.047,
+       "V": 0.753,
+       "VE": 0.4496
+      },
+      {
+       "EV": 0.628,
+       "FI": 0.0291,
+       "V": 0.7145,
+       "VE": 0.4487
+      }
+     ],
+     "base": {
+      "EV": 0.6295,
+      "FI": 0.1829,
+      "V": 0.6137,
+      "VE": 0.3863
+     },
+     "clusters": 115,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -5.86,
+       2.04
+      ],
+      "est": -1.89,
+      "p_boot_le0": 0.8354
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -19.04,
+       -11.55
+      ],
+      "est": -15.21,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       8.6,
+       17.44
+      ],
+      "est": 13.05,
+      "p_boot_le0": 0.0
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       3.61,
+       9.95
+      ],
+      "est": 6.78,
+      "p_boot_le0": 0.0
+     },
+     "identity_check_max_abs_error": 5.551115123125783e-17,
+     "prompts": 585,
+     "seeds": 3,
+     "validity_share_of_delta_ve": {
+      "ci95": [
+       0.833,
+       1.9134
+      ],
+      "est": 1.1915,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -3.94,
+       1.37
+      ],
+      "est": -1.3,
+      "p_boot_le0": 0.8382
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       5.33,
+       10.87
+      ],
+      "est": 8.08,
+      "p_boot_le0": 0.0
+     }
+    },
+    "per_operator": {
+     "conflict_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.4469,
+        "FI": 0.0256,
+        "V": 0.8205,
+        "VE": 0.3667
+       },
+       {
+        "EV": 0.4389,
+        "FI": 0.0795,
+        "V": 0.7769,
+        "VE": 0.341
+       },
+       {
+        "EV": 0.4393,
+        "FI": 0.059,
+        "V": 0.7821,
+        "VE": 0.3436
+       }
+      ],
+      "base": {
+       "EV": 0.4,
+       "FI": 0.3385,
+       "V": 0.5641,
+       "VE": 0.2256
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -1.95,
+        10.04
+       ],
+       "est": 4.17,
+       "p_boot_le0": 0.0859
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -35.35,
+        -21.76
+       ],
+       "est": -28.38,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        16.33,
+        29.73
+       ],
+       "est": 22.91,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        7.91,
+        17.28
+       ],
+       "est": 12.48,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 6.938893903907228e-17,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.5491,
+        1.1445
+       ],
+       "est": 0.7728,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -1.33,
+        6.84
+       ],
+       "est": 2.83,
+       "p_boot_le0": 0.0855
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        6.55,
+        13.22
+       ],
+       "est": 9.64,
+       "p_boot_le0": 0.0
+      }
+     },
+     "partial_evidence": {
+      "arm_per_seed": [
+       {
+        "EV": 0.3439,
+        "FI": 0.0231,
+        "V": 0.6487,
+        "VE": 0.2231
+       },
+       {
+        "EV": 0.296,
+        "FI": 0.0615,
+        "V": 0.641,
+        "VE": 0.1897
+       },
+       {
+        "EV": 0.3561,
+        "FI": 0.0282,
+        "V": 0.5256,
+        "VE": 0.1872
+       }
+      ],
+      "base": {
+       "EV": 0.3256,
+       "FI": 0.2103,
+       "V": 0.441,
+       "VE": 0.1436
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -7.85,
+        9.1
+       ],
+       "est": 0.64,
+       "p_boot_le0": 0.4257
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -23.3,
+        -11.6
+       ],
+       "est": -17.26,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        7.69,
+        24.75
+       ],
+       "est": 16.41,
+       "p_boot_le0": 0.0001
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        1.28,
+        10.25
+       ],
+       "est": 5.64,
+       "p_boot_le0": 0.0057
+      },
+      "identity_check_max_abs_error": 0.0,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.4502,
+        3.1696
+       ],
+       "est": 0.9485,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -4.15,
+        4.62
+       ],
+       "est": 0.29,
+       "p_boot_le0": 0.4319
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        2.45,
+        8.41
+       ],
+       "est": 5.35,
+       "p_boot_le0": 0.0001
+      }
+     },
+     "semantic_hard_negative": {
+      "arm_per_seed": [
+       {
+        "EV": 0.972,
+        "FI": 0.0,
+        "V": 0.8256,
+        "VE": 0.8026
+       },
+       {
+        "EV": 0.9726,
+        "FI": 0.0,
+        "V": 0.841,
+        "VE": 0.8179
+       },
+       {
+        "EV": 0.9755,
+        "FI": 0.0,
+        "V": 0.8359,
+        "VE": 0.8154
+       }
+      ],
+      "base": {
+       "EV": 0.9448,
+       "FI": 0.0,
+       "V": 0.8359,
+       "VE": 0.7897
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        0.11,
+        6.01
+       ],
+       "est": 2.86,
+       "p_boot_le0": 0.0214
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        -5.42,
+        5.07
+       ],
+       "est": -0.17,
+       "p_boot_le0": 0.5289
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        -3.39,
+        7.94
+       ],
+       "est": 2.22,
+       "p_boot_le0": 0.2183
+      },
+      "identity_check_max_abs_error": 1.5959455978986625e-16,
+      "prompts": 195,
+      "seeds": 3,
+      "validity_share_of_delta_ve": {
+       "ci95": null,
+       "est": null,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        0.09,
+        5.03
+       ],
+       "est": 2.39,
+       "p_boot_le0": 0.0213
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        -5.23,
+        4.83
+       ],
+       "est": -0.16,
+       "p_boot_le0": 0.5267
+      }
+     }
+    },
+    "per_seed": {
+     "s11": {
+      "arm_per_seed": [
+       {
+        "EV": 0.6067,
+        "FI": 0.0162,
+        "V": 0.765,
+        "VE": 0.4641
+       }
+      ],
+      "base": {
+       "EV": 0.6295,
+       "FI": 0.1829,
+       "V": 0.6137,
+       "VE": 0.3863
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -5.97,
+        1.34
+       ],
+       "est": -2.28,
+       "p_boot_le0": 0.8923
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -20.43,
+        -13.13
+       ],
+       "est": -16.67,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        11.2,
+        19.14
+       ],
+       "est": 15.13,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        4.65,
+        10.94
+       ],
+       "est": 7.78,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 1.1102230246251565e-16,
+      "prompts": 585,
+      "seeds": 1,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.9059,
+        1.7731
+       ],
+       "est": 1.2023,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -4.06,
+        0.94
+       ],
+       "est": -1.57,
+       "p_boot_le0": 0.8923
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        6.91,
+        11.88
+       ],
+       "est": 9.35,
+       "p_boot_le0": 0.0
+      }
+     },
+     "s22": {
+      "arm_per_seed": [
+       {
+        "EV": 0.597,
+        "FI": 0.047,
+        "V": 0.753,
+        "VE": 0.4496
+       }
+      ],
+      "base": {
+       "EV": 0.6295,
+       "FI": 0.1829,
+       "V": 0.6137,
+       "VE": 0.3863
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -6.95,
+        0.41
+       ],
+       "est": -3.25,
+       "p_boot_le0": 0.9603
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -16.93,
+        -10.37
+       ],
+       "est": -13.59,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        10.22,
+        17.79
+       ],
+       "est": 13.93,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        3.26,
+        9.49
+       ],
+       "est": 6.32,
+       "p_boot_le0": 0.0001
+      },
+      "identity_check_max_abs_error": 1.3877787807814457e-17,
+      "prompts": 585,
+      "seeds": 1,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.9674,
+        2.2635
+       ],
+       "est": 1.3509,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -4.69,
+        0.27
+       ],
+       "est": -2.22,
+       "p_boot_le0": 0.9603
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        6.25,
+        10.96
+       ],
+       "est": 8.54,
+       "p_boot_le0": 0.0
+      }
+     },
+     "s33": {
+      "arm_per_seed": [
+       {
+        "EV": 0.628,
+        "FI": 0.0291,
+        "V": 0.7145,
+        "VE": 0.4487
+       }
+      ],
+      "base": {
+       "EV": 0.6295,
+       "FI": 0.1829,
+       "V": 0.6137,
+       "VE": 0.3863
+      },
+      "clusters": 115,
+      "delta_effect_given_valid_pp": {
+       "ci95": [
+        -4.01,
+        3.72
+       ],
+       "est": -0.15,
+       "p_boot_le0": 0.5331
+      },
+      "delta_format_invalid_pp": {
+       "ci95": [
+        -18.95,
+        -11.99
+       ],
+       "est": -15.38,
+       "p_boot_le0": 1.0
+      },
+      "delta_validity_pp": {
+       "ci95": [
+        6.23,
+        13.98
+       ],
+       "est": 10.09,
+       "p_boot_le0": 0.0
+      },
+      "delta_ve_pp": {
+       "ci95": [
+        2.91,
+        9.51
+       ],
+       "est": 6.24,
+       "p_boot_le0": 0.0
+      },
+      "identity_check_max_abs_error": 6.938893903907228e-17,
+      "prompts": 585,
+      "seeds": 1,
+      "validity_share_of_delta_ve": {
+       "ci95": [
+        0.691,
+        1.7339
+       ],
+       "est": 1.0163,
+       "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+      },
+      "ve_effect_given_valid_part_pp": {
+       "ci95": [
+        -2.64,
+        2.5
+       ],
+       "est": -0.1,
+       "p_boot_le0": 0.5331
+      },
+      "ve_validity_part_pp": {
+       "ci95": [
+        3.89,
+        8.88
+       ],
+       "est": 6.34,
+       "p_boot_le0": 0.0
+      }
+     }
+    },
+    "question_cluster_sensitivity": {
+     "arm_per_seed": [
+      {
+       "EV": 0.6067,
+       "FI": 0.0162,
+       "V": 0.765,
+       "VE": 0.4641
+      },
+      {
+       "EV": 0.597,
+       "FI": 0.047,
+       "V": 0.753,
+       "VE": 0.4496
+      },
+      {
+       "EV": 0.628,
+       "FI": 0.0291,
+       "V": 0.7145,
+       "VE": 0.4487
+      }
+     ],
+     "base": {
+      "EV": 0.6295,
+      "FI": 0.1829,
+      "V": 0.6137,
+      "VE": 0.3863
+     },
+     "clusters": 585,
+     "delta_effect_given_valid_pp": {
+      "ci95": [
+       -5.5,
+       1.81
+      ],
+      "est": -1.89,
+      "p_boot_le0": 0.8431
+     },
+     "delta_format_invalid_pp": {
+      "ci95": [
+       -18.46,
+       -12.08
+      ],
+      "est": -15.21,
+      "p_boot_le0": 1.0
+     },
+     "delta_validity_pp": {
+      "ci95": [
+       8.8,
+       17.09
+      ],
+      "est": 13.05,
+      "p_boot_le0": 0.0
+     },
+     "delta_ve_pp": {
+      "ci95": [
+       3.99,
+       9.66
+      ],
+      "est": 6.78,
+      "p_boot_le0": 0.0
+     },
+     "identity_check_max_abs_error": 5.551115123125783e-17,
+     "prompts": 585,
+     "seeds": 3,
+     "validity_share_of_delta_ve": {
+      "ci95": [
+       0.8532,
+       1.7981
+      ],
+      "est": 1.1915,
+      "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+     },
+     "ve_effect_given_valid_part_pp": {
+      "ci95": [
+       -3.75,
+       1.2
+      ],
+      "est": -1.3,
+      "p_boot_le0": 0.8453
+     },
+     "ve_validity_part_pp": {
+      "ci95": [
+       5.47,
+       10.61
+      ],
+      "est": 8.08,
+      "p_boot_le0": 0.0
+     }
+    }
+   },
+   "p3a_adapter_reanalysis_grpo4_vs_base8": {
+    "arm_per_seed": [
+     {
+      "EV": 0.5915,
+      "FI": 0.0248,
+      "V": 0.7615,
+      "VE": 0.4504
+     }
+    ],
+    "base": {
+     "EV": 0.6295,
+     "FI": 0.1829,
+     "V": 0.6137,
+     "VE": 0.3863
+    },
+    "clusters": 115,
+    "delta_effect_given_valid_pp": {
+     "ci95": [
+      -7.67,
+      0.02
+     ],
+     "est": -3.81,
+     "p_boot_le0": 0.9747
+    },
+    "delta_format_invalid_pp": {
+     "ci95": [
+      -19.5,
+      -12.37
+     ],
+     "est": -15.81,
+     "p_boot_le0": 1.0
+    },
+    "delta_validity_pp": {
+     "ci95": [
+      10.67,
+      18.89
+     ],
+     "est": 14.79,
+     "p_boot_le0": 0.0
+    },
+    "delta_ve_pp": {
+     "ci95": [
+      3.0,
+      9.78
+     ],
+     "est": 6.41,
+     "p_boot_le0": 0.0001
+    },
+    "identity_check_max_abs_error": 1.1102230246251565e-16,
+    "prompts": 585,
+    "seeds": 1,
+    "validity_share_of_delta_ve": {
+     "ci95": [
+      0.9978,
+      2.5237
+     ],
+     "est": 1.4082,
+     "note": "share of the VE difference attributed to validity by the symmetric (Shapley) split; reported only when the VE difference CI excludes 0; can exceed 1 when effectiveness given validity falls; CI over resamples with a positive VE difference"
+    },
+    "ve_effect_given_valid_part_pp": {
+     "ci95": [
+      -5.21,
+      0.01
+     ],
+     "est": -2.62,
+     "p_boot_le0": 0.9747
+    },
+    "ve_validity_part_pp": {
+     "ci95": [
+      6.47,
+      11.65
+     ],
+     "est": 9.03,
+     "p_boot_le0": 0.0
+    }
+   }
+  }
+ }
+}

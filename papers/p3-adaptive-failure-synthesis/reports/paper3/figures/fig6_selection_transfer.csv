@@ -1,0 +1,14 @@
+operator,selector,label,kind,est,lo,hi,groups
+conflict_evidence,R0,R0 reward,achievable,0.0080,-0.0074,0.0242,160
+conflict_evidence,R1,R1 reward,achievable,-0.0057,-0.0223,0.0097,160
+conflict_evidence,TR_to_panel,Training evaluator,achievable,0.0014,-0.0079,0.0104,160
+conflict_evidence,XR,Cross-evaluator (1 to 2),held-out,0.0185,0.0066,0.0328,160
+conflict_evidence,XR2_heldout,Cross-evaluator (2 to 1),held-out,0.0212,0.0028,0.0424,160
+conflict_evidence,PO_order_split,"Panel, order split",held-out,0.0168,0.0023,0.0330,160
+conflict_evidence,PO_oracle,Same-panel oracle,in-sample upper bound,0.1166,0.0983,0.1355,160
+partial_evidence,R0,R0 reward,achievable,0.0292,0.0081,0.0517,160
+partial_evidence,R1,R1 reward,achievable,0.0353,0.0137,0.0584,160
+partial_evidence,TR_to_panel,Training evaluator,achievable,0.0235,0.0085,0.0414,160
+partial_evidence,XR,Cross-evaluator (1 to 2),held-out,0.0220,0.0102,0.0362,160
+partial_evidence,XR2_heldout,Cross-evaluator (2 to 1),held-out,0.0392,0.0193,0.0611,160
+partial_evidence,PO_oracle,Same-panel oracle,in-sample upper bound,0.0784,0.0545,0.1027,160

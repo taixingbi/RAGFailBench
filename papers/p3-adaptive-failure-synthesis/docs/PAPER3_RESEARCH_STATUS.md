@@ -1,4 +1,8 @@
-# Paper 3 — Research status (2026-12-19)
+# Paper 3 — Research status (2026-12-19, updated for D107)
+
+**Current stage:** manuscript preparation, CPU only. The author approved the title, the four-finding narrative and
+the main / appendix split (D107). The CPU-only analysis, the corrections and the figure and table scripts are
+complete. **Stopped for author review before drafting the full manuscript.**
 
 ## Closed
 
@@ -36,7 +40,10 @@
 - **There are no independent human labels in Paper 3.**
   - RL-P4R6 and RL-P4R7 labels are AI-assisted and author-accepted.
   - The RL-P4R9 human gate was not reached.
-- No annotation is pending or requested.
+- A proposal for an independent study is written:
+  [PAPER3_HUMAN_ANNOTATION_PROPOSAL.md](PAPER3_HUMAN_ANNOTATION_PROPOSAL.md). It covers sampling, blinding,
+  dimensions, sample size, inter-annotator agreement and acceptance criteria.
+- **Not started:** it needs separate approval.
 
 ## Compute and cost
 
@@ -54,7 +61,21 @@
   [PAPER3_RESEARCH_CONSOLIDATION.md §6](PAPER3_RESEARCH_CONSOLIDATION.md).
 - **Coordination:** no Bedrock call is planned. P3.1 has a no-call window Mon 2026-12-21 00:05 to Tue 00:30 ET.
 
-## Consolidation deliverables (this commit)
+## Manuscript-preparation deliverables (D107)
+
+| Deliverable | Where |
+|---|---|
+| Reproducible decomposition (validity / effectiveness given validity; reward signal) | `scripts/paper3_decomposition.py` → `reports/paper3/decomposition.json`. Reproduces the registered headlines exactly; byte-identical under Python 3.11 and 3.12 |
+| Numerical claim registry and verifier | `scripts/paper3_claims.py` → `reports/paper3/claims_check.json`: 139 checks, 0 failures |
+| Figures 1–7 (PDF + PNG + data CSV) and Tables 2–6 (Markdown + LaTeX) | `scripts/paper3_figures.py` → `reports/paper3/figures/`, `reports/paper3/tables/`; palette CVD check passes |
+| Tests | `tests/test_paper3_manuscript.py` (15 tests) |
+| Updated claim-to-evidence matrix | [PAPER3_CLAIM_EVIDENCE_MATRIX.md](PAPER3_CLAIM_EVIDENCE_MATRIX.md) |
+| Documentation correction report (the ten corrections) | [PAPER3_DOC_CORRECTIONS.md](PAPER3_DOC_CORRECTIONS.md) |
+| Independent human-annotation proposal | [PAPER3_HUMAN_ANNOTATION_PROPOSAL.md](PAPER3_HUMAN_ANNOTATION_PROPOSAL.md) |
+| Final manuscript outline, with figure placement | [PAPER3_MANUSCRIPT_OUTLINE.md](PAPER3_MANUSCRIPT_OUTLINE.md) |
+| Remaining limitations and evidence gaps | [PAPER3_LIMITATIONS.md](PAPER3_LIMITATIONS.md) §7 |
+
+## Consolidation deliverables (D106)
 
 | Document | Purpose |
 |---|---|
@@ -66,17 +87,17 @@
 
 ## Waiting for the author
 
-1. **Title and narrative:** choose among the three titles (recommended: the candidate title with a scoped
-   abstract) and approve the four-finding narrative.
-2. **Manuscript structure:** approve the main / appendix split; decide whether the P2 bandit study stays as an
-   appendix.
-3. **Pre-manuscript CPU work ($0):** permission to commit the decomposition analysis (Claims 1.3, 1.4, 3.1) and the
-   figure scripts. These are analyses of existing data, not new experiments.
-4. **Literature review:** completion and verification before any novelty wording.
-5. **Open record items** for the author to confirm:
-   - the docstring "Claude Sonnet 5.5" vs the Mistral Large 3 panel;
-   - the stale "137 reads" in two docs.
-6. **S3 retention:** keep everything until publication (recommended), or approve the listed clean-up after
-   acceptance.
+1. **Review** the outline, the figures (`reports/paper3/figures/*.png`) and the placement recommendation. Only then
+   is the full manuscript drafted.
+2. **Literature review:** completion and verification before §2 and any novelty wording.
+3. **Human annotation:** approve, change or decline the proposal. If declined, the manuscript reports the
+   limitation as written.
+4. **S3 retention:** all artifacts are retained (approved). Any clean-up after acceptance needs a separate decision.
+
+**Resolved in D107:**
+- title and narrative;
+- the main / appendix split (bandit study in an appendix);
+- the CPU-only work;
+- the "Claude Sonnet 5.5" docstring and the "137 reads" record items (corrections 9 and 2).
 
 Nothing in this list starts automatically.

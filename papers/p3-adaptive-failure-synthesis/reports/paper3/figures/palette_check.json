@@ -1,0 +1,42 @@
+{
+ "rule": "normal >= 15 required; CVD >= 8 target, >= 6 floor with secondary encoding",
+ "sets": {
+  "operators": [
+   {
+    "pair": "conflict_evidence|partial_evidence",
+    "normal": 31.2,
+    "protan": 21.9,
+    "deutan": 28.2,
+    "tritan": 30.9,
+    "pass": true
+   },
+   {
+    "pair": "conflict_evidence|semantic_hard_negative",
+    "normal": 25.8,
+    "protan": 13.0,
+    "deutan": 11.0,
+    "tritan": 31.4,
+    "pass": true
+   },
+   {
+    "pair": "partial_evidence|semantic_hard_negative",
+    "normal": 18.7,
+    "protan": 18.0,
+    "deutan": 18.1,
+    "tritan": 8.6,
+    "pass": true
+   }
+  ],
+  "models": [
+   {
+    "pair": "original|grpo",
+    "normal": 17.3,
+    "protan": 17.4,
+    "deutan": 17.0,
+    "tritan": 10.4,
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

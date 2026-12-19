@@ -11,7 +11,7 @@ revised (not adopted) matcher; they are there for comparison, not as suggestions
 | 0 | `docs/rl/REPRESENTATIVE_CASES.md` | 19 cases | nothing yet; read before our joint review | 30–45 min |
 | 1 | `reports/rl_p4r2/review_set.csv` | 120 items (72 conflict, 48 partial) | item-level fields (§4) | 4–6 h |
 | 2 | `reports/rl_p4r3/annotation_replies.csv` | 768 replies (3 panel readers + R0's reader; both orders for conflict) | `human_category` per reply (§2, §3) | 3–4 h |
-| 3 | `reports/rl_p4r2/matcher_audit.csv` | 137 replies | `human_class` per reply, using the §2 / §3 categories | 1 h |
+| 3 | `reports/rl_p4r2/matcher_audit.csv` | 110 replies *(Corrected 2026-12-19, D107: previously 137)* | `human_class` per reply, using the §2 / §3 categories | 1 h |
 
 Suggested workflow per item:
 1. Read the question, gold answer, alternate (conflict) and both passages.

@@ -93,7 +93,8 @@ Spearman with the "contains" outcome; page-bootstrap CIs. Only features whose CI
 | MiniMax ~ Mistral | 0.00 |
 
 **Held-out replication (different pages, a different evaluator):**
-- On the 195 replication prompts, the Llama 3.3 70B held-out evaluator's per-question effect rate correlates
+- On the conflict questions matched between models (110–111 of the 195 replication prompts; *(Corrected 2026-12-19, D107: previously "on
+  the 195 replication prompts")*), the Llama 3.3 70B held-out evaluator's per-question effect rate correlates
   r = 0.98 / 0.98 / 0.94 between the original model and each seed.
 - 82% of its variance is between questions, for every generator.
 

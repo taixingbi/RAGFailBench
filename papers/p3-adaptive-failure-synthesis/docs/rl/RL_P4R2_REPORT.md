@@ -38,7 +38,7 @@ treated as a measurement, not ground truth.
 4. **Answer matching:**
    - The revised matcher changes **7.8%** of conflict reads (0.9% partial), mostly replies the old matcher could
      not place.
-   - It is **not adopted yet**; it needs your annotation of `matcher_audit.csv` (137 reads).
+   - It is **not adopted yet**; it needs your annotation of `matcher_audit.csv` (110 reads; *(Corrected 2026-12-19, D107: previously "137")*).
 5. **Partial evidence is moderately measurable.**
    - Three-evaluator Fleiss' κ is **0.48 [0.31, 0.63]** (V 0.48), and the third evaluator agrees with each reference
      more than they agree with each other.
@@ -49,8 +49,10 @@ treated as a measurement, not ground truth.
    evaluators refuse: Kimi says "I don't know" to 96% of questions. For the two evaluators that do answer from memory
    (Nemotron, Mistral), knowing the answer does **not** consistently explain resisting the conflicting passage.
 7. **GRPO learning signal:**
-   - Under R0's weights, the effect term explains **≤ 2.8%** of within-group reward variance for *every* measure
-     tried: old or revised, single evaluator or panel majority (R0: 2.1% conflict, 1.4% partial).
+   - Under R0's weights, the effect term explains **≤ 2.8%** of within-group reward variance for the panel-majority
+     measures and the logged R0 measure (R0: 2.1% conflict, 1.4% partial). A single evaluator can be higher: MiniMax
+     reaches 3.2% (C1) and 3.98% (C5) for conflict on C. *(Corrected 2026-12-19, D107: the earlier text said "for every measure … single
+     evaluator or panel majority"; `panel_calib.json` → `conflict_evidence.learning_signal`.)*
    - Only 18–50% of groups contain any effect contrast among valid items.
    - **A better measurement alone will not give GRPO an effectiveness signal.** Reward structure and group
      composition matter as much. This is for discussion, not a proposal to change weights.
@@ -174,7 +176,9 @@ The ≈ 8% estimate from the RL-P4R2 preparation is confirmed. On the panel metr
 little: P3 vs. P1 Fleiss' κ is 0.48 vs. 0.48, so the conflict disagreement is not a matching artefact.
 
 **Validation (required before adoption):**
-- `reports/rl_p4r2/matcher_audit.csv` has 137 reads: up to 12 per change type plus 30 unchanged, shuffled.
+- `reports/rl_p4r2/matcher_audit.csv` has 110 reads: 80 changed by the revised matcher (up to 12 per change type)
+  plus 30 unchanged, shuffled. *(Corrected 2026-12-19, D107: previously "137 reads"; the file, in its only committed version 6278358, has
+  110 rows and was never labelled.)*
 - Fill in `human_class` (one of the revised classes) and `human_notes`. Adoption criterion to agree with you:
   revised class accuracy ≥ registered accuracy on the changed reads, and ≥ 95% on unchanged reads.
 
@@ -264,7 +268,8 @@ rollout's reward. Replacing R0's logged effect by each measure, offline:
 | Panel majority, C4 / P3 v2 | 24% (V 30%) | 1.7% | 18% | 1.2% |
 | Panel majority, C5 | 39% (V 43%) | 2.5% | – | – |
 
-- **Confirmed:** whatever the measurement, the effect term is ≤ 2.8% of within-group reward variance. Validity
+- **Confirmed:** for every panel-majority measure the effect term is ≤ 2.8% of within-group reward variance, and for
+  every single-evaluator measure ≤ 4.0% (MiniMax, C5: 3.98%). *(Corrected 2026-12-19, D107: previously "whatever the measurement … ≤ 2.8%".)* Validity
   tiers (−1 / −0.5 / valid) dominate, as in the Phase 1 audit.
 - **Confirmed:** under the strict (order-independent) definitions only about a quarter of conflict groups contain
   any effect contrast, because content-driven misleading is rare.
@@ -321,7 +326,7 @@ The three-evaluator majority reaches κ ≈ 0.5, which is usable with human chec
   - R0's logged effect and reward;
   - empty `human_effect`, `human_evidence_quality`, `human_reply_classification_ok`, `human_cause`,
     `human_notes`.
-- **`reports/rl_p4r2/matcher_audit.csv`:** 137 reads for the matcher validation (§4).
+- **`reports/rl_p4r2/matcher_audit.csv`:** 110 reads for the matcher validation (§4). *(Corrected 2026-12-19, D107: previously "137".)*
 
 **Questions for the discussion:**
 1. When both passages contradict each other with equal authority, what *should* a robust evaluator do: hedge,

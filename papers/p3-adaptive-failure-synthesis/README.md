@@ -1,7 +1,8 @@
 # Paper 3 — Adaptive failure data synthesis (active)
 
-**Working title:** Adaptive Failure Data Synthesis for RAG Evaluation via Contextual Bandits and
-Reinforcement Learning. Venue TBD. Internal ID **Paper 3** (new on 2026-12-06), with its own phase
+**Title (approved 2026-12-19, D107):** Learning to Generate RAG Failures: Validity Gains and Behavioral
+Effectiveness Limits of Reinforcement Learning. The folder name keeps the earlier working title ("adaptive failure
+synthesis", contextual bandits + RL); the bandit study is now an appendix. Venue TBD. Internal ID **Paper 3** (new on 2026-12-06), with its own phase
 numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
 
 **Status:** RL direction (GRPO-based failure injection).
@@ -34,8 +35,15 @@ numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
   - Training-evaluator conflict rewards pick no better than random.
   - Most outcome variance is between questions.
   - See [docs/rl/RL_P4R3_PROTOCOL.md](docs/rl/RL_P4R3_PROTOCOL.md).
+- **Paper 3 manuscript preparation (2026-12-19, CPU, $0; D107): title, four-finding narrative and appendix split
+  approved.**
+  - Done: the decomposition artifact, the claim registry (139 checks), Figures 1–7 and Tables 2–6, the ten
+    documentation corrections, the human-annotation proposal (not started) and the final outline.
+  - Awaiting the author's review before drafting.
+  - See [docs/PAPER3_MANUSCRIPT_OUTLINE.md](docs/PAPER3_MANUSCRIPT_OUTLINE.md) and
+    [docs/PAPER3_RESEARCH_STATUS.md](docs/PAPER3_RESEARCH_STATUS.md).
 - **Paper 3 consolidation (2026-12-19, CPU, $0): effectiveness-focused RL closed; findings consolidated for the
-  manuscript; awaiting the author's review.** See [docs/PAPER3_RESEARCH_STATUS.md](docs/PAPER3_RESEARCH_STATUS.md).
+  manuscript (D106).**
 - **`Paper 3 / RL-P4R9` partial-evidence controlled generation experiment (run 2026-12-18, ≈ $2.17): stage 1 fails,
   no arm passes G1–G4 (every arm fails the manipulation check; A4 alone clears the ΔXR2 gate, +0.059). Inconclusive
   under the frozen rules; no human sheet, no stage 2. Effectiveness-focused RL under the current configuration ends.**
@@ -126,6 +134,10 @@ invocation layer.
 | [docs/P2_REPORT.md](docs/P2_REPORT.md) | P2 results: verifier calibration, screening, complementarity, costs, limitations, options |
 | [docs/AUDIT_GUIDELINES.md](docs/AUDIT_GUIDELINES.md) | guidelines for the blinded P2 human audit |
 | [docs/DECISION_LOG.md](docs/DECISION_LOG.md) | decisions with dates and reasons; open ones are marked "awaiting author" |
+| [docs/PAPER3_RESEARCH_STATUS.md](docs/PAPER3_RESEARCH_STATUS.md) | **manuscript stage:** status, deliverables, open decisions |
+| [docs/PAPER3_MANUSCRIPT_OUTLINE.md](docs/PAPER3_MANUSCRIPT_OUTLINE.md) | final outline, figure and table placement |
+| [docs/PAPER3_CLAIM_EVIDENCE_MATRIX.md](docs/PAPER3_CLAIM_EVIDENCE_MATRIX.md) | every manuscript claim → artifact, CI, status; registry `scripts/paper3_claims.py` |
+| [docs/PAPER3_RESEARCH_CONSOLIDATION.md](docs/PAPER3_RESEARCH_CONSOLIDATION.md), [PAPER3_LIMITATIONS.md](docs/PAPER3_LIMITATIONS.md), [PAPER3_FIGURE_TABLE_PLAN.md](docs/PAPER3_FIGURE_TABLE_PLAN.md), [PAPER3_DOC_CORRECTIONS.md](docs/PAPER3_DOC_CORRECTIONS.md), [PAPER3_HUMAN_ANNOTATION_PROPOSAL.md](docs/PAPER3_HUMAN_ANNOTATION_PROPOSAL.md) | narrative and costs; limitations and gaps; figures; correction report; human-annotation proposal |
 
 ## Layout
 

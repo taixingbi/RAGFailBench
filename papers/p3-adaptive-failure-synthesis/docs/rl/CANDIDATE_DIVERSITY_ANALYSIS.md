@@ -117,7 +117,7 @@ variance that lies between valid and invalid candidates (see the learnability re
 | Length ratio vs. source (all) | 0.61 | 0.83 | 0.81 | 0.67 |
 | Identical-passage pairs (valid) | 0.67 | 0.64 | 0.62 | 0.61 |
 | Edit-window cosine (valid) | 0.960 | 0.952 | 0.953 | 0.957 |
-| Strategy effective number (valid) | 1.05 | 1.08 | 1.11 | 1.09 |
+| Strategy effective number (valid) | 1.03 *(Corrected 2026-12-19, D107: previously 1.05; JSON 1.026)* | 1.08 | 1.11 | 1.09 |
 
 - **The original model often shortens the whole passage.** Most such outputs are invalid. Two seeds learned to keep
   the passage and delete less.

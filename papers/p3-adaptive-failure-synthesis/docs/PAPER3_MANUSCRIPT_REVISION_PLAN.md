@@ -1,5 +1,11 @@
 # Paper 3 — Manuscript revision plan
 
+**D107 update:**
+- The author approved the title "Learning to Generate RAG Failures: Validity Gains and Behavioral Effectiveness
+  Limits of Reinforcement Learning", the four-finding narrative and the main / appendix split.
+- The structure in §3 is superseded by [PAPER3_MANUSCRIPT_OUTLINE.md](PAPER3_MANUSCRIPT_OUTLINE.md).
+- The §5 rule "commit the decomposition and figure sources before submission" is done.
+
 A plan only. The manuscript is not rewritten yet; `paper/` is empty. Evidence:
 [PAPER3_CLAIM_EVIDENCE_MATRIX.md](PAPER3_CLAIM_EVIDENCE_MATRIX.md). Terminology (D105): generator, evaluator,
 validity judge, answer matcher, reward function.

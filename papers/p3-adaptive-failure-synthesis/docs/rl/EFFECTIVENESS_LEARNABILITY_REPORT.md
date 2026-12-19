@@ -130,11 +130,13 @@ where the two candidates get different "contains" outcomes.
 | Random → oracle | 0.224 → 0.325 | 0.209 → 0.275 |
 | Rank-relevant item share | 0.51 | 0.58 |
 | Cross-evaluator concordance (pairs) | 0.96 (89) | 1.00 (50) |
-| TSG by selector | +1.9 to +3.8 pp (all CIs > 0, incl. R0's evaluator +3.4) | +1.2 to +3.1 pp |
+| TSG by selector | +1.9 to +3.8 pp (all CIs > 0, incl. R0's evaluator +3.4) | +1.2 to +3.1 pp; R0's evaluator +1.2 [−0.4, +3.3], CI includes 0 *(Corrected 2026-12-19, D107)* |
 
 - **Partial evidence has less contrast but a more shared signal.** When evaluators separate two candidates, they almost
   always agree on the direction.
-- **R0's training evaluator transfers a gain on partial evidence.** It does not on conflict evidence.
+- **R0's training evaluator transfers a gain on partial evidence on C** (+3.4 [1.3, 5.9]); on V its gain is +1.2
+  [−0.4, +3.3], which includes 0. It does not transfer a gain on conflict evidence. *(Corrected 2026-12-19, D107: the V caveat was
+  missing; `learnability_valid.json` → `partial_evidence.leave_one_reader_out_selection.misled.gemma4b`.)*
 
 ## 5. Hypotheses
 

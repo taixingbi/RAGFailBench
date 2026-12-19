@@ -88,7 +88,7 @@ running GPU. Verification, at ≈ $0.00045 per sample, dominates either way, as 
 
 **Measured offline in RL-P1** (`reports/rl_p1/`):
 - deterministic pre-filter: 16–35% of outputs never reach the judges;
-- cascade with short-circuit: 0–4% saving on P2-like data (more for a weaker policy);
+- cascade with short-circuit: 0–8% saving on P2-like data (*(Corrected 2026-12-19, D107: previously 0–4%)* (more for a weaker policy);
 - cache: ≈ 10% duplicate requests;
 - local NLI pre-filter: no saving (0 / 28 judge rejections caught).
 

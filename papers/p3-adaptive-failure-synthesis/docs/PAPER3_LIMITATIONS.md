@@ -40,14 +40,30 @@ The basis for the manuscript's limitations section (short form) and its appendix
   conflicting keys, which the RL-P4a re-analysis corrected (D073).
 - **Lenient SHN metric.** The primary SHN effect is passed by 95–99% of valid outputs, so SHN VE ≈ SHN validity. Use
   the strict secondary metric for SHN effectiveness.
+- **Measurement bias from automatic evaluation (manuscript wording, D107):**
+  - **Reference labels.** Matcher figures are *agreement with AI-assisted reference labels*, never "accuracy".
+    Those labels were drafted by an LLM and accepted by the author, so they can share the matcher's or the
+    evaluators' blind spots.
+  - **Deterministic vs semantic checks.** Deterministic checks (format, answer-string presence, edit budget) are
+    exact but shallow. Semantic validity (does a passage really assert a wrong alternate, or really remove
+    support) rests on LLM judges.
+  - **Possible direction of the bias:**
+    - GRPO was rewarded by two LLM judges and evaluated by two others. A gain in judge-assessed validity may
+      partly be a gain in what LLM judges accept.
+    - Effectiveness estimates for partial evidence move with the matcher's definition of "under-specified".
+  - **Proposed check (not started):** an independent human annotation study with pre-registered acceptance
+    criteria, [PAPER3_HUMAN_ANNOTATION_PROPOSAL.md](PAPER3_HUMAN_ANNOTATION_PROPOSAL.md).
 
 ## 3. Statistical limitations
 
 - **Seeds and adapters.** Three seeds (RL-P4a) give a crude seed-variance estimate. RL-P3b used one adapter, whose
   RL-P3a gate failed.
 - **Relative gain.** The "≥ 10% relative" improvement is a point estimate only; the CI lower bound is 8.9%.
-- **Post-hoc decompositions.** The validity and effect-given-valid splits are post hoc and conditional on validity.
-  Their CIs are not yet in committed artifacts.
+- **Post-hoc decompositions.**
+  - The validity and effect-given-valid splits are post hoc and conditional on validity: the valid set changes
+    composition when validity rises.
+  - Since D107 they are committed (`reports/paper3/decomposition.json`) with the hierarchical CIs of the primary
+    analysis.
 - **Development data and post-hoc baselines.**
   - Many learnability analyses use DEV, i.e. the calibration and validation sets, both inspected repeatedly.
   - Several baselines and selectors are post hoc: the random-valid baseline, XR2, the order splits.
@@ -62,8 +78,14 @@ The basis for the manuscript's limitations section (short form) and its appendix
   - P2 within-task complementarity (wide CIs).
 - **Near-threshold safety values.** RL-P4a had a maximum 10-step KL of 0.436 (limit 0.5) and s33 leakage +4.6 pp
   (limit +5).
-- **Interpreter dependence.** Some committed analyses are byte-reproducible only under the Python version that
-  produced them (3.11 vs 3.12 float `sum()`). Rounded values are unaffected.
+- **Interpreter dependence.**
+  - Python 3.12 changed builtin float `sum()` to compensated summation. Some committed analyses are therefore
+    byte-reproducible only under the Python version that produced them:
+    - RL-P4R4 / RL-P4R5 / RL-P4R8 reports: Python 3.11;
+    - RL-P4R9 per-question file: Python 3.12.
+  - Rounded values are unaffected.
+  - The D107 manuscript scripts (`paper3_*.py`) use `math.fsum` and numpy, and rebuild byte-identically under both
+    3.11 and 3.12 (numpy 2.4.6).
 
 ## 4. Negative and inconclusive findings (to be reported, not hidden)
 
@@ -105,6 +127,13 @@ The basis for the manuscript's limitations section (short form) and its appendix
 
 Documents and artifacts disagree in these places; the manuscript must use the artifact values.
 
+**Status (D107):**
+- The factual disagreements are corrected in place, with visible notes:
+  [PAPER3_DOC_CORRECTIONS.md](PAPER3_DOC_CORRECTIONS.md).
+- The definitional items (hacking proxy, strict SHN metric, diversity measures, RL-P3b vs RL-P4a numbers) are
+  manuscript wording rules.
+- The doc-only items (RL-P3a gate 5, RL-P2 VE) stay out of the manuscript.
+
 | Statement | Correct value |
 |---|---|
 | RL-P4R2 "effect ≤ 2.8% for every measure" | MiniMax alone reaches 3.98% |
@@ -122,3 +151,18 @@ Documents and artifacts disagree in these places; the manuscript must use the ar
 | Diversity | measures conflict |
 | Candidate-diversity partial base strategy number | 1.05 in the doc vs 1.026 in the JSON |
 | Evaluator-panel module docstring | says "Claude Sonnet 5.5"; the panel used Mistral Large 3 |
+
+## 7. Remaining limitations and unresolved evidence gaps (after D107)
+
+| Gap | Effect on the claims | What would close it | Status |
+|---|---|---|---|
+| No independent human labels | F1 is "judge-assessed validity"; F3 / F4 effectiveness is matcher- and evaluator-defined | the human-annotation proposal (C1–C3) | proposed, needs approval |
+| No sealed test set (`test_in`, `test_x` never built) | every result is development or reused held-out data | RL-P4e ($18 protected) | not planned; closed with effectiveness RL |
+| One generator, one corpus, three operators | no generalization claim | other generators or domains | out of scope |
+| Partial-evidence effectiveness is matcher-dependent and underpowered | F4 partial is inconclusive, not negative | a human-validated partial matcher and ≈ 146 confirmation groups | not planned |
+| RL-P4R9 manipulation failed; stage 2 sealed | the causal question about controlled generation stays open | a design whose manipulation passes, then stage 2 | closed (D104); stage 2 stays sealed |
+| Decompositions are post hoc and conditional on validity | F1 attribution and F3 "flat effectiveness" are descriptive | a pre-registered decomposition in a new study | stated as post hoc |
+| Reward-signal shares are specific to R0 (and R1 on DEV) | F2 must not be generalized | — | scoped in the text |
+| Literature review abstract-level, some items from memory | no novelty claim possible | verified review | required before drafting §2 |
+| Evaluator panel shares a family with a held-out judge (Mistral) | the panel is not fully independent of validity judging | — | stated |
+| Byte-reproducibility of older reports depends on the Python version | numbers unaffected; byte checks need the recorded interpreter | — | recorded (§3) |
