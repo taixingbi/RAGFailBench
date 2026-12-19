@@ -1,0 +1,30 @@
+% Paper 3 manuscript macros (D110).
+%
+% Every quantitative result in the manuscript is written through one of these macros, so that
+% scripts/paper3_manuscript_audit.py can check it against its source. The macros print only the
+% displayed text; the first argument is an identifier that never appears in the PDF.
+%
+%   \cl{ID}{text}        a value from the claim registry (scripts/paper3_claims.py), displayed as written
+%   \clp{ID}{text}       a registry value that is a share, displayed as a percentage (value x 100)
+%   \clci{ID}{lo}{hi}    a registry confidence interval: checks ID/lo and ID/hi, prints [lo, hi]
+%   \clpci{ID}{lo}{hi}   as \clci, displayed as percentages
+%   \dc{ID}{text}        a design constant (configuration, data size); checked by the audit's DESIGN table
+%   \lit{ID}{text}       a number reported by a cited work; checked against the verified full-text notes
+%
+\newcommand{\cl}[2]{#2}
+\newcommand{\clp}[2]{#2}
+\newcommand{\clci}[3]{[#2,\,#3]}
+\newcommand{\clpci}[3]{[#2,\,#3]}
+\newcommand{\dc}[2]{#2}
+\newcommand{\lit}[2]{#2}
+
+% Terminology
+\newcommand{\VE}{\mathrm{VE}}
+\newcommand{\EV}{E\!\mid\!V}
+\newcommand{\pp}{\,pp}
+\newcommand{\Rzero}{R0}
+\newcommand{\shn}{SHN}
+
+% Evidence-status tags (Table~\ref{tab:status})
+\newcommand{\PR}{\textsuperscript{\mdseries\scshape pr}}
+\newcommand{\PH}{\textsuperscript{\mdseries\scshape ph}}

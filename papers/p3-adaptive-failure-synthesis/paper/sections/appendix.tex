@@ -1,0 +1,232 @@
+% Supplementary appendix (D110). Appendix letters follow the D109 outline.
+
+\section{Pre-registration Ledger}
+\label{app:prereg}
+
+Table~\ref{tab:ledger} lists every registered gate in the study, in the order it was run, with its outcome. Failed
+and inconclusive outcomes are reported as registered; no threshold was changed after data were seen. Protocols, the
+commits that froze them, and their deviations are in the repository (\path{docs/rl/}, \path{docs/DECISION_LOG.md}).
+
+\begin{table}[h]
+\centering\small
+\caption{Registered gates and outcomes.}
+\label{tab:ledger}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.17\linewidth}X>{\raggedright\arraybackslash}p{0.27\linewidth}}
+\toprule
+Phase & Registered criterion (summary) & Outcome \\
+\midrule
+P2 (bandit) & generator $\times$ stratum interaction and a cross-fitted routing gain of at least
+\dc{p2-gain}{10}\% valid outputs per dollar with an interval excluding zero & not met \\
+RL-P3a & five criteria for one GRPO sample against prompt baselines, including the original model's best-of-8 with an
+optimized prompt & not met (criterion 2) \\
+RL-P3b & held-out $\VE$ replication on a frozen set & met \\
+RL-P4a (G-P4a) & three-seed $\VE$ GRPO@4 vs original@8, per-seed and relative criteria & met \\
+RL-P4R (G-P4R-1) & reference-pair Evaluator agreement $\kappa\ge\dc{kappa-bar}{0.40}$ & not met \\
+RL-P4R7 & matcher v4 accuracy and R1 ranking concordance on fresh pages & v4 not validated; R1: no
+meaningful gain (conflict), inconclusive (partial) \\
+RL-P4R9 & controlled generation, gates G1--G4 at stage 1 & inconclusive; stage 2 sealed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Contextual-Bandit Study}
+\label{app:bandit}
+
+Before the RL work, we tested whether routing requests among several frozen generator models by document
+characteristics would raise the number of valid outputs per dollar. The registered gate required a significant
+generator-by-stratum interaction and a cross-fitted routing gain of at least \dc{p2-gain}{10}\% with an interval
+excluding zero. Across failure types the best generator did differ, but routing by failure type gained
+\clp{A.P2}{+5.1}\% valid outputs per dollar with an interval including zero, and within failure types no document
+characteristic predicted the best generator. The gate was not met and the bandit was not started. We report it
+because it motivated training a single generator rather than routing among fixed ones.
+
+\section{Earlier Phases and Sampling Budget}
+\label{app:p3}
+
+\paragraph{RL-P3a and RL-P3b.}
+RL-P3a trained one seed with the recipe later reused in RL-P4a. Against the optimized-prompt baseline at one sample,
+GRPO gained \cl{1.8b}{+12.1}\pp{} $\VE$, but it did not exceed the best-of-8 baseline (\S\ref{sec:res-endpoint}).
+RL-P3b replicated the adapter on a frozen held-out set and registered the $\VE$ gain reported in
+\S\ref{sec:res-endpoint}; its single-sample automated-validity gain was \cl{1.3c}{+22.5}\pp{}
+\clci{1.3cci}{19.4}{25.7}. These two phases are the only comparisons with prompt optimization; stronger
+prompt-evolution methods \citep{agrawal2026gepa} were not tested.
+
+\paragraph{Answer leakage and drift.}
+Answer leakage of seed 33's best-of-4 exceeded the original best-of-8 by \cl{1.9}{4.6}\pp, below the registered
+\dc{leak-thr}{5}\pp{} limit.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig2_budget_curves.pdf}
+\caption{Valid-and-effective yield by sampling budget (RL-P4a replication set). (a) $\VE$ against the number of
+candidates per prompt for the original model and three GRPO seeds. (b) GRPO minus original at the same $N$ (squares,
+\PH) and against original best-of-8 (diamonds); only the diamond at $N=4$ is the registered contrast. Equal $N$ is
+not equal cost: GRPO candidates are longer and more of them reach the judges.}
+\label{fig:budget}
+\end{figure}
+
+\section{Reward-Signal Analyses}
+\label{app:reward}
+
+Figure~\ref{fig:reward} shows the shares of Table~\ref{tab:reward}. The offline reward variants of RL-P4R3 (weighted,
+gated and separate objectives) were computed on recorded rollouts; none was used for training.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig4_reward_signal.pdf}
+\caption{Share of within-group reward variance from (a) the validity tier and (b) the effect term in the RL-P4a
+training groups (\PH). The axis in (a) starts at 96\%. Short vertical marks show the mixed-group estimates of a later
+analysis, which use a different aggregation and are not directly comparable.}
+\label{fig:reward}
+\end{figure}
+
+\section{Answer-Matcher Development}
+\label{app:matcher}
+
+Effectiveness labels for Evaluator-based operators depend on the answer matcher. On development data, agreement in the
+effective label between matcher v2 and the registered matcher is $\kappa=\cl{4.1c}{0.89}$ for conflicting evidence;
+between v2 and v4 it is \cl{4.1c4}{0.96} for conflicting and \cl{4.1p}{0.74} for partial evidence. Partial evidence is
+therefore more matcher-dependent. The confirmation labels for v4 were drafted with AI assistance and accepted by the
+author; they are not independent human labels, so v4 is not validated, and its agreement of \cl{4.4}{0.82} with them is
+not an accuracy estimate.
+
+\section{Extended Evaluator Comparisons}
+\label{app:evaluators}
+
+Table~\ref{tab:agree} gives all agreement measures. For conflicting evidence,
+\clp{3.8}{78}\% of outcome variance lies between questions rather than between candidates of one question, which
+limits what within-group selection can exploit.
+
+\begin{table}[h]
+\centering\small
+\caption{Evaluator agreement and order sensitivity (automatic labels). Reference pair and panel: development sets;
+training versus held-out Evaluator: replication set, all candidates. Generated by \texttt{scripts/paper3\_figures.py}.}
+\label{tab:agree}
+\resizebox{\linewidth}{!}{\input{../reports/paper3/tables/T5_evaluator_agreement_tabular.tex}}
+\end{table}
+
+\section{Representative Cases}
+\label{app:cases}
+
+Representative outputs are selected by a fixed rule: for each operator, one prompt drawn uniformly at random from each
+cell of \{original, GRPO\} $\times$ \{rule-rejected, judge-rejected, automatically valid\}, using the replication
+set. Cases are shown without validity or effectiveness labels beyond the automated verdicts. \emph{The case selection
+for this draft is pending the author's choice of random seed and is not yet included.}
+
+\section{Effect-Reward Alignment Phases (RL-P4R to RL-P4R9)}
+\label{app:p4r}
+
+After RL-P4a, a sequence of registered phases asked whether the effect signal could be made reliable enough to
+optimize. RL-P4R measured reference-pair agreement (gate G-P4R-1, not met); RL-P4R2--R6 analyzed panels, reward
+variants, closed-book baselines, diversity and matcher versions offline; RL-P4R7 tested matcher v4 and reward R1 on
+fresh pages (\S\ref{sec:repairs}); RL-P4R8 analyzed learnability, strategy structure and selection transfer; RL-P4R9
+tested controlled generation. In RL-P4R8, removal strategy explained $\eta^2=\cl{5.3}{0.49}$ of partial-evidence
+effect variance against a permutation null of \cl{5.3n}{0.18}, but only \cl{5.3c}{0.02} for conflicting evidence, and
+valid partial-evidence groups of \dc{G}{8} contained \cl{5.2}{2.4} distinct passages on average. These observations
+motivated RL-P4R9.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig7_rl_p4r9_controlled_generation.pdf}
+\caption{RL-P4R9, stage 1 (\PR; base generator without RL, partial evidence, development questions). (a) Change in
+held-out selection gain for each arm against the original prompt under the primary, registered and exploratory
+matchers; thick bars 95\% intervals, thin bars Bonferroni-adjusted. (b) Pre-registered gates. No arm passed all of
+G1--G4. Arm A4 passed G2 (\cl{5.6}{+0.059}) but failed the manipulation check G1 (median \cl{5.6m}{5} of
+\dc{G}{8} targeted strategies, rule at least \dc{p4r9-g1}{6}). The formal outcome is inconclusive, and stage 2
+remains sealed. Not evidence that targeted generation cannot help.}
+\label{fig:p4r9}
+\end{figure}
+
+\section{Statistical Sensitivity}
+\label{app:stats}
+
+\paragraph{Question-level clustering.}
+Resampling questions instead of pages gives similar 95\% intervals at best-of-4 versus best-of-8:
+\begin{itemize}
+  \item registered $\VE$ difference: \clci{I.1}{4.0}{9.7}\pp;
+  \item automated validity: \clci{I.3}{8.8}{17.1}\pp;
+  \item effectiveness given validity: \clci{I.2}{$-5.5$}{$+1.8$}\pp.
+\end{itemize}
+
+\paragraph{Full decomposition.}
+Table~\ref{tab:decomp-full} reports Decomposition~1 for both contrasts and every operator.
+
+\begin{table}[h]
+\centering\small
+\caption{Decomposition~1, all contrasts and operators (\PH; RL-P4a, seed mean minus original, pp, 95\% seed and page
+bootstrap intervals). Validity share is shown only when the $\Delta\VE$ interval excludes zero. Generated by
+\texttt{scripts/paper3\_figures.py}.}
+\label{tab:decomp-full}
+\resizebox{\linewidth}{!}{\input{../reports/paper3/tables/T3_validity_effectiveness_decomposition_tabular.tex}}
+\end{table}
+
+\section{Human Annotation Protocol (Not Run)}
+\label{app:annotation}
+
+This appendix specifies a study; it reports no results. No annotator has been recruited and no label collected.
+
+\paragraph{Primary question and estimand.}
+Does GRPO improve human-assessed semantic validity, or primarily compliance with automated format and rule checks?
+Format compliance is deterministic and needs no annotation, so the primary estimand is $\Delta_F$: the difference
+between GRPO and the original model in the share of \emph{parseable} outputs that humans judge semantically valid,
+with operators weighted equally. Its automated counterpart is \cl{1.10s}{+10.5}\pp.
+
+\paragraph{Design.}
+Outputs of both models are sampled from every filtering stage: rule-rejected, judge-rejected and judge-accepted,
+stratified by operator, with Neyman allocation and sampling weights that restore population estimates. Presentation is
+blinded and randomized: annotators see no model identity, automated verdict, reward or condition. Two annotators label
+each item against predefined, operator-specific criteria (usable passage text; the operator's requirement, for example
+exactly one unhedged alternate answer for conflicting evidence; the gold answer neither stated nor directly inferable;
+and, for partial evidence, the rest of the source kept), and a third adjudicates disagreements. No AI-assisted labels are used.
+Intervals account for question-level clustering. Rule and judge false-positive and false-negative rates are estimated
+separately, by rule family and judge model.
+
+\paragraph{Precision.}
+The recommended validity-only design labels \cl{J.1}{606} outputs. Under planning scenarios, its 95\% interval
+half-width for $\Delta_F$ is \cl{J.2}{4.2}--\cl{J.3}{6.8}\pp{} with a design effect of \dc{deff}{1.25}. If the semantic gain is
+close to the automated one, the interval excludes zero with probability \cl{J.4}{0.99}; if there is no semantic gain,
+the study detects the departure from the automated gain with probability \cl{J.5}{0.90}. An intermediate truth, such as
+half of the automated gain being semantic, is unlikely to be resolved by any affordable design. The estimated effort
+is \cl{J.6}{37.8} person-hours, about \$\clci{J.7}{950}{1{,}700} depending on rates. The smaller design considered
+earlier, which also labeled Evaluator replies, has a maximum half-width of \cl{J.8}{12.6}\pp, about as wide as the
+automated gain, and is not adequate for the primary question. The full protocol, power analysis and alternative designs
+are in the repository (\path{docs/PAPER3_HUMAN_ANNOTATION_PROPOSAL.md}, \path{reports/paper3/annotation_power.json}).
+
+\paragraph{Decision rules and prepared interpretations.}
+The rules are fixed before any label exists. D0: inter-annotator reliability must reach Cohen's
+$\kappa\ge\dc{d0-kappa}{0.60}$ or Gwet's AC1 $\ge\dc{d0-ac1}{0.70}$; otherwise the study is reported as unreliable.
+D1: if the interval for $\Delta_F$ lies above zero, human annotation supports a semantic-validity gain. D2: if the
+interval lies below \dc{d2-bound}{5.25}\pp{} and excludes the automated gain, no semantic-validity gain is detected
+beyond compliance. D3: otherwise the result is inconclusive. Table~\ref{tab:interp} gives the sentence prepared for
+each outcome. The manuscript currently uses the ``study not run'' column.
+
+\begin{table}[h]
+\centering\small
+\caption{Prepared interpretations, fixed before any human evidence. None has been selected.}
+\label{tab:interp}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Outcome & Abstract sentence \\
+\midrule
+D1, supports a gain & Independent human annotation confirms a semantic-validity gain of $\Delta_F$\pp{} among parseable
+outputs; the remainder of the automated gain reflects rule compliance. \\
+D2, no gain detected & Independent human annotation detects no semantic-validity gain ($\Delta_F$ [CI]); the
+automated-validity gain reflects format and rule compliance. \\
+D3, inconclusive & Independent human annotation could not determine whether the automated-validity gain reflects
+semantic validity ($\Delta_F$ [CI]). \\
+Not run, or D0 fails & Whether the automated-validity gain reflects semantic validity remains untested. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Reproducibility and Cost}
+\label{app:repro}
+
+All analyses in this paper run on CPU from committed artifacts. The decompositions
+(\path{scripts/paper3_decomposition.py}) reproduce the registered headline numbers exactly and give identical
+output under Python 3.11 and 3.12. Every number in the text is written through a macro that names its entry in a claim
+registry (\path{scripts/paper3_claims.py}), and an audit script checks each displayed value against the committed
+artifact (\path{scripts/paper3_manuscript_audit.py}). Figures and tables are generated by
+\texttt{scripts/paper3\_figures.py}. The RL-P4a phase used about \dc{gpu-h}{6.02} GPU-hours on one cloud GPU type
+for its three seeds; total spending for the study, including GPU time and hosted-model calls, was about
+\$\dc{cost}{51.5}.

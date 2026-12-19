@@ -1,0 +1,33 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What RL learned in this setting.}
+Under the tested reward, GRPO reliably learned the checkable constraints: it produced parseable output far more
+often and satisfied the deterministic rules more often, and this accounts for the registered yield gain
+(RQ1, RQ2). Held-out judges accepted rule-passing outputs at the same rate for both models. For the two
+Evaluator-based operators we detected no improvement in effectiveness given validity (RQ3); for the retrieval-based
+operator, a strict metric shows a gain at one sample. Whether GRPO also improved semantic validity is open: the
+evidence available is automated, and the human study that could answer the question has not been run.
+
+\paragraph{Why effectiveness was hard to learn here.}
+Two measurements point to the same explanation without proving it. The effect term contributed
+\clp{2.1se}{0.3}--\clp{2.1ce}{1.8}\% of within-group reward variance (RQ4), so the advantage was driven by the
+validity tier. And the Evaluator-based effect labels were weakly reproducible across Evaluators and passage orders,
+and selection gains largely failed to transfer (RQ5). A small and noisy component of the reward is a poor target
+for group-relative optimization. Neither repair we tested changed this: the refined reward did not improve
+concordance for conflicting evidence and was inconclusive for partial evidence, and controlled generation was
+inconclusive because its manipulation did not take effect.
+
+\paragraph{Alternative explanations.}
+The flat judge stage could reflect judges that accept nearly all rule-passing outputs regardless of quality, in
+which case the judge stage cannot register semantic improvement. The rule gain could reflect outputs that were
+already valid but failed a heuristic, or outputs that became valid. The effectiveness result could reflect the
+answer matcher rather than the Evaluator, especially for partial evidence. These alternatives are why the human
+protocol samples rule-rejected outputs and judge-rejected outputs as well as accepted ones, and estimates rule and
+judge error rates separately (Appendix~\ref{app:annotation}).
+
+\paragraph{Implications for RL-trained data generators.}
+We suggest four practices. Report RL gains for data generators decomposed by validity stage and by effectiveness
+given validity, not only as end-task yield. Validate rules and judges against humans before attributing a validity
+gain to semantic quality. Establish that the effect target is reproducible across Evaluators before optimizing it.
+Compare against the base model's best-of-$N$, which here remained competitive with a single RL sample.

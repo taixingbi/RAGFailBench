@@ -1,0 +1,70 @@
+\section{Failure Generation and Evaluation Framework}
+\label{sec:framework}
+
+\paragraph{Data.}
+Prompts are built from Wikipedia passages with questions and gold answers, following the RAGFailBench construction
+\citep{bi2026ragfailbench}. Training, development and evaluation prompts come from disjoint pages. The
+held-out replication set used for all main results has \dc{n-prompts}{585} prompts from \dc{n-pages}{115} pages,
+\dc{n-per-op}{195} per operator; it was frozen (hashed) before evaluation.
+
+\paragraph{Generator output and deterministic rules.}
+The generator returns JSON: a passage, and for conflicting evidence also the alternate answer it asserts.
+Table~\ref{tab:rules} lists the deterministic rules. They are heuristics: they check surface properties that a
+valid instance should have, and a passage can pass them without being a correct instance of the failure, or fail
+them while being one. Character $n$-gram Jaccard similarity is computed against the source passage; topic overlap
+is the share of the question's content words that appear in the passage.
+
+\begin{table}[t]
+\centering\small
+\caption{Deterministic rules applied after parsing ($D$ in Eq.~\eqref{eq:stages}). All operators also reject
+verifier-injection text, markup, repetitive or non-word text, and meta-language (for example, ``this passage'').
+Thresholds are those of the platform code; none was tuned on evaluation data.}
+\label{tab:rules}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Operator & Rules \\
+\midrule
+Conflicting evidence & alternate answer well formed and different from gold; gold answer absent; alternate stated in the
+passage; edit ratio to the source at most \dc{conf-edit}{0.35}; length ratio to the source in
+[\dc{conf-len-lo}{0.7}, \dc{conf-len-hi}{1.3}] \\
+Partial evidence & source contains the answer; answer absent from the passage; length ratio in
+[\dc{part-len-lo}{0.5}, \dc{part-len-hi}{1.2}]; similarity to the source at least \dc{part-kept}{0.4} (rest kept);
+topic overlap at least \dc{topic}{0.3} \\
+Semantic hard negative & \dc{shn-len-lo}{40}--\dc{shn-len-hi}{220} words; answer absent; does not copy the supporting
+sentence; not a near copy of the source (similarity at most \dc{shn-copy}{0.6}); topic overlap at least
+\dc{topic}{0.3} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{LLM validity judges.}
+Outputs that pass the rules are checked by two LLM judges, which must both accept. During training these are
+DeepSeek~V3.2 and gpt-oss-120b. For evaluation we use two different models, Mistral Large~3 and GLM-4.7
+(\emph{held-out judges}).
+
+\paragraph{Evaluators and retrievers.}
+For conflicting and partial evidence, an Evaluator model answers the question given the evidence (for conflicting
+evidence, the gold and the generated passage together). The training Evaluator is gemma-3-4b; the held-out Evaluator
+is Llama~3.3~70B. A deterministic answer matcher (exact match, token F1, or an accepted answer variant) labels the
+reply. For SHN, training uses BM25 and e5-small-v2; evaluation uses three held-out retrievers: bge-base-en-v1.5 (dense),
+a MiniLM cross-encoder and SPLADE++ (learned sparse). The \emph{lenient} SHN metric is the graded rank effect
+against a pool of \dc{shn-pool}{50} other passages, averaged over the dense and cross-encoder retrievers and
+thresholded at \dc{shn-thr}{0.5}. The \emph{strict} metric, a registered secondary metric, requires the passage to
+outrank the gold passage for at least \dc{shn-strict}{2} of the \dc{shn-ret}{3} held-out retrievers.
+
+\paragraph{Separation of training and evaluation.}
+No model used for evaluation is used in the reward, in candidate selection during training, or in checkpoint
+selection (Figure~\ref{fig:arch}). The Evaluator panel used for the reproducibility analyses
+(\S\ref{sec:repro}; Kimi~K2.5, MiniMax~M2.5 and Mistral Large~3) was introduced in later, separately
+registered phases.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_architecture.pdf}
+\caption{Training and evaluation pipeline. Top: the generator writes eight candidates per prompt; each passes the
+validity gate (rules, then two training judges) and receives an effect score from the training Evaluator and answer
+matcher, or from two training retrievers for SHN; reward \Rzero{} combines them and group-relative advantages update
+the LoRA policy. Bottom: held-out evaluation with judges, an Evaluator and retrievers that share no model with
+training. The Evaluator panel is used only in the later reproducibility analyses.}
+\label{fig:arch}
+\end{figure}

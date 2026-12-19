@@ -1,0 +1,22 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+  \item \textbf{No human semantic validation.} No independent human labels exist for this study. All validity and
+        effectiveness labels are automatic, and some matcher development used AI-assisted labels. The automated-validity
+        gain should not be read as a semantic-validity gain. A validity-first human protocol is specified
+        (Appendix~\ref{app:annotation}) but has not been run.
+  \item \textbf{Scope.} One generator (Qwen2.5-7B-Instruct with LoRA), one Wikipedia-based corpus, three operators,
+        one reward (\Rzero) and GRPO with one set of hyperparameters. We did not test per-reward normalization,
+        batch-level normalization, reversed gating or longer training.
+  \item \textbf{No sealed test set for the decompositions.} The replication set is held out from training and
+        checkpoint selection, but it was used in two registered phases, and the decompositions were defined after
+        its results were known.
+  \item \textbf{Underpowered tests.} The partial-evidence tests of effectiveness and of R1 have wide intervals.
+  \item \textbf{Matcher dependence.} Partial-evidence effectiveness labels change with the answer matcher; the
+        refined matcher is not validated.
+  \item \textbf{Stored replies.} The held-out Evaluator's replies in the main replication were stored only as
+        scores, which limits re-analysis with other matchers.
+  \item \textbf{Prompt-optimization baselines.} Our comparison with non-RL prompt optimization is limited
+        (Appendix~\ref{app:p3}); stronger prompt-evolution methods may close part of the gap.
+\end{itemize}

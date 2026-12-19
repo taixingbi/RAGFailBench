@@ -1,0 +1,26 @@
+\section{Threats to Validity}
+\label{sec:threats}
+
+\paragraph{Construct validity.}
+Automated validity is a pipeline verdict, not semantic validity, and the rules are heuristics with unknown error
+rates. Effectiveness is defined through a deterministic answer matcher applied to Evaluator replies; for partial
+evidence, labels depend on the matcher version (Appendix~\ref{app:matcher}). The lenient SHN metric is near its
+ceiling for the original model, so we report the strict metric alongside it.
+
+\paragraph{Internal validity.}
+Both decompositions are post hoc and descriptive. Effectiveness given validity conditions on a variable that
+training changes, so differences in it mix changes in effectiveness with changes in which outputs are valid.
+Checkpoints were selected on development data, never on the replication set. The registered endpoint and its gate
+were fixed before evaluation; the decompositions reuse the registered estimator and its bootstrap draws.
+
+\paragraph{Statistical conclusion validity.}
+Intervals are percentile bootstrap intervals over seeds and pages; with \dc{seeds}{three} seeds, the seed level is
+coarsely resolved. Per-operator results are not corrected for multiplicity. Intervals that include zero are reported
+as inconclusive, never as evidence of no effect; we registered no equivalence margins, so no result in this paper is
+a claim of equivalence. The only result we describe as showing no meaningful improvement (RL-P4R7, conflicting
+evidence) is described relative to its interval width.
+
+\paragraph{External validity.}
+We study one generator family and size, one corpus, three operators, one reward design and one RL algorithm with
+fixed hyperparameters. The Evaluators and judges are specific hosted models whose behavior may change across versions,
+and their replies are not fully deterministic.

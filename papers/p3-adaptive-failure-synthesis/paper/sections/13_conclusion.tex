@@ -1,0 +1,13 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We asked what reinforcement learning improves when it is used to generate RAG failure evidence. In our testbed,
+the registered gain in valid and effective yield is accounted for by automated validity, and the automated-validity
+gain lies in format and deterministic rule compliance, while held-out LLM judges accept rule-passing outputs at an
+unchanged rate. For the two operators whose effect is measured on an Evaluator's answer, no reproducible improvement
+in effectiveness given validity was detected; for the retrieval-based operator, a strict metric shows an improvement
+at one sample. The reward carried little within-group signal about effectiveness, and the Evaluator-based effect
+labels were weakly reproducible. Whether the automated-validity gain reflects semantic validity remains untested;
+we provide a protocol for testing it. These conclusions hold for the reward, operators, generator, Evaluators and
+configurations we tested. Decomposing end-task gains in this way can help other studies of RL-trained data
+generators state what their generator has learned.

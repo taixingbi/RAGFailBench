@@ -1,0 +1,56 @@
+% Paper 3 manuscript, first full draft (D110). Build: make -C papers/p3-adaptive-failure-synthesis manuscript
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt}
+\graphicspath{{../reports/paper3/figures/}}
+
+\input{macros}
+
+\title{What Does Reinforcement Learning Learn in RAG Failure Generation?\\
+Disentangling Validity and Behavioral Effectiveness}
+\author{Anonymous authors\\{\small Draft for author review. Not for distribution.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_problem}
+\input{sections/04_framework}
+\input{sections/05_rl_method}
+\input{sections/06_design}
+\input{sections/07_results}
+\input{sections/08_learnability}
+\input{sections/09_reproducibility}
+\input{sections/10_discussion}
+\input{sections/11_threats}
+\input{sections/12_limitations}
+\input{sections/12b_ethics}
+\input{sections/13_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/appendix}
+
+\end{document}

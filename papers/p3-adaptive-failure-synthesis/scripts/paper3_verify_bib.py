@@ -5,6 +5,7 @@ Network: free public metadata APIs only (arXiv export API, Crossref). No paid ca
 Not run by the tests (it needs the network); the committed JSON records the last verification and its date.
 
     python scripts/paper3_verify_bib.py docs/paper3_references.bib
+    python scripts/paper3_verify_bib.py paper/references.bib reports/paper3/manuscript_bib_verification.json   # D110
 """
 from __future__ import annotations
 
@@ -130,7 +131,8 @@ def main() -> None:
             r["doi_resolves"] = src is not None
         failed += not r["ok"]
         rows.append(r)
-    OUT.write_text(json.dumps({"checked_on": date.today().isoformat(), "bib": str(bib.relative_to(HERE)),
+    out = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else OUT
+    out.write_text(json.dumps({"checked_on": date.today().isoformat(), "bib": str(bib.relative_to(HERE)),
                                "entries": len(rows), "failed": failed, "rows": rows}, indent=1) + "\n")
     print(f"{len(rows)} entries, {failed} need attention")
     for r in rows:

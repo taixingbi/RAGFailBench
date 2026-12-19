@@ -7,7 +7,8 @@
   generator itself. It is the **empirical decomposition of what RL improves** in automated RAG failure generation.
   The D107 title and the four-finding narrative are superseded and kept in Git history (commit e238bfd).
 
-**No manuscript text has been drafted.** Every number carries its ID in the claim registry
+**D110 (2026-12-19): the first full draft follows this outline** (`paper/`; status and checklist in
+[PAPER3_SUBMISSION_READINESS.md](PAPER3_SUBMISSION_READINESS.md)). Every number carries its ID in the claim registry
 (`scripts/paper3_claims.py`, 176 checks), e.g. [1.1]. Figures and tables are built by `scripts/paper3_figures.py`.
 
 **Terminology (binding for the draft):**

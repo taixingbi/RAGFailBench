@@ -1,0 +1,11 @@
+\section*{Ethical Considerations}
+\label{sec:ethics}
+
+The generator is trained to write misleading or incomplete evidence: passages that assert a wrong answer, omit the
+answer, or look relevant without answering. Such passages are useful for testing how RAG systems handle faulty
+evidence, and the same capability could be used to pollute retrieval corpora \citep{pan2023risk,zou2025poisonedrag}.
+Our generator is small, operates on public Wikipedia passages, and is weak at changing an Evaluator's answer
+(\S\ref{sec:res-effect}); its main gains are in producing well-formed outputs that pass validity checks. Any release
+of trained adapters or generated data should be limited to evaluation use and documented as containing deliberately
+incorrect content. No human subjects were involved; the proposed annotation study would require informed consent and
+fair compensation, which its cost estimate includes.

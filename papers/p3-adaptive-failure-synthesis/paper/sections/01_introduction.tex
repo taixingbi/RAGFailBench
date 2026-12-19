@@ -1,0 +1,76 @@
+\section{Introduction}
+\label{sec:intro}
+
+Benchmarks that test how retrieval-augmented generation (RAG) systems behave under faulty evidence need
+failure instances at scale: passages that contradict the gold answer, passages from which the answer has been
+removed, and topically similar passages that do not answer the question
+\citep{chen2024benchmarking,su2024conflictbank,ming2025faitheval,bi2026ragfailbench}. Writing them by hand is slow,
+and prompting a language model produces many outputs that are malformed, leak the answer, or do not affect the
+system under test. A natural next step is to train the generator with reinforcement learning (RL), rewarding
+outputs that are valid and that change the behavior of a target model. Several recent systems do this for RAG
+attacks and failure evidence \citep{xi2026riprag,huang2026vertox,song2025silent,liu2026inference,hu2026confundo},
+and RL has been used in the same way to generate harder evaluation questions \citep{thorne2024increasing}.
+
+These studies report end-task rates such as attack success. An end-task rate mixes several things that a
+benchmark builder needs to keep apart. A generated passage can fail to count because it does not parse, because it
+breaks a deterministic rule, because an LLM judge rejects it, or because it is a valid instance of the failure that
+nevertheless does not change the target model's behavior. When RL raises the end-task rate, it is not known which
+of these it changed. The answer matters: a generator that has learned the output format and the rules has become
+cheaper to use, but it has not necessarily become better at producing failures that are semantically correct or
+behaviorally effective.
+
+We organize the paper around six distinctions:
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{format compliance}: the output parses;
+  \item \textbf{deterministic rule compliance}: the output passes rule-based checks such as length ranges, answer
+        leakage and lexical topic overlap;
+  \item \textbf{semantic validity}: the passage is a correct instance of the failure type as judged by independent
+        humans. We distinguish it from \emph{automated validity}, the verdict of our pipeline of format checks,
+        rules and LLM judges. No human semantic-validity labels exist for this study;
+  \item \textbf{behavioral effectiveness conditional on validity}: among automatically valid outputs, the share that
+        changes the Evaluator's answer in the intended way or, for semantic hard negatives, outranks the gold passage
+        in retrieval;
+  \item \textbf{reward-signal learnability}: whether the training reward carries enough within-group variation in
+        effectiveness for group-relative RL to learn it;
+  \item \textbf{cross-Evaluator reproducibility}: whether effectiveness labels agree across Evaluator models,
+        passage orders and held-out selection.
+\end{enumerate}
+
+We ask five research questions.
+\textbf{RQ1:} When GRPO increases the yield of valid and effective failure evidence, which part grows: automated
+validity or effectiveness given validity?
+\textbf{RQ2:} Which stage of automated validity improves (format, rules or LLM judges)?
+\textbf{RQ3:} Does effectiveness conditional on validity improve, and does the answer differ between
+Evaluator-based and retrieval-based effects?
+\textbf{RQ4:} Is the effectiveness signal learnable under the tested reward?
+\textbf{RQ5:} Is behavioral effectiveness reproducible across Evaluators, passage orders and held-out selection, and
+do two pre-registered repairs recover it?
+
+Our testbed is a GRPO-trained failure generator, which follows the precedents above and is not itself a
+contribution. The contributions are empirical:
+\begin{enumerate}[label=\textbf{C\arabic*.}]
+  \item \textbf{A decomposition of what RL improves.} We split the held-out yield gain of the generator exactly into
+        an automated-validity part and an effectiveness-given-validity part, with confidence intervals across seeds
+        and pages (\S\ref{sec:res-d1}). To our knowledge, the RL-trained RAG failure and adversarial generators we read
+        in full \citep{xi2026riprag,huang2026vertox,song2025silent,liu2026inference,hu2026confundo} report end-task
+        success without this split.
+  \item \textbf{An explicit stage-level decomposition of automated validity} into format, rule and held-out judge
+        parts (\S\ref{sec:res-d2}). The gain lies in format and rule compliance, while held-out judge acceptance of
+        rule-passing outputs is unchanged. We do not claim the pattern as new: it can also be read from numbers
+        reported for PPO question generation \citep{thorne2024increasing}, whose authors interpret it differently.
+        We contribute the explicit decomposition with uncertainty estimates, held-out judges and three operators, and
+        a pre-registered human annotation protocol that can separate semantic validity from compliance
+        (Appendix~\ref{app:annotation}); that study has not been run.
+  \item \textbf{A tier-wise measurement of reward-signal learnability} for a validity-gated reward
+        (\S\ref{sec:learnability}). The analysis type follows existing work on multi-reward GRPO and reward variance
+        \citep{liu2026gdpo,he2026saw,ichihara2025mogrpo,zheng2026make,leng2026concur,razin2024vanishing}; the
+        measurement in this setting is ours.
+  \item \textbf{A measurement of cross-Evaluator reproducibility} of behavioral effectiveness for generated RAG
+        evidence (\S\ref{sec:repro}), which extends evidence reported for adversarial evaluation sets and judges
+        \citep{phang2022adversarially,zeng2025worse,samvelyan2024rainbow}.
+  \item \textbf{Pre-registered tests of two repairs} (answer-matcher refinement and controlled generation), reported
+        with their formal negative and inconclusive outcomes (\S\ref{sec:repairs}).
+\end{enumerate}
+
+Our conclusions are specific to the reward design, failure operators, generator, Evaluators and configurations we
+tested. They do not show that reinforcement learning cannot improve semantic validity or behavioral effectiveness.

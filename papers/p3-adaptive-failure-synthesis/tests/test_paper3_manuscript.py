@@ -166,6 +166,7 @@ def test_tables_are_byte_stable_and_keep_failed_thresholds_visible():
     for name, (h, r, cap) in FI.tables().items():
         assert FI.md_table(h, r, cap) == (FI.TAB / f"{name}.md").read_text()
         assert FI.tex_table(h, r, cap) == (FI.TAB / f"{name}.tex").read_text()
+        assert FI.tex_tabular(h, r, cap) == (FI.TAB / f"{name}_tabular.tex").read_text()
     t5 = (FI.TAB / "T5_evaluator_agreement.md").read_text()
     assert "0.3995" in t5 and "| 0.400 [" not in t5          # partial kappa failed the 0.40 bar
     t6 = (FI.TAB / "T6_repair_tests.md").read_text()
@@ -175,3 +176,36 @@ def test_tables_are_byte_stable_and_keep_failed_thresholds_visible():
 def test_palette_passes_the_colour_vision_check():
     assert FI.palette_check()["pass"]
     assert FI.rnd(0.4365, 3) == "+0.437" and FI.rnd(-0.0004, 3) == "0.000"
+
+
+# ------------------------------------------------------------------ manuscript (D110)
+
+def test_manuscript_audit_finds_no_problem():
+    import paper3_manuscript_audit as MA
+    res = MA.audit()
+    assert res["problems"] == [], res["problems"][:5]
+    s = res["summary"]
+    assert s["failed"] == 0 and s["untagged_digit_lines"] == 0 and s["claim_values"] > 200
+    assert all(a["exists"] for a in res["assets"])
+
+
+def test_manuscript_audit_rejects_a_wrong_displayed_value():
+    import paper3_manuscript_audit as MA
+    vals = MA.registry_values()
+    assert MA.agrees("+6.8", vals["1.1"]["value"])[0]
+    assert MA.agrees("6.78", vals["1.1"]["value"])[0]
+    assert not MA.agrees("+6.9", vals["1.1"]["value"])[0]
+    assert MA.agrees("17.6", vals["1.1g"]["value"], 100.0)[0]
+    assert not MA.agrees("$-1.3$", vals["1.3d"]["value"])[0]
+    assert MA.agrees("10{,}000", 10000)[0] and MA.agrees("three", 3)[0]
+
+
+def test_manuscript_bibliography_is_the_cited_subset_without_notes():
+    import paper3_manuscript_audit as MA
+    bib = (MA.PAPER / "references.bib").read_text()
+    keys = set(__import__("re").findall(r"@\w+\{([^,]+),", bib))
+    alltext = "".join(MA.strip_comments(f.read_text()) for f in MA.tex_files())
+    cited = {k.strip() for m in __import__("re").finditer(r"\\cite[pt]?\{([^}]*)\}", alltext)
+             for k in m.group(1).split(",")}
+    assert keys == cited
+    assert "\n  note" not in bib

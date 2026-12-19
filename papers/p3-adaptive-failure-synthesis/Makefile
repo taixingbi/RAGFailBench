@@ -66,3 +66,18 @@ rl-preflight:
 rl-aws-dry-run:
 	bash ../../infra/aws/setup_account.sh --env infra/aws.env
 	bash ../../infra/aws/launch.sh --env infra/aws.env --config configs/rl/pilot_debug_1p5b.yaml --max-hours 2
+
+# ---- Paper 3 manuscript (D110; CPU only, offline except `manuscript-bib-verify`, which reads free arXiv / Crossref metadata)
+.PHONY: manuscript manuscript-audit manuscript-bib manuscript-bib-verify
+manuscript-bib:
+	$(PY) scripts/paper3_manuscript_audit.py --write-bib
+
+manuscript-bib-verify:
+	$(PY) scripts/paper3_verify_bib.py paper/references.bib reports/paper3/manuscript_bib_verification.json
+
+manuscript-audit:
+	$(PY) scripts/paper3_claims.py
+	$(PY) scripts/paper3_manuscript_audit.py
+
+manuscript: manuscript-bib manuscript-audit
+	cd paper && tectonic -X compile main.tex

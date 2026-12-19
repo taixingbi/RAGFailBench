@@ -6,6 +6,9 @@ Behavioral Effectiveness Limits of Reinforcement Learning".) The folder name kee
 synthesis", contextual bandits + RL); the bandit study is now an appendix. Venue TBD. Internal ID **Paper 3** (new on 2026-12-06), with its own phase
 numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
 
+**Manuscript (D110, 2026-12-19):** first full draft in [`paper/`](paper/) (`make manuscript`); checklist in
+[docs/PAPER3_SUBMISSION_READINESS.md](docs/PAPER3_SUBMISSION_READINESS.md). Awaiting the author's review.
+
 **Status:** RL direction (GRPO-based failure injection).
 - **`Paper 3 / RL-P3a` complete (2026-12-07): pre-registered gate NO-GO** (GRPO beat the optimised
   prompt, not best-of-8). See [docs/rl/RL_P3A_REPORT.md](docs/rl/RL_P3A_REPORT.md).

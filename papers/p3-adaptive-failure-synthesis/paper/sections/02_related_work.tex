@@ -1,0 +1,67 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{RL-trained generators of RAG failure and adversarial evidence.}
+Several systems train a language model with RL to write passages that change a RAG system's behavior. RIPRAG
+trains a poisoning model from black-box feedback and replaces group-level advantage normalization with batch-level
+normalization, motivated by near-identical rewards within groups; without it, attack success on NQ falls from
+\lit{riprag-asr}{0.72} to \lit{riprag-asr-wo}{0.17} \citep{xi2026riprag}. VerTox trains corpus-poisoning
+generators with GRPO, using an NLI-based corruption reward, and reports gains that transfer to other neural rankers
+\citep{huang2026vertox}. ReGENT uses RL-guided word substitution with a naturalness term \citep{song2025silent},
+CREEP trains a GRPO variant to write documents that inflate inference cost \citep{liu2026inference}, and Confundo
+trains a GRPO poison generator whose outputs remain effective against retrievers and generator models unseen in
+training \citep{hu2026confundo}. Non-RL attacks such as PoisonedRAG reach high success rates by optimizing directly
+for retrieval and answer substitution \citep{zou2025poisonedrag,zhong2023poisoning}. In the full texts of RIPRAG,
+VerTox, ReGENT, CREEP and Confundo we found no split of the RL gain into a validity part and an
+effectiveness-given-validity part; the first four also report no seed-level confidence intervals. CREEP reports its metrics as a
+precondition rate times a conditional rate, but does not decompose its RL gain. Held-out evaluation itself is not
+new: Confundo and VerTox evaluate on unseen retrievers and models. We did not find held-out \emph{validity judges}
+in these works.
+
+\paragraph{RL generators of evaluation data.}
+\citet{thorne2024increasing} use PPO to make generated reading-comprehension questions harder. Their reported
+numbers imply the pattern we make explicit in \S\ref{sec:res-d2}. The share of valid questions rises from
+\lit{thorne-valid-sft}{0.49} to \lit{thorne-valid-ppo}{0.54}, while the share judged answerable by LLMs among
+format-passing questions goes from \lit{thorne-ans-sft}{0.64} to \lit{thorne-ans-ppo}{0.62}. The validity gain
+therefore sits in their rule-based critics, not in judge-assessed answerability. The derivation is ours; the
+authors interpret their results as improved question quality. Red-teaming generators trained with RL
+\citep{perez2022red,hong2024curiosity,zhao2025diverct} and self-play question generators such as SPICE
+\citep{liu2025spice}, whose validity criterion is that the output parses, face the same question of what the
+generator has learned. Prompt optimization is a strong non-RL alternative \citep{agrawal2026gepa}.
+
+\paragraph{Generated failure evidence and its validity.}
+Benchmarks for knowledge conflicts and counterfactual or partial evidence generate their instances with language
+models and validate them to different degrees \citep{su2024conflictbank,ming2025faitheval,xie2024adaptive,
+peng2025unanswerability,longpre2021entity}. The tension between an example being valid and being adversarial is
+older than LLM generation: Dynabench and AdvScore separate model-fooling from human validity
+\citep{kiela2021dynabench,sung2025your}, and AutoBencher optimizes difficulty under a correctness constraint
+\citep{li2025autobencher}. Our contribution is not this distinction but its use to decompose an RL gain.
+
+\paragraph{Easy objectives dominate RL training.}
+RL on language models often improves easily checkable properties first: format and length
+\citep{xin2025surrogate,singhal2024long}. In multi-reward GRPO, summed rewards let the easier objective dominate the
+advantage. GDPO normalizes each reward separately and recommends conditioning the easy reward on the hard one
+\citep{liu2026gdpo}. Our reward does the reverse: the hard effect term counts only when the easy validity tier is
+passed. SAW, MO-GRPO, DARA, CONCUR and TAG measure or reweight per-reward contributions to the advantage
+\citep{he2026saw,ichihara2025mogrpo,zheng2026make,leng2026concur,li2026multireward}, and
+\citet{razin2024vanishing,razin2025what} show that rewards with low variance under the policy teach poorly.
+Zero-variance groups and their handling are studied by \citet{yu2025dapo} and \citet{le2026noprompt}. GRPO-trained
+RAG answer generators can learn to satisfy reference-free judges without improving against independent ground
+truth \citep{abhinav2026scrutinizing}, which is one reason we do not read automated gains as semantic ones.
+
+\paragraph{Agreement, transfer and selection.}
+Adversarially constructed evaluation sets are often model-specific \citep{phang2022adversarially}, and RAG
+robustness results vary across models \citep{zeng2025worse}. Rainbow Teaming describes its prompts as transferable,
+but transferred attack success averages \lit{rainbow-transfer}{50}\% of the original, with judge-specific overfitting
+\citep{samvelyan2024rainbow}. Selecting outputs with one model and scoring them with another is a form of
+proxy optimization \citep{gao2023scaling,stroebl2026limits}. LLM readers and judges are sensitive to passage order and
+position \citep{liu2024lost,wang2024large,shi2024judging}, and answer matching is itself a source of variance
+\citep{kamalloo2023evaluating}.
+
+\paragraph{RL versus best-of-$N$.}
+RL often improves single-sample performance while base-model sampling with a larger budget remains competitive
+\citep{yue2025does,brown2024large,gui2024bonbon}. We therefore compare against the original model's best-of-$N$.
+
+\paragraph{Benchmark platform.}
+Our operators, rules and Evaluator setup build on the RAGFailBench platform for failure-aware RAG evaluation
+\citep{bi2026ragfailbench}.

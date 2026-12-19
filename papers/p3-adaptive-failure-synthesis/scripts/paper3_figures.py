@@ -412,6 +412,12 @@ def tex_table(head, rows, cap) -> str:
     return s + "\\bottomrule\n\\end{tabular}\n\\end{table}\n"
 
 
+def tex_tabular(head, rows, cap) -> str:
+    """Tabular block only (D110): the manuscript inputs it with its own caption. Same cells as tex_table."""
+    full = tex_table(head, rows, cap)
+    return full[full.index("\\begin{tabular}"):full.index("\\end{tabular}") + len("\\end{tabular}")] + "\n"
+
+
 # ------------------------------------------------------------------ figures
 
 def _mpl():
@@ -659,7 +665,7 @@ def fig4(plt, rows) -> None:
         ax.set_xlabel(lab)
         _vgrid(ax)
     a.set_title("(a) Validity tiers", loc="left")
-    b.set_title("(b) Behavioural effect", loc="left")
+    b.set_title("(b) Behavioral effect", loc="left")
     fig.text(0.5, -0.21, "Reward R0, RL-P4a training groups (3 seeds; 788-815 groups per operator); 95% CI from a "
                          "prompt-cluster bootstrap. Pooled sums of squares over groups.", ha="center", fontsize=6.2,
              color="#555555")
@@ -827,6 +833,7 @@ def build(data_only: bool = False) -> None:
     for name, (h, r, cap) in tables().items():
         (TAB / f"{name}.md").write_text(md_table(h, r, cap))
         (TAB / f"{name}.tex").write_text(tex_table(h, r, cap))
+        (TAB / f"{name}_tabular.tex").write_text(tex_tabular(h, r, cap))
     if data_only:
         return
     plt = _mpl()

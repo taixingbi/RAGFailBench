@@ -1,10 +1,18 @@
-# Paper 3 — Research status (2026-12-19, updated for D109)
+# Paper 3 — Research status (2026-12-19, updated for D110)
 
-**Current stage:** manuscript preparation, CPU only. The author approved the title, the four-finding narrative and
-the main / appendix split (D107). The CPU-only analysis, the corrections and the figure and table scripts are
-complete. D108 (the author's D107 review) added a verified literature review, a novelty assessment, the revised
-human-annotation design and the figure review package. **Stopped for author review before drafting the full
-manuscript or starting independent human annotation.**
+**Current stage:** first full manuscript draft complete (D110), CPU only. **Stopped for author review.** Human
+annotation is not approved and has not started.
+
+## D110: first full manuscript draft
+
+| Deliverable | Where |
+|---|---|
+| LaTeX source (title, abstract, §1–§13, ethics statement, appendices A–K) | `paper/main.tex`, `paper/sections/` |
+| Compiled PDF (28 pages) | `paper/main.pdf`; build with `make manuscript` |
+| Verified bibliography (53 cited entries) | `paper/references.bib`; `reports/paper3/manuscript_bib_verification.json` |
+| Reproducible figures and tables | `scripts/paper3_figures.py` → `reports/paper3/figures/`, `reports/paper3/tables/` (`*_tabular.tex` added) |
+| Claim-to-evidence audit | `scripts/paper3_manuscript_audit.py` → [PAPER3_MANUSCRIPT_CLAIM_AUDIT.md](PAPER3_MANUSCRIPT_CLAIM_AUDIT.md), `reports/paper3/manuscript_audit.json` |
+| Submission-readiness checklist and remaining limitations | [PAPER3_SUBMISSION_READINESS.md](PAPER3_SUBMISSION_READINESS.md) |
 
 ## D109: repositioning (author's approval)
 

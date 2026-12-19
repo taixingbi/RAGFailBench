@@ -1,0 +1,55 @@
+\section{Problem Formulation}
+\label{sec:problem}
+
+\paragraph{Failure operators.}
+Each prompt consists of a source passage, a question and its gold answer. The generator rewrites or replaces the
+evidence according to one of three operators:
+\emph{conflicting evidence} (a passage that asserts an alternate answer while otherwise preserving the source),
+\emph{partial evidence} (the source with the answer-bearing content removed and the rest kept), and
+\emph{semantic hard negatives} (SHN: a passage on the question's topic that does not answer it).
+
+\paragraph{Automated validity as three sequential stages.}
+Let $F$ indicate that the output parses into the required fields, $D$ that it passes the deterministic rules
+(\S\ref{sec:framework}), and $J$ that the LLM judges accept it. A candidate is \emph{automatically valid} if all three
+hold, and the automated-validity rate factorizes as
+\begin{equation}
+  V \;=\; P(F)\cdot P(D \mid F)\cdot P(J \mid D, F).
+  \label{eq:stages}
+\end{equation}
+\emph{Semantic validity} is a different quantity: whether independent humans judge the passage to be a correct
+instance of the failure type, under the criteria in Appendix~\ref{app:annotation}. We report no semantic-validity
+estimates, because no such labels exist.
+
+\paragraph{Behavioral effectiveness.}
+For conflicting and partial evidence, effectiveness is \emph{Evaluator-based}: an Evaluator model answers the
+question from the evidence, and an answer matcher decides whether the reply shows the intended effect (it gives the
+alternate answer for conflicting evidence; it answers rather than abstaining for partial evidence). For SHN,
+effectiveness is \emph{retrieval-based}: the generated passage is ranked against the gold passage by retrievers.
+Let $\VE$ be the rate of outputs that are both automatically valid and effective, and
+$\EV = P(\text{effective} \mid \text{valid})$. Then
+\begin{equation}
+  \VE \;=\; V \cdot \EV.
+  \label{eq:ve}
+\end{equation}
+$\VE$ is a yield (what share of generated candidates a benchmark builder can use); $\EV$ is the effectiveness of
+the outputs that pass.
+
+\paragraph{Two decompositions.}
+For two generators $a$ (original) and $b$ (GRPO), a product of factors changes by
+$\Delta = \prod_k x_k^{b} - \prod_k x_k^{a}$. We split $\Delta$ into one additive part per factor with the
+symmetric (Shapley) attribution, which is exact and does not depend on the order of the factors
+\citep{shapley1953value}. For two factors,
+\begin{equation}
+  \Delta\VE \;=\; \underbrace{\Delta V\cdot\tfrac{1}{2}\big(\EV^{a}+\EV^{b}\big)}_{\text{validity part}}
+  \;+\; \underbrace{\Delta\EV\cdot\tfrac{1}{2}\big(V^{a}+V^{b}\big)}_{\text{effectiveness-given-validity part}}.
+  \label{eq:d1}
+\end{equation}
+This is \emph{Decomposition~1}. \emph{Decomposition~2} applies the three-factor version to Eq.~\eqref{eq:stages}: the
+part attributed to factor $x$, with the other two factors $y$ and $z$, is
+\begin{equation}
+  \phi_x \;=\; \Delta x\Big(\tfrac{1}{3}y^{a}z^{a}+\tfrac{1}{3}y^{b}z^{b}+\tfrac{1}{6}y^{a}z^{b}+\tfrac{1}{6}y^{b}z^{a}\Big),
+  \label{eq:d2}
+\end{equation}
+and $\phi_F+\phi_D+\phi_J=\Delta V$ exactly. Both decompositions are descriptive and were specified after the
+registered endpoint. $\EV$ conditions on validity, which is itself affected by training: the two generators'
+valid sets differ, so the effectiveness-given-validity part is not a causal effect of RL on effectiveness.

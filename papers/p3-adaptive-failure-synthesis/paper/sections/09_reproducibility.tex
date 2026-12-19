@@ -1,0 +1,107 @@
+\section{Reproducibility of Behavioral Effectiveness and Two Repair Attempts}
+\label{sec:repro}
+
+If effectiveness labels are not reproducible across Evaluators, a generator cannot reliably learn them, and a
+held-out gain in them is hard to interpret. We measured reproducibility for the two Evaluator-based operators on
+development data drawn from the training rollouts. All labels are automatic. These are supporting measurements:
+Evaluator disagreement, order sensitivity and weak transfer of adversarial selection are known phenomena
+(\S\ref{sec:related}).
+
+\paragraph{Agreement across Evaluators.}
+The pre-registered reliability criterion (gate G-P4R-1, \PR) required Cohen's $\kappa\ge\dc{kappa-bar}{0.40}$
+between two reference Evaluators (Kimi~K2.5 and MiniMax~M2.5) on which candidates are effective. For conflicting
+evidence, $\kappa=\cl{3.3c}{0.272}$ \clci{3.3cci}{0.14}{0.40} on the calibration set and \cl{3.3cv}{0.366} on the
+validation set; the gate failed. For partial evidence, $\kappa=\cl{3.3p}{0.3995}$, also below the bar, and
+\cl{3.3pv}{0.446} on validation. Fleiss' $\kappa$ over three panel Evaluators is \cl{3.4c}{0.124} for conflicting and
+\cl{3.4p}{0.483} for partial evidence (\PH). Between the training Evaluator and the held-out Evaluator on the
+replication set, $\kappa$ for conflicting evidence lies between \cl{3.2a}{$-0.04$} and \cl{3.2r}{$+0.02$} for the
+original model and every seed, compared with \cl{3.2b}{0.48} for partial evidence (original model).
+
+\paragraph{Order sensitivity.}
+Each conflicting-evidence item presents the gold and the generated passage together. Swapping their order changes
+\clp{3.5}{38.5}\% of conflict reads on the calibration set and \clp{3.5v}{39.9}\% on validation. For the same
+Evaluator, the concordance of pairwise rankings across the two orders ranges from \cl{3.5lo}{0.49} to
+\cl{3.5hi}{0.59} over seven Evaluators, against a chance level of \dc{chance}{0.5} (Figure~\ref{fig:agree}). For conflicting evidence, the training reward's
+ability to rank candidates by the panel's strict label is no better than chance on the calibration set (AUC
+\cl{3.7}{0.42}) and weak on validation (\cl{3.7v}{0.58}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig5_evaluator_agreement.pdf}
+\caption{Reproducibility of Evaluator-based effectiveness labels (automatic labels; calibration and validation sets
+are development data). (a) Agreement on which candidates are effective: reference-pair Cohen's $\kappa$ (pre-registered
+bar \dc{kappa-bar}{0.40}, dashed) and three-Evaluator Fleiss' $\kappa$. The partial-evidence reference-pair value is
+\cl{3.3p}{0.3995}, which fails the bar. (b) Conflicting evidence: share of reads that change when the passages are
+swapped (\clp{3.5}{38.5}\%), share of rank-relevant variance reproducible across Evaluators (\clp{3.6}{44.8}\%), and
+same-Evaluator concordance across orders for seven Evaluators (\clp{3.5lo}{49}--\clp{3.5hi}{59}\%; a range over
+Evaluators, not an interval).}
+\label{fig:agree}
+\end{figure}
+
+\paragraph{Selection transfer.}
+Selecting one of \dc{G}{eight} candidates with the same panel that scores it (an in-sample upper bound) raises the strict
+effect rate over a random valid pick by \cl{5.1c}{0.117} for conflicting and \cl{5.1p}{0.078} for partial evidence
+(\PH, development groups). When selection uses held-out Evaluators and scoring uses others, the gain falls to
+\cl{5.1cx}{0.021} and \cl{5.1px}{0.039} (Figure~\ref{fig:transfer}). Most of the apparent headroom is specific to the
+Evaluators that measure it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig6_selection_transfer.pdf}
+\caption{Gain in strict effectiveness over a random valid pick when one of eight candidates is selected by different
+signals (\PH; development groups, automatic labels). Circles: selectors available at generation time (\Rzero, R1,
+training Evaluator). Diamonds: selection by held-out Evaluators, scored by different Evaluators or orders. Shaded open
+circle: the same-panel oracle, an in-sample upper bound that is not achievable. Partial evidence has no order-split
+entry because it was read in one order. Conflicting evidence: oracle \cl{5.1c}{+0.117}, held-out selection
+\cl{5.1cx}{+0.021}; partial evidence: oracle \cl{5.1p}{+0.078}, held-out selection \cl{5.1px}{+0.039}.}
+\label{fig:transfer}
+\end{figure}
+
+\subsection{Two pre-registered repairs}
+\label{sec:repairs}
+
+\paragraph{Answer-matcher and reward refinement (RL-P4R7, \PR).}
+A refined reward R1 keeps \Rzero's structure and validity gate but removes a duplicate-reward artifact in the type
+term and replaces the preservation and diversity terms. We tested whether R1 ranks candidates more concordantly with
+the held-out panel than \Rzero{} on fresh pages (\dc{p4r7-conf}{106} conflicting and \dc{p4r7-part}{44} partial
+groups), without training any policy. For conflicting evidence the change in concordance is
+\cl{4.3c}{$-0.001$} \clci{4.3cci}{$-0.074$}{$+0.071$}: no meaningful improvement at that interval width. For partial
+evidence it is \cl{4.3p}{+0.219} \clci{4.3pci}{$-0.022$}{$+0.437$}, which is inconclusive. A refined answer matcher
+(v4) agreed with reference labels at \cl{4.4}{0.82} on partial evidence, but those labels were drafted with AI
+assistance, so v4 is not validated (Appendix~\ref{app:matcher}).
+
+\paragraph{Controlled generation (RL-P4R9, \PR).}
+We tested whether prompting the base generator, without RL, to vary \emph{how} the answer is removed from partial
+evidence yields candidate groups whose effectiveness differences transfer to held-out Evaluators. Three arms were
+compared with the original prompt on \dc{p4r9-q}{160} development questions; the primary measure is the change in
+held-out selection gain ($\Delta$XR2), with Bonferroni-adjusted intervals. Arm A4 (targeted removal) has the largest
+gain, \cl{5.6}{+0.059} \clci{5.6ci}{0.020}{0.103}, but failed the pre-registered manipulation check: the median number
+of targeted strategies per question was \cl{5.6m}{5} of \dc{G}{8}, against a required \dc{p4r9-g1}{6}. Under the exploratory
+v4 matcher its gain is \cl{5.6v4}{+0.017} \clci{5.6v4ci}{$-0.008$}{$+0.042$}. No arm passed all four gates, so the
+pre-registered outcome is \emph{\cl{5.6o}{inconclusive}}, and the confirmation stage remains sealed and unopened
+(Table~\ref{tab:repairs}). Because the manipulation did not take effect, this test does not show that controlled
+generation cannot help.
+
+\begin{table}[t]
+\centering\small
+\caption{Pre-registered tests of the two repairs (\PR, automatic labels). RL-P4R7: change in ranking concordance
+with the held-out panel, R1 versus \Rzero, 95\% intervals (\dc{p4r7-conf}{106} conflicting and \dc{p4r7-part}{44}
+partial groups on fresh pages; no policy trained). RL-P4R9: change in held-out selection gain ($\Delta$XR2) of each
+arm against the original prompt on \dc{p4r9-q}{160} development questions, Bonferroni-adjusted interval for the
+best arm; G1 is the manipulation check. The full generated table is
+\texttt{reports/paper3/tables/T6\_repair\_tests.md}.}
+\label{tab:repairs}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}X}
+\toprule
+Test & Primary measure & Outcome \\
+\midrule
+R1 vs \Rzero, conflicting & \cl{4.3c}{$-0.001$} \clci{4.3cci}{$-0.074$}{$+0.071$} & no meaningful improvement \\
+R1 vs \Rzero, partial & \cl{4.3p}{+0.219} \clci{4.3pci}{$-0.022$}{$+0.437$} & inconclusive (underpowered) \\
+A1, lexical rewrite & \cl{5.6a1}{+0.029} & G1 and G2 failed \\
+A3, explicit strategy diversity & \cl{5.6a3}{+0.035} & G1, G2 and G3 failed \\
+A4, targeted removal & \cl{5.6}{+0.059} \clci{5.6ci}{0.020}{0.103}; v4 matcher \cl{5.6v4}{+0.017} & G1 failed (median
+\cl{5.6m}{5} of \dc{G}{8} targeted strategies) \\
+RL-P4R9 overall & no arm passed G1--G4 & \cl{5.6o}{inconclusive}; stage 2 sealed \\
+\bottomrule
+\end{tabularx}
+\end{table}

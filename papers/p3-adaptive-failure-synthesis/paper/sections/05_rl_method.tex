@@ -1,0 +1,36 @@
+\section{Reinforcement Learning Methodology}
+\label{sec:method}
+
+\paragraph{Policy and optimizer.}
+The generator is Qwen2.5-7B-Instruct \citep{qwen2025qwen25} with a LoRA adapter \citep{hu2022lora} (rank
+\dc{lora-r}{16}, $\alpha=\dc{lora-alpha}{32}$, all linear layers). We train it with GRPO
+\citep{shao2024deepseekmath}: for each prompt the policy samples a group of $G=\dc{G}{8}$ completions at temperature
+\dc{temp}{1.0}, rewards are normalized within the group, and the clipped policy-gradient objective is applied with a
+KL coefficient of \dc{beta}{0.02} to the base model. Each optimizer step uses \dc{prompts-per-step}{4} prompts
+($\dc{completions-per-step}{32}$ completions); training runs for \dc{steps}{200} steps with learning rate
+\dc{lr}{1e-5}, cosine decay and \dc{warmup}{10} warm-up steps, and a maximum completion length of
+\dc{maxlen}{384} tokens. We train \dc{seeds}{three} seeds (11, 22, 33) with the same data and settings.
+
+\paragraph{Reward \Rzero.}
+The reward is tiered by automated validity, using the training judges:
+\begin{equation}
+  r \;=\;
+  \begin{cases}
+    \dc{r-fi}{-1.0} & \text{if the output does not parse (format-invalid)},\\
+    \dc{r-inv}{-0.5} & \text{if a rule or a training judge rejects it (invalid)},\\
+    \dc{r-floor}{0.2} + \dc{r-span}{0.8}\, s - \pi & \text{if it is valid},
+  \end{cases}
+  \label{eq:reward}
+\end{equation}
+where $s\in[0,1]$ is a weighted score with weights \dc{w-effect}{0.35} for the training effect, \dc{w-type}{0.25}
+for failure-type correctness, \dc{w-pres}{0.15} for preservation of the source, \dc{w-div}{0.15} for diversity within
+the group and \dc{w-qual}{0.10} for quality, and $\pi\le\dc{pen-max}{0.3}$ is a soft length penalty. The effect term
+therefore enters only for valid outputs: the reward gates the hard objective (effectiveness) on the easy one
+(validity). This is the reverse of the conditioning that GDPO recommends \citep{liu2026gdpo}.
+
+\paragraph{Checkpoint selection.}
+Checkpoints at steps 30, 50, 100, 150 and 200 were scored on a development subset only, and each seed's checkpoint
+with the highest development yield was selected (steps \dc{ckpt-s11}{150}, \dc{ckpt-s22}{200} and
+\dc{ckpt-s33}{100}). No pre-registered early-stopping rule triggered; the largest 10-step mean KL was
+\cl{1.9b}{0.436} against a stopping threshold of \dc{kl-stop}{0.5}. Compute and cost are reported in
+Appendix~\ref{app:repro}.

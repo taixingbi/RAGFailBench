@@ -1,5 +1,9 @@
 # Paper 3 — Limitations and negative findings
 
+**D110:** the draft's Limitations, Threats to Validity and Ethical Considerations sections are in `paper/sections/`;
+the consolidated list of remaining limitations is in
+[PAPER3_SUBMISSION_READINESS.md](PAPER3_SUBMISSION_READINESS.md) §3.
+
 The basis for the manuscript's limitations section (short form) and its appendix (full form). Evidence references:
 [PAPER3_CLAIM_EVIDENCE_MATRIX.md](PAPER3_CLAIM_EVIDENCE_MATRIX.md).
 

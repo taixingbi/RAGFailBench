@@ -2,6 +2,11 @@
 
 One row per manuscript claim. Updated 2026-12-19 for the approved manuscript plan (D107) and the D108 review.
 
+**D110 (first full draft):** the registry gained 39 entries for values the draft cites (per-operator effectiveness
+given validity, stage rates, question-cluster sensitivity, annotation precision); it now holds 215 checks, all passing.
+The manuscript-level audit, which checks every displayed number against its artifact, is
+[PAPER3_MANUSCRIPT_CLAIM_AUDIT.md](PAPER3_MANUSCRIPT_CLAIM_AUDIT.md).
+
 **What changed in D109 (repositioning):**
 - The paper is organized around two decompositions and six distinctions (outline). Row numbers and IDs are kept, and
   each row's finding maps onto the new sections: §6 Decomposition 1 (rows 1.1–1.3, 3.1); §7 Decomposition 2 (rows

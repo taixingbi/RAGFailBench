@@ -1,0 +1,55 @@
+\section{Experimental Design}
+\label{sec:design}
+
+\paragraph{Comparison and selection.}
+For every prompt in the replication set, the original model and each GRPO seed generate \dc{G}{8} candidates. A
+best-of-$N$ arm selects, from a block of $N$ candidates, the one with the highest training-side selection score
+(training judges, training Evaluator or retrievers); blocks for different $N$ are disjoint. Held-out models score
+only the selected output. The original model's candidates and selection scores are shared across comparisons
+(paired design).
+
+\paragraph{Registered endpoint.}
+The pre-registered primary endpoint (gate G-P4a) is the difference in held-out $\VE$ between GRPO best-of-4 and the
+original model's best-of-8, averaged over the three seeds. The registered secondary endpoint is the same contrast
+with the strict SHN metric. The registration also fixed per-seed and relative-gain criteria.
+
+\paragraph{Uncertainty.}
+Confidence intervals are 95\% percentile intervals from a hierarchical bootstrap that resamples seeds and, within
+them, pages (the unit of clustering, since prompts from one page share content), with \dc{B}{10{,}000} resamples and a
+fixed random seed. All post hoc decompositions reuse the same resampling draws, so their parts and the registered
+total are estimated on identical resamples. A bootstrap that clusters at the question level instead is reported as a
+sensitivity analysis (Appendix~\ref{app:stats}). Per-operator intervals are not corrected for multiplicity.
+
+\paragraph{Evidence status.}
+Table~\ref{tab:status} lists the status of each result. We distinguish confirmatory from post hoc analyses,
+development from held-out data, and automatic labels from human labels. All labels in this paper are automatic;
+some matcher development used AI-assisted reference labels, which we report as such. No result uses independent human
+labels.
+
+\begin{table}[t]
+\centering\small
+\caption{Evidence status of the main results. \textsc{pr}: pre-registered (confirmatory); \textsc{ph}: post hoc
+(descriptive). DEV: development data from training rollouts; HO: held-out replication or fresh evaluation pages.}
+\label{tab:status}
+\begin{tabularx}{\linewidth}{Xlll}
+\toprule
+Result & Status & Data & Labels \\
+\midrule
+$\Delta\VE$ GRPO@4 vs original@8 (Table~\ref{tab:main}) & \textsc{pr} & HO & automatic \\
+Strict $\Delta\VE$ (secondary) & \textsc{pr} & HO & automatic \\
+Decomposition 1 and 2 (Figures~\ref{fig:decomp}, \ref{fig:stages}) & \textsc{ph} & HO & automatic \\
+Effectiveness given validity per operator (Figure~\ref{fig:effect}) & \textsc{ph} & HO & automatic \\
+Reward-signal shares (Table~\ref{tab:reward}) & \textsc{ph} & DEV (training groups) & automatic \\
+Reference-pair Evaluator agreement (gate G-P4R-1) & \textsc{pr} & DEV & automatic \\
+Panel agreement, order sensitivity, selection transfer & \textsc{ph} & DEV & automatic \\
+Matcher refinement R1 vs R0 (RL-P4R7) & \textsc{pr} & fresh pages & automatic \\
+Controlled generation (RL-P4R9, stage 1) & \textsc{pr} & DEV questions & automatic \\
+Semantic validity & not measured & -- & human study not run \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Study history.}
+The results come from a sequence of registered phases (RL-P3a, RL-P3b, RL-P4a and RL-P4R to RL-P4R9). We report
+them by finding, not by phase. Appendix~\ref{app:prereg} lists every registered gate and its outcome, including the
+ones that failed, and Appendix~\ref{app:bandit} summarizes an earlier contextual-bandit study whose gate was not met.

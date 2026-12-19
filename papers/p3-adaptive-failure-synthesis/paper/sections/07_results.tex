@@ -1,0 +1,153 @@
+\section{Main Results}
+\label{sec:results}
+
+\subsection{The registered yield gain}
+\label{sec:res-endpoint}
+
+GRPO best-of-4 exceeds the original model's best-of-8 in held-out valid-and-effective yield by
+\cl{1.1}{+6.78}\pp{} \clci{1.1ci}{3.61}{9.95}, and every seed passes on its own (\cl{1.1c}{+7.78},
+\cl{1.1d}{+6.32} and \cl{1.1e}{+6.24}\pp; Table~\ref{tab:main}). Gate G-P4a passed (\PR). The strict secondary
+endpoint agrees: \cl{1.6}{+7.35}\pp{} \clci{1.6ci}{4.18}{10.42}. An earlier single-seed replication (RL-P3b) gave
+\cl{1.2}{+5.90}\pp{} \clci{1.2ci}{2.58}{9.15}.\footnote{A post hoc re-analysis of RL-P3b with a single shared
+Evaluator cache gives \cl{1.2r}{+6.41}\pp{} \clci{1.2rci}{3.00}{9.78}. The difference arises only in scoring:
+\dc{d073-keys}{32} Evaluator-cache keys were written with conflicting values by concurrent processes, which changes
+the $\VE$ label of about \dc{d073-share}{0.9}\% of candidates. The registered value is the one we report.}
+
+Two qualifications apply. First, the registered relative-gain criterion, a seed-mean relative gain of at least
+\dc{rel-thr}{10}\%, is met by the point estimate, \clp{1.1g}{+17.6}\%. The hierarchical interval for the relative
+gain, registered as reported but not gating, has a lower bound of \clp{1.1h}{8.9}\%, so a relative gain of
+\dc{rel-thr}{10}\% or more is supported only as a point estimate. Second, best-of-$N$ sampling of the original model remains a strong baseline. A single
+GRPO sample is below the original best-of-8 by \cl{1.7}{$-4.71$}\pp{} \clci{1.10ci}{$-7.80$}{$-1.68$}. The
+earlier exploratory phase RL-P3a had registered that one GRPO sample should exceed the original model's best-of-8
+with an optimized prompt by at least \dc{p3a-rel}{10}\% with an interval above zero; this criterion failed, at \cl{1.8}{$-3.6$}\pp{}
+\clci{1.8ci}{$-8.1$}{$+0.8$} (\PR), and RL-P3a's gate was not met. Yield by sampling budget is shown in
+Appendix~\ref{app:p3}, Figure~\ref{fig:budget}.
+
+\begin{table}[t]
+\centering\small
+\caption{Registered endpoint (\PR, held-out, automatic labels). RL-P4a replication set (\dc{n-prompts}{585}
+prompts, \dc{n-pages}{115} pages). $\VE$: held-out valid and effective. Per-seed intervals: page bootstrap; seed mean:
+seed and page hierarchical bootstrap. Per-operator rows are secondary. Generated from the registered artifact by
+\texttt{scripts/paper3\_figures.py}.}
+\label{tab:main}
+\resizebox{\linewidth}{!}{\input{../reports/paper3/tables/T2_main_result_tabular.tex}}
+\end{table}
+
+\subsection{Decomposition 1: the yield gain is an automated-validity gain}
+\label{sec:res-d1}
+
+Splitting the registered gain with Eq.~\eqref{eq:d1} (\PH) assigns \cl{1.3d}{+8.1}\pp{}
+\clci{1.3dci}{5.3}{10.9} to automated validity and \cl{1.3e}{$-1.3$}\pp{} \clci{1.3eci}{$-3.9$}{$+1.4$} to
+effectiveness given validity (Figure~\ref{fig:decomp}a). The validity part is \cl{1.3f}{1.19} times the total
+\clci{1.3fci}{0.83}{1.91}; it can exceed one because the effectiveness part is negative. In the underlying factors,
+automated validity rises by \cl{1.3b}{+13.1}\pp{} \clci{1.3bci}{8.6}{17.4}, and effectiveness given validity changes
+by \cl{3.1}{$-1.9$}\pp{} \clci{3.1ci}{$-5.9$}{$+2.0$} at best-of-4 versus best-of-8, and by \cl{3.1b}{$-1.0$}\pp{}
+\clci{3.1bci}{$-4.2$}{$+2.2$} at one sample. In the earlier RL-P3b replication it fell, by \cl{3.1c}{$-4.5$}\pp{}
+\clci{3.1cci}{$-8.3$}{$-0.7$}.
+
+The yield gain is thus accounted for by automated validity. No improvement in effectiveness given validity was
+detected; the intervals include both small gains and small losses, so the data do not show that effectiveness is
+unchanged, and no equivalence margin was registered.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig3_decomposition_summary.pdf}
+\caption{What GRPO improves (\PH; held-out, automatic labels). (a) Decomposition~1: the registered yield gain of GRPO
+best-of-4 over original best-of-8, \cl{1.1}{+6.8}\pp{} \clci{1.1ci}{3.6}{10.0}, splits exactly into an
+automated-validity part, \cl{1.3d}{+8.1}\pp{} \clci{1.3dci}{5.3}{10.9}, and an effectiveness-given-validity part,
+\cl{1.3e}{$-1.3$}\pp{} \clci{1.3eci}{$-3.9$}{$+1.4$}. (b) Decomposition~2: the single-sample automated-validity gain,
+\cl{1.3}{+19.9}\pp{} \clci{1.3ci}{16.1}{23.7}, splits into format compliance, \cl{1.10a}{+8.9}\pp, deterministic
+rule compliance, \cl{1.10b}{+11.1}\pp, and held-out judge acceptance, \cl{1.10c}{0.0}\pp{}
+\clci{1.10cci}{$-1.0$}{$+1.0$}. Exact Shapley splits; seed and page bootstrap; \dc{seeds}{three} seeds. Automated
+validity is not human-validated semantic validity, and effectiveness given validity conditions on a variable that
+training changes, so the split is descriptive.}
+\label{fig:decomp}
+\end{figure}
+
+\subsection{Decomposition 2: the automated-validity gain is format and rule compliance}
+\label{sec:res-d2}
+
+At one sample per prompt, automated validity rises from \cl{1.10v}{0.392} to \cl{1.10w}{0.592}, a gain of
+\cl{1.3}{+19.9}\pp{} \clci{1.3ci}{16.1}{23.7}. Eq.~\eqref{eq:d2} splits it by stage (\PH; Figure~\ref{fig:decomp}b):
+\begin{itemize}
+  \item \textbf{Format.} The share of outputs that parse rises from \cl{1.10t}{0.796} to \cl{1.10u}{0.956},
+        contributing \cl{1.10a}{+8.9}\pp{} \clci{1.10aci}{6.8}{11.0}.
+  \item \textbf{Deterministic rules.} The share of parseable outputs that pass the rules rises from
+        \cl{1.10g}{0.535} to \cl{1.10h}{0.673}, contributing \cl{1.10b}{+11.1}\pp{} \clci{1.10bci}{8.3}{13.7}.
+  \item \textbf{Held-out judges.} The judges accept \clp{1.10d}{92.0}\% of rule-passing outputs from the original
+        model and \clp{1.10e}{92.0}\% from GRPO (difference \clci{1.10fci}{$-1.9$}{$+1.9$}\pp), so this stage
+        contributes \cl{1.10c}{0.0}\pp{} \clci{1.10cci}{$-1.0$}{$+1.0$}.
+\end{itemize}
+
+What changes differs by operator (Figure~\ref{fig:stages}). For conflicting evidence, almost all of the
+\cl{1.10x}{+23.9}\pp{} gain is format compliance (\cl{1.10n}{+22.6}\pp). For partial evidence it is format
+(\cl{1.10p}{+7.7}\pp) and rules (\cl{1.10o}{+11.7}\pp). For SHN it is rules (\cl{1.10q}{+16.8}\pp), with almost no
+format change (\cl{1.10y}{+0.2}\pp). The judge part lies within one point of zero for every operator
+(\cl{1.10r}{+0.5}, \cl{1.10z}{$-0.4$} and \cl{1.10zs}{$-0.1$}\pp).
+
+The rules that the original model failed most often are surface rules: for SHN, lexical topic overlap
+(\clp{1.10i}{34.4}\% of parseable outputs) and the length range (\clp{1.10j}{20.5}\%); for partial evidence, the
+length ratio (\clp{1.10k}{39.3}\%). Answer leakage in partial evidence, a rule closer to the meaning of the
+operator, did not fall: \clp{1.10l}{20.0}\% for the original model and \clp{1.10m}{21.3}\% for seed 11.
+
+GRPO therefore improved compliance with the format and rule-based validity checks, while the held-out judges'
+acceptance of rule-passing outputs did not change. This does not show that the validity gain is spurious, nor that it
+is semantic. Among parseable outputs, automated validity rises by \cl{1.10s}{+10.5}\pp{} (operators weighted
+equally); whether humans would judge more of GRPO's outputs to be correct failure instances is the question the
+annotation protocol in Appendix~\ref{app:annotation} is designed to answer. That study has not been run, so whether
+the automated-validity gain reflects semantic validity remains untested.
+
+The same shape can be read from the numbers reported by \citet{thorne2024increasing} for PPO question generation
+(\S\ref{sec:related}): the valid share rose while LLM-judged answerability among format-passing items did not. We
+report this as consistent prior evidence; it is our reading of their tables, not their conclusion.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig3c_validity_stages_by_operator.pdf}
+\caption{Decomposition~2 by failure operator (\PH; GRPO versus original, one sample per prompt,
+\dc{n-per-op}{195} prompts per operator, \dc{seeds}{three} seeds). The automated-validity gain is format compliance
+for conflicting evidence (\cl{1.10n}{+22.6} of \cl{1.10x}{+23.9}\pp), format and rule compliance for partial evidence
+(\cl{1.10p}{+7.7} and \cl{1.10o}{+11.7}\pp) and rule compliance for semantic hard negatives (\cl{1.10q}{+16.8}\pp).
+The held-out judge part lies within one point of zero for every operator. Exact Shapley splits; 95\% seed and page
+bootstrap intervals, not corrected for multiplicity. ``Rules'' are heuristics; a gain in rule compliance is not a gain
+in semantic validity unless human annotation shows it.}
+\label{fig:stages}
+\end{figure}
+
+\subsection{Effectiveness conditional on validity}
+\label{sec:res-effect}
+
+\paragraph{Evaluator-based operators.}
+At one sample, effectiveness given validity changes by \cl{3.1pc}{$-1.5$}\pp{} \clci{3.1pcci}{$-6.3$}{$+3.6$} for
+conflicting evidence and by \cl{3.1pp}{+2.2}\pp{} \clci{3.1ppci}{$-4.9$}{$+9.6$} for partial evidence (\PH;
+Figure~\ref{fig:effect}). Every interval for these two operators, in both contrasts, includes zero (Appendix
+Table~\ref{tab:decomp-full}). No reproducible improvement was detected for the two Evaluator-based failure operators
+under the tested configurations. The partial-evidence interval is wide, so moderate gains and losses both remain
+compatible with the data.
+
+\paragraph{Retrieval-based operator: contrary evidence.}
+For SHN the picture differs, and we report all three results. Under the lenient metric, effectiveness given validity
+rises by \cl{3.1s}{+1.4}\pp{} \clci{3.1sci}{0.3}{2.7} at one sample, but the original model already reaches
+\clp{3.1sb}{95.5}\%, close to the ceiling. Under the strict metric (at least two of three held-out retrievers rank the
+passage above gold), the original rate is \cl{3.1ssb}{0.25} and the gain is \cl{3.1ss}{+5.0}\pp{}
+\clci{3.1ssci}{1.0}{9.2}. At best-of-4 versus best-of-8, the strict gain is \cl{3.1ss4}{+4.8}\pp{}
+\clci{3.1ss4ci}{$-2.0$}{$+11.3$}, which is inconclusive. The registered strict $\VE$ gain, \cl{1.6}{+7.35}\pp,
+combines this with the validity gain. Effectiveness given validity thus did improve for the retrieval-based operator
+at one sample. This parallels VerTox, whose RL gains are also gains in retrieval rank that transfer to other rankers
+\citep{huang2026vertox}. One possible mechanism, which we did not test, is that satisfying the lexical topic-overlap
+rule itself raises lexical and learned-sparse retrieval rank.
+
+We do not generalize these results to other operators, other reward designs or other RL methods.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig3_validity_vs_effect.pdf}
+\caption{Differences between GRPO and the original model in held-out automated validity (filled circles),
+effectiveness given validity (open squares) and $\VE$ (triangles), overall and per operator, with 95\% seed and page
+bootstrap intervals (\PH). (a) One sample per prompt; (b) GRPO best-of-4 versus original best-of-8. For conflicting
+and partial evidence, effectiveness is measured on the held-out Evaluator, and its interval includes zero in every
+contrast. For SHN, the plotted metric is the lenient one, which \clp{3.1sb}{95}\% of valid original outputs already
+pass; under the strict metric the one-sample gain is \cl{3.1ss}{+5.0}\pp{} \clci{3.1ssci}{1.0}{9.2}, and at
+best-of-4 versus best-of-8 it is \cl{3.1ss4}{+4.8}\pp{} \clci{3.1ss4ci}{$-2.0$}{$+11.3$}.}
+\label{fig:effect}
+\end{figure}
