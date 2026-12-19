@@ -1,5 +1,9 @@
 # Paper 3 / P0 — Literature review
 
+> **Superseded for the manuscript (D108, 2026-12-19)** by [PAPER3_LITERATURE_REVIEW.md](PAPER3_LITERATURE_REVIEW.md), which re-verifies
+> every cited work against its original source. Kept unchanged below as the historical record.
+
+
 Scope: synthetic data generation for RAG evaluation, RAG robustness and failure benchmarks,
 adaptive benchmark construction, adversarial and red-team data generation with RL, multi-model
 synthetic data, LLM routing with bandits, contextual bandits and offline evaluation, and LLM-judge

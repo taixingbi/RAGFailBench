@@ -51,8 +51,13 @@ The basis for the manuscript's limitations section (short form) and its appendix
     - GRPO was rewarded by two LLM judges and evaluated by two others. A gain in judge-assessed validity may
       partly be a gain in what LLM judges accept.
     - Effectiveness estimates for partial evidence move with the matcher's definition of "under-specified".
-  - **Proposed check (not started):** an independent human annotation study with pre-registered acceptance
-    criteria, [PAPER3_HUMAN_ANNOTATION_PROPOSAL.md](PAPER3_HUMAN_ANNOTATION_PROPOSAL.md).
+    - **D108:** the validity gain sits in the format and deterministic-rule stages (+8.9 and +11.1 of +19.9 pp);
+      the held-out judges' acceptance of rule-passing outputs did not change. The rules (length ranges, lexical
+      topic overlap, kept-text ratio) are heuristic proxies. If they reject outputs humans would accept, part of the
+      validity gain is a gain in satisfying heuristics.
+  - **Proposed check (design approved for preparation, D108; execution not approved):** an independent human
+    annotation study with pre-registered acceptance criteria, sampling every automatic validity stratum,
+    [PAPER3_HUMAN_ANNOTATION_PROPOSAL.md](PAPER3_HUMAN_ANNOTATION_PROPOSAL.md).
 
 ## 3. Statistical limitations
 
@@ -152,17 +157,19 @@ Documents and artifacts disagree in these places; the manuscript must use the ar
 | Candidate-diversity partial base strategy number | 1.05 in the doc vs 1.026 in the JSON |
 | Evaluator-panel module docstring | says "Claude Sonnet 5.5"; the panel used Mistral Large 3 |
 
-## 7. Remaining limitations and unresolved evidence gaps (after D107)
+## 7. Remaining limitations and unresolved evidence gaps (after D107; updated D108)
 
 | Gap | Effect on the claims | What would close it | Status |
 |---|---|---|---|
-| No independent human labels | F1 is "judge-assessed validity"; F3 / F4 effectiveness is matcher- and evaluator-defined | the human-annotation proposal (C1–C3) | proposed, needs approval |
+| No independent human labels | F1 is "automatically assessed validity"; F3 / F4 effectiveness is matcher- and evaluator-defined | the human-annotation study (C0–C7) | design revised (D108); execution needs approval |
+| Validity gain located in heuristic rule stages (D108) | the human-meaningful size of the validity gain is unknown | human study, stratum DR (rule-rejected outputs) | in the study design |
+| Held-out Evaluator (Llama 3.3 70B) replies stored only as scores | humans cannot check the RL-P4a held-out effectiveness labels directly; the matcher check uses panel replies | a paid re-read (not proposed) | stated |
 | No sealed test set (`test_in`, `test_x` never built) | every result is development or reused held-out data | RL-P4e ($18 protected) | not planned; closed with effectiveness RL |
 | One generator, one corpus, three operators | no generalization claim | other generators or domains | out of scope |
 | Partial-evidence effectiveness is matcher-dependent and underpowered | F4 partial is inconclusive, not negative | a human-validated partial matcher and ≈ 146 confirmation groups | not planned |
 | RL-P4R9 manipulation failed; stage 2 sealed | the causal question about controlled generation stays open | a design whose manipulation passes, then stage 2 | closed (D104); stage 2 stays sealed |
 | Decompositions are post hoc and conditional on validity | F1 attribution and F3 "flat effectiveness" are descriptive | a pre-registered decomposition in a new study | stated as post hoc |
 | Reward-signal shares are specific to R0 (and R1 on DEV) | F2 must not be generalized | — | scoped in the text |
-| Literature review abstract-level, some items from memory | no novelty claim possible | verified review | required before drafting §2 |
+| Literature review not exhaustive (132 verified works, 110 at abstract level; DBLP / Semantic Scholar blocked for part of the search) | novelty statements limited to "to our knowledge" for N1–N3 | citation-graph pass from RIPRAG, Thorne et al., GDPO; re-run before submission | review done (D108); follow-up recommended |
 | Evaluator panel shares a family with a held-out judge (Mistral) | the panel is not fully independent of validity judging | — | stated |
 | Byte-reproducibility of older reports depends on the Python version | numbers unaffected; byte checks need the recorded interpreter | — | recorded (§3) |

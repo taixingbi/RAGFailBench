@@ -1,5 +1,9 @@
 # Paper 3 / RL-P0 — Literature review (RL for failure generation)
 
+> **Superseded for the manuscript (D108, 2026-12-19)** by [PAPER3_LITERATURE_REVIEW.md](../PAPER3_LITERATURE_REVIEW.md), which re-verifies
+> every cited work against its original source. Kept unchanged below as the historical record.
+
+
 **Scope:** RL for generating test, adversarial or training data; RL-trained document generators
 against RAG; prompt optimisation vs. RL; GRPO and its training stack; synthetic RAG failure data.
 

@@ -2,6 +2,15 @@
 
 Date: 2026-12-19. CPU only, $0. No experiment, threshold, protocol, manifest, hash or result was changed.
 
+**Accepted by the author (D108)**, on the condition that no frozen artifact or registered protocol is affected. The
+condition was checked:
+- None of the ten corrected files appears in any freeze manifest, sealed key, or hash list in the paper folder (searched
+  every `*.json`, `*.sha256`, `*.yaml` and `*.txt` outside `reports/paper3/`).
+- The `HUMAN_ANNOTATION_GUIDE.md` row-count change (137 → 110 reads) edits one descriptive line. The guide is a
+  deliverable of the exploratory RL-P4R3 phase (linked from `RL_P4R3_PROTOCOL.md`). No labels were ever collected
+  with it, and no registered rule, threshold or gate changed.
+- The original wording stays visible in each "Corrected … previously …" note, and the history is in commit 5da12fc.
+
 ## Rules followed
 
 - **Committed artifacts are the reference.** Where a document and an artifact disagree, the document is corrected.

@@ -69,6 +69,40 @@ def test_shapley_split_is_exact_and_ve_is_validity_times_effect():
         assert (share["est"] is None) == (n["delta_ve_pp"]["ci95"][0] <= 0)
 
 
+def test_validity_stage_split_is_exact_and_matches_the_validity_rows():
+    """D108: V = F x D|F x J|D, the 3-factor Shapley split sums to dV, and dV equals the D107 validity rows."""
+    vs = A["rl_p4a"]["validity_stages"]
+    pairs = [(vs["grpo1_vs_base1"]["overall"], A["rl_p4a"]["grpo1_vs_base1"]["hierarchical"]),
+             (vs["grpo4_vs_base8"]["overall"], A["rl_p4a"]["grpo4_vs_base8"]["hierarchical"])]
+    pairs += [(vs["grpo1_vs_base1"]["per_operator"][op], A["rl_p4a"]["grpo1_vs_base1"]["per_operator"][op])
+              for op in DE.OPS]
+    for st, ref in pairs:
+        assert st["identity_check_max_abs_error"] < 1e-12
+        for k in ("est", "ci95"):                                          # same estimator, same draws
+            assert st["delta_validity_pp"][k] == ref["delta_validity_pp"][k]
+        for side in ("base", "arm_seed_mean"):
+            r = st[side]
+            if side == "base":
+                prod = r["format_valid"] * r["deterministic_given_format"] * r["judge_given_deterministic"]
+                assert abs(prod - r["validity"]) <= 2e-4
+        parts = sum(st[f"validity_part_{k}_pp"]["est"] for k in
+                    ("format_valid", "deterministic_given_format", "judge_given_deterministic"))
+        assert abs(parts - st["delta_validity_pp"]["est"]) <= 0.011
+    reasons = vs["deterministic_reasons"]
+    assert all(reasons[m]["det_valid_flag_mismatches"] == 0 for m in ("base", "s11", "s22", "s33"))
+
+
+def test_annotation_power_reproduces_and_s0_matches_the_automatic_gain():
+    import paper3_annotation_power as PW
+    assert json.dumps(PW.build(), indent=1, sort_keys=True) + "\n" == PW.OUT.read_text()
+    d = json.loads(PW.OUT.read_text())
+    s0 = d["designs"]["full"]["scenarios"]["S0_automatic_labels_correct"]
+    assert s0["human_delta_pp"] == s0["automatic_delta_pp"] == \
+        A["rl_p4a"]["grpo1_vs_base1"]["hierarchical"]["delta_validity_pp"]["est"]
+    for m in ("original", "grpo"):
+        assert abs(sum(d["strata"][m]["share"].values()) - 1) < 1e-3
+
+
 def test_reward_signal_matches_the_phase1_audit():
     rs = DEC["reward_signal"]
     assert rs["available"]

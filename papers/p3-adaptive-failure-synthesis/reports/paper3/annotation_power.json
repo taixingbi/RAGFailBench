@@ -1,0 +1,246 @@
+{
+ "assumptions": [
+  "independent strata; page clustering ignored (one item per page where possible)",
+  "normal approximation for power",
+  "FI counted as invalid by construction",
+  "scenario shares are hypothetical, chosen before any label exists"
+ ],
+ "designs": {
+  "full": {
+   "items_validity_task": 420,
+   "per_operator_model": {
+    "DR": 30,
+    "JF": 10,
+    "JP": 30
+   },
+   "scenarios": {
+    "S0_automatic_labels_correct": {
+     "automatic_delta_pp": 19.94,
+     "ci95_halfwidth_pp": 0.0,
+     "human_delta_pp": 19.94,
+     "human_validity": {
+      "grpo": 0.5917,
+      "original": 0.3923
+     },
+     "power_detects_departure_from_automatic": 0.0,
+     "power_excludes_0": 1.0,
+     "se_pp": 0.0
+    },
+    "S1_moderate_noise": {
+     "automatic_delta_pp": 19.94,
+     "ci95_halfwidth_pp": 5.76,
+     "human_delta_pp": 17.6,
+     "human_validity": {
+      "grpo": 0.5948,
+      "original": 0.4188
+     },
+     "power_detects_departure_from_automatic": 0.125,
+     "power_excludes_0": 1.0,
+     "se_pp": 2.94
+    },
+    "S2_rules_over_strict": {
+     "automatic_delta_pp": 19.94,
+     "ci95_halfwidth_pp": 6.74,
+     "human_delta_pp": 15.61,
+     "human_validity": {
+      "grpo": 0.7044,
+      "original": 0.5483
+     },
+     "power_detects_departure_from_automatic": 0.242,
+     "power_excludes_0": 0.995,
+     "se_pp": 3.44
+    },
+    "S3_judges_lenient_for_grpo": {
+     "automatic_delta_pp": 19.94,
+     "ci95_halfwidth_pp": 6.52,
+     "human_delta_pp": 10.9,
+     "human_validity": {
+      "grpo": 0.5357,
+      "original": 0.4266
+     },
+     "power_detects_departure_from_automatic": 0.775,
+     "power_excludes_0": 0.906,
+     "se_pp": 3.33
+    }
+   }
+  },
+  "reduced": {
+   "items_validity_task": 210,
+   "per_operator_model": {
+    "DR": 15,
+    "JF": 5,
+    "JP": 15
+   },
+   "scenarios": {
+    "S0_automatic_labels_correct": {
+     "automatic_delta_pp": 19.94,
+     "ci95_halfwidth_pp": 0.0,
+     "human_delta_pp": 19.94,
+     "human_validity": {
+      "grpo": 0.5917,
+      "original": 0.3923
+     },
+     "power_detects_departure_from_automatic": 0.0,
+     "power_excludes_0": 1.0,
+     "se_pp": 0.0
+    },
+    "S1_moderate_noise": {
+     "automatic_delta_pp": 19.94,
+     "ci95_halfwidth_pp": 8.14,
+     "human_delta_pp": 17.6,
+     "human_validity": {
+      "grpo": 0.5948,
+      "original": 0.4188
+     },
+     "power_detects_departure_from_automatic": 0.087,
+     "power_excludes_0": 0.989,
+     "se_pp": 4.16
+    },
+    "S2_rules_over_strict": {
+     "automatic_delta_pp": 19.94,
+     "ci95_halfwidth_pp": 9.53,
+     "human_delta_pp": 15.61,
+     "human_validity": {
+      "grpo": 0.7044,
+      "original": 0.5483
+     },
+     "power_detects_departure_from_automatic": 0.145,
+     "power_excludes_0": 0.894,
+     "se_pp": 4.86
+    },
+    "S3_judges_lenient_for_grpo": {
+     "automatic_delta_pp": 19.94,
+     "ci95_halfwidth_pp": 9.22,
+     "human_delta_pp": 10.9,
+     "human_validity": {
+      "grpo": 0.5357,
+      "original": 0.4266
+     },
+     "power_detects_departure_from_automatic": 0.484,
+     "power_excludes_0": 0.639,
+     "se_pp": 4.71
+    }
+   }
+  }
+ },
+ "kappa_halfwidth_examples": {
+  "n=120,po=0.85,pe=0.6": {
+   "halfwidth": 0.16,
+   "kappa": 0.625
+  },
+  "n=120,po=0.9,pe=0.5": {
+   "halfwidth": 0.107,
+   "kappa": 0.8
+  },
+  "n=120,po=0.9,pe=0.7": {
+   "halfwidth": 0.179,
+   "kappa": 0.667
+  },
+  "n=160,po=0.85,pe=0.6": {
+   "halfwidth": 0.138,
+   "kappa": 0.625
+  },
+  "n=160,po=0.9,pe=0.5": {
+   "halfwidth": 0.093,
+   "kappa": 0.8
+  },
+  "n=160,po=0.9,pe=0.7": {
+   "halfwidth": 0.155,
+   "kappa": 0.667
+  },
+  "n=60,po=0.85,pe=0.6": {
+   "halfwidth": 0.226,
+   "kappa": 0.625
+  },
+  "n=60,po=0.9,pe=0.5": {
+   "halfwidth": 0.152,
+   "kappa": 0.8
+  },
+  "n=60,po=0.9,pe=0.7": {
+   "halfwidth": 0.253,
+   "kappa": 0.667
+  }
+ },
+ "phase": "Paper 3 / D108: annotation design, power analysis only (no sampling, no labels)",
+ "strata": {
+  "grpo": {
+   "candidates": {
+    "DR": 4396,
+    "FI": 619,
+    "JF": 718,
+    "JP": 8307
+   },
+   "share": {
+    "DR": 0.3131,
+    "FI": 0.0441,
+    "JF": 0.0511,
+    "JP": 0.5917
+   }
+  },
+  "original": {
+   "candidates": {
+    "DR": 1732,
+    "FI": 953,
+    "JF": 159,
+    "JP": 1836
+   },
+   "share": {
+    "DR": 0.3701,
+    "FI": 0.2036,
+    "JF": 0.034,
+    "JP": 0.3923
+   }
+  }
+ },
+ "wilson_halfwidths": {
+  "n=120": {
+   "p=0.5": 0.088,
+   "p=0.7": 0.081,
+   "p=0.85": 0.064,
+   "p=0.9": 0.054,
+   "p=0.95": 0.041
+  },
+  "n=160": {
+   "p=0.5": 0.077,
+   "p=0.7": 0.07,
+   "p=0.85": 0.055,
+   "p=0.9": 0.047,
+   "p=0.95": 0.035
+  },
+  "n=180": {
+   "p=0.5": 0.072,
+   "p=0.7": 0.066,
+   "p=0.85": 0.052,
+   "p=0.9": 0.044,
+   "p=0.95": 0.033
+  },
+  "n=240": {
+   "p=0.5": 0.063,
+   "p=0.7": 0.058,
+   "p=0.85": 0.045,
+   "p=0.9": 0.038,
+   "p=0.95": 0.028
+  },
+  "n=30": {
+   "p=0.5": 0.168,
+   "p=0.7": 0.156,
+   "p=0.85": 0.127,
+   "p=0.9": 0.111,
+   "p=0.95": 0.089
+  },
+  "n=60": {
+   "p=0.5": 0.123,
+   "p=0.7": 0.113,
+   "p=0.85": 0.09,
+   "p=0.9": 0.077,
+   "p=0.95": 0.06
+  },
+  "n=90": {
+   "p=0.5": 0.101,
+   "p=0.7": 0.093,
+   "p=0.85": 0.074,
+   "p=0.9": 0.063,
+   "p=0.95": 0.048
+  }
+ }
+}

@@ -1,6 +1,10 @@
 # Paper 3 — Final manuscript outline (for author review before drafting)
 
 Approved decisions (author, 2026-12-19; D107): title, four-finding narrative, main / appendix split in principle.
+D108 (2026-12-19): decomposition made central; validity-stage split and SHN strict-metric sensitivity added;
+related-work section rebuilt from the verified review ([PAPER3_LITERATURE_REVIEW.md](PAPER3_LITERATURE_REVIEW.md),
+[PAPER3_NOVELTY_ASSESSMENT.md](PAPER3_NOVELTY_ASSESSMENT.md)); figure review in
+[PAPER3_FIGURE_REVIEW.md](PAPER3_FIGURE_REVIEW.md).
 This outline replaces the structure section of [PAPER3_MANUSCRIPT_REVISION_PLAN.md](PAPER3_MANUSCRIPT_REVISION_PLAN.md).
 **No manuscript text has been drafted.**
 
@@ -31,9 +35,13 @@ This outline replaces the structure section of [PAPER3_MANUSCRIPT_REVISION_PLAN.
    - Held-out judges, evaluators and retrievers from model families disjoint from the training-time scoring models.
    - Pre-registered gates.
 3. **F1.** +6.8 pp valid-and-effective yield at best-of-4 over best-of-8 filtering (95% CI 3.6–10.0; 3 seeds) [1.1].
-   A post-hoc decomposition attributes the gain to validity (+19.9 pp at one sample) [1.3].
+   A post-hoc decomposition attributes the gain to validity (+19.9 pp at one sample) [1.3]. That gain lies in
+   passing format and deterministic checks (+8.9 and +11.1 pp); among outputs that pass them, held-out judges accept
+   the same share for both models (0.92) [1.10a–e].
 4. **F2.** Under the tested tiered reward, validity explains 97–99% of within-group reward variance [2.1].
-5. **F3.** Effectiveness given validity does not improve [3.1].
+5. **F3.** For the two Evaluator-based operators, effectiveness given validity shows no improvement (the interval
+   includes small losses and small gains; not equivalence) [3.1]. Semantic hard negatives show a small
+   retrieval-effect gain at one sample [3.1s, 3.1ss].
    - For conflict evidence, evaluators disagree (Fleiss κ 0.12) and passage order flips about 39% of reads.
    - Partial evidence is more reproducible but still limited.
 6. **F4.** Neither matcher refinement nor controlled candidate generation produced a reproducible effectiveness
@@ -57,22 +65,33 @@ This outline replaces the structure section of [PAPER3_MANUSCRIPT_REVISION_PLAN.
 
 - Motivation and the validity-versus-effectiveness distinction. Abstention is never counted as a failure.
 - RQ1–RQ4, the four findings in one paragraph, and the scope sentence.
-- Contributions. All are empirical; no "first" claim before the literature review is verified:
-  1. a pre-registered multi-seed GRPO evaluation with held-out evaluation models;
-  2. the validity / effectiveness decomposition;
-  3. the reward-signal and reproducibility analysis;
-  4. pre-registered negative and inconclusive tests of two repairs, with the two kinds of null result kept apart;
-  5. preconditions for effectiveness-targeted RL.
+- Contributions (D108; wording from [PAPER3_NOVELTY_ASSESSMENT.md](PAPER3_NOVELTY_ASSESSMENT.md) §4; no "first"):
+  1. an empirical, pre-registered, multi-seed evaluation of GRPO for generating RAG failure evidence, with held-out
+     judges, Evaluator and retrievers;
+  2. the decomposition of the yield gain (validity vs effectiveness given validity; validity by stage), "to our
+     knowledge" not reported for RL-trained failure or adversarial generators;
+  3. a tier-wise reward-signal quantification, consistent with known reward-variance and multi-reward GRPO effects;
+  4. a measurement study of behavioral effectiveness for generated RAG evidence (agreement, order, transfer);
+  5. pre-registered negative and inconclusive tests of two repairs, with the two kinds of null result kept apart.
 
-### §2 Related work (≈ 0.75 page)
+### §2 Related work (≈ 0.75 page; verified review, D108)
 
-- **RL-trained adversarial document generation:** RIPRAG, CREEP / MA-GRPO. The method itself is therefore not new.
-- **RL red teaming and diversity:** CRT, DiveR-CT.
-- **Prompt optimization vs RL:** GEPA.
-- **Synthetic RAG-failure benchmarks:** Paper 1.
-- **LLM-judge reliability.**
-- **Gate:** `docs/LITERATURE_REVIEW.md` must be completed and verified (the [M] items and a fresh search) before
-  this section is drafted.
+Source: [PAPER3_LITERATURE_REVIEW.md](PAPER3_LITERATURE_REVIEW.md) (132 verified works),
+[PAPER3_RELATED_WORK_MATRIX.md](PAPER3_RELATED_WORK_MATRIX.md); BibTeX `docs/paper3_references.bib`.
+
+- **RL-trained generators of RAG failure evidence (the method is not new):** RIPRAG (closest; its GRPO-style
+  normalization ablation), VerTox, ReGENT, CREEP / MA-GRPO.
+- **RL generators of test and evaluation data:** Thorne et al. 2024 (PPO; invalid items dominate), CRT, DiveR-CT,
+  SPICE (validity penalty + solver reward), Montessori-Instruct; prompt optimization as an alternative: GEPA.
+- **Generated failure evidence and its validation:** PoisonedRAG (high ASR; why its setup differs), ConflictBank,
+  FaithEval, Xie et al., ClashEval, UAEval4RAG; validity vs adversarialness: Dynabench, AdvScore, AutoBencher.
+- **Reward signal in group-relative RL:** Razin et al. 2024 / 2025, GDPO, SAW, DAPO, RL-ZVP; easy proxies dominate:
+  Singhal et al., Xin et al.
+- **Agreement, transfer and selection:** Phang et al. 2022, RAGuard, Rainbow Teaming (both halves), Gao et al. 2023,
+  Stroebl et al.; order and judge biases: Lost in the Middle, Wang et al., Shi et al., Atil et al.
+- **RL vs best-of-N:** Yue et al. 2025, Gui et al. (BoNBoN), Brown et al.
+- **Synthetic RAG-failure benchmarks:** Paper 1 (RAGFailBench).
+- Contrary evidence that must be discussed: [PAPER3_NOVELTY_ASSESSMENT.md](PAPER3_NOVELTY_ASSESSMENT.md) §3.
 
 ### §3 Problem formulation (≈ 0.75 page)
 
@@ -131,7 +150,8 @@ This outline replaces the structure section of [PAPER3_MANUSCRIPT_REVISION_PLAN.
 - GRPO@1 is below original@8: −4.71 [−7.80, −1.68] [1.7].
 - GRPO beats the original at every equal N.
 
-**Post-hoc decomposition** (Figure 3; Table 3 in the appendix), clearly labelled post hoc:
+**Post-hoc decomposition, the central result** (Figure 3a headline, Figure 3b per operator; Table 3 in the
+appendix), clearly labelled post hoc:
 - held-out validity @1 +19.9 [16.1, 23.7] [1.3];
 - format-invalid −15.9 [−19.9, −12.2] [1.4];
 - Shapley split of the primary +6.78:
@@ -141,6 +161,22 @@ This outline replaces the structure section of [PAPER3_MANUSCRIPT_REVISION_PLAN.
   | Validity | +8.1 |
   | Effectiveness given validity | −1.3 |
   | Validity share | 1.19 [0.83, 1.91] [1.3d–f] |
+
+- **Validity by stage (D108; Figure 3a(b))**, exact three-factor Shapley split of the +19.9 pp at one sample:
+
+  | Stage | Original | GRPO | Part of the gain |
+  |---|---|---|---|
+  | Output parses | 0.796 | 0.956 | +8.9 [6.8, 11.0] [1.10a] |
+  | Deterministic checks, given it parses | 0.535 | 0.673 | +11.1 [8.3, 13.7] [1.10b] |
+  | Held-out judges, given the checks pass | 0.920 | 0.920 | 0.0 [−1.0, +1.0] [1.10c–e] |
+
+  - The rules that move are surface rules: SHN lexical topic overlap and length; partial length ratio and kept
+    text [1.10i–k]. Answer leakage does not fall [1.10l–m].
+  - Wording: "GRPO mainly learned to satisfy the format and rule-based validity constraints; among outputs that
+    satisfy them, the held-out judges' acceptance did not change." Not: "the validity gain is spurious". Whether
+    the rule rejections are truly invalid is what the proposed human study's DR stratum measures.
+- **Reading the decomposition:** E|V is conditional on a post-treatment variable; the split is descriptive. An
+  interval that includes 0 is reported as "no improvement detected", never as "no effect" or "equivalent".
 
 **What did not hold:**
 - the RL-P3a gate (−3.6 [−8.1, +0.8]) [1.8];
@@ -180,9 +216,15 @@ This outline replaces the structure section of [PAPER3_MANUSCRIPT_REVISION_PLAN.
 **Effectiveness given validity is flat:**
 - −1.9 [−5.9, +2.0] (@4 vs @8), −1.0 [−4.2, +2.2] (@1) [3.1, 3.1b];
 - RL-P3b −4.5 [−8.3, −0.7] [3.1c].
-- Contrary evidence, stated:
-  - SHN effectiveness given validity +1.4 [0.3, 2.7] at @1, on a lenient metric;
-  - strict SHN VE +7.35 [1.6].
+- Contrary evidence, stated in the main text (Figure 3b caption and §8):
+  - SHN effectiveness given validity +1.4 [0.3, 2.7] at @1 on the lenient metric, which 95% of valid original
+    outputs already pass [3.1s, 3.1sb];
+  - under the strict metric (≥ 2 of 3 held-out retrievers rank the passage above the gold passage; original rate
+    0.25): +5.0 [1.0, 9.2] at @1 [3.1ss, 3.1ssb]; at @4 vs @8 +4.8 [−2.0, +11.3], inconclusive [3.1ss4];
+  - strict SHN VE +7.35 [1.6];
+  - scope: the SHN effect is a retrieval effect, so the F3 statement is "for the two Evaluator-based operators";
+  - untested mechanism (hypothesis only): GRPO learned to satisfy the lexical topic-overlap rule, which may itself
+    raise lexical retrieval rank.
 
 **Conflict vs partial, kept separate:**
 
@@ -255,7 +297,8 @@ This outline replaces the structure section of [PAPER3_MANUSCRIPT_REVISION_PLAN.
 |---|---|---|
 | Fig 1 architecture | **main** §4 | needed to read every finding; separates the evaluator from the judges |
 | Fig 2 budget curves | **main** §6 | the primary result and the "best-of-N is still strong" qualifier in one view |
-| Fig 3 validity vs effectiveness given validity | **main** §6 / §8 | the bridge between F1 and F3 |
+| **Fig 3a decomposition summary (D108)** | **main** §6, first results figure | the central result: VE gain = validity part + effectiveness part; validity gain by stage |
+| Fig 3b validity vs effectiveness given validity, per operator | **main** §6 / §8 | the bridge between F1 and F3; carries the SHN contrary evidence |
 | Fig 4 reward-signal decomposition | appendix (Table 4 in main) | the numbers are near 97–99%, and a four-row table conveys them in less space |
 | Fig 5 cross-evaluator agreement and reproducibility | **main** §8 | the core F3 evidence; conflict vs partial side by side |
 | Fig 6 in-sample vs held-out selection | **main** §9 | shows why oracle headroom is not an achievable gain |
@@ -268,7 +311,7 @@ This outline replaces the structure section of [PAPER3_MANUSCRIPT_REVISION_PLAN.
 | Table 6 pre-registered repair tests | **main** §9 | the formal outcomes, including "inconclusive" |
 
 If space is short:
-- move Fig 3 to the appendix and keep one sentence plus Table 3's overall row in the text;
+- move Fig 2 or Fig 3b to the appendix; Fig 3a stays in the main text;
 - never move Table 6 out of the main text.
 
 ## Appendices
@@ -289,7 +332,8 @@ If space is short:
 ## Before drafting (remaining gates)
 
 1. **Author review** of this outline and of the figures in `reports/paper3/figures/`.
-2. **Literature review** completed and verified (§2 and the novelty wording).
+2. **Literature review:** done and verified (D108). Remaining: a citation-graph pass from RIPRAG, Thorne et al.
+   and GDPO, and a re-run of the search before submission (novelty assessment §6).
 3. **Decision on the human-annotation proposal:** run before submission, or report as a limitation.
 4. **Interpreter for the final figure build:** record it. The `paper3_*` scripts are independent of the Python
    3.11 / 3.12 `sum()` change; byte checks are run under the repository `.venv`, Python 3.11.

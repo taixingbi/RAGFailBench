@@ -135,6 +135,8 @@ invocation layer.
 | [docs/AUDIT_GUIDELINES.md](docs/AUDIT_GUIDELINES.md) | guidelines for the blinded P2 human audit |
 | [docs/DECISION_LOG.md](docs/DECISION_LOG.md) | decisions with dates and reasons; open ones are marked "awaiting author" |
 | [docs/PAPER3_RESEARCH_STATUS.md](docs/PAPER3_RESEARCH_STATUS.md) | **manuscript stage:** status, deliverables, open decisions |
+| [docs/PAPER3_LITERATURE_REVIEW.md](docs/PAPER3_LITERATURE_REVIEW.md), [PAPER3_RELATED_WORK_MATRIX.md](docs/PAPER3_RELATED_WORK_MATRIX.md), [PAPER3_NOVELTY_ASSESSMENT.md](docs/PAPER3_NOVELTY_ASSESSMENT.md), [paper3_references.bib](docs/paper3_references.bib) | verified literature review (D108), related-work matrix, novelty assessment, BibTeX |
+| [docs/PAPER3_FIGURE_REVIEW.md](docs/PAPER3_FIGURE_REVIEW.md), [PAPER3_ANNOTATOR_INSTRUCTIONS.md](docs/PAPER3_ANNOTATOR_INSTRUCTIONS.md) | figure review package; blind annotator instructions (draft, not in use) |
 | [docs/PAPER3_MANUSCRIPT_OUTLINE.md](docs/PAPER3_MANUSCRIPT_OUTLINE.md) | final outline, figure and table placement |
 | [docs/PAPER3_CLAIM_EVIDENCE_MATRIX.md](docs/PAPER3_CLAIM_EVIDENCE_MATRIX.md) | every manuscript claim → artifact, CI, status; registry `scripts/paper3_claims.py` |
 | [docs/PAPER3_RESEARCH_CONSOLIDATION.md](docs/PAPER3_RESEARCH_CONSOLIDATION.md), [PAPER3_LIMITATIONS.md](docs/PAPER3_LIMITATIONS.md), [PAPER3_FIGURE_TABLE_PLAN.md](docs/PAPER3_FIGURE_TABLE_PLAN.md), [PAPER3_DOC_CORRECTIONS.md](docs/PAPER3_DOC_CORRECTIONS.md), [PAPER3_HUMAN_ANNOTATION_PROPOSAL.md](docs/PAPER3_HUMAN_ANNOTATION_PROPOSAL.md) | narrative and costs; limitations and gaps; figures; correction report; human-annotation proposal |

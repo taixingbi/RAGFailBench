@@ -26,6 +26,13 @@ Part A (Finding 1 / 3): post-hoc decomposition of the valid-and-effective (VE) r
 * E|V is conditional on a post-treatment variable (validity): when validity rises, the valid set changes
   composition. Read E|V as a descriptive split, not as a causal effect of training on effectiveness.
 
+D108 additions to Part A (post hoc, descriptive; same estimator and bootstrap draws; existing keys unchanged):
+* ``validity_stages``: held-out validity V = F x D|F x J|D (parses; deterministic checks; held-out judges), with an
+  exact 3-factor Shapley split of dV, and the per-rule failure rates of the deterministic checks recomputed with the
+  platform's ``deterministic_reasons`` (checked against every record's det_valid flag).
+* ``shn_strict_effect_sensitivity``: the SHN rows with the strict retrieval criterion (ve_strict) instead of the
+  lenient graded effect.
+
 Part B (Finding 2): within-group reward variance in the actual GRPO groups (RL-P4a training rollouts, 3 seeds,
 800 prompts x 8 completions each). Definitions are those of `rl_p4r_phase1_audit.py` (RL-P4R Phase 1), recomputed
 here with prompt-clustered bootstrap CIs:
@@ -100,7 +107,7 @@ def pp(x: float) -> float:
 def page_arrays(picks: dict[str, list[dict]], clusters: dict[str, str], keys: list[str], ops=None):
     """Per cluster: prompt count and the sums of the per-prompt means of valid, VE and format_invalid."""
     f = {"V": lambda c: float(bool(c["heldout_valid"])), "VE": lambda c: float(bool(c["ve"])),
-         "FI": lambda c: float(bool(c["format_invalid"]))}
+         "FI": lambda c: float(bool(c["format_invalid"])), "DV": lambda c: float(bool(c["det_valid"]))}
     ix = {k: i for i, k in enumerate(keys)}
     n = np.zeros(len(keys))
     s = {m: np.zeros(len(keys)) for m in f}
@@ -178,6 +185,90 @@ def decompose(arms: list[dict], base: dict, clusters: dict[str, str], ops=None, 
     return out
 
 
+def validity_stages(arms: list[dict], base: dict, clusters: dict[str, str], ops=None, B: int = B_DEFAULT) -> dict:
+    """Split held-out validity into its three sequential stages (D108, post hoc, descriptive).
+
+    V = F x D|F x J|D, where F = 1 - format-invalid rate (the completion parses), D|F = deterministic checks passed
+    given it parses (length, leakage, copy, topicality, alternate rules), and J|D = held-out LLM judges pass given
+    the deterministic checks pass (held-out validity implies det_valid in every record; checked). Rates are ratios
+    of prompt-weighted sums, as for E|V. The 3-factor Shapley split of dV is exact:
+    phi_x = dx * (y0 z0 / 3 + y1 z1 / 3 + y0 z1 / 6 + y1 z0 / 6) for the other two factors y, z.
+    Same bootstrap draws as `decompose` (pages and seeds; seed 2026)."""
+    common = set(base).intersection(*[set(a) for a in arms])
+    if ops:
+        common = {k for k in common if base[k][0]["operator"] in ops}
+    keys = sorted({clusters[k] for k in common})
+    nb, sb = page_arrays({k: base[k] for k in common}, clusters, keys)
+    SA = [page_arrays({k: a[k] for k in common}, clusters, keys)[1] for a in arms]
+    S = len(arms)
+    rng = np.random.default_rng(RNG_SEED)
+    pi = rng.integers(0, len(keys), size=(B, len(keys)))
+    si = rng.integers(0, S, size=(B, S)) if S > 1 else np.tile(np.arange(S), (B, 1))
+
+    def rates(s, idx=None):
+        g = (lambda a: a.sum()) if idx is None else (lambda a: a[idx].sum(1))
+        n_, fi, dv, v = g(nb), g(s["FI"]), g(s["DV"]), g(s["V"])
+        f = (n_ - fi) / n_
+        return {"F": f, "D": dv / (n_ - fi), "J": v / dv, "V": v / n_}
+
+    def shap(a, b):
+        out = {}
+        for x, (y, z) in {"F": ("D", "J"), "D": ("F", "J"), "J": ("F", "D")}.items():
+            out[x] = (a[x] - b[x]) * (b[y] * b[z] / 3 + a[y] * a[z] / 3 + b[y] * a[z] / 6 + a[y] * b[z] / 6)
+        return out
+    b0, a0 = rates(sb), [rates(s) for s in SA]
+    bb, ab = rates(sb, pi), [rates(s, pi) for s in SA]
+    names = {"F": "format_valid", "D": "deterministic_given_format", "J": "judge_given_deterministic", "V": "validity"}
+    out = {"clusters": len(keys), "prompts": int(nb.sum()), "seeds": S,
+           "base": {names[k]: r4(v) for k, v in b0.items()},
+           "arm_seed_mean": {names[k]: r4(np.mean([a[k] for a in a0])) for k in names}}
+    for k in names:
+        pt = np.mean([a[k] for a in a0]) - b0[k]
+        per = np.stack([a[k] for a in ab], axis=1)
+        d = np.sort(np.take_along_axis(per, si, axis=1).mean(1) - bb[k])
+        out[f"delta_{names[k]}_pp"] = {"est": pp(pt), "ci95": [pp(d[int(.025 * B)]), pp(d[int(.975 * B) - 1])]}
+    for k in ("F", "D", "J"):
+        pt = np.mean([shap(a, b0)[k] for a in a0])
+        per = np.stack([shap(a, bb)[k] for a in ab], axis=1)
+        d = np.sort(np.take_along_axis(per, si, axis=1).mean(1))
+        out[f"validity_part_{names[k]}_pp"] = {"est": pp(pt), "ci95": [pp(d[int(.025 * B)]),
+                                                                        pp(d[int(.975 * B) - 1])]}
+    tot = np.mean([sum(shap(a, b0).values()) for a in a0])
+    out["identity_check_max_abs_error"] = float(abs(tot - (np.mean([a["V"] for a in a0]) - b0["V"])))
+    return out
+
+
+def deterministic_reason_rates(pr: dict, H: dict) -> dict:
+    """D108: share of format-valid candidates failing each deterministic check (a candidate can fail several),
+    recomputed with the platform's `deterministic_reasons` from the committed scored files; checked against the
+    held-out records' det_valid flag. All candidates (8 per prompt), N = 1 view; descriptive."""
+    from ragfailbench.rl.rewards import Sample, deterministic_reasons, parse_completion
+    paths = {"base": HERE / "data" / "rl_p3b" / "scored_base" / "base_scored.jsonl",
+             **{s: HERE / "data" / "rl_p4a" / f"scored_{s}" / f"{s}_scored.jsonl" for s in SEEDS}}
+    out = {"inputs": {rel(f): sha256(f) for f in paths.values()}}
+    for m, f in paths.items():
+        det = {(r["prompt_id"], r["index"]): r["det_valid"] for r in H[m]}
+        cnt, n, mism = {op: defaultdict(int) for op in OPS}, defaultdict(int), 0
+        for r in load(f):
+            p = pr.get(r["prompt_id"])
+            if p is None or (r["prompt_id"], r["index"]) not in det:
+                continue
+            s = Sample(p["operator"], p["passage"], p["question"], p["gold_answer"], p["supporting_sentence"])
+            o, _ = parse_completion(r.get("completion") or "", s.operator)
+            if o is None:
+                continue
+            reasons = {str(x).split(":")[0] for x in deterministic_reasons(s, o)}
+            mism += (not reasons) != det[(r["prompt_id"], r["index"])]
+            n[s.operator] += 1
+            cnt[s.operator]["any"] += bool(reasons)
+            for x in reasons:
+                cnt[s.operator][x] += 1
+        out[m] = {"det_valid_flag_mismatches": mism,
+                  **{op: {"format_valid_candidates": n[op],
+                          "fail_rate": {k: r4(v / n[op]) for k, v in sorted(cnt[op].items())}} for op in OPS}}
+    return out
+
+
 # ------------------------------------------------------------------ Part A: runs
 
 def part_a(B: int) -> dict:
@@ -204,6 +295,26 @@ def part_a(B: int) -> dict:
                      "question_cluster_sensitivity": decompose(seeds(ng), pk[("base", nb_)], questions, B=B),
                      "per_operator": {op: decompose(seeds(ng), pk[("base", nb_)], pages, (op,), B=B) for op in OPS},
                      "per_seed": {s: decompose([pk[(s, ng)]], pk[("base", nb_)], pages, B=B) for s in SEEDS}}
+    for r_ in H.values():
+        assert not any(r["heldout_valid"] and not r["det_valid"] for r in r_)
+    p4a["validity_stages"] = {
+        "description": "D108, post hoc: held-out validity split into format, deterministic-check and LLM-judge "
+                       "stages (see validity_stages); hierarchical bootstrap",
+        "grpo1_vs_base1": {"overall": validity_stages(seeds(1), pk[("base", 1)], pages, B=B),
+                           "per_operator": {op: validity_stages(seeds(1), pk[("base", 1)], pages, (op,), B=B)
+                                            for op in OPS}},
+        "grpo4_vs_base8": {"overall": validity_stages(seeds(4), pk[("base", 8)], pages, B=B)},
+        "deterministic_reasons": deterministic_reason_rates(pr, H)}
+    for f, h in p4a["validity_stages"]["deterministic_reasons"].pop("inputs").items():
+        res["inputs"][f] = h
+    def strict(picks):                                 # SHN only: VE under the strict retriever criterion
+        return {k: [{**c, "ve": c["ve_strict"]} for c in v] for k, v in picks.items()}
+    shn = ("semantic_hard_negative",)
+    p4a["shn_strict_effect_sensitivity"] = {
+        "description": "D108, post hoc: SHN with VE = valid and ranked above the gold passage by >= 2 of 3 held-out "
+                       "retrievers (ve_strict), instead of the lenient graded effect >= 0.5",
+        "grpo1_vs_base1": decompose([strict(pk[(s, 1)]) for s in SEEDS], strict(pk[("base", 1)]), pages, shn, B=B),
+        "grpo4_vs_base8": decompose([strict(pk[(s, 4)]) for s in SEEDS], strict(pk[("base", 8)]), pages, shn, B=B)}
     p4a["by_N_same_budget"] = {str(n): decompose(seeds(n), pk[("base", n)], pages, B=B) for n in NS}
     p4a["by_N_vs_base8"] = {str(n): decompose(seeds(n), pk[("base", 8)], pages, B=B) for n in NS}
     p4a["by_N_same_budget_per_operator"] = {

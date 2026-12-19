@@ -19,7 +19,7 @@
   "reports/rl_p4r8/analysis.json",
   "reports/rl_p4r9/stage1_analysis.json"
  ],
- "claims": 139,
+ "claims": 170,
  "failed": 0,
  "results": [
   {
@@ -233,6 +233,126 @@
    "value": -12.21
   },
   {
+   "expected": 8.86,
+   "id": "1.10a",
+   "ok": true,
+   "value": 8.86
+  },
+  {
+   "expected": 6.79,
+   "id": "1.10aci/lo",
+   "ok": true,
+   "value": 6.79
+  },
+  {
+   "expected": 11.03,
+   "id": "1.10aci/hi",
+   "ok": true,
+   "value": 11.03
+  },
+  {
+   "expected": 11.07,
+   "id": "1.10b",
+   "ok": true,
+   "value": 11.07
+  },
+  {
+   "expected": 8.33,
+   "id": "1.10bci/lo",
+   "ok": true,
+   "value": 8.33
+  },
+  {
+   "expected": 13.68,
+   "id": "1.10bci/hi",
+   "ok": true,
+   "value": 13.68
+  },
+  {
+   "expected": 0.0,
+   "id": "1.10c",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "expected": -1.03,
+   "id": "1.10cci/lo",
+   "ok": true,
+   "value": -1.03
+  },
+  {
+   "expected": 1.02,
+   "id": "1.10cci/hi",
+   "ok": true,
+   "value": 1.02
+  },
+  {
+   "expected": 0.9203,
+   "id": "1.10d",
+   "ok": true,
+   "value": 0.9203
+  },
+  {
+   "expected": 0.9203,
+   "id": "1.10e",
+   "ok": true,
+   "value": 0.9203
+  },
+  {
+   "expected": -1.92,
+   "id": "1.10fci/lo",
+   "ok": true,
+   "value": -1.92
+  },
+  {
+   "expected": 1.94,
+   "id": "1.10fci/hi",
+   "ok": true,
+   "value": 1.94
+  },
+  {
+   "expected": 0.5353,
+   "id": "1.10g",
+   "ok": true,
+   "value": 0.5353
+  },
+  {
+   "expected": 0.6725,
+   "id": "1.10h",
+   "ok": true,
+   "value": 0.6725
+  },
+  {
+   "expected": 0.3436,
+   "id": "1.10i",
+   "ok": true,
+   "value": 0.3436
+  },
+  {
+   "expected": 0.2053,
+   "id": "1.10j",
+   "ok": true,
+   "value": 0.2053
+  },
+  {
+   "expected": 0.3926,
+   "id": "1.10k",
+   "ok": true,
+   "value": 0.3926
+  },
+  {
+   "expected": 0.2,
+   "id": "1.10l",
+   "ok": true,
+   "value": 0.2
+  },
+  {
+   "expected": 0.2131,
+   "id": "1.10m",
+   "ok": true,
+   "value": 0.2131
+  },
+  {
    "expected": 12.48,
    "id": "1.5c",
    "ok": true,
@@ -312,13 +432,13 @@
   },
   {
    "expected": -7.8,
-   "id": "1.7ci/lo",
+   "id": "1.10ci/lo",
    "ok": true,
    "value": -7.8
   },
   {
    "expected": -1.68,
-   "id": "1.7ci/hi",
+   "id": "1.10ci/hi",
    "ok": true,
    "value": -1.68
   },
@@ -501,6 +621,72 @@
    "id": "3.1ci/hi",
    "ok": true,
    "value": 2.04
+  },
+  {
+   "expected": 1.44,
+   "id": "3.1s",
+   "ok": true,
+   "value": 1.44
+  },
+  {
+   "expected": 0.26,
+   "id": "3.1sci/lo",
+   "ok": true,
+   "value": 0.26
+  },
+  {
+   "expected": 2.73,
+   "id": "3.1sci/hi",
+   "ok": true,
+   "value": 2.73
+  },
+  {
+   "expected": 0.9545,
+   "id": "3.1sb",
+   "ok": true,
+   "value": 0.9545
+  },
+  {
+   "expected": 4.97,
+   "id": "3.1ss",
+   "ok": true,
+   "value": 4.97
+  },
+  {
+   "expected": 0.96,
+   "id": "3.1ssci/lo",
+   "ok": true,
+   "value": 0.96
+  },
+  {
+   "expected": 9.19,
+   "id": "3.1ssci/hi",
+   "ok": true,
+   "value": 9.19
+  },
+  {
+   "expected": 0.2519,
+   "id": "3.1ssb",
+   "ok": true,
+   "value": 0.2519
+  },
+  {
+   "expected": 4.78,
+   "id": "3.1ss4",
+   "ok": true,
+   "value": 4.78
+  },
+  {
+   "expected": -2.01,
+   "id": "3.1ss4ci/lo",
+   "ok": true,
+   "value": -2.01
+  },
+  {
+   "expected": 11.3,
+   "id": "3.1ss4ci/hi",
+   "ok": true,
+   "value": 11.3
   },
   {
    "expected": -1.04,

@@ -1,8 +1,22 @@
-# Paper 3 — Research status (2026-12-19, updated for D107)
+# Paper 3 — Research status (2026-12-19, updated for D108)
 
 **Current stage:** manuscript preparation, CPU only. The author approved the title, the four-finding narrative and
 the main / appendix split (D107). The CPU-only analysis, the corrections and the figure and table scripts are
-complete. **Stopped for author review before drafting the full manuscript.**
+complete. D108 (the author's D107 review) added a verified literature review, a novelty assessment, the revised
+human-annotation design and the figure review package. **Stopped for author review before drafting the full
+manuscript or starting independent human annotation.**
+
+## D108 deliverables
+
+| Deliverable | Where |
+|---|---|
+| Verified literature review (132 works; 10 topics) | [PAPER3_LITERATURE_REVIEW.md](PAPER3_LITERATURE_REVIEW.md) |
+| Related-work matrix | [PAPER3_RELATED_WORK_MATRIX.md](PAPER3_RELATED_WORK_MATRIX.md) |
+| Novelty assessment and contribution wording | [PAPER3_NOVELTY_ASSESSMENT.md](PAPER3_NOVELTY_ASSESSMENT.md) |
+| Verified BibTeX + metadata check | [paper3_references.bib](paper3_references.bib); `scripts/paper3_verify_bib.py` → `reports/paper3/bib_verification.json` |
+| Human annotation design (revised; not started) | [PAPER3_HUMAN_ANNOTATION_PROPOSAL.md](PAPER3_HUMAN_ANNOTATION_PROPOSAL.md), [PAPER3_ANNOTATOR_INSTRUCTIONS.md](PAPER3_ANNOTATOR_INSTRUCTIONS.md); power: `scripts/paper3_annotation_power.py` → `reports/paper3/annotation_power.json` |
+| Figure review package | [PAPER3_FIGURE_REVIEW.md](PAPER3_FIGURE_REVIEW.md); new headline Figure 3a `fig3_decomposition_summary` |
+| New post-hoc analyses | validity by stage (format / rules / judges) and SHN strict-metric sensitivity, in `reports/paper3/decomposition.json`; registry now 170 claims |
 
 ## Closed
 
@@ -89,9 +103,11 @@ complete. **Stopped for author review before drafting the full manuscript.**
 
 1. **Review** the outline, the figures (`reports/paper3/figures/*.png`) and the placement recommendation. Only then
    is the full manuscript drafted.
-2. **Literature review:** completion and verification before §2 and any novelty wording.
-3. **Human annotation:** approve, change or decline the proposal. If declined, the manuscript reports the
-   limitation as written.
+2. **Literature review and novelty assessment:** review the verified review and the recommended contribution
+   wording (novelty assessment §4–5). A citation-graph follow-up before submission is recommended.
+3. **Human annotation:** the design is ready (D108). Execution needs separate approval of the design, the annotators,
+   the budget (full ≈ 44 person-hours, ≈ $1,100–2,000; reduced ≈ 21 person-hours) and the frozen sampling seed.
+   No labels are collected before that.
 4. **S3 retention:** all artifacts are retained (approved). Any clean-up after acceptance needs a separate decision.
 
 **Resolved in D107:**

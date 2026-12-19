@@ -233,7 +233,29 @@ def fig7_data() -> list[dict]:
     return rows
 
 
-FIGDATA = {"fig2_budget_curves": fig2_data, "fig3_validity_vs_effect": fig3_data, "fig4_reward_signal": fig4_data,
+def fig3s_data() -> list[dict]:
+    """D108 headline: additive split of the registered VE gain and of the single-sample validity gain."""
+    a = "validity_effectiveness/rl_p4a"
+    spec = [("ve_gain", "total", "Δ VE (registered)", f"{a}/grpo4_vs_base8/hierarchical/delta_ve_pp"),
+            ("ve_gain", "part", "validity part", f"{a}/grpo4_vs_base8/hierarchical/ve_validity_part_pp"),
+            ("ve_gain", "part", "effectiveness | valid part",
+             f"{a}/grpo4_vs_base8/hierarchical/ve_effect_given_valid_part_pp"),
+            ("validity_gain", "total", "Δ held-out validity", f"{a}/validity_stages/grpo1_vs_base1/overall/delta_validity_pp"),
+            ("validity_gain", "part", "output parses (format)",
+             f"{a}/validity_stages/grpo1_vs_base1/overall/validity_part_format_valid_pp"),
+            ("validity_gain", "part", "deterministic checks",
+             f"{a}/validity_stages/grpo1_vs_base1/overall/validity_part_deterministic_given_format_pp"),
+            ("validity_gain", "part", "held-out LLM judges",
+             f"{a}/validity_stages/grpo1_vs_base1/overall/validity_part_judge_given_deterministic_pp")]
+    rows = []
+    for panel, kind, label, key in spec:
+        e, lo, hi = ci_of(DEC, key)
+        rows.append({"panel": panel, "kind": kind, "component": label, "est": e, "lo": lo, "hi": hi,
+                     "interval": "seed+page hierarchical"})
+    return rows
+
+
+FIGDATA = {"fig3_decomposition_summary": fig3s_data, "fig2_budget_curves": fig2_data, "fig3_validity_vs_effect": fig3_data, "fig4_reward_signal": fig4_data,
            "fig5_evaluator_agreement": fig5_data, "fig6_selection_transfer": fig6_data,
            "fig7_rl_p4r9_controlled_generation": fig7_data}
 
@@ -532,6 +554,39 @@ def fig3(plt, rows) -> None:
     plt.close(fig)
 
 
+def fig3s(plt, rows) -> None:
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 1.8), gridspec_kw={"wspace": 0.72})
+    titles = {"ve_gain": "(a) VE yield, GRPO@4 vs original@8",
+              "validity_gain": "(b) Held-out validity, GRPO@1 vs original@1"}
+    for ax, panel in zip(axes, ("ve_gain", "validity_gain")):
+        rs = [r for r in rows if r["panel"] == panel]
+        for i, r in enumerate(rs):
+            y = i + (0.35 if r["kind"] == "part" else 0)
+            col = COL["grpo"] if r["kind"] == "total" else "#B7A6D6"
+            ax.barh(y, r["est"], height=0.55, color=col, edgecolor="none")
+            ax.errorbar(r["est"], y, xerr=[[r["est"] - r["lo"]], [r["hi"] - r["est"]]], fmt="none",
+                        ecolor=COL["ink"], elinewidth=0.8, capsize=1.8)
+            lab = f"{rnd(r['est'], 1)} [{rnd(r['lo'], 1)}, {rnd(r['hi'], 1)}]"
+            ax.text(max(r["hi"], 0) + 0.6, y, lab, va="center", ha="left", fontsize=6.4, color=COL["ink"])
+        ax.set_yticks([i + (0.35 if r["kind"] == "part" else 0) for i, r in enumerate(rs)],
+                      [r["component"] if r["kind"] == "total" else "  " + r["component"] for r in rs])
+        for lab, r in zip(ax.get_yticklabels(), rs):
+            lab.set_fontweight("bold" if r["kind"] == "total" else "normal")
+        ax.invert_yaxis()
+        ax.axvline(0, color="#555555", lw=0.6)
+        hi = max(r["hi"] for r in rs)
+        ax.set_xlim(min(-3, min(r["lo"] for r in rs) - 1), hi + 14)
+        ax.set_xlabel("Percentage points (95% CI)")
+        ax.set_title(titles[panel], loc="left")
+        ax.tick_params(axis="y", length=0)
+        _vgrid(ax)
+    fig.text(0.5, -0.2, "Post hoc, exact additive (Shapley) splits; RL-P4a, 3 seeds, 585 prompts, 115 pages; seed + "
+                        "page bootstrap. The registered endpoint is the VE difference in (a); the parts are descriptive.",
+             ha="center", fontsize=6.2, color="#555555")
+    _save(fig, "fig3_decomposition_summary")
+    plt.close(fig)
+
+
 def fig4(plt, rows) -> None:
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 2.2), gridspec_kw={"wspace": 0.55})
     for ax, m, scale, lab in ((a, "validity_tier_share", 100, "Validity-tier share of within-group\nreward variance (%)"),
@@ -591,17 +646,17 @@ def fig5(plt, rows) -> None:
             off = -0.15 if r["operator"] == "conflict_evidence" else 0.15
             a.plot(r["est"], 4 + off, "o" if r["operator"] == "conflict_evidence" else "s", ms=3.6,
                    color=COL[r["operator"]], alpha=0.85)
-    a.axvline(0.40, color=COL["muted"], lw=0.7, ls=(0, (3, 2)))
+    a.axvline(0.40, ymax=0.88, color=COL["muted"], lw=0.7, ls=(0, (3, 2)))
     a.text(0.39, -0.62, "pre-registered bar 0.40", fontsize=5.8, color="#555555", va="center", ha="right")
     a.axvline(0, color="#555555", lw=0.6)
     a.set_yticks(range(5), labels)
-    a.set_ylim(4.5, -0.95)
+    a.set_ylim(4.5, -1.55)
     a.set_xlim(-0.1, 0.72)
     a.set_xlabel("Cohen / Fleiss kappa (95% CI where available)")
     a.set_title("(a) Agreement on which candidate is effective", loc="left")
     a.plot([], [], "o", color=COL["conflict_evidence"], label="Conflict")
     a.plot([], [], "s", color=COL["partial_evidence"], label="Partial")
-    a.legend(frameon=False, loc="upper right", bbox_to_anchor=(1.0, 1.03), ncol=2, columnspacing=0.8,
+    a.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.0, 1.0), ncol=2, columnspacing=0.8,
              handletextpad=0.2, borderaxespad=0.2)
     _vgrid(a)
     # (b) conflict reproducibility, all shares in %
@@ -735,6 +790,7 @@ def build(data_only: bool = False) -> None:
     plt = _mpl()
     fig1(plt)
     fig2(plt, data["fig2_budget_curves"])
+    fig3s(plt, data["fig3_decomposition_summary"])
     fig3(plt, data["fig3_validity_vs_effect"])
     fig4(plt, data["fig4_reward_signal"])
     fig5(plt, data["fig5_evaluator_agreement"])
