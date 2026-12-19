@@ -1,7 +1,7 @@
 {
  "checked_on": "2026-12-19",
  "bib": "docs/paper3_references.bib",
- "entries": 132,
+ "entries": 156,
  "failed": 0,
  "rows": [
   {
@@ -1713,6 +1713,271 @@
    "title_similarity": 1.0,
    "first_author_match": true,
    "source_first_author": "Wei Zou",
+   "ok": true
+  },
+  {
+   "key": "hu2026confundo",
+   "title_bib": "Confundo: Learning to Generate Robust Poison for Practical {RAG} Systems",
+   "year_bib": "2026",
+   "source": "arXiv:2602.06616",
+   "title_source": "Confundo: Learning to Generate Robust Poison for Practical RAG Systems",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Haoyang Hu",
+   "ok": true
+  },
+  {
+   "key": "leng2026concur",
+   "title_bib": "{CONCUR}: Concordant Auxiliary Rewards for Multi-Task, Multi-Reward Reinforcement Learning",
+   "year_bib": "2026",
+   "source": "arXiv:2610.36437",
+   "title_source": "CONCUR: Concordant Auxiliary Rewards for Multi-Task, Multi-Reward Reinforcement Learning",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Jixuan Leng",
+   "ok": true
+  },
+  {
+   "key": "zheng2026make",
+   "title_bib": "Make Sparse Rewards Count: Density-Aware Reward Aggregation for Multi-Reward {RL}",
+   "year_bib": "2026",
+   "source": "arXiv:2610.00574",
+   "title_source": "Make Sparse Rewards Count: Density-Aware Reward Aggregation for Multi-Reward RL",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Tong Zheng",
+   "ok": true
+  },
+  {
+   "key": "ichihara2025mogrpo",
+   "title_bib": "{MO-GRPO}: Mitigating Reward Hacking of Group Relative Policy Optimization on Multi-Objective Problems",
+   "year_bib": "2025",
+   "source": "arXiv:2509.22047",
+   "title_source": "MO-GRPO: Mitigating Reward Hacking of Group Relative Policy Optimization on Multi-Objective Problems",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Yuki Ichihara",
+   "ok": true
+  },
+  {
+   "key": "yin2026decoupling",
+   "title_bib": "Decoupling and conditioning reshape influence allocation and the gradient-noise floor in multi-reward {GRPO} under a finite-sample {U}-statistic analysis",
+   "year_bib": "2026",
+   "source": "doi:10.1038/s41598-026-70810-0",
+   "title_source": "Decoupling and conditioning reshape influence allocation and the gradient-noise floor in multi-reward GRPO under a finite-sample U-statistic analysis",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Yiqiao Yin",
+   "ok": true,
+   "doi_resolves": true
+  },
+  {
+   "key": "li2026multireward",
+   "title_bib": "Multi-Reward Hacking: From Aggregation-Induced Drift to Trust-Anchored Defense",
+   "year_bib": "2026",
+   "source": "arXiv:2610.21404",
+   "title_source": "Multi-Reward Hacking: From Aggregation-Induced Drift to Trust-Anchored Defense",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Yushu Li",
+   "ok": true
+  },
+  {
+   "key": "abhinav2026scrutinizing",
+   "title_bib": "Scrutinizing the Scrutinizer: Reward-Aligned {RAG} Generators Learn to Game Reference-Free Judges",
+   "year_bib": "2026",
+   "source": "arXiv:2611.36485",
+   "title_source": "Scrutinizing the Scrutinizer: Reward-Aligned RAG Generators Learn to Game Reference-Free Judges",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Cheruvu Manikantha Sai Abhinav",
+   "ok": true
+  },
+  {
+   "key": "bullwinkel2026learning",
+   "title_bib": "Learning to Attack and Defend: Adaptive Red Teaming of Language Models via {GRPO}",
+   "year_bib": "2026",
+   "source": "arXiv:2606.09701",
+   "title_source": "Learning to Attack and Defend: Adaptive Red Teaming of Language Models via GRPO",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Blake Bullwinkel",
+   "ok": true
+  },
+  {
+   "key": "yuan2026uncovering",
+   "title_bib": "Uncovering and Mitigating Aggregation-Induced Reward Hacking in Multi-Reward Reinforcement Learning",
+   "year_bib": "2026",
+   "source": "arXiv:2609.00213",
+   "title_source": "Uncovering and Mitigating Aggregation-Induced Reward Hacking in Multi-Reward Reinforcement Learning",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Yu Yuan",
+   "ok": true
+  },
+  {
+   "key": "wang2026learn",
+   "title_bib": "Learn What's Left, Not What's Mastered: Saturation Aware Advantage Reweighting for Multi-Reward Policy Optimization",
+   "year_bib": "2026",
+   "source": "arXiv:2608.16072",
+   "title_source": "Learn What's Left, Not What's Mastered: Saturation Aware Advantage Reweighting for Multi-Reward Policy Optimization",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Yixuan Wang",
+   "ok": true
+  },
+  {
+   "key": "cieslak2026better",
+   "title_bib": "Better Policies, Worse Verifier Audits",
+   "year_bib": "2026",
+   "source": "arXiv:2610.29029",
+   "title_source": "Better Policies, Worse Verifier Audits",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Daniel Cie\u015blak",
+   "ok": true
+  },
+  {
+   "key": "hu2026corrgrpo",
+   "title_bib": "{CorrGRPO}: Correlation-Normalized {GRPO} for Multi-Reward Learning",
+   "year_bib": "2026",
+   "source": "arXiv:2609.36820",
+   "title_source": "CorrGRPO: Correlation-Normalized GRPO for Multi-Reward Learning",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Wenbin Hu",
+   "ok": true
+  },
+  {
+   "key": "olaleye2026whitened",
+   "title_bib": "Whitened Advantage Summation Policy Optimization: Correlation-Aware Aggregation for Multi-Reward Reinforcement Learning",
+   "year_bib": "2026",
+   "source": "arXiv:2611.02609",
+   "title_source": "Whitened Advantage Summation Policy Optimization: Correlation-Aware Aggregation for Multi-Reward Reinforcement Learning",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Olaitan Olaleye",
+   "ok": true
+  },
+  {
+   "key": "lu2026uncovering",
+   "title_bib": "Uncovering Cross-Objective Interference in Multi-Objective Alignment",
+   "year_bib": "2026",
+   "source": "arXiv:2602.06869",
+   "title_source": "Uncovering Cross-Objective Interference in Multi-Objective Alignment",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Yining Lu",
+   "ok": true
+  },
+  {
+   "key": "girgis2026constrained",
+   "title_bib": "Constrained Group Relative Policy Optimization",
+   "year_bib": "2026",
+   "source": "arXiv:2602.05863",
+   "title_source": "Constrained Group Relative Policy Optimization",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Roger Girgis",
+   "ok": true
+  },
+  {
+   "key": "jiang2026dvao",
+   "title_bib": "{DVAO}: Dynamic Variance-adaptive Advantage Optimization for Multi-reward Reinforcement Learning",
+   "year_bib": "2026",
+   "source": "arXiv:2605.25604",
+   "title_source": "DVAO: Dynamic Variance-adaptive Advantage Optimization for Multi-reward Reinforcement Learning",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Guochao Jiang",
+   "ok": true
+  },
+  {
+   "key": "yuan2026priority",
+   "title_bib": "Priority-Preserving Advantage Aggregation for Multi-Reward Policy Optimization",
+   "year_bib": "2026",
+   "source": "arXiv:2610.34862",
+   "title_source": "Priority-Preserving Advantage Aggregation for Multi-Reward Policy Optimization",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Xiangchi Yuan",
+   "ok": true
+  },
+  {
+   "key": "tyagi2026not",
+   "title_bib": "Not Every Rubric Teaches Equally: Policy-Aware Rubric Rewards for {RLVR}",
+   "year_bib": "2026",
+   "source": "arXiv:2605.20164",
+   "title_source": "Not Every Rubric Teaches Equally: Policy-Aware Rubric Rewards for RLVR",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Utkarsh Tyagi",
+   "ok": true
+  },
+  {
+   "key": "wang2026dark",
+   "title_bib": "The Dark Room in the Reward Channel: Dense Prediction Rewards Collapse {GRPO}-Trained {LLM} Agents -- and The Channel, Not the Content, Decides What Works",
+   "year_bib": "2026",
+   "source": "arXiv:2607.21273",
+   "title_source": "The Dark Room in the Reward Channel: Dense Prediction Rewards Collapse GRPO-Trained LLM Agents -- and The Channel, Not the Content, Decides What Works",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Yu Wang",
+   "ok": true
+  },
+  {
+   "key": "he2026pipette",
+   "title_bib": "{PIPETTE}: Prompt Injection Purple-Teaming for Robust {LLM} Agents",
+   "year_bib": "2026",
+   "source": "arXiv:2611.24362",
+   "title_source": "PIPETTE: Prompt Injection Purple-Teaming for Robust LLM Agents",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Lipeng He",
+   "ok": true
+  },
+  {
+   "key": "feng2026semaauto",
+   "title_bib": "{SEMA-Auto}: Sighted and Efficient Multi-Turn Attack with Autonomy",
+   "year_bib": "2026",
+   "source": "arXiv:2610.35743",
+   "title_source": "SEMA-Auto: Sighted and Efficient Multi-Turn Attack with Autonomy",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Mingqian Feng",
+   "ok": true
+  },
+  {
+   "key": "zhao2026logic",
+   "title_bib": "Logic Hijacking of {RAG}: Single-Document Poisoning via Local Optimization",
+   "year_bib": "2026",
+   "source": "arXiv:2610.34829",
+   "title_source": "Logic Hijacking of RAG: Single-Document Poisoning via Local Optimization",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Hangyi Zhao",
+   "ok": true
+  },
+  {
+   "key": "li2025cparag",
+   "title_bib": "{CPA-RAG}: Covert Poisoning Attacks on Retrieval-Augmented Generation in Large Language Models",
+   "year_bib": "2027",
+   "source": "arXiv:2505.19864",
+   "title_source": "CPA-RAG:Covert Poisoning Attacks on Retrieval-Augmented Generation in Large Language Models",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Chunyang Li",
+   "ok": true
+  },
+  {
+   "key": "sharma2026eliciting",
+   "title_bib": "Eliciting Intrinsic Hallucinations in {LLMs} via Semantically Equivalent Adversarial Attacks",
+   "year_bib": "2026",
+   "source": "arXiv:2608.04286",
+   "title_source": "Eliciting Intrinsic Hallucinations in LLMs via Semantically Equivalent Adversarial Attacks",
+   "title_similarity": 1.0,
+   "first_author_match": true,
+   "source_first_author": "Atri Vivek Sharma",
    "ok": true
   }
  ]

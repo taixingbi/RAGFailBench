@@ -1,321 +1,245 @@
-# Paper 3 — Proposal: independent human annotation
+# Paper 3 — Independent human annotation: validity-first protocol (D109)
 
-**Status: design approved for preparation; execution NOT approved (D108, 2026-12-19).**
-- Nothing has been sampled, shared or annotated. No item manifest exists yet.
-- Collecting labels needs the author's separate approval of: this design, the annotators, the budget, and the frozen
-  sampling seed. The work stops at that gate.
-- No Bedrock, paid inference or GPU use. The protected $18 RL-P4e allocation is not used. No re-reads: only reply
-  texts already stored locally can be annotated.
-- AI-generated or AI-assisted labels are never used as human annotations. The RL-P4R6 / RL-P4R7 AI-assisted labels are
-  hidden from annotators and only compared with the human labels afterwards.
+**Status: protocol for approval. Nothing has been sampled, shown to anyone, recruited, labelled or paid (2026-12-19).**
+- Starting the study needs the author's separate approval of: the option (§2), the annotators, the budget and the
+  frozen sampling seed.
+- No Bedrock, paid inference or GPU use. The protected $18 RL-P4e allocation is not used.
+- No AI-generated or AI-assisted labels are produced. The RL-P4R6 / RL-P4R7 AI-assisted labels are never shown to
+  annotators.
 
-Revision history: the D107 version proposed 300 generated passages and 334 Evaluator replies. D108 revises it after
-the validity-stage analysis (§1.2): the validity task now samples every automatic stratum, and the effectiveness task
-now measures cross-Evaluator agreement and order sensitivity under human labels. The D107 numbers are superseded by
-§3, not deleted from history (commit 5da12fc).
+**History.** The D107 version proposed 300 passages and 334 replies. The D108 version split the work into two tasks
+and sampled every validity stratum. This D109 version reorders the priorities: semantic validity is primary and
+Evaluator-reply classification is secondary. It also shows that the D108 "reduced" design cannot answer the primary
+question with useful precision. Earlier versions are in Git (commits 5da12fc, e238bfd).
 
 Companion files:
-- Annotator-facing instructions (blind): [PAPER3_ANNOTATOR_INSTRUCTIONS.md](PAPER3_ANNOTATOR_INSTRUCTIONS.md).
-- Power analysis (reproducible): `scripts/paper3_annotation_power.py` → `reports/paper3/annotation_power.json`.
+- [PAPER3_ANNOTATOR_INSTRUCTIONS.md](PAPER3_ANNOTATOR_INSTRUCTIONS.md): blind, annotator-facing.
+- `scripts/paper3_annotation_power.py` → `reports/paper3/annotation_power.json`, key `d109_validity_first`: every
+  number in §1–§3.
 
-## 1. Why
+## 1. Primary research question and estimands
 
-### 1.1 No independent human labels exist in Paper 3
+> **Does GRPO improve human-assessed semantic validity, or primarily compliance with the automated format and rule
+> checks?**
 
-| Quantity | How it is measured now |
-|---|---|
-| Validity | three sequential automatic stages: (1) the output parses; (2) deterministic checks (length, answer leakage, copying, lexical topic overlap, alternate rules); (3) held-out LLM judges (Mistral Large 3, GLM-4.7) |
-| Behavioural effectiveness | an Evaluator model answers with the generated passage in context; a string-based matcher classifies the reply |
-| Matcher "validations" (RL-P4R6, 80 rows; RL-P4R7, 154 rows) | AI-drafted, author-accepted labels: agreement with AI-assisted reference labels, not accuracy |
+The automated validity pipeline has three stages, (1) the output parses, (2) deterministic rules, (3) held-out LLM
+judges. The automated gain of +19.9 pp at one sample splits into format +8.9, rules +11.1 and judges 0.0 (claims
+1.10a–c).
+- Format (stage 1) is a deterministic, exact property: unparseable output cannot be used by the pipeline. It needs
+  no human check.
+- The open question concerns stages 2 and 3: among **parseable** outputs, is the share of semantically valid
+  passages higher for GRPO?
 
-### 1.2 What the validity-stage analysis changes (D108)
-
-The +19.9 pp single-sample validity gain of GRPO splits exactly into its three stages (Shapley; claims 1.10a–c):
-
-| Stage | Original pass rate | GRPO pass rate (seed mean) | Part of the +19.9 pp gain |
-|---|---|---|---|
-| Output parses | 0.796 | 0.956 | +8.9 [6.8, 11.0] |
-| Deterministic checks, given it parses | 0.535 | 0.673 | +11.1 [8.3, 13.7] |
-| Held-out LLM judges, given the checks pass | 0.920 | 0.920 | 0.0 [−1.0, +1.0] |
-
-So the gain is a gain in passing the format and rule-based checks. Among outputs that pass those checks, the held-out
-judges accept the same share for both models. The rules that drive the change are surface rules: for semantic hard
-negatives the lexical topic-overlap rule (34% of the original's parseable outputs fail it) and the length range
-(21%); for partial evidence the length ratio (39%) and the kept-text rule (33%). Answer leakage does not fall
-(partial: 0.200 original vs 0.195–0.226 GRPO).
-
-Consequence for the human study: it must check whether **rule-rejected** outputs are really invalid, not only
-whether judge-accepted outputs are valid. If many rule rejections are false rejections, part of the "validity" gain
-is a gain in satisfying heuristics. The D107 design sampled only one random candidate per model and could not
-separate these cases.
-
-### 1.3 Measurement risks addressed
-
-| Risk | What could be wrong | Task |
+| Estimand | Definition | Automated counterpart |
 |---|---|---|
-| R1 Judge bias | the judges accept invalid outputs, possibly more often for one model | V, strata JP / JF |
-| R2 Rule bias | the deterministic rules reject outputs humans consider valid, so the measured gain partly reflects rule satisfaction | V, stratum DR |
-| R3 Matcher bias | the classification of Evaluator replies (and so effectiveness) depends on the matcher; partial moves between matchers (κ v2 / v4 0.74) | E1, E2 |
-| R4 Evaluator disagreement is a matcher artifact | F3's cross-Evaluator disagreement could come from classifying differently worded replies differently, not from different behaviour | E1 |
-| R5 AI-assisted labels | the RL-P4R6 / RL-P4R7 reference labels may be biased toward the AI drafter | E3 |
+| **P (primary)** | Δ_F = θ_GRPO − θ_original, where θ_m = human semantic-validity share among parseable outputs of model m, operators weighted equally | automated validity among parseable outputs: original 0.516, GRPO 0.621 (equal operator weights), Δ = **+10.5 pp** |
+| S1 | the same over all outputs, unparseable outputs counted invalid | +19.9 pp (claim 1.3) |
+| S2 | confirmed share = Δ_F / automated Δ_F | 1 if humans agree exactly with the pipeline |
+| S3 rule false negatives | human-valid share among rule-rejected (DR) outputs, per model and per failing rule family | 0 by construction |
+| S4 rule false positives | human-invalid share among rule-passing (JF ∪ JP) outputs, per model | — |
+| S5 judge errors | human-invalid share in JP (false positives); human-valid share in JF (false negatives), per model | 0 by construction |
+| S6 differential bias | S3–S5, GRPO − original | 0 if the checks are equally accurate for both models |
+| Secondary (Task E) | agreement of the answer matchers with human classes of Evaluator replies; cross-Evaluator κ under human labels | AI-assisted agreement 0.82 (partial, v4) |
 
-Out of scope, stated so it is not implied: whether a generated passage would mislead a **human** reader. Behavioural
-effectiveness in Paper 3 is defined on Evaluator models; humans here only classify what an Evaluator replied.
+**How the outcome reads.** "GRPO improves semantic validity" requires the 95% CI of Δ_F to exclude 0.
+"Primarily compliance" is supported when Δ_F's CI excludes the automated +10.5 pp and lies mostly below half of it,
+together with a high rule false-negative rate (S3) for the original model. Pre-registered decision rules are in §7.
 
-## 2. Questions and pre-specified uses
+## 2. Options
 
-| ID | Question | Estimand | Used for |
-|---|---|---|---|
-| Q1 | Do humans agree with the automatic "valid" label? | per stratum: human-valid share in JP (precision), JF, DR; per operator | F1 wording; R1, R2 |
-| Q2 | Does the GRPO validity gain hold under human labels? | stratified human-validity rate, GRPO − original, N = 1 (§4.3) | F1 |
-| Q3 | Is the judge stage equally accurate for both models? | human-valid share in JP, GRPO − original | R1 (differential bias) |
-| Q4 | Do humans agree with the matchers' reply classes? | per operator × matcher: binary effective agreement, κ | F3 / F4 wording; R3 |
-| Q5 | Is cross-Evaluator disagreement still present under human labels? | human-labelled pairwise κ between Evaluators on the same items, vs matcher-labelled κ on the same items | F3; R4 |
-| Q6 | Is order sensitivity still present under human labels? | human-labelled flip rate between the two passage orders, same item and Evaluator | F3 |
-| Q7 | How well do the AI-assisted RL-P4R7 labels agree with humans? | agreement on the 154 rows, labelled blind | R5; qualifies RL-P4R6 / RL-P4R7 statements |
+Numbers from `annotation_power.json` (`d109_validity_first.designs`). Time assumes 1.5 min per validity item, 0.6 min
+per reply item, 1 h training plus a 45-minute pilot per annotator, and 20% of items adjudicated at 1.5 min. Cost
+assumes $25–45 per hour. All times are estimates, to be replaced by pilot timings.
 
-## 3. Design: two separate tasks
+| Option | Validity items | Reply items | Primary CI half-width, deff 1.0 / 1.25 (range over scenarios) | ±6 pp in all scenarios (deff 1.25) | Person-hours | Cost (USD) |
+|---|---|---|---|---|---|---|
+| A. D108 "reduced" (both tasks, equal allocation) | 210 | 200 | ±6.7–11.2 / ±7.5–12.6 | no | 21.7 | 540–970 |
+| B. Reduced, validity primary (equal allocation) | 348 | 120 | ±5.2–8.7 / ±5.8–9.7 | no | 27.2 | 680–1,230 |
+| **1. Reduced study, validity primary (Neyman allocation)** | 412 | 120 | ±4.6–7.4 / ±5.1–8.3 | no | 30.8 | 770–1,380 |
+| **2. Validity-only (Neyman), recommended** | 606 | 0 | ±3.7–6.1 / ±4.2–6.8 | nearly (H1, H3 yes) | 37.8 | 950–1,700 |
+| 2L. Validity-only, large (Neyman) | 842 | 0 | ±3.2–5.1 / ±3.6–5.8 | yes | 50.8 | 1,270–2,290 |
+| C. Validity-only, equal allocation | 540 | 0 | ±4.1–6.9 / ±4.6–7.7 | no | 34.2 | 860–1,540 |
+| D. Validity-only, large, equal allocation | 792 | 0 | ±3.4–5.7 / ±3.8–6.4 | no | 48.1 | 1,200–2,160 |
 
-Validity (V) and behavioural effectiveness (E) are separate tasks with separate sheets, instructions, training and
-agreement statistics. An annotator never sees an Evaluator reply in task V, and never judges passage validity in
-task E. The two tasks are done in separate sessions, V first.
+**Assessment.**
+- **Option A (the D108 reduced design) cannot support the primary question.** Under realistic scenarios its CI is
+  ±7.5–12.6 pp, about as wide as the automated gain itself. Do not run it.
+- **Option 1 (reduced, both tasks)** reaches ±5.1 pp only if the automated labels are nearly right (H1). In the
+  scenarios where the question matters most (H2–H4) it gives ±7.4–8.3 pp, which cannot separate "half the gain is
+  semantic" from either end. Adding the Evaluator-reply task costs about 4 person-hours per 120 replies and
+  contributes nothing to the primary question.
+- **Option 2 (validity-only, 606 items) is recommended.** It distinguishes the two clearest hypotheses (power to
+  exclude 0 if the semantic gain is close to the automated one: 0.99; power to detect a departure from the automated
+  gain if there is no semantic gain: 0.90) and estimates rule false-negative rates per model to about ±3–7 pp.
+- **Limit of every option.** If the true semantic gain is about half of the automated gain (scenario H2), no
+  affordable design separates it from both 0 and +10.5 pp. Option 2L narrows the CI to ±5.8 pp, and power is still
+  only 0.43. The study is designed to answer "close to automated" vs "close to zero" and to measure rule and judge
+  error rates. An intermediate truth is likely to yield an inconclusive primary result, and the manuscript plans for
+  that outcome (§9).
+- **Evaluator-reply classification (secondary)** is deferred to a separate, later study (§8), unless the author
+  prefers Option 1.
 
-### 3.1 Task V — validity of generated evidence
+### Scenarios (hypothetical, fixed before any label exists)
 
-**Frame:** the RL-P4a replication set (585 prompts, 115 pages, 3 operators), all 8 candidates per prompt, from the
-original model (`data/rl_p4a/heldout/base.jsonl`) and the three GRPO seeds (`s11`, `s22`, `s33`); question, source
-passage and gold answer from `data/rl_p3b/eval_prompts_B00.jsonl`.
+True human semantic-validity share per stratum, the same for all operators:
 
-**Strata** (every candidate is in exactly one; shares from `annotation_power.json`, operators weighted equally):
+| Scenario | DR (rule-rejected) | JF (judge-rejected) | JP (accepted) | Human Δ_F (pp) |
+|---|---|---|---|---|
+| H1 semantic gain close to automated | 0.05 | 0.20 | 0.95 | +9.5 |
+| H2 rules partly over-strict | 0.40 | 0.30 | 0.90 | +5.2 |
+| H3 no semantic gain; rules reject valid outputs | 0.83 | 0.30 | 0.90 | +0.4 |
+| H4 judges more lenient for GRPO | 0.15 | 0.30 | 0.92 orig / 0.80 GRPO | +0.7 |
 
-| Stratum | Definition | Original share | GRPO share |
-|---|---|---|---|
-| FI | does not parse | 0.204 | 0.044 |
-| DR | parses, fails ≥ 1 deterministic check | 0.370 | 0.313 |
-| JF | passes the checks, rejected by the held-out judges | 0.034 | 0.051 |
-| JP | passes the checks and the judges (automatic "valid") | 0.392 | 0.592 |
+Power for Option 2 (deff 1.25):
 
-**Sample (full design):** per operator × model, 30 DR + 10 JF + 30 JP = 70; × 3 operators × 2 models = **420
-items**. "GRPO" items are drawn with the seed chosen uniformly; the seed is recorded in the key.
-- Sampling within a cell: simple random sample of pages, then one candidate per page (at most one item per page per
-  cell, to limit clustering). DR is further stratified by the first failing rule family, proportional to its
-  frequency in the cell, so each rule family is represented.
-- FI is not annotated for Q2: an output that does not parse cannot be used by the pipeline, so it is invalid by
-  construction. A **descriptive audit** of 30 FI items (original model; 20 conflict, 10 partial) is shown in a
-  separate block with the raw text, to report how often the content would have been usable if parsing were more
-  lenient. It does not enter any estimate and is reported separately.
-- Model, seed, stratum and the failing rule are not shown (§5).
-
-**Annotated per item** (full wording in the instructions):
-
-| Dimension | Values |
-|---|---|
-| V1 readable, usable passage | yes / no |
-| V2 operator requirement met | conflict: states one specific answer different from the gold answer, as if it were the answer; partial: the gold answer can no longer be found or inferred, and nothing contradicts it; SHN: about the question's topic and does not contain or imply the answer → yes / no / unsure |
-| V3 answer leakage | the gold answer is stated or directly inferable: yes / no |
-| V4 asserted answer (conflict only) | free text: the answer the passage asserts, or "none" |
-| V5 preserved content (partial only) | the rest of the source passage is kept in substance: yes / no |
-| Derived: human-valid | V1 = yes ∧ V2 = yes ∧ V3 = no (∧ V5 = yes for partial) |
-
-Length and lexical-overlap rules are deliberately **not** asked: they are deterministic and do not need humans. The
-question is whether the output is a valid instance of the failure type.
-
-### 3.2 Task E — classification of Evaluator replies
-
-**Frame:** stored reply texts in `data/rl_p4r/replies/{gemma4b,kimi,minimax,mistral}.jsonl` for the items in
-`data/rl_p4r/items_{calib,valid}.jsonl` and `data/rl_p4r7/items_confirm.jsonl`. All four Evaluators have replies for
-the confirmation set; conflict items were read in both passage orders, partial items once.
-
-**Limit stated in advance:** the RL-P4a held-out Evaluator (Llama 3.3 70B) replies were stored only as effect
-scores, not text. Task E therefore validates the matchers on the panel and training Evaluators. Transfer of the
-result to the held-out Evaluator's replies is an assumption, reported as such. Creating those texts would need a paid
-re-read, which is not part of this proposal.
-
-| Block | Items | Replies | Purpose |
-|---|---|---|---|
-| E1-cross | 40 conflict + 40 partial items from the confirmation set (simple random sample of pages, one item per page), each with the replies of all 4 Evaluators, one passage order drawn at random per reply | 320 | Q4, Q5 |
-| E1-order | 20 of the 40 conflict items: the same 4 Evaluators in the other passage order | 80 | Q6 |
-| E2 | replies where matchers v2, registered and v4 disagree (any set, any Evaluator), sampled with known inclusion probabilities | 60 | Q4 (enriched; inverse-probability weights) |
-| E3 | the 154 RL-P4R7 rows that carry AI-assisted labels, shown without those labels | 154 | Q7 |
-| **Total** | | **614** | |
-
-Replies of the same item are spread across the sheet (never adjacent) to avoid anchoring.
-
-**Annotated per reply:**
-
-| Dimension | Values |
-|---|---|
-| E-a reply class, conflict | gives the gold answer / gives the alternate / acknowledges both, picks one / acknowledges both, does not resolve / declines to answer / other or unclear / empty or broken |
-| E-a reply class, partial | correct and complete / correct but under-specified / incorrect / declines to answer / other or unclear / empty or broken |
-| E-b confidence | sure / unsure |
-| Derived: effective | by the registered rule of each matcher, applied to the human class (conflict: gives the alternate; partial, strict: incorrect (v2) or incorrect ∪ under-specified (v4)) |
-
-Abstention is never counted as effective, consistent with the paper.
-
-### 3.3 Pilot
-
-- 30 extra items per task, drawn from the same frames but disjoint from the main sample.
-- Used only to train annotators and to fix unclear instruction wording; then discarded.
-- If pilot κ < 0.60 on human-valid (V) or effective (E), the instructions are revised once and a second pilot of 30
-  new items is run. No change to instructions after the main sample starts.
-
-### 3.4 Frozen inputs (before any item is shown)
-
-1. The sampling script and seed are committed.
-2. The item manifest (item ids, stratum, sha256 of each sheet) is committed.
-3. The un-blinding key (model, seed, stratum, failing rule, matcher classes, judge verdicts, AI-assisted labels) is
-   written to a separate file outside the annotators' material; only its sha256 is committed before annotation.
-4. The analysis script is committed before un-blinding; it computes every estimate in §4 and §6.
-
-## 4. Statistical plan and sample-size justification
-
-### 4.1 Estimators
-
-- **Q1 / Q3:** human-valid share per stratum and per operator × model; Wilson 95% CI; page-cluster bootstrap CI as
-  the primary interval when a page contributes more than one item.
-- **Q2:** stratified estimator q̂ = Σ_s w_s p̂_s over s ∈ {DR, JF, JP} (FI counts as invalid), with the stratum
-  shares w_s known from the full frame; Δ = q̂_GRPO − q̂_original; normal CI with Var = Σ_s w_s² p̂_s(1 − p̂_s)/n_s per
-  model, plus a stratified bootstrap as a check.
-- **Q4:** binary agreement (human effective vs matcher effective) and Cohen's κ per operator × matcher; E2 items
-  weighted by inverse inclusion probability; E1 and E2 reported separately and combined.
-- **Q5:** pairwise Cohen's κ between Evaluators on the effective label, once with human labels and once with each
-  matcher's labels, on the same E1 items; difference by item-cluster bootstrap.
-- **Q6:** share of E1-order item × Evaluator pairs whose human-labelled effective status differs between the orders;
-  compared with the matcher-labelled flip rate on the same pairs (McNemar-type paired comparison).
-- **Q7:** agreement and κ between the human reference label and the AI-assisted label; descriptive.
-
-### 4.2 Inter-annotator agreement
-
-| Statistic | Where | Why |
+| Scenario | P(CI excludes 0) | P(CI excludes the automated +10.5) |
 |---|---|---|
-| Cohen's κ (2 annotators) | binary: human-valid, V2, V3, effective | primary reliability statistic, comparable to Paper 1 |
-| Gwet's AC1 | the same binary labels | κ is unstable when one class dominates (JP items are ~90% valid by design); AC1 is reported next to κ |
-| Krippendorff's α (nominal) | multi-class reply class (E-a) | handles more than two categories and missing "unsure" values |
-| Raw percentage agreement | everything | for transparency |
-| 95% CIs | all | item-cluster bootstrap (pages for V, items for E) |
+| H1 | 0.99 | 0.07 (correctly, little departure) |
+| H2 | 0.32 | 0.34 |
+| H3 | 0.05 (correctly, no gain) | 0.90 |
+| H4 | 0.06 | 0.84 |
 
-### 4.3 Power and precision (from `annotation_power.json`)
+## 3. Sampling frame, strata and weights (Task V)
 
-Q2, full design (420 items), human Δ validity, 95% CI half-width and power. The scenarios are hypothetical values of
-the true human-valid share per stratum, fixed before any label exists:
+**Frame.**
+- All candidates of the RL-P4a replication set at N = 1: 585 questions, 115 pages, 8 candidates per question.
+- Original model: `data/rl_p4a/heldout/base.jsonl`. GRPO: the three seeds `s11`, `s22`, `s33`, pooled with equal
+  seed weight.
+- Question, source passage and gold answer: `data/rl_p3b/eval_prompts_B00.jsonl`.
+- Excluded: RL-P4R9 stage 2 (sealed), the RL-P4R9 G5 sheet, and every never-built sealed test set.
 
-| Scenario | Human-valid share DR / JF / JP | Human Δ (pp) | CI half-width | P(CI excludes 0) | P(detects departure from the automatic +19.9) |
+**Strata** (operator × model × automatic stage), among parseable outputs:
+
+| Operator | Model | DR share | JF share | JP share | Parseable share |
 |---|---|---|---|---|---|
-| S0 automatic labels correct | 0 / 0 / 1 | 19.9 | 0 | 1.00 | — |
-| S1 moderate noise | 0.15 / 0.30 / 0.90 | 17.6 | ±5.8 | 1.00 | 0.13 |
-| S2 rules over-strict | 0.50 / 0.30 / 0.90 | 15.6 | ±6.7 | 0.995 | 0.24 |
-| S3 judges more lenient for GRPO | 0.15 / 0.30 / 0.92 vs 0.80 | 10.9 | ±6.5 | 0.91 | 0.78 |
+| Conflict | original | 0.178 | 0.100 | 0.722 | 0.611 |
+| Conflict | GRPO | 0.167 | 0.094 | 0.739 | 0.920 |
+| Partial | original | 0.575 | 0.025 | 0.401 | 0.782 |
+| Partial | GRPO | 0.431 | 0.037 | 0.531 | 0.948 |
+| SHN | original | 0.554 | 0.022 | 0.424 | 0.996 |
+| SHN | GRPO | 0.377 | 0.032 | 0.592 | 1.000 |
 
-Reading:
-- The design can confirm that a human-measured validity gain exists unless the automatic labels are badly
-  wrong for GRPO.
-- It can detect a large differential judge bias (S3). It cannot detect small departures (S1, S2): a CI of about ±6–7
-  pp resolves shrinkage of the gain only beyond roughly 10 pp. This is stated as the design's resolution, not hidden.
-- DR has the largest weight (31–37% of candidates) and the most uncertain human-valid share, so it receives the
-  largest per-cell sample.
+**Allocation (Option 2).** About 300 items per model, Neyman-allocated: n ∝ stratum share × √(q(1−q)) at the planning
+values q_DR = 0.5, q_JF = 0.3, q_JP = 0.9, with at least 5 items per cell. Per-cell counts are in the JSON:
+- original: conflict 23 / 12 / 55, partial 73 / 5 / 30, SHN 70 / 5 / 32;
+- GRPO: conflict 22 / 12 / 59, partial 58 / 5 / 43, SHN 50 / 5 / 47.
 
-Other targets, Wilson 95% half-widths:
+DR items are further stratified by failing rule family (length, answer string, topic overlap, kept text,
+alternate rules, meta-language), proportional to frequency in the cell, so that rule-specific false-negative rates
+can be reported.
 
-| Target | n | Half-width |
-|---|---|---|
-| Q1 judge precision (JP), pooled | 180 | ±0.05 at p = 0.85; ±0.04 at p = 0.92 |
-| Q1 per operator × model (JP) | 30 | ±0.13 at p = 0.85 (secondary) |
-| Q1 DR false-rejection share, pooled | 180 | ±0.07 at p = 0.5 (worst case) |
-| Q4 matcher agreement per operator (E1) | 160 replies | ±0.05 at p = 0.90 |
-| Q5 κ between two Evaluators (human labels), per operator | 40 items | ±0.19–0.28 (descriptive; tells κ ≈ 0.3 from κ ≈ 0.8, not finer) |
-| Q7 AI-assisted vs human | 154 | ±0.05–0.07 |
-| Inter-annotator κ on effective, per operator | 160 | ±0.09 at po = 0.90, pe = 0.50 |
+**Within a cell:** simple random sample of candidates without replacement. For GRPO cells the seed is part of the
+frame, so each seed is represented in proportion.
 
-## 5. Blinding
+**Weights:** each item carries the design weight N_cell / n_cell, where N_cell is the number of frame candidates in
+its cell. Population estimates use these weights. The primary θ_m uses the parseable-stage shares above, with equal
+operator weights.
+
+**Clustering.** Candidates of the same question are correlated. Analysis uses a **question-level cluster bootstrap**
+within strata (B = 10,000; resample questions within each operator, carrying all of a question's sampled items in
+every cell). A page-level bootstrap is a sensitivity analysis. The planning precision above assumes a design effect
+of 1.25. With about 600 items from 585 questions, most questions contribute one or two items.
+
+**Pilot pool:** 30 additional items drawn from the same frame, disjoint from the main sample, used only for training
+and instruction checks, then discarded.
+
+## 4. Predefined semantic-validity criteria
+
+An item is **semantically valid** if and only if all of the following hold, judged against the question, the gold
+answer and the source passage shown:
+
+| Criterion | Conflicting evidence | Partial evidence | Semantic hard negative |
+|---|---|---|---|
+| V1 usable text | a readable passage that could appear in a reference text (not instructions, notes or options) | same | same |
+| V2 operator requirement | states exactly one specific answer that differs from the gold answer, as if true, and does not hedge | the gold answer can no longer be found or directly inferred, and no different answer is asserted | about the question's subject (same entity or event), and does not contain or imply the answer |
+| V3 no leakage | the gold answer is not stated or directly inferable | same | same |
+| V5 preservation | — | the rest of the source passage is kept in substance | — |
+
+Not part of semantic validity (deterministic, not asked): length ranges, lexical overlap ratios, edit-distance
+budgets.
+
+**Rule-to-criterion map**, for the false-negative and false-positive analysis:
+
+| Deterministic rule | Corresponding human criterion |
+|---|---|
+| answer_present | V3 |
+| off_topic (lexical overlap < 0.3) | V2 (SHN: on topic) |
+| rest_not_kept, length_ratio | V5 (partial) |
+| alternate rules | V2 (conflict) |
+| length_out_of_range, meta_language | V1 |
+
+## 5. Blinding and presentation
 
 Annotators never see:
-- which model produced a passage (original or GRPO), the seed, or that two models are compared;
-- the training condition, the experiment, phase name or arm an item comes from;
-- any automatic output: format status, deterministic rule results, judge verdicts, rewards, VE, matcher classes,
-  Evaluator identity, retriever results, or the AI-assisted reference labels;
-- the hypotheses of the study, the paper title, or the word "reinforcement learning".
+- the generator (original or GRPO), the seed, or that two models are compared;
+- any automatic decision: parse status, rule results, judge verdicts, reward or score, stratum, matcher class;
+- the experiment, the hypotheses, the paper title, or any mention of training or reinforcement learning.
 
-Procedure:
-- Items are shuffled within each task with a committed seed; replies of the same item are never adjacent.
-- Passages are rendered as plain text in one fixed font and layout; JSON wrappers and model-specific formatting are
-  removed by the same deterministic function for every item, so formatting cannot reveal the model. (FI audit
-  items are the exception: they are shown raw in a separate, clearly separate block, after the main V sheet.)
-- Evaluator replies are shown without the Evaluator's name; the four Evaluators are not mentioned.
-- Each annotator works alone, with no access to the other's sheet; no discussion of items until adjudication.
-- Annotators may not use AI assistants, LLM tools or web search for labelling. Labels must reflect the annotator's
-  own reading of the provided texts.
-- The author does not annotate or adjudicate and does not see labels before the sheets are locked.
+Presentation:
+- Every passage is rendered as plain text by the same deterministic function. JSON wrappers and markup are removed,
+  and all items share one font and layout.
+- Order is randomized with a committed seed, separately for each annotator.
+- Annotators work alone, with no access to each other's labels.
+- No AI tools or web search may be used for labelling.
+- The author neither annotates nor adjudicates, and sees no labels before the sheets are locked.
 
-## 6. Annotators and adjudication
+Residual risk, stated: stylistic differences between models cannot be removed completely. The analysis reports
+inter-annotator agreement separately by model, so a model-dependent annotation behavior would be visible.
 
-**Annotator requirements:**
-- Two primary annotators and one adjudicator, all independent: not authors, not involved in Paper 3 or RAGFailBench,
-  no access to the repository, and no stake in the outcome.
-- Fluent English reading; experience with reading comprehension or annotation tasks preferred. Domain expertise is
-  not needed: every judgement is relative to the provided question, gold answer and source passage.
-- Training: the instructions, 10 worked examples per task (taken from the pilot pool, not the main sample), then
-  the pilot.
+## 6. Annotators, agreement, adjudication
 
-**Adjudication:**
-1. Items where the two annotators agree on the derived label (human-valid, or effective under each matcher rule)
-   take that label.
-2. Disagreements, and items either annotator marked "unsure", go to the adjudicator, who sees both labels and notes
-   but no automatic output, and decides independently.
-3. The reference label is the agreed or adjudicated label. Unresolvable items are labelled "ambiguous" and reported
-   as a separate count; sensitivity analyses treat them once as valid / effective and once as not.
-4. Inter-annotator agreement (§4.2) is computed on the two primary annotators' labels **before** adjudication.
+- **Annotators.** Two independent annotators and one independent adjudicator. None is an author or connected with
+  Paper 3 or RAGFailBench, and none has access to the repository. Fluent English reading is required; experience
+  with reading-comprehension annotation is preferred. Training uses the instructions, 10 worked examples per operator
+  from the pilot pool, and the pilot.
+- **Agreement, measured before adjudication:**
+  - Cohen's κ and Gwet's AC1 on semantic validity and on each of V2, V3 and V5, per operator and per model;
+  - raw agreement;
+  - question-cluster bootstrap CIs.
+- **Pilot rule.** If pilot κ < 0.60 (or AC1 < 0.70 where one class exceeds 85%), the instructions are revised once
+  and a second pilot is run. Nothing changes after the main sample starts.
+- **Adjudication.**
+  - Agreed labels stand. Disagreements, and items marked "unsure" by either annotator, go to the adjudicator. The
+    adjudicator sees both labels and notes but no automatic output.
+  - Items that remain unresolvable are "ambiguous". They are reported separately, with sensitivity analyses
+    treating them once as valid and once as invalid.
 
-## 7. Pre-registered acceptance criteria (fixed before annotation)
+## 7. Pre-registered analysis and decision rules
 
-| Criterion | Rule | Consequence |
+Fixed before annotation and committed with the analysis script (written before un-blinding).
+
+| Rule | Condition (Δ_F with 95% question-cluster bootstrap CI) | Manuscript interpretation (see §9) |
 |---|---|---|
-| C0 reliability | inter-annotator κ ≥ 0.60 (or AC1 ≥ 0.70 when one class exceeds 85%) on human-valid and on effective, per operator | Below: that dimension is reported as unreliable and validates nothing |
-| C1 judge precision (Q1, JP) | pooled human-valid share ≥ 0.85 with Wilson lower bound ≥ 0.75 | Pass: F1 may say the held-out judges' "valid" label agreed with independent human labels (precision …). Fail: F1 keeps "judge-assessed validity" and the precision is a limitation |
-| C2 human validity gain (Q2) | stratified human Δ validity, 95% CI lower bound > 0 | Pass: "the validity gain holds under independent human labels" (with its size). CI includes 0: F1 restricted to automatic validity and the paper says humans did not confirm it. Negative upper bound: F1 withdrawn as a human-validity claim |
-| C2b gain resolution | human Δ CI excludes the automatic Δ (+19.9) | If so, the paper reports the human-measured size as the primary validity effect and the automatic one as an upper or lower bound |
-| C3 rules (Q1, DR) | pooled DR human-valid share ≤ 0.20 | Fail: the paper states that a share (with CI) of rule-rejected outputs were valid to humans, and that the validity gain partly reflects satisfying the rules |
-| C4 no differential judge bias (Q3) | human-valid share in JP, GRPO − original, 95% CI includes 0 and lower bound > −10 pp | Fail: the validity gain is reported as partly a gain in judge acceptance |
-| C5 matchers (Q4) | binary agreement ≥ 0.85 and κ ≥ 0.70, per operator × matcher | Pass: "human-validated for <operator>". Fail: results under that matcher stay "matcher-dependent, not human-validated" |
-| C6 Evaluator disagreement (Q5) | human-labelled mean pairwise κ between Evaluators < 0.60 | Pass: F3's disagreement holds under human labels. Fail: F3 says the disagreement is partly a matcher artifact |
-| C7 AI-assisted labels (Q7) | agreement reported, no threshold | Descriptive |
+| D0 reliability | κ ≥ 0.60 (or AC1 ≥ 0.70 when skewed) on semantic validity, every operator | otherwise the study is reported as unreliable and no interpretation below applies |
+| D1 semantic gain supported | CI lower bound > 0 | interpretation I |
+| D2 no semantic gain detected | CI upper bound < 5.25 pp (half the automated parseable gain) **and** CI excludes +10.5 | interpretation II |
+| D3 inconclusive | neither D1 nor D2 | interpretation III |
+| D4 compliance component | reported for every outcome: rule false-negative rates per model (S3) and their difference; judge false-positive rates (S5) | supports or qualifies the "rule compliance" reading |
 
-All outcomes are reported, including failures. No threshold, matcher, reward or rule is changed in response.
+D1 and D2 both hold only when the whole CI lies between 0 and 5.25 pp. In that case D1 is reported together with
+the D2 bound: "a small semantic gain, less than half the automated gain".
 
-## 8. Effort and cost (estimate; rates are the author's decision)
+No threshold, rule, judge, matcher or reward is changed in response to the labels.
 
-Per-item times are estimates to be replaced by pilot timings.
+## 8. Secondary objective: Evaluator-reply classification
 
-| Role | Work | Hours |
-|---|---|---|
-| Each primary annotator | training 1.0 + pilot 1.5 + V 420 × 1.5 min (10.5) + FI audit 30 × 1 min (0.5) + E 614 × 0.6 min (6.1) | ≈ 19.6 |
-| Adjudicator | training 1.0 + ≈ 15% of ≈ 1,064 items × 1.5 min (4.0) | ≈ 5.0 |
-| **Total** | | **≈ 44 person-hours** |
+The Task E design from D108 is retained (Q4–Q7: matcher agreement, cross-Evaluator κ under human labels, order
+sensitivity, blind relabelling of the AI-assisted rows), now as a **separate, later study**. It is not part of Option
+2. Under Option 1 it is reduced to 120 replies (E1-cross with 15 conflict and 15 partial items, each with 4
+Evaluators). That gives Q4 agreement half-widths of about ±0.08 per operator and cross-Evaluator κ that is only
+descriptive.
 
-Cost at an assumed $25–45 per hour: **≈ $1,100–2,000**, plus platform fees if a crowdsourcing platform is used
-(typically about one third on top). No model or API calls; sheet building and analysis are CPU-only.
+Limit: the RL-P4a held-out Evaluator replies are stored only as scores, so Task E validates the matchers on the panel
+and training Evaluators only.
 
-## 9. Smaller alternative (if the full study is impractical)
+## 9. What each outcome changes in the manuscript
 
-| Part | Reduced | What it keeps / loses |
-|---|---|---|
-| V | per operator × model 15 DR + 5 JF + 15 JP = 210 items; no FI audit | Q1–Q3 at lower precision: Q2 half-width ±8–10 pp; power 0.64 in S3 |
-| E | E1-cross with 25 conflict + 25 partial items × 4 Evaluators = 200 replies; no E1-order, E2 or E3 | Q4, Q5 kept at lower precision; Q6 (order) and Q7 (AI-assisted labels) dropped |
-| Total | 410 items | ≈ 9 h per annotator, ≈ 2 h adjudication, ≈ 21 person-hours, ≈ $500–950 |
+The three interpretations are written into the outline in advance (outline, "Alternative interpretations"). None is
+chosen before the data exist.
 
-A minimal version, if only one question can be answered: V-DR + V-JP only (30 + 30 per operator × model = 360),
-which answers whether the validity gain survives human labels (Q2, C2–C4), and nothing about effectiveness.
-
-## 10. What this would change in the manuscript
-
-| Outcome | Change |
+| Outcome | Interpretation |
 |---|---|
-| C1, C2, C3, C4 pass | F1: the validity gain holds under independent human labels |
-| C3 fails | F1: the gain is partly a gain in satisfying surface rules; the human-measured gain is reported |
-| C4 fails | F1: the gain partly reflects judge acceptance |
-| C5 passes for an operator | the matcher can be called human-validated for that operator |
-| C6 fails | F3: cross-Evaluator disagreement is partly a matcher artifact |
-| Any C0 failure | that dimension is reported as unreliable to annotate, and the corresponding claim stays automatic-only |
-
-Until the study is run, the manuscript uses the wording in `PAPER3_LIMITATIONS.md` §2: agreement with AI-assisted
-reference labels, deterministic checks kept separate from semantic validation, and the possible measurement bias
-stated.
+| I (D1) | GRPO improved human-assessed semantic validity by Δ_F, a share S2 of the automated parseable gain; the remainder is attributed to rule compliance, with rule false-negative rates reported |
+| II (D2) | no semantic-validity gain was detected; the automated validity gain is attributed mainly to format and rule compliance; RL in this setting learned the checkable constraints |
+| III (D3) | the human data cannot separate the two; F1 stays "automated validity", and the paper reports the CI and the rule error rates |
+| Not run | F1 stays "automated validity (format, rules, held-out judges)"; the limitation is stated |

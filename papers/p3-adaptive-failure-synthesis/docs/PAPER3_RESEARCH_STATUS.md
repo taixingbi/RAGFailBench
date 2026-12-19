@@ -1,10 +1,32 @@
-# Paper 3 — Research status (2026-12-19, updated for D108)
+# Paper 3 — Research status (2026-12-19, updated for D109)
 
 **Current stage:** manuscript preparation, CPU only. The author approved the title, the four-finding narrative and
 the main / appendix split (D107). The CPU-only analysis, the corrections and the figure and table scripts are
 complete. D108 (the author's D107 review) added a verified literature review, a novelty assessment, the revised
 human-annotation design and the figure review package. **Stopped for author review before drafting the full
 manuscript or starting independent human annotation.**
+
+## D109: repositioning (author's approval)
+
+- **Working title:** "What Does Reinforcement Learning Learn in RAG Failure Generation? Disentangling Validity and
+  Behavioral Effectiveness".
+- **Primary contribution:** the empirical decomposition of what RL improves, organized around six distinctions:
+  - format compliance;
+  - rule compliance;
+  - semantic validity;
+  - conditional effectiveness;
+  - reward-signal learnability;
+  - cross-Evaluator reproducibility.
+- The +19.9 pp gain is "automated validity" throughout and is never presented as semantic validity.
+
+| Deliverable | Where |
+|---|---|
+| Updated outline, contributions, three prepared interpretations | [PAPER3_MANUSCRIPT_OUTLINE.md](PAPER3_MANUSCRIPT_OUTLINE.md) |
+| Full-text verification (10 closest works) and citation graph (6 seeds, ≈ 660 records, 24 new works) | [PAPER3_LITERATURE_FULLTEXT_D109.md](PAPER3_LITERATURE_FULLTEXT_D109.md); review addendum; 156-entry BibTeX, all verified |
+| Updated related-work matrix and novelty assessment | [PAPER3_RELATED_WORK_MATRIX.md](PAPER3_RELATED_WORK_MATRIX.md), [PAPER3_NOVELTY_ASSESSMENT.md](PAPER3_NOVELTY_ASSESSMENT.md) |
+| Validity-first annotation protocol: reduced option, validity-only alternative, precision / time / cost comparison | [PAPER3_HUMAN_ANNOTATION_PROPOSAL.md](PAPER3_HUMAN_ANNOTATION_PROPOSAL.md); `annotation_power.json` → `d109_validity_first` |
+| Updated claim matrix | [PAPER3_CLAIM_EVIDENCE_MATRIX.md](PAPER3_CLAIM_EVIDENCE_MATRIX.md) (rows 1.10, 1.11) |
+| Updated figures and captions | Figure 2 (both decompositions, relabelled), new Figure 3 (stages per operator), [PAPER3_FIGURE_REVIEW.md](PAPER3_FIGURE_REVIEW.md) |
 
 ## D108 deliverables
 
@@ -105,9 +127,11 @@ manuscript or starting independent human annotation.**
    is the full manuscript drafted.
 2. **Literature review and novelty assessment:** review the verified review and the recommended contribution
    wording (novelty assessment §4–5). A citation-graph follow-up before submission is recommended.
-3. **Human annotation:** the design is ready (D108). Execution needs separate approval of the design, the annotators,
-   the budget (full ≈ 44 person-hours, ≈ $1,100–2,000; reduced ≈ 21 person-hours) and the frozen sampling seed.
-   No labels are collected before that.
+3. **Human annotation (D109):** the validity-first protocol is ready. Recommended: the validity-only option (606 items,
+   ≈ 38 person-hours, ≈ $950–1,700). The reduced two-task option (412 + 120 items, ≈ 31 person-hours) is precise
+   enough only if the automated labels are nearly right. The D108 "reduced" design is not adequate. Execution needs
+   separate approval of the option, the annotators, the budget and the frozen seed. Nothing is collected before
+   that.
 4. **S3 retention:** all artifacts are retained (approved). Any clean-up after acceptance needs a separate decision.
 
 **Resolved in D107:**

@@ -157,11 +157,11 @@ Documents and artifacts disagree in these places; the manuscript must use the ar
 | Candidate-diversity partial base strategy number | 1.05 in the doc vs 1.026 in the JSON |
 | Evaluator-panel module docstring | says "Claude Sonnet 5.5"; the panel used Mistral Large 3 |
 
-## 7. Remaining limitations and unresolved evidence gaps (after D107; updated D108)
+## 7. Remaining limitations and unresolved evidence gaps (after D107; updated D108, D109)
 
 | Gap | Effect on the claims | What would close it | Status |
 |---|---|---|---|
-| No independent human labels | F1 is "automatically assessed validity"; F3 / F4 effectiveness is matcher- and evaluator-defined | the human-annotation study (C0–C7) | design revised (D108); execution needs approval |
+| No independent human labels | the automated-validity gain cannot be called a semantic-validity gain; F3 effectiveness is matcher- and Evaluator-defined | validity-first human study (D109; recommended option: validity-only, 606 items, ≈ 38 person-hours) | protocol ready; execution needs approval |
 | Validity gain located in heuristic rule stages (D108) | the human-meaningful size of the validity gain is unknown | human study, stratum DR (rule-rejected outputs) | in the study design |
 | Held-out Evaluator (Llama 3.3 70B) replies stored only as scores | humans cannot check the RL-P4a held-out effectiveness labels directly; the matcher check uses panel replies | a paid re-read (not proposed) | stated |
 | No sealed test set (`test_in`, `test_x` never built) | every result is development or reused held-out data | RL-P4e ($18 protected) | not planned; closed with effectiveness RL |
@@ -170,6 +170,6 @@ Documents and artifacts disagree in these places; the manuscript must use the ar
 | RL-P4R9 manipulation failed; stage 2 sealed | the causal question about controlled generation stays open | a design whose manipulation passes, then stage 2 | closed (D104); stage 2 stays sealed |
 | Decompositions are post hoc and conditional on validity | F1 attribution and F3 "flat effectiveness" are descriptive | a pre-registered decomposition in a new study | stated as post hoc |
 | Reward-signal shares are specific to R0 (and R1 on DEV) | F2 must not be generalized | — | scoped in the text |
-| Literature review not exhaustive (132 verified works, 110 at abstract level; DBLP / Semantic Scholar blocked for part of the search) | novelty statements limited to "to our knowledge" for N1–N3 | citation-graph pass from RIPRAG, Thorne et al., GDPO; re-run before submission | review done (D108); follow-up recommended |
+| Literature coverage (156 verified works; 17 read in full; one-hop citation graph from six seeds) | novelty limited to "to our knowledge" for N1–N3; the stage pattern (N2) is implicit in Thorne et al. | re-run forward searches before submission; read the excluded Zenodo item | full text and citation graph done (D109) |
 | Evaluator panel shares a family with a held-out judge (Mistral) | the panel is not fully independent of validity judging | — | stated |
 | Byte-reproducibility of older reports depends on the Python version | numbers unaffected; byte checks need the recorded interpreter | — | recorded (§3) |

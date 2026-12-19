@@ -101,6 +101,17 @@ def test_annotation_power_reproduces_and_s0_matches_the_automatic_gain():
         A["rl_p4a"]["grpo1_vs_base1"]["hierarchical"]["delta_validity_pp"]["est"]
     for m in ("original", "grpo"):
         assert abs(sum(d["strata"][m]["share"].values()) - 1) < 1e-3
+    # D109 validity-first designs: parseable-stage shares sum to 1; the automated parseable gain matches the records
+    v = d["d109_validity_first"]
+    for m, ops in v["parseable_weights"].items():
+        for op, w in ops.items():
+            assert abs(w["DR"] + w["JF"] + w["JP"] - 1) < 1e-3, (m, op)
+    for row in v["designs"].values():
+        assert row["validity_items"] == sum(sum(c.values()) for c in row["cells"].values())
+        for s in row["scenarios"].values():
+            assert s["deff=1.25"]["ci95_halfwidth_pp"] >= s["deff=1.0"]["ci95_halfwidth_pp"]
+    assert v["automated_delta_population_pp"] == \
+        A["rl_p4a"]["grpo1_vs_base1"]["hierarchical"]["delta_validity_pp"]["est"]
 
 
 def test_reward_signal_matches_the_phase1_audit():

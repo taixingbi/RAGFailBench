@@ -4,6 +4,11 @@
 validity gain by stage) was added, the per-operator figure becomes Figure 3b, and Figure 5's legend was moved off
 the data. Captions, intended claims, overstatement checks and placement:
 [PAPER3_FIGURE_REVIEW.md](PAPER3_FIGURE_REVIEW.md).
+**D109:**
+- Both decompositions are central. Manuscript Figure 2 is `fig3_decomposition_summary`, now labelled "automated
+  validity"; manuscript Figure 3 is the new `fig3c_validity_stages_by_operator`.
+- The budget curves move to the appendix.
+- The numbering map is in the outline.
 - `python scripts/paper3_figures.py` writes Figures 1–7 (PDF, PNG, data CSV) to `reports/paper3/figures/` and
   Tables 2–6 (Markdown, LaTeX) to `reports/paper3/tables/`.
 - It reads only committed JSON. The data CSVs and tables are byte-checked by `tests/test_paper3_manuscript.py`.

@@ -1,36 +1,30 @@
-# Paper 3 — Novelty assessment (D108)
+# Paper 3 — Novelty assessment (D109; supersedes the D108 version, which is kept in Git as e238bfd)
 
-**Basis:** the verified review ([PAPER3_LITERATURE_REVIEW.md](PAPER3_LITERATURE_REVIEW.md), 132 works) and the
-matrix ([PAPER3_RELATED_WORK_MATRIX.md](PAPER3_RELATED_WORK_MATRIX.md)). Keys refer to
-[paper3_references.bib](paper3_references.bib).
+**Basis:**
+- the verified review ([PAPER3_LITERATURE_REVIEW.md](PAPER3_LITERATURE_REVIEW.md); 156 works, all matched to their
+  arXiv or DOI record);
+- the D109 full-text verification and citation-graph search
+  ([PAPER3_LITERATURE_FULLTEXT_D109.md](PAPER3_LITERATURE_FULLTEXT_D109.md));
+- the matrix ([PAPER3_RELATED_WORK_MATRIX.md](PAPER3_RELATED_WORK_MATRIX.md)).
 
-**Rule (CLAUDE.md, author's instruction):** no "first" claim unless the literature supports it. The search was broad
-but not exhaustive, so even the items marked "not found" below are written with "to our knowledge" and never as
-"first". The recommended wording is final only after the author's review.
+Keys refer to [paper3_references.bib](paper3_references.bib).
 
-## 1. Summary
+**Rules:**
+- No "first" claim.
+- Priority is never claimed only because a search found no equivalent study.
+- Where nothing equivalent was found, the wording is "to our knowledge", and it names what was checked: full texts of
+  the closest works, plus a backward and forward citation search of about 660 records from six seeds.
 
-| | Count |
-|---|---|
-| Candidate claims assessed | 14 |
-| Ruled out: prior work already shows it | 7 |
-| Narrowed: mechanism known; Paper 3 adds a quantification in a new setting | 4 |
-| Not found in the verified literature ("to our knowledge" wording) | 3 |
+## 1. What changed in D109
 
-**Overall position.** Paper 3 is an **empirical study**, not a method paper:
-- Its method (an RL / GRPO-trained generator of RAG failure evidence) has direct precedents.
-- Most of its individual phenomena (reward-component dominance, zero-variance groups, RL narrowing toward what the
-  base model already does, evaluator disagreement, order sensitivity, weak transfer of proxy selection) are known in
-  other settings.
-- What appears new is the **measurement design and the decomposition** that brings these together for failure-evidence
-  generation:
-  - an exact split of the held-out yield gain into validity and effectiveness given validity;
-  - the stage-wise location of the validity gain;
-  - the link to the tier structure of the within-group reward variance;
-  - all evaluated with held-out judges, Evaluators and retrievers, pre-registered gates, and the nulls reported.
-
-**Effect on the approved title and narrative.** None. The title makes no novelty claim. F1–F4 stand as findings. The
-introduction's contribution list must be worded as in §4.
+| Item | D108 | D109, after full text and the citation graph |
+|---|---|---|
+| Positioning | RL failure generator + findings | **empirical decomposition of what RL improves**; the generator is the testbed |
+| (a) validity × effectiveness-given-validity split of an RL generator's held-out gain | not found (abstract-level) | **not found in full text** of RIPRAG, VerTox, ReGENT, CREEP, Confundo, Thorne et al., SPICE, or in the citation graph |
+| (b) validity gain located in format / rule stages | not found | **pattern implicit in prior data.** Thorne et al.'s Tables 2 and 5 imply that their PPO validity gain came from the rule critics while LLM-judged answerability stayed flat (lead-verified, our derivation). The stage-level pattern is therefore not claimed as new; only the explicit decomposition with CIs is |
+| (c) tier-wise reward-variance share | mechanism known (GDPO, SAW) | **the analysis type is also known** (MO-GRPO, DARA, CONCUR, TAG); only the specific measurement in this setting is Paper 3's |
+| (d) held-out evaluation | not assessed separately | **partly done** (Confundo: unseen retrievers and generator LLMs for a GRPO RAG poisoner; VerTox; AdvGRPO); held-out validity judges are not found |
+| GDPO and R0 | "R0 already gated as GDPO recommends" | **wrong, corrected**: GDPO gates the easy reward on the hard one, and R0 gates the hard effect term on the easy validity tier |
 
 ## 2. Claim-by-claim assessment
 
@@ -38,78 +32,81 @@ introduction's contribution list must be worded as in §4.
 
 | # | Candidate claim | Prior work | Verdict |
 |---|---|---|---|
-| R1 | First RL- or GRPO-trained generator of RAG failure / adversarial evidence | `xi2026riprag` (RIPRAG, Findings ACL 2026), `huang2026vertox` (VerTox, EMNLP 2026), `song2025silent` (ReGENT, Findings ACL 2025), `liu2026inference` (CREEP / MA-GRPO, preprint) | **ruled out.** Position against RIPRAG, the closest work: it trains a generator of wrong-answer documents with RL from black-box feedback. Its ablation shows GRPO-style group normalization doing much worse than its batch normalization |
-| R2 | First RL-trained generator of evaluation or test data that makes models fail | `thorne2024increasing` (PPO question generator, LLM answerability judges, human evaluation), `perez2022red`, `hong2024curiosity`, `zhao2025diverct`, `liu2025spice`, `lee2026learning`, `wang2025coevolving` | **ruled out.** Thorne et al. also report that invalid items dominate, a precursor of F1's validity theme; cite it |
-| R3 | First to show that generated misleading / conflicting evidence changes LLM answers, or to validate it behaviorally | `zou2025poisonedrag`, `xie2024adaptive`, `pan2023risk`, `wu2024clasheval`, `ming2025faitheval`, `su2024conflictbank` | **ruled out** |
-| R4 | First to distinguish validity from adversarial effectiveness | `kiela2021dynabench`, `sung2025your` (AdvScore), `li2025autobencher` | **ruled out** as a distinction. Paper 3's contribution is the decomposition, see N1 |
-| R5 | First to show that evaluators or models disagree on which inputs cause failures, or that adversarial selection on one model transfers poorly | `phang2022adversarially`, `bartolo2020beat`, `zeng2025worse` (RAGuard, cross-model κ 0.65–0.79), `samvelyan2024rainbow`, `gao2023scaling` | **ruled out.** Contrast with strong-transfer results (`zou2023universal`): optimized suffixes are not natural-language evidence |
-| R6 | First to show order sensitivity, non-determinism or matcher dependence of LLM evaluation | `liu2024lost`, `wang2024large`, `shi2024judging`, `atil2024nondeterminism`, `yagubyan2026coin`, `kamalloo2023evaluating`, `dahal2026prevented`, `souly2024strongreject` | **ruled out** |
-| R7 | First to show that RL improves single-sample performance while best-of-N of the base model remains competitive | `yue2025does`, `gui2024bonbon`, `beirami2025theoretical`, `brown2024large`, `gao2023scaling` | **ruled out** as a phenomenon. Paper 3's GRPO@4 vs base@8 at matched sample budget is an instance |
+| R1 | First RL- or GRPO-trained generator of RAG failure / adversarial evidence | `xi2026riprag`, `huang2026vertox`, `song2025silent`, `liu2026inference`, `hu2026confundo` | **ruled out.** Present the generator as the testbed |
+| R2 | First RL-trained generator of evaluation or test data | `thorne2024increasing`, `perez2022red`, `hong2024curiosity`, `zhao2025diverct`, `liu2025spice`, `lee2026learning` | **ruled out** |
+| R3 | First behavioral validation of generated misleading evidence | `zou2025poisonedrag`, `xie2024adaptive`, `su2024conflictbank`, `ming2025faitheval` | **ruled out** |
+| R4 | First to distinguish validity from adversarial effectiveness | `kiela2021dynabench`, `sung2025your`, `li2025autobencher`; Thorne et al. report the valid count next to accuracy on valid items | **ruled out** as a distinction |
+| R5 | First to show evaluator disagreement or weak transfer of adversarial selection | `phang2022adversarially`, `zeng2025worse`, `samvelyan2024rainbow` (judge-specific overfitting; ≈ 50% transfer), `gao2023scaling` | **ruled out** |
+| R6 | First to show order sensitivity, non-determinism or matcher dependence | `liu2024lost`, `wang2024large`, `atil2024nondeterminism`, `dahal2026prevented`, `kamalloo2023evaluating` | **ruled out** |
+| R7 | First to show RL single-sample gains with a competitive base best-of-N | `yue2025does`, `gui2024bonbon`, `brown2024large` | **ruled out** |
+| R8 | First held-out evaluation of an RL-trained RAG adversarial generator | `hu2026confundo` (unseen retrievers and generator LLMs), `huang2026vertox` (other rankers, out-of-domain sets) | **ruled out** |
+| R9 | First observation that RL gains in a data generator come from rule compliance rather than semantic quality | implicit in `thorne2024increasing` (Tables 2 and 5); related: `xin2025surrogate`, `singhal2024long`, `abhinav2026scrutinizing` | **ruled out** as a phenomenon |
 
-### Narrowed (mechanism known; Paper 3 quantifies it in a new setting)
+### Narrowed (known mechanism; Paper 3 measures it in this setting)
 
 | # | Claim | Prior work | Allowed wording |
 |---|---|---|---|
-| Q1 | Reward-signal imbalance (F2): the validity tier carries ≥ 97% of within-group reward variance; the effect term carries 0.3–1.8% | `liu2026gdpo` (GDPO: summed rewards collapse; the easier reward is maximized regardless of weights; recommends gating), `he2026saw` (per-component variance diagnosis), `razin2024vanishing`, `razin2025what` (low reward variance teaches poorly), `yu2025dapo`, `le2026noprompt`, `he2026advantage` (zero-variance groups) | "Consistent with analyses of reward variance (Razin et al.) and multi-reward GRPO (GDPO; SAW), we quantify, for a validity-gated tiered reward in failure-evidence generation, how within-group variance divides across tiers." Never "we identify" or "we discover" |
-| Q2 | Zero-variance groups are frequent (12–37% of groups by operator) | DAPO, RL-ZVP, ACR, Foster et al. | reported as a measurement, citing DAPO |
-| Q3 | The validity gain lies in format and rule-based checks, with the judge stage flat (D108) | `xin2025surrogate` (format and length terms dominate early GRPO), `singhal2024long` (RL gains explained by length), `shao2025spurious` | "As in other RL settings where easy surface criteria dominate early gains (Xin et al.; Singhal et al.), the validity gain is concentrated in the format and rule-based stages." The stage-wise measurement is Paper 3's own, but the pattern is not new |
-| Q4 | Effectiveness labels for generated RAG evidence are Evaluator-specific and order-sensitive; held-out selection recovers little of the in-sample headroom (F3) | R5, R6 sources; `stroebl2026limits`, `huang2025best` (imperfect verifiers bound best-of-N) | "We measure, for RL-generated RAG failure evidence, …"; cite RAGuard and Phang et al. as the closest precedents |
+| Q1 | Reward-signal learnability: ≥ 97% of within-group variance from the validity tier; effect term 0.3–1.8% | `liu2026gdpo`, `he2026saw`, `ichihara2025mogrpo`, `zheng2026make`, `leng2026concur`, `li2026multireward`, `razin2024vanishing`, `razin2025what`, `xi2026riprag` (qualitative), `yu2025dapo` | "Consistent with analyses of reward variance and multi-reward GRPO (Razin et al.; GDPO; MO-GRPO; DARA; CONCUR), we measure, for a validity-gated tiered reward in failure-evidence generation, the share of within-group reward variance carried by each tier." Do not imply a new analysis method |
+| Q2 | Zero-variance groups 12–37% by operator | DAPO, RL-ZVP, ACR, DARA (active-group density) | reported as a measurement |
+| Q3 | Cross-Evaluator reproducibility of effectiveness for generated RAG evidence | R5, R6 sources | "We measure, for RL-generated RAG failure evidence, …" |
+| Q4 | Held-out validity judges combined with a held-out Evaluator and retrievers | Confundo, VerTox (no held-out validity judges) | describe as a protocol feature, not a contribution claim |
 
-### Not found in the verified literature (allowed with "to our knowledge")
+### Supported with qualified wording (not found after full text and citation graph)
 
-| # | Claim | Search result | Allowed wording |
+| # | Claim | Evidence of absence (scope) | Allowed wording |
 |---|---|---|---|
-| N1 | An exact decomposition of an RL generator's held-out yield gain into validity and effectiveness given validity, with confidence intervals and held-out judges, Evaluators and retrievers | not found. RIPRAG, VerTox, ReGENT and Thorne et al. report end-task success, not this split. Yue et al. split pass@1 vs pass@k, a different decomposition | "To our knowledge, prior work on RL-trained failure or adversarial generators has not separated the yield gain into validity and effectiveness given validity." Avoid "first" |
-| N2 | A validity-stage split (format / deterministic rules / judges) showing that the judges' acceptance of rule-passing outputs did not change | not found | only as part of N1, as a measurement detail; no separate novelty claim |
-| N3 | The combination: the tier structure of the training-group reward variance linked to the held-out decomposition, under pre-registered gates, with the formal null and inconclusive outcomes of two repair attempts reported | not found as a combination; each element has precedents | "This combination of analyses lets us …"; frame it as a contribution of evidence, not of method |
+| N1 | An exact decomposition of an RL generator's held-out yield gain into validity and effectiveness given validity, with CIs | absent in the full texts of the nine closest works; CREEP has precondition × conditional metrics but does not split its RL gain; Thorne et al. report the components side by side without combining or decomposing them; nothing in the six-seed citation graph | "To our knowledge, prior RL-trained RAG failure and adversarial generators report end-task success without separating validity from effectiveness given validity (we checked the full texts of …)." Never "first" |
+| N2 | An **explicit** stage-level decomposition (format / rules / judges) of an automated-validity gain, with seed and page CIs, held-out judges and three operators | the pattern is implicit in Thorne et al.'s numbers; no work states or tests it | "We make explicit a pattern that can also be read from earlier reported numbers (Thorne et al., 2024): …" |
+| N3 | Linking the tier-wise reward signal to the held-out decomposition, under pre-registered gates, with formal null and inconclusive outcomes | each element has precedents; the combination was not found | frame it as a contribution of evidence |
 
-## 3. Contrary or qualifying evidence the paper must address
+## 3. Contrary or qualifying evidence to address in the paper
 
-| Source | What it means for Paper 3 | Where to address it |
+| Source | Implication | Where |
 |---|---|---|
-| `zou2025poisonedrag`: ASR ≥ 0.9 across 8 LLMs | generated wrong-answer evidence can be highly effective. Paper 3's lower effectiveness must be explained by setup differences (5 passages per question, the question prepended, substring scoring, effectiveness-filtered generation), not presented as a general limit | §2, §8 |
-| `zou2023universal`, `angell2026jailbreak`: strong attack transfer | weak transfer is not universal | §8, one sentence |
-| RIPRAG's normalization ablation (group vs batch normalization) | supports F2's mechanism but suggests a remedy Paper 3 did not test (batch-level normalization) | §7, §10 implications |
-| `liu2026gdpo`: gating the easier reward is the recommended fix | Paper 3's R0 is already gated, and validity still dominates. This qualifies GDPO's remedy for this setting, but Paper 3 did not run GDPO; state it, do not claim GDPO would fail | §7 |
-| `agrawal2026gepa`: prompt evolution beats GRPO with far fewer rollouts | non-RL alternatives are strong. Paper 3's prompt-optimization baselines (RL-P3b) are limited, and GEPA itself was not run | §2, §10 |
-| Rainbow Teaming: the abstract reports high transferability; the body reports judge-specific gains | cite both, never only the convenient half | §2 |
-| D108: SHN effect given validity +5.0 [1.0, 9.2] (strict, @1) | contrary evidence within Paper 3: effectiveness did improve for the retrieval-based operator | §6 / §8; Figure 3b caption |
+| `zou2025poisonedrag`: ASR ≥ 0.9 across 8 LLMs | generated evidence can be highly effective; explain Paper 3's lower effectiveness by setup (5 passages, the question prepended, substring scoring, effectiveness-filtered generation) | §2, §8 |
+| `hu2026confundo`: GRPO poison transfers to unseen retrievers and LLMs | RL can produce transferable effect, with substring success and degenerate repetition. This contrasts with Paper 3's flat evaluator-based effectiveness under validity constraints; a likely reason is that Confundo has no validity requirement | §2, §8 |
+| `huang2026vertox`: RL gains are retrieval-rank gains under transfer | parallels Paper 3's SHN (retrieval-based) result; supports scoping the null to evaluator-based operators | §8 |
+| `xi2026riprag`: group normalization fails (ASR 0.72 vs 0.17 on NQ) | a remedy Paper 3 did not test (batch normalization) | §9, §11 |
+| `liu2026gdpo`, `leng2026concur`: gating direction matters | R0 gates the hard term on the easy one; GDPO and CONCUR address the reverse case. Paper 3 cannot say whether their remedies would help here | §9 |
+| `agrawal2026gepa`: prompt evolution beats GRPO | non-RL alternatives are strong; Paper 3's prompt-optimization baselines are limited | §2, §11 |
+| `abhinav2026scrutinizing`: GRPO RAG generators game reference-free judges | supports not reading automated gains as semantic gains; motivates the human protocol | §7 |
+| `samvelyan2024rainbow`: "highly transferable" (abstract) vs ≈ 50% transfer and judge overfitting (body) | cite both halves | §2 |
+| Paper 3's own SHN strict result, +5.0 [1.0, 9.2] | effectiveness did improve for the retrieval-based operator at one sample | §8 |
 
-## 4. Recommended contribution statements (for the introduction)
+## 4. Recommended contribution statements
 
-Replace the D107 contribution list with:
-1. **An empirical evaluation** of GRPO for generating RAG failure evidence across three operators and three seeds,
-   with held-out judges, Evaluator and retrievers and a pre-registered primary endpoint (+6.78 pp
-   valid-and-effective yield at best-of-4 vs best-of-8).
-2. **A decomposition** of the yield gain into validity and effectiveness given validity, and of the validity gain
-   into format, rule-based and judge stages. It shows that the gain is a validity gain located in the format and
-   rule stages, with no improvement detected in effectiveness given validity for the two Evaluator-based operators.
-   To our knowledge, this split has not been reported for RL-trained failure or adversarial generators.
-3. **A reward-signal analysis** that quantifies, for a validity-gated tiered reward, the share of within-group
-   variance carried by each tier. It is consistent with known reward-variance and multi-reward GRPO effects (Razin
-   et al.; GDPO; SAW) and explains why effectiveness was hard to learn under the tested reward.
-4. **A measurement study** of behavioral effectiveness for generated RAG evidence: cross-Evaluator agreement,
-   order sensitivity and held-out selection transfer, which extends evidence previously reported for judges and
-   adversarial sets (Phang et al.; RAGuard) to this setting.
-5. **Pre-registered tests of two repairs** (matcher refinement, controlled generation), reported with their formal
-   negative and inconclusive outcomes.
+These are the D109 outline's contributions; this section is the reference wording:
+1. A decomposition of what RL improves in RAG failure generation: held-out yield = automated validity × effectiveness
+   given validity. To our knowledge this split is not reported by the RL-trained RAG failure generators we read in
+   full.
+2. An explicit stage-level decomposition of automated validity (format, rules, judges) with CIs. It makes explicit a
+   pattern that is implicit in earlier reported numbers, and it comes with a pre-registered human protocol for
+   semantic validity.
+3. A tier-wise measurement of reward-signal learnability, consistent with the multi-reward GRPO literature.
+4. A measurement of cross-Evaluator reproducibility of behavioral effectiveness for generated RAG evidence.
+5. Pre-registered tests of two repairs, with formal negative and inconclusive outcomes.
 
-## 5. Wording rules for the manuscript
+## 5. Wording rules
 
-- Never: "first", "novel method", "we discover", "we identify for the first time", "RL cannot optimize
-  effectiveness", "RL does not improve effectiveness", "equivalent", or "reward hacking" (Paper 3 shows no
-  significant drop in the true target; Skalse et al.'s definition is not met).
-- Use: "to our knowledge", "we quantify", "consistent with", "in this setting", "under the tested reward designs".
-- §2 Related work must cite at least: RIPRAG, VerTox, ReGENT, CREEP (method precedents); Thorne et al., CRT, SPICE
-  (RL data generators); PoisonedRAG, ConflictBank, FaithEval (generated evidence and its behavioral validation);
-  GDPO, SAW, Razin et al., DAPO (reward signal); Phang et al., RAGuard, Gao et al. (transfer and agreement); Yue et
-  al., Gui et al. (RL vs best-of-N); GEPA (prompt optimization vs RL).
+- Never use "first", "novel method", "we discover", "for the first time" or "reward hacking" (Paper 3 shows no
+  significant drop in a true target), and never present the automated-validity gain as a semantic-validity gain.
+- Use "to our knowledge (we checked …)", "we make explicit", "we measure", "consistent with", "under the tested
+  configurations".
+- §2 must cite RIPRAG, VerTox, ReGENT, CREEP and Confundo (testbed precedents); Thorne et al. (an implicit stage
+  pattern); GDPO, MO-GRPO, DARA, CONCUR, SAW and Razin et al. (reward signal); Phang et al., RAGuard and Rainbow
+  Teaming (transfer); Yue et al. and Gui et al. (best-of-N); GEPA.
 
 ## 6. Limits of this assessment
 
-- **Coverage.** The search was not exhaustive: DBLP and Semantic Scholar were blocked for part of the session, and
-  citation graphs were not followed. A citation-graph pass from RIPRAG, Thorne et al. and GDPO is recommended before
-  submission.
-- **Depth.** 110 of the 132 entries are [V-abs]. A detail outside an abstract can exist without the review seeing it.
-  N1–N3 depend on such absences, which is why they are worded "to our knowledge".
-- **Recency.** Work appearing after 2026-12-19 is not covered. Re-run the search before submission.
+- **Coverage.**
+  - Citation graph: one hop from six seeds, plus one extra hop on Confundo.
+  - Forward citations of recent seeds are few (VerTox 0, Thorne 6).
+  - Venues of many 2026 preprints are unconfirmed, so they are cited as preprints.
+- **Depth.** 17 works were read in full: 10 by passes F and G, 7 in the citation graph. The rest are at abstract
+  level.
+- **Excluded pending verification:**
+  - "A Gated Bonus Is Not a Free One" (Zenodo; abstract seen via OpenAlex only), which is relevant to (c);
+  - two works known only from references.
+
+  Read them before submission.
+- **Recency.** Re-run the forward search on RIPRAG, Confundo and GDPO before submission.

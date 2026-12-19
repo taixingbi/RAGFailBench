@@ -1,4 +1,4 @@
-# Paper 3 — Figure review package (D108)
+# Paper 3 — Figure review package (D108; revised D109)
 
 For author review before drafting. Each figure has a draft caption, the claim it is meant to carry, the evidence
 status of that claim, an overstatement check, and a recommended placement. Numbers carry their registry IDs from
@@ -8,23 +8,28 @@ status of that claim, an overstatement check, and a recommended placement. Numbe
 - Rebuild: `python scripts/paper3_figures.py` (byte-stable; colour check in `palette_check.json`).
 - Status tags: **PR** = pre-registered, **PH** = post hoc, **HO** = held-out models, **AUTO** = automatic labels only.
 
-## Summary
+## Summary (D109 manuscript numbering)
 
-| # | File | Finding | Placement | Changed in D108 |
+D109 changes:
+- Both decompositions are central: manuscript Figures 2 and 3.
+- "Validity" is relabelled "automated validity" in every figure.
+- New Figure 3, the stages per operator.
+- Budget curves move to the appendix.
+
+| Manuscript # | File | Carries | Placement | Changed in D109 |
 |---|---|---|---|---|
 | 1 | `fig1_architecture` | setup | main | — |
-| 2 | `fig2_budget_curves` | F1 | main (appendix if space runs out) | — |
-| **3a** | `fig3_decomposition_summary` | **F1 headline: the decomposition** | **main, first results figure** | **new** |
-| 3b | `fig3_validity_vs_effect` | F1 / F3 per operator, including the contrary SHN evidence | main | caption only |
-| 4 | `fig4_reward_signal` | F2 | appendix (Table 4 carries the numbers) | — |
-| 5 | `fig5_evaluator_agreement` | F3 | main | legend moved off the data |
-| 6 | `fig6_selection_transfer` | F3 / F4 | main | — |
-| 7 | `fig7_rl_p4r9_controlled_generation` | F4 | appendix (Table 6 carries the outcome) | — |
+| **2** | `fig3_decomposition_summary` | **Decomposition 1 (a) and Decomposition 2 (b)** | **main, first results figure** | labels: "automated validity"; footnote: not human-validated |
+| **3** | `fig3c_validity_stages_by_operator` | **Decomposition 2 per operator** | **main** | **new** |
+| 4 | `fig3_validity_vs_effect` | effectiveness given validity per operator; SHN contrary evidence | main (appendix if space runs out, with the SHN text kept in §8) | label: "Δ autom. validity" |
+| 5 | `fig5_evaluator_agreement` | cross-Evaluator reproducibility | main | — |
+| 6 | `fig6_selection_transfer` | selection transfer | main | — |
+| A1 | `fig2_budget_curves` | registered endpoint by budget | appendix | moved from main |
+| A2 | `fig4_reward_signal` | reward-signal learnability (Table 4 in main) | appendix | — |
+| A3 | `fig7_rl_p4r9_controlled_generation` | RL-P4R9 (Table 6 in main) | appendix | — |
 
-The contextual bandit study stays in the appendix and has no figure in the main paper.
-
-If the venue allows only five main figures: 1, 3a, 3b, 5, 6, with Figure 2 moving to the appendix. Figure 3a must
-stay in the main paper, because it is the central result.
+The sections below keep their D108 file-based headings. The captions are updated to D109 wording where marked.
+The bandit study stays in the appendix, without a figure.
 
 ---
 
@@ -50,7 +55,7 @@ phases, not part of the RL-P4a replication.
 
 ---
 
-## Figure 2 — Valid-and-effective yield by sampling budget
+## Figure 2 → manuscript Figure A1 (appendix, D109) — Valid-and-effective yield by sampling budget
 
 ![Figure 2](../reports/paper3/figures/fig2_budget_curves.png)
 
@@ -73,16 +78,20 @@ original best-of-8: +6.78 pp [3.61, 9.95] (1.1). Other contrasts are post hoc.
 
 ---
 
-## Figure 3a — The decomposition (headline)
+## Figure 3a → manuscript Figure 2 — The two decompositions (headline)
 
 ![Figure 3a](../reports/paper3/figures/fig3_decomposition_summary.png)
 
-**Draft caption.** Where the gains come from. (a) The registered VE gain of GRPO best-of-4 over original
-best-of-8, +6.8 pp [3.6, 10.0] (1.1), splits exactly into a validity part, +8.1 pp [5.3, 10.9] (1.3d), and an
-effectiveness-given-validity part, −1.3 pp [−3.9, +1.4] (1.3e). (b) The single-sample held-out validity gain,
-+19.9 pp [16.1, 23.7] (1.3), splits exactly into output format, +8.9 pp (1.10a), deterministic checks, +11.1 pp
-(1.10b), and the held-out LLM judges, 0.0 pp [−1.0, +1.0] (1.10c). Among outputs that pass the deterministic checks,
-the held-out judges accept 92.0% for both models (1.10d, 1.10e). Additive Shapley splits, post hoc; seed + page
+**Draft caption (D109).** What GRPO improves.
+- (a) Decomposition 1. The registered gain in valid-and-effective yield of GRPO best-of-4 over original best-of-8,
+  +6.8 pp [3.6, 10.0] (1.1), splits exactly into an automated-validity part, +8.1 pp [5.3, 10.9] (1.3d), and an
+  effectiveness-given-validity part, −1.3 pp [−3.9, +1.4] (1.3e).
+- (b) Decomposition 2. The single-sample automated-validity gain, +19.9 pp [16.1, 23.7] (1.3), splits exactly into
+  format compliance, +8.9 pp (1.10a), deterministic-rule compliance, +11.1 pp (1.10b), and held-out LLM-judge
+  acceptance, 0.0 pp [−1.0, +1.0] (1.10c). The judges accept 92.0% of rule-passing outputs for both models (1.10d,
+  1.10e).
+
+Automated validity is not human-validated semantic validity. Additive Shapley splits, post hoc; seed + page
 bootstrap; RL-P4a, 3 seeds.
 
 **Claim carried.**
@@ -111,7 +120,31 @@ bootstrap; RL-P4a, 3 seeds.
 
 ---
 
-## Figure 3b — Per-operator decomposition
+## Figure 3c → manuscript Figure 3 — Automated-validity stages per operator (new, D109)
+
+![Figure 3c](../reports/paper3/figures/fig3c_validity_stages_by_operator.png)
+
+**Draft caption.** Decomposition 2 by failure operator (GRPO vs original, one sample per prompt, 195 prompts per
+operator, 3 seeds). The automated-validity gain is format compliance for conflicting evidence (+22.6 of +23.9 pp;
+1.10n), format and rule compliance for partial evidence (+7.7 and +11.7 pp; 1.10p, 1.10o), and rule compliance for
+semantic hard negatives (+16.8 pp; 1.10q). The held-out-judge part lies within ±1 pp for every operator (1.10r).
+Exact Shapley splits, post hoc; 95% seed + page bootstrap intervals.
+
+**Claim carried.** What GRPO learned differs by operator, but in every operator it is a checkable constraint
+(format or rules), not a change in judge acceptance.
+
+**Overstatement check.**
+- "Rules" are heuristics (length ranges, lexical topic overlap, kept-text ratio). A rules gain is not a semantic
+  gain until humans say so; the caption states "compliance".
+- Per-operator intervals are not corrected for multiplicity.
+- The judge bar for conflict (+0.5) is drawn in the lightest shade and is hard to see. Its value is printed, which
+  is intended.
+
+**Placement.** Main, §7, directly after Figure 2.
+
+---
+
+## Figure 3b → manuscript Figure 4 — Per-operator differences
 
 ![Figure 3b](../reports/paper3/figures/fig3_validity_vs_effect.png)
 
@@ -146,7 +179,7 @@ move to the appendix.
 
 ---
 
-## Figure 4 — Reward-signal imbalance
+## Figure 4 → manuscript Figure A2 — Reward-signal imbalance
 
 ![Figure 4](../reports/paper3/figures/fig4_reward_signal.png)
 
@@ -226,7 +259,7 @@ Partial: oracle +7.8 pp (5.1p).
 
 ---
 
-## Figure 7 — RL-P4R9 controlled generation
+## Figure 7 → manuscript Figure A3 — RL-P4R9 controlled generation
 
 ![Figure 7](../reports/paper3/figures/fig7_rl_p4r9_controlled_generation.png)
 

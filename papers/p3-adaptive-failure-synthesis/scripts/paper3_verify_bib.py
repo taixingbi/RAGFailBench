@@ -28,6 +28,7 @@ ATOM = "{http://www.w3.org/2005/Atom}"
 
 def norm(s: str) -> str:
     s = unicodedata.normalize("NFKD", s)
+    s = re.sub(r"\\[\'\"`^~=.]", "", s)                     # LaTeX accent commands, e.g. \'s
     s = re.sub(r"\\[a-zA-Z]+|[{}\\$]", "", s)
     s = "".join(c for c in s if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()

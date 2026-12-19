@@ -1,6 +1,6 @@
 # Paper 3 — Literature review (verified)
 
-**Status: D108, 2026-12-19.** This review supersedes `docs/LITERATURE_REVIEW.md` (P0, bandit direction) and
+**Status: D108, 2026-12-19; D109 addendum (full text, citation graph) after the per-paper entries.** This review supersedes `docs/LITERATURE_REVIEW.md` (P0, bandit direction) and
 `docs/rl/LITERATURE_REVIEW.md` (RL-P0) for the manuscript. Those files had items cited from memory ([M]) and are kept
 as historical records. Companion documents: [PAPER3_RELATED_WORK_MATRIX.md](PAPER3_RELATED_WORK_MATRIX.md),
 [PAPER3_NOVELTY_ASSESSMENT.md](PAPER3_NOVELTY_ASSESSMENT.md), BibTeX [paper3_references.bib](paper3_references.bib).
@@ -2116,6 +2116,30 @@ BibTeX key is given for each.
 - Remaining gap: GEPA does not study failure-evidence generation or a decomposition of validity vs effectiveness.
 - Effect on Paper 3 novelty: weakens. Any claim that RL is needed for this task must be tested against
   prompt-optimization baselines, which Paper 3 did only partly.
+
+
+## D109 addendum: full-text verification and citation graph (2026-12-19)
+
+Details, quotes and the search log: [PAPER3_LITERATURE_FULLTEXT_D109.md](PAPER3_LITERATURE_FULLTEXT_D109.md). The
+bibliography now has **156 verified entries**: 132 + 24 from the citation graph. All match their arXiv or DOI
+record, and all DOIs resolve.
+
+**Closest work, read in full.** Results by novelty question:
+
+| Novelty question | Result |
+|---|---|
+| (a) decomposing an RL generator's held-out gain into validity and effectiveness given validity | **not found** in RIPRAG, VerTox, ReGENT, CREEP, Thorne et al., SPICE, GDPO, SAW, Confundo, or the ≈ 660 screened citation-graph records |
+| (b) locating a validity gain in format / rule stages vs semantic judgement | **not done explicitly by anyone; the pattern exists in earlier data.** Thorne et al.'s Tables 2 and 5 imply that their PPO validity gain (0.49 → 0.54) came from the rule critics while LLM-judged answerability stayed flat (0.64 → 0.62); the authors read it as learning question quality. "Scrutinizing the Scrutinizer" (2026) shows GRPO / GDPO-trained RAG *answer* generators gaming reference-free judges, with a format penalty raising verbatim copying |
+| (c) tier-wise reward-variance quantification for a validity-gated reward | **the analysis type exists.** MO-GRPO: GRPO optimizes the higher-variance rewards. DARA: each reward's "advantage energy" share tracks its active-group density. CONCUR: gated auxiliary rewards and per-task shares of squared advantages. TAG: the more reliably obtained reward dominates. GDPO; SAW; Razin et al. Paper 3's exact measurement (variance share by validity tier of one scalar tiered reward, in a failure generator) was not found, so it is presented as a diagnostic applied to a new setting |
+| (d) held-out evaluation of an RL-trained failure generator | **partly done.** Confundo trains a GRPO RAG poison generator and tests on unseen retrievers and generator LLMs. VerTox transfers to other rankers. AdvGRPO evaluates held-out defenders with a separate classifier. None uses held-out **validity judges**, and none combines held-out judges, Evaluator and retrievers |
+
+**Corrections to earlier Paper 3 text found in this pass:**
+- GDPO's recommended gate is the reverse of R0's (see the companion file).
+- Rainbow Teaming's transfer: the abstract says "highly transferable", while §4.1 reports transfer ASR averaging about
+  50% of the original target's and depending on the pairing. Its App. E.4 attributes Llama-Guard-specific gains to
+  overfitting, "indicative of reward hacking". Both are cited.
+- RIPRAG: without batch normalization, ASR on NQ falls from 0.72 to 0.17 (Table 3). Its own case study shows
+  prompt-injection-style documents under an effect-only reward.
 
 ---
 

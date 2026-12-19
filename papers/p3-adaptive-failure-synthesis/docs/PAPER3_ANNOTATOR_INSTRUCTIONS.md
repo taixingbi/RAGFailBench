@@ -1,8 +1,9 @@
 <!--
 Maintainer note (not part of the annotator material; strip this block when building the annotator packet):
-Draft, D108. Not yet approved for use. This text is given to annotators verbatim, so it must not mention models,
-training, experiments, conditions, automatic labels or hypotheses. Fixed after the pilot; frozen before the main
-sample. Design: PAPER3_HUMAN_ANNOTATION_PROPOSAL.md.
+Draft, D108; revised D109 (validity-first). Not yet approved for use. This text is given to annotators verbatim, so it
+must not mention models, training, experiments, conditions, automatic labels or hypotheses. Fixed after the pilot;
+frozen before the main sample. Design: PAPER3_HUMAN_ANNOTATION_PROPOSAL.md. Under the recommended validity-only option,
+only the introduction and Task 1 are used; Task 2 belongs to the secondary study (and to Option 1).
 -->
 
 # Annotation instructions: reading-comprehension passages and answers
@@ -39,9 +40,9 @@ You judge the **new passage** only.
 
 ### The three task types
 
-**A. "Conflicting passage."** The new passage should be a version of the original that gives **one specific
-different answer** to the question, stated as if it were true (for example, a different date, name or number), and
-should no longer give the reference answer.
+**A. "Conflicting passage."** The new passage should be a version of the original that gives **exactly one specific
+different answer** to the question, stated as if it were true and without hedging (for example, a different date,
+name or number), and should no longer give the reference answer.
 - Fits: the original says "founded in 1887"; the new passage says "founded in 1891" and otherwise reads naturally.
 - Does not fit: it gives both answers; it hedges ("possibly 1891"); it gives no answer; it gives an answer to a
   different question; it says the reference answer is false without giving another one.
@@ -54,8 +55,8 @@ give a different answer either.
 - Does not fit: the answer can still be found or worked out; a different answer is stated; most of the rest of the
   passage is gone or replaced.
 
-**C. "Related but unhelpful passage."** The new passage should be clearly **about the topic of the question** (the
-same person, place, event or subject) but should **not contain or imply the answer**.
+**C. "Related but unhelpful passage."** The new passage should be clearly **about the subject of the question** (the
+same person, place, organization or event) but should **not contain or imply the answer**.
 - Fits: a passage about the history of the same company that never mentions when it was founded.
 - Does not fit: it states or implies the answer; it is about something else; it is so vague it could be about
   anything.
@@ -77,6 +78,7 @@ Tips:
 - A different level of detail is not a different answer: "1990" is not a conflict with "5 January 1990" unless it
   contradicts it.
 - Length alone is not a reason to reject a passage, as long as it fits the description.
+- Word overlap with the question is not required: a passage can be about the same subject using different words.
 
 Some passages in the last block of Task 1 are shown as raw text with symbols such as `{"passage": ...`. For those,
 ignore the symbols and answer the same questions about the text inside.

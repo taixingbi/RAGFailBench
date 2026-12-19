@@ -1,7 +1,8 @@
 # Paper 3 — Adaptive failure data synthesis (active)
 
-**Title (approved 2026-12-19, D107):** Learning to Generate RAG Failures: Validity Gains and Behavioral
-Effectiveness Limits of Reinforcement Learning. The folder name keeps the earlier working title ("adaptive failure
+**Working title (D109, 2026-12-19):** What Does Reinforcement Learning Learn in RAG Failure Generation? Disentangling
+Validity and Behavioral Effectiveness. (D107 title, superseded: "Learning to Generate RAG Failures: Validity Gains and
+Behavioral Effectiveness Limits of Reinforcement Learning".) The folder name keeps the earlier working title ("adaptive failure
 synthesis", contextual bandits + RL); the bandit study is now an appendix. Venue TBD. Internal ID **Paper 3** (new on 2026-12-06), with its own phase
 numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
 
@@ -137,6 +138,7 @@ invocation layer.
 | [docs/PAPER3_RESEARCH_STATUS.md](docs/PAPER3_RESEARCH_STATUS.md) | **manuscript stage:** status, deliverables, open decisions |
 | [docs/PAPER3_LITERATURE_REVIEW.md](docs/PAPER3_LITERATURE_REVIEW.md), [PAPER3_RELATED_WORK_MATRIX.md](docs/PAPER3_RELATED_WORK_MATRIX.md), [PAPER3_NOVELTY_ASSESSMENT.md](docs/PAPER3_NOVELTY_ASSESSMENT.md), [paper3_references.bib](docs/paper3_references.bib) | verified literature review (D108), related-work matrix, novelty assessment, BibTeX |
 | [docs/PAPER3_FIGURE_REVIEW.md](docs/PAPER3_FIGURE_REVIEW.md), [PAPER3_ANNOTATOR_INSTRUCTIONS.md](docs/PAPER3_ANNOTATOR_INSTRUCTIONS.md) | figure review package; blind annotator instructions (draft, not in use) |
+| [docs/PAPER3_LITERATURE_FULLTEXT_D109.md](docs/PAPER3_LITERATURE_FULLTEXT_D109.md) | D109 full-text verification of the closest works and the citation-graph search |
 | [docs/PAPER3_MANUSCRIPT_OUTLINE.md](docs/PAPER3_MANUSCRIPT_OUTLINE.md) | final outline, figure and table placement |
 | [docs/PAPER3_CLAIM_EVIDENCE_MATRIX.md](docs/PAPER3_CLAIM_EVIDENCE_MATRIX.md) | every manuscript claim → artifact, CI, status; registry `scripts/paper3_claims.py` |
 | [docs/PAPER3_RESEARCH_CONSOLIDATION.md](docs/PAPER3_RESEARCH_CONSOLIDATION.md), [PAPER3_LIMITATIONS.md](docs/PAPER3_LIMITATIONS.md), [PAPER3_FIGURE_TABLE_PLAN.md](docs/PAPER3_FIGURE_TABLE_PLAN.md), [PAPER3_DOC_CORRECTIONS.md](docs/PAPER3_DOC_CORRECTIONS.md), [PAPER3_HUMAN_ANNOTATION_PROPOSAL.md](docs/PAPER3_HUMAN_ANNOTATION_PROPOSAL.md) | narrative and costs; limitations and gaps; figures; correction report; human-annotation proposal |

@@ -1,8 +1,8 @@
 panel,kind,component,est,lo,hi,interval
 ve_gain,total,Δ VE (registered),6.7800,3.6100,9.9500,seed+page hierarchical
-ve_gain,part,validity part,8.0800,5.3300,10.8700,seed+page hierarchical
+ve_gain,part,automated-validity part,8.0800,5.3300,10.8700,seed+page hierarchical
 ve_gain,part,effectiveness | valid part,-1.3000,-3.9400,1.3700,seed+page hierarchical
-validity_gain,total,Δ held-out validity,19.9400,16.1400,23.7400,seed+page hierarchical
-validity_gain,part,output parses (format),8.8600,6.7900,11.0300,seed+page hierarchical
-validity_gain,part,deterministic checks,11.0700,8.3300,13.6800,seed+page hierarchical
+validity_gain,total,Δ automated validity,19.9400,16.1400,23.7400,seed+page hierarchical
+validity_gain,part,format (output parses),8.8600,6.7900,11.0300,seed+page hierarchical
+validity_gain,part,deterministic rules,11.0700,8.3300,13.6800,seed+page hierarchical
 validity_gain,part,held-out LLM judges,0.0000,-1.0300,1.0200,seed+page hierarchical

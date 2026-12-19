@@ -1,6 +1,7 @@
 {
  "artifacts": [
   "reports/p2/p2_summary.json",
+  "reports/paper3/annotation_power.json",
   "reports/paper3/decomposition.json",
   "reports/rl_p3a/final.json",
   "reports/rl_p3b/results.json",
@@ -19,7 +20,7 @@
   "reports/rl_p4r8/analysis.json",
   "reports/rl_p4r9/stage1_analysis.json"
  ],
- "claims": 170,
+ "claims": 176,
  "failed": 0,
  "results": [
   {
@@ -351,6 +352,42 @@
    "id": "1.10m",
    "ok": true,
    "value": 0.2131
+  },
+  {
+   "expected": 22.56,
+   "id": "1.10n",
+   "ok": true,
+   "value": 22.56
+  },
+  {
+   "expected": 11.68,
+   "id": "1.10o",
+   "ok": true,
+   "value": 11.68
+  },
+  {
+   "expected": 7.72,
+   "id": "1.10p",
+   "ok": true,
+   "value": 7.72
+  },
+  {
+   "expected": 16.8,
+   "id": "1.10q",
+   "ok": true,
+   "value": 16.8
+  },
+  {
+   "expected": 0.54,
+   "id": "1.10r",
+   "ok": true,
+   "value": 0.54
+  },
+  {
+   "expected": 10.51,
+   "id": "1.10s",
+   "ok": true,
+   "value": 10.51
   },
   {
    "expected": 12.48,

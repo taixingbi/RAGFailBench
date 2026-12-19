@@ -1,0 +1,13 @@
+operator,part,est,lo,hi,interval
+conflict_evidence,total,23.8700,18.4900,29.5400,seed+page hierarchical
+conflict_evidence,format,22.5600,17.6300,27.8800,seed+page hierarchical
+conflict_evidence,rules,0.7700,-1.5300,2.9600,seed+page hierarchical
+conflict_evidence,judges,0.5400,-1.6000,2.7600,seed+page hierarchical
+partial_evidence,total,19.0400,11.3200,26.4400,seed+page hierarchical
+partial_evidence,format,7.7200,4.9600,10.7600,seed+page hierarchical
+partial_evidence,rules,11.6800,4.5400,18.4700,seed+page hierarchical
+partial_evidence,judges,-0.3500,-1.8200,1.0600,seed+page hierarchical
+semantic_hard_negative,total,16.9000,13.2500,20.6200,seed+page hierarchical
+semantic_hard_negative,format,0.2000,0.0300,0.4100,seed+page hierarchical
+semantic_hard_negative,rules,16.8000,13.2600,20.4000,seed+page hierarchical
+semantic_hard_negative,judges,-0.0900,-0.9700,0.8200,seed+page hierarchical

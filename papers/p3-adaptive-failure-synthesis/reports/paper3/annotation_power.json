@@ -5,6 +5,821 @@
   "FI counted as invalid by construction",
   "scenario shares are hypothetical, chosen before any label exists"
  ],
+ "d109_validity_first": {
+  "automated_delta_parseable_pp": 10.51,
+  "automated_delta_population_pp": 19.94,
+  "designs": {
+   "A_reduced_both_D108": {
+    "adjudicator_hours": 3.0,
+    "cells": {
+     "grpo": {
+      "conflict_evidence|DR": 15,
+      "conflict_evidence|JF": 5,
+      "conflict_evidence|JP": 15,
+      "partial_evidence|DR": 15,
+      "partial_evidence|JF": 5,
+      "partial_evidence|JP": 15,
+      "semantic_hard_negative|DR": 15,
+      "semantic_hard_negative|JF": 5,
+      "semantic_hard_negative|JP": 15
+     },
+     "original": {
+      "conflict_evidence|DR": 15,
+      "conflict_evidence|JF": 5,
+      "conflict_evidence|JP": 15,
+      "partial_evidence|DR": 15,
+      "partial_evidence|JF": 5,
+      "partial_evidence|JP": 15,
+      "semantic_hard_negative|DR": 15,
+      "semantic_hard_negative|JF": 5,
+      "semantic_hard_negative|JP": 15
+     }
+    },
+    "cost_usd_range": [
+     540.0,
+     970.0
+    ],
+    "design": {
+     "DR": 15,
+     "E": 200,
+     "JF": 5,
+     "JP": 15
+    },
+    "evaluator_reply_items": 200,
+    "hours_per_annotator": 9.3,
+    "max_halfwidth_deff125_pp": 12.56,
+    "meets_useful_precision": false,
+    "person_hours": 21.7,
+    "scenarios": {
+     "H1_semantic_gain_close_to_automated": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.908,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 6.67,
+       "power_detects_departure_from_automated": 0.059,
+       "power_excludes_0": 0.801
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 7.46,
+       "power_detects_departure_from_automated": 0.057,
+       "power_excludes_0": 0.708
+      },
+      "human_delta_parseable_pp": 9.54,
+      "rule_fn_wilson_halfwidth_per_model": 0.071
+     },
+     "H2_rules_partly_over_strict": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.495,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 11.23,
+       "power_detects_departure_from_automated": 0.153,
+       "power_excludes_0": 0.148
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 12.56,
+       "power_detects_departure_from_automated": 0.132,
+       "power_excludes_0": 0.128
+      },
+      "human_delta_parseable_pp": 5.2,
+      "rule_fn_wilson_halfwidth_per_model": 0.138
+     },
+     "H3_no_semantic_gain_rules_reject_valid": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.042,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 9.87,
+       "power_detects_departure_from_automated": 0.516,
+       "power_excludes_0": 0.051
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 11.03,
+       "power_detects_departure_from_automated": 0.432,
+       "power_excludes_0": 0.051
+      },
+      "human_delta_parseable_pp": 0.44,
+      "rule_fn_wilson_halfwidth_per_model": 0.108
+     },
+     "H4_judges_more_lenient_for_grpo": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.069,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 10.62,
+       "power_detects_departure_from_automated": 0.438,
+       "power_excludes_0": 0.052
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 11.88,
+       "power_detects_departure_from_automated": 0.365,
+       "power_excludes_0": 0.052
+      },
+      "human_delta_parseable_pp": 0.73,
+      "rule_fn_wilson_halfwidth_per_model": 0.104
+     }
+    },
+    "validity_items": 210
+   },
+   "B_reduced_validity_primary": {
+    "adjudicator_hours": 3.3,
+    "cells": {
+     "grpo": {
+      "conflict_evidence|DR": 25,
+      "conflict_evidence|JF": 8,
+      "conflict_evidence|JP": 25,
+      "partial_evidence|DR": 25,
+      "partial_evidence|JF": 8,
+      "partial_evidence|JP": 25,
+      "semantic_hard_negative|DR": 25,
+      "semantic_hard_negative|JF": 8,
+      "semantic_hard_negative|JP": 25
+     },
+     "original": {
+      "conflict_evidence|DR": 25,
+      "conflict_evidence|JF": 8,
+      "conflict_evidence|JP": 25,
+      "partial_evidence|DR": 25,
+      "partial_evidence|JF": 8,
+      "partial_evidence|JP": 25,
+      "semantic_hard_negative|DR": 25,
+      "semantic_hard_negative|JF": 8,
+      "semantic_hard_negative|JP": 25
+     }
+    },
+    "cost_usd_range": [
+     680.0,
+     1230.0
+    ],
+    "design": {
+     "DR": 25,
+     "E": 120,
+     "JF": 8,
+     "JP": 25
+    },
+    "evaluator_reply_items": 120,
+    "hours_per_annotator": 11.9,
+    "max_halfwidth_deff125_pp": 9.74,
+    "meets_useful_precision": false,
+    "person_hours": 27.2,
+    "scenarios": {
+     "H1_semantic_gain_close_to_automated": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.908,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 5.17,
+       "power_detects_departure_from_automated": 0.066,
+       "power_excludes_0": 0.951
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 5.78,
+       "power_detects_departure_from_automated": 0.062,
+       "power_excludes_0": 0.899
+      },
+      "human_delta_parseable_pp": 9.54,
+      "rule_fn_wilson_halfwidth_per_model": 0.053
+     },
+     "H2_rules_partly_over_strict": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.495,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 8.71,
+       "power_detects_departure_from_automated": 0.223,
+       "power_excludes_0": 0.216
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 9.74,
+       "power_detects_departure_from_automated": 0.188,
+       "power_excludes_0": 0.182
+      },
+      "human_delta_parseable_pp": 5.2,
+      "rule_fn_wilson_halfwidth_per_model": 0.108
+     },
+     "H3_no_semantic_gain_rules_reject_valid": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.042,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 7.65,
+       "power_detects_departure_from_automated": 0.732,
+       "power_excludes_0": 0.051
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 8.55,
+       "power_detects_departure_from_automated": 0.636,
+       "power_excludes_0": 0.051
+      },
+      "human_delta_parseable_pp": 0.44,
+      "rule_fn_wilson_halfwidth_per_model": 0.084
+     },
+     "H4_judges_more_lenient_for_grpo": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.069,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 8.24,
+       "power_detects_departure_from_automated": 0.644,
+       "power_excludes_0": 0.053
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 9.21,
+       "power_detects_departure_from_automated": 0.549,
+       "power_excludes_0": 0.053
+      },
+      "human_delta_parseable_pp": 0.73,
+      "rule_fn_wilson_halfwidth_per_model": 0.081
+     }
+    },
+    "validity_items": 348
+   },
+   "C_validity_only": {
+    "adjudicator_hours": 3.7,
+    "cells": {
+     "grpo": {
+      "conflict_evidence|DR": 40,
+      "conflict_evidence|JF": 10,
+      "conflict_evidence|JP": 40,
+      "partial_evidence|DR": 40,
+      "partial_evidence|JF": 10,
+      "partial_evidence|JP": 40,
+      "semantic_hard_negative|DR": 40,
+      "semantic_hard_negative|JF": 10,
+      "semantic_hard_negative|JP": 40
+     },
+     "original": {
+      "conflict_evidence|DR": 40,
+      "conflict_evidence|JF": 10,
+      "conflict_evidence|JP": 40,
+      "partial_evidence|DR": 40,
+      "partial_evidence|JF": 10,
+      "partial_evidence|JP": 40,
+      "semantic_hard_negative|DR": 40,
+      "semantic_hard_negative|JF": 10,
+      "semantic_hard_negative|JP": 40
+     }
+    },
+    "cost_usd_range": [
+     860.0,
+     1540.0
+    ],
+    "design": {
+     "DR": 40,
+     "E": 0,
+     "JF": 10,
+     "JP": 40
+    },
+    "evaluator_reply_items": 0,
+    "hours_per_annotator": 15.2,
+    "max_halfwidth_deff125_pp": 7.73,
+    "meets_useful_precision": false,
+    "person_hours": 34.2,
+    "scenarios": {
+     "H1_semantic_gain_close_to_automated": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.908,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 4.13,
+       "power_detects_departure_from_automated": 0.074,
+       "power_excludes_0": 0.995
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 4.62,
+       "power_detects_departure_from_automated": 0.07,
+       "power_excludes_0": 0.982
+      },
+      "human_delta_parseable_pp": 9.54,
+      "rule_fn_wilson_halfwidth_per_model": 0.041
+     },
+     "H2_rules_partly_over_strict": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.495,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 6.92,
+       "power_detects_departure_from_automated": 0.325,
+       "power_excludes_0": 0.313
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 7.73,
+       "power_detects_departure_from_automated": 0.27,
+       "power_excludes_0": 0.261
+      },
+      "human_delta_parseable_pp": 5.2,
+      "rule_fn_wilson_halfwidth_per_model": 0.086
+     },
+     "H3_no_semantic_gain_rules_reject_valid": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.042,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 6.08,
+       "power_detects_departure_from_automated": 0.9,
+       "power_excludes_0": 0.052
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 6.8,
+       "power_detects_departure_from_automated": 0.827,
+       "power_excludes_0": 0.052
+      },
+      "human_delta_parseable_pp": 0.44,
+      "rule_fn_wilson_halfwidth_per_model": 0.067
+     },
+     "H4_judges_more_lenient_for_grpo": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.069,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 6.54,
+       "power_detects_departure_from_automated": 0.834,
+       "power_excludes_0": 0.055
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 7.32,
+       "power_detects_departure_from_automated": 0.745,
+       "power_excludes_0": 0.054
+      },
+      "human_delta_parseable_pp": 0.73,
+      "rule_fn_wilson_halfwidth_per_model": 0.064
+     }
+    },
+    "validity_items": 540
+   },
+   "D_validity_only_large": {
+    "adjudicator_hours": 5.0,
+    "cells": {
+     "grpo": {
+      "conflict_evidence|DR": 60,
+      "conflict_evidence|JF": 12,
+      "conflict_evidence|JP": 60,
+      "partial_evidence|DR": 60,
+      "partial_evidence|JF": 12,
+      "partial_evidence|JP": 60,
+      "semantic_hard_negative|DR": 60,
+      "semantic_hard_negative|JF": 12,
+      "semantic_hard_negative|JP": 60
+     },
+     "original": {
+      "conflict_evidence|DR": 60,
+      "conflict_evidence|JF": 12,
+      "conflict_evidence|JP": 60,
+      "partial_evidence|DR": 60,
+      "partial_evidence|JF": 12,
+      "partial_evidence|JP": 60,
+      "semantic_hard_negative|DR": 60,
+      "semantic_hard_negative|JF": 12,
+      "semantic_hard_negative|JP": 60
+     }
+    },
+    "cost_usd_range": [
+     1200.0,
+     2160.0
+    ],
+    "design": {
+     "DR": 60,
+     "E": 0,
+     "JF": 12,
+     "JP": 60
+    },
+    "evaluator_reply_items": 0,
+    "hours_per_annotator": 21.6,
+    "max_halfwidth_deff125_pp": 6.35,
+    "meets_useful_precision": false,
+    "person_hours": 48.1,
+    "scenarios": {
+     "H1_semantic_gain_close_to_automated": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.908,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 3.41,
+       "power_detects_departure_from_automated": 0.086,
+       "power_excludes_0": 1.0
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 3.81,
+       "power_detects_departure_from_automated": 0.079,
+       "power_excludes_0": 0.998
+      },
+      "human_delta_parseable_pp": 9.54,
+      "rule_fn_wilson_halfwidth_per_model": 0.033
+     },
+     "H2_rules_partly_over_strict": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.495,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 5.68,
+       "power_detects_departure_from_automated": 0.45,
+       "power_excludes_0": 0.434
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 6.35,
+       "power_detects_departure_from_automated": 0.375,
+       "power_excludes_0": 0.361
+      },
+      "human_delta_parseable_pp": 5.2,
+      "rule_fn_wilson_halfwidth_per_model": 0.071
+     },
+     "H3_no_semantic_gain_rules_reject_valid": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.042,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 5.0,
+       "power_detects_departure_from_automated": 0.976,
+       "power_excludes_0": 0.053
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 5.59,
+       "power_detects_departure_from_automated": 0.942,
+       "power_excludes_0": 0.053
+      },
+      "human_delta_parseable_pp": 0.44,
+      "rule_fn_wilson_halfwidth_per_model": 0.055
+     },
+     "H4_judges_more_lenient_for_grpo": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.069,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 5.37,
+       "power_detects_departure_from_automated": 0.946,
+       "power_excludes_0": 0.058
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 6.01,
+       "power_detects_departure_from_automated": 0.891,
+       "power_excludes_0": 0.056
+      },
+      "human_delta_parseable_pp": 0.73,
+      "rule_fn_wilson_halfwidth_per_model": 0.052
+     }
+    },
+    "validity_items": 792
+   },
+   "E_neyman_reduced_validity_primary": {
+    "adjudicator_hours": 3.7,
+    "cells": {
+     "grpo": {
+      "conflict_evidence|DR": 15,
+      "conflict_evidence|JF": 8,
+      "conflict_evidence|JP": 40,
+      "partial_evidence|DR": 38,
+      "partial_evidence|JF": 5,
+      "partial_evidence|JP": 28,
+      "semantic_hard_negative|DR": 34,
+      "semantic_hard_negative|JF": 5,
+      "semantic_hard_negative|JP": 32
+     },
+     "original": {
+      "conflict_evidence|DR": 15,
+      "conflict_evidence|JF": 8,
+      "conflict_evidence|JP": 37,
+      "partial_evidence|DR": 49,
+      "partial_evidence|JF": 5,
+      "partial_evidence|JP": 20,
+      "semantic_hard_negative|DR": 47,
+      "semantic_hard_negative|JF": 5,
+      "semantic_hard_negative|JP": 21
+     }
+    },
+    "cost_usd_range": [
+     770.0,
+     1380.0
+    ],
+    "design": {
+     "E": 120,
+     "neyman_per_model": 200
+    },
+    "evaluator_reply_items": 120,
+    "hours_per_annotator": 13.6,
+    "max_halfwidth_deff125_pp": 8.28,
+    "meets_useful_precision": false,
+    "person_hours": 30.8,
+    "scenarios": {
+     "H1_semantic_gain_close_to_automated": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.908,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 4.55,
+       "power_detects_departure_from_automated": 0.07,
+       "power_excludes_0": 0.984
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 5.08,
+       "power_detects_departure_from_automated": 0.066,
+       "power_excludes_0": 0.957
+      },
+      "human_delta_parseable_pp": 9.54,
+      "rule_fn_wilson_halfwidth_per_model": 0.043
+     },
+     "H2_rules_partly_over_strict": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.495,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 7.4,
+       "power_detects_departure_from_automated": 0.29,
+       "power_excludes_0": 0.28
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 8.28,
+       "power_detects_departure_from_automated": 0.242,
+       "power_excludes_0": 0.234
+      },
+      "human_delta_parseable_pp": 5.2,
+      "rule_fn_wilson_halfwidth_per_model": 0.09
+     },
+     "H3_no_semantic_gain_rules_reject_valid": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.042,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 6.61,
+       "power_detects_departure_from_automated": 0.848,
+       "power_excludes_0": 0.052
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 7.39,
+       "power_detects_departure_from_automated": 0.761,
+       "power_excludes_0": 0.052
+      },
+      "human_delta_parseable_pp": 0.44,
+      "rule_fn_wilson_halfwidth_per_model": 0.07
+     },
+     "H4_judges_more_lenient_for_grpo": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.069,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 7.1,
+       "power_detects_departure_from_automated": 0.771,
+       "power_excludes_0": 0.055
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 7.93,
+       "power_detects_departure_from_automated": 0.676,
+       "power_excludes_0": 0.054
+      },
+      "human_delta_parseable_pp": 0.73,
+      "rule_fn_wilson_halfwidth_per_model": 0.066
+     }
+    },
+    "validity_items": 412
+   },
+   "F_neyman_validity_only": {
+    "adjudicator_hours": 4.0,
+    "cells": {
+     "grpo": {
+      "conflict_evidence|DR": 22,
+      "conflict_evidence|JF": 12,
+      "conflict_evidence|JP": 59,
+      "partial_evidence|DR": 58,
+      "partial_evidence|JF": 5,
+      "partial_evidence|JP": 43,
+      "semantic_hard_negative|DR": 50,
+      "semantic_hard_negative|JF": 5,
+      "semantic_hard_negative|JP": 47
+     },
+     "original": {
+      "conflict_evidence|DR": 23,
+      "conflict_evidence|JF": 12,
+      "conflict_evidence|JP": 55,
+      "partial_evidence|DR": 73,
+      "partial_evidence|JF": 5,
+      "partial_evidence|JP": 30,
+      "semantic_hard_negative|DR": 70,
+      "semantic_hard_negative|JF": 5,
+      "semantic_hard_negative|JP": 32
+     }
+    },
+    "cost_usd_range": [
+     950.0,
+     1700.0
+    ],
+    "design": {
+     "E": 0,
+     "neyman_per_model": 300
+    },
+    "evaluator_reply_items": 0,
+    "hours_per_annotator": 16.9,
+    "max_halfwidth_deff125_pp": 6.79,
+    "meets_useful_precision": false,
+    "person_hours": 37.8,
+    "scenarios": {
+     "H1_semantic_gain_close_to_automated": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.908,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 3.74,
+       "power_detects_departure_from_automated": 0.08,
+       "power_excludes_0": 0.999
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 4.18,
+       "power_detects_departure_from_automated": 0.074,
+       "power_excludes_0": 0.994
+      },
+      "human_delta_parseable_pp": 9.54,
+      "rule_fn_wilson_halfwidth_per_model": 0.034
+     },
+     "H2_rules_partly_over_strict": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.495,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 6.07,
+       "power_detects_departure_from_automated": 0.403,
+       "power_excludes_0": 0.389
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 6.79,
+       "power_detects_departure_from_automated": 0.335,
+       "power_excludes_0": 0.323
+      },
+      "human_delta_parseable_pp": 5.2,
+      "rule_fn_wilson_halfwidth_per_model": 0.074
+     },
+     "H3_no_semantic_gain_rules_reject_valid": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.042,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 5.42,
+       "power_detects_departure_from_automated": 0.953,
+       "power_excludes_0": 0.053
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 6.06,
+       "power_detects_departure_from_automated": 0.902,
+       "power_excludes_0": 0.052
+      },
+      "human_delta_parseable_pp": 0.44,
+      "rule_fn_wilson_halfwidth_per_model": 0.057
+     },
+     "H4_judges_more_lenient_for_grpo": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.069,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 5.82,
+       "power_detects_departure_from_automated": 0.909,
+       "power_excludes_0": 0.057
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 6.51,
+       "power_detects_departure_from_automated": 0.837,
+       "power_excludes_0": 0.055
+      },
+      "human_delta_parseable_pp": 0.73,
+      "rule_fn_wilson_halfwidth_per_model": 0.054
+     }
+    },
+    "validity_items": 606
+   },
+   "G_neyman_validity_only_large": {
+    "adjudicator_hours": 5.2,
+    "cells": {
+     "grpo": {
+      "conflict_evidence|DR": 31,
+      "conflict_evidence|JF": 16,
+      "conflict_evidence|JP": 83,
+      "partial_evidence|DR": 81,
+      "partial_evidence|JF": 6,
+      "partial_evidence|JP": 60,
+      "semantic_hard_negative|DR": 71,
+      "semantic_hard_negative|JF": 5,
+      "semantic_hard_negative|JP": 66
+     },
+     "original": {
+      "conflict_evidence|DR": 32,
+      "conflict_evidence|JF": 16,
+      "conflict_evidence|JP": 77,
+      "partial_evidence|DR": 102,
+      "partial_evidence|JF": 5,
+      "partial_evidence|JP": 43,
+      "semantic_hard_negative|DR": 98,
+      "semantic_hard_negative|JF": 5,
+      "semantic_hard_negative|JP": 45
+     }
+    },
+    "cost_usd_range": [
+     1270.0,
+     2290.0
+    ],
+    "design": {
+     "E": 0,
+     "neyman_per_model": 420
+    },
+    "evaluator_reply_items": 0,
+    "hours_per_annotator": 22.8,
+    "max_halfwidth_deff125_pp": 5.75,
+    "meets_useful_precision": true,
+    "person_hours": 50.8,
+    "scenarios": {
+     "H1_semantic_gain_close_to_automated": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.908,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 3.18,
+       "power_detects_departure_from_automated": 0.092,
+       "power_excludes_0": 1.0
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 3.55,
+       "power_detects_departure_from_automated": 0.083,
+       "power_excludes_0": 1.0
+      },
+      "human_delta_parseable_pp": 9.54,
+      "rule_fn_wilson_halfwidth_per_model": 0.029
+     },
+     "H2_rules_partly_over_strict": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.495,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 5.14,
+       "power_detects_departure_from_automated": 0.526,
+       "power_excludes_0": 0.508
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 5.75,
+       "power_detects_departure_from_automated": 0.441,
+       "power_excludes_0": 0.425
+      },
+      "human_delta_parseable_pp": 5.2,
+      "rule_fn_wilson_halfwidth_per_model": 0.063
+     },
+     "H3_no_semantic_gain_rules_reject_valid": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.042,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 4.6,
+       "power_detects_departure_from_automated": 0.99,
+       "power_excludes_0": 0.054
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 5.14,
+       "power_detects_departure_from_automated": 0.97,
+       "power_excludes_0": 0.053
+      },
+      "human_delta_parseable_pp": 0.44,
+      "rule_fn_wilson_halfwidth_per_model": 0.048
+     },
+     "H4_judges_more_lenient_for_grpo": {
+      "automated_delta_parseable_pp": 10.51,
+      "confirmed_share": 0.069,
+      "deff=1.0": {
+       "ci95_halfwidth_pp": 4.93,
+       "power_detects_departure_from_automated": 0.973,
+       "power_excludes_0": 0.06
+      },
+      "deff=1.25": {
+       "ci95_halfwidth_pp": 5.52,
+       "power_detects_departure_from_automated": 0.935,
+       "power_excludes_0": 0.058
+      },
+      "human_delta_parseable_pp": 0.73,
+      "rule_fn_wilson_halfwidth_per_model": 0.046
+     }
+    },
+    "validity_items": 842
+   }
+  },
+  "estimands": {
+   "confirmed_share": "Delta_F / automated Delta_F",
+   "judge_false_negative": "human-valid share in JF",
+   "judge_false_positive": "1 - human-valid share in JP",
+   "primary": "Delta_F = theta_GRPO - theta_original, theta_m = human semantic-validity share among parseable outputs = (1/3) sum_op sum_s w_{s|F,m,op} q_{s,m,op}, s in {DR, JF, JP}",
+   "rule_false_negative": "human-valid share among rule-rejected outputs (DR), per model",
+   "rule_false_positive": "human-invalid share among rule-passing outputs (JF and JP, weighted), per model",
+   "secondary_population": "the same over all outputs, format failures counted invalid"
+  },
+  "parseable_weights": {
+   "grpo": {
+    "conflict_evidence": {
+     "DR": 0.1671,
+     "JF": 0.0939,
+     "JP": 0.7391,
+     "parseable_share": 0.9197
+    },
+    "partial_evidence": {
+     "DR": 0.4311,
+     "JF": 0.0374,
+     "JP": 0.5314,
+     "parseable_share": 0.9481
+    },
+    "semantic_hard_negative": {
+     "DR": 0.3769,
+     "JF": 0.0316,
+     "JP": 0.5915,
+     "parseable_share": 1.0
+    }
+   },
+   "original": {
+    "conflict_evidence": {
+     "DR": 0.1784,
+     "JF": 0.0997,
+     "JP": 0.7219,
+     "parseable_share": 0.6109
+    },
+    "partial_evidence": {
+     "DR": 0.5746,
+     "JF": 0.0246,
+     "JP": 0.4008,
+     "parseable_share": 0.7821
+    },
+    "semantic_hard_negative": {
+     "DR": 0.5541,
+     "JF": 0.0219,
+     "JP": 0.4241,
+     "parseable_share": 0.9962
+    }
+   }
+  },
+  "useful_precision_rule": "fixed before data: the primary CI half-width (deff 1.25) should be <= 6 pp in every scenario, so that a human-confirmed gain of about half the automated parseable gain (+10.5 pp) is distinguishable from 0 or from the full automated gain"
+ },
  "designs": {
   "full": {
    "items_validity_task": 420,

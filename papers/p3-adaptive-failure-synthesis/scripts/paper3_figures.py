@@ -237,13 +237,13 @@ def fig3s_data() -> list[dict]:
     """D108 headline: additive split of the registered VE gain and of the single-sample validity gain."""
     a = "validity_effectiveness/rl_p4a"
     spec = [("ve_gain", "total", "Δ VE (registered)", f"{a}/grpo4_vs_base8/hierarchical/delta_ve_pp"),
-            ("ve_gain", "part", "validity part", f"{a}/grpo4_vs_base8/hierarchical/ve_validity_part_pp"),
+            ("ve_gain", "part", "automated-validity part", f"{a}/grpo4_vs_base8/hierarchical/ve_validity_part_pp"),
             ("ve_gain", "part", "effectiveness | valid part",
              f"{a}/grpo4_vs_base8/hierarchical/ve_effect_given_valid_part_pp"),
-            ("validity_gain", "total", "Δ held-out validity", f"{a}/validity_stages/grpo1_vs_base1/overall/delta_validity_pp"),
-            ("validity_gain", "part", "output parses (format)",
+            ("validity_gain", "total", "Δ automated validity", f"{a}/validity_stages/grpo1_vs_base1/overall/delta_validity_pp"),
+            ("validity_gain", "part", "format (output parses)",
              f"{a}/validity_stages/grpo1_vs_base1/overall/validity_part_format_valid_pp"),
-            ("validity_gain", "part", "deterministic checks",
+            ("validity_gain", "part", "deterministic rules",
              f"{a}/validity_stages/grpo1_vs_base1/overall/validity_part_deterministic_given_format_pp"),
             ("validity_gain", "part", "held-out LLM judges",
              f"{a}/validity_stages/grpo1_vs_base1/overall/validity_part_judge_given_deterministic_pp")]
@@ -255,7 +255,21 @@ def fig3s_data() -> list[dict]:
     return rows
 
 
-FIGDATA = {"fig3_decomposition_summary": fig3s_data, "fig2_budget_curves": fig2_data, "fig3_validity_vs_effect": fig3_data, "fig4_reward_signal": fig4_data,
+def fig3c_data() -> list[dict]:
+    """D109: automated-validity gain by stage, per operator (GRPO@1 vs original@1)."""
+    rows = []
+    for op in OPS:
+        base = f"validity_effectiveness/rl_p4a/validity_stages/grpo1_vs_base1/per_operator/{op}"
+        for part, key in (("total", "delta_validity_pp"), ("format", "validity_part_format_valid_pp"),
+                          ("rules", "validity_part_deterministic_given_format_pp"),
+                          ("judges", "validity_part_judge_given_deterministic_pp")):
+            e, lo, hi = ci_of(DEC, f"{base}/{key}")
+            rows.append({"operator": op, "part": part, "est": e, "lo": lo, "hi": hi,
+                         "interval": "seed+page hierarchical"})
+    return rows
+
+
+FIGDATA = {"fig3_decomposition_summary": fig3s_data, "fig3c_validity_stages_by_operator": fig3c_data, "fig2_budget_curves": fig2_data, "fig3_validity_vs_effect": fig3_data, "fig4_reward_signal": fig4_data,
            "fig5_evaluator_agreement": fig5_data, "fig6_selection_transfer": fig6_data,
            "fig7_rl_p4r9_controlled_generation": fig7_data}
 
@@ -518,7 +532,7 @@ def fig2(plt, rows) -> None:
 def fig3(plt, rows) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.9), sharey=True, gridspec_kw={"wspace": 0.08})
     scopes = ["all", *OPS]
-    metrics = [("validity", "Δ validity", "o"), ("effect_given_valid", "Δ effect | valid", "s"), ("ve", "Δ VE", "^")]
+    metrics = [("validity", "Δ autom. validity", "o"), ("effect_given_valid", "Δ effect | valid", "s"), ("ve", "Δ VE", "^")]
     ypos = {}
     y = 0
     for sc in scopes:
@@ -557,7 +571,7 @@ def fig3(plt, rows) -> None:
 def fig3s(plt, rows) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 1.8), gridspec_kw={"wspace": 0.72})
     titles = {"ve_gain": "(a) VE yield, GRPO@4 vs original@8",
-              "validity_gain": "(b) Held-out validity, GRPO@1 vs original@1"}
+              "validity_gain": "(b) Automated validity, GRPO@1 vs original@1"}
     for ax, panel in zip(axes, ("ve_gain", "validity_gain")):
         rs = [r for r in rows if r["panel"] == panel]
         for i, r in enumerate(rs):
@@ -581,9 +595,37 @@ def fig3s(plt, rows) -> None:
         ax.tick_params(axis="y", length=0)
         _vgrid(ax)
     fig.text(0.5, -0.2, "Post hoc, exact additive (Shapley) splits; RL-P4a, 3 seeds, 585 prompts, 115 pages; seed + "
-                        "page bootstrap. The registered endpoint is the VE difference in (a); the parts are descriptive.",
+                        "page bootstrap. Registered endpoint: the VE difference in (a). Automated validity is not human-validated.",
              ha="center", fontsize=6.2, color="#555555")
     _save(fig, "fig3_decomposition_summary")
+    plt.close(fig)
+
+
+def fig3c(plt, rows) -> None:
+    parts = [("total", "Δ automated validity", COL["grpo"]), ("format", "format", "#B7A6D6"),
+             ("rules", "deterministic rules", "#8E7CC3"), ("judges", "held-out judges", "#D9D0EA")]
+    fig, axes = plt.subplots(1, 3, figsize=(7.0, 1.75), sharey=True, gridspec_kw={"wspace": 0.12})
+    for ax, op in zip(axes, OPS):
+        rs = {r["part"]: r for r in rows if r["operator"] == op}
+        for i, (k, lab, col) in enumerate(parts):
+            r = rs[k]
+            ax.barh(i, r["est"], height=0.6, color=col, edgecolor="none")
+            ax.errorbar(r["est"], i, xerr=[[r["est"] - r["lo"]], [r["hi"] - r["est"]]], fmt="none",
+                        ecolor=COL["ink"], elinewidth=0.8, capsize=1.6)
+            ax.text(max(r["hi"], 0) + 0.8, i, rnd(r["est"], 1), va="center", fontsize=6.3, color=COL["ink"])
+        ax.axvline(0, color="#555555", lw=0.6)
+        ax.set_xlim(-6, 42)
+        ax.set_title(OP_LABEL[op], loc="left")
+        ax.set_xlabel("pp (95% CI)")
+        _vgrid(ax)
+        ax.tick_params(axis="y", length=0)
+    axes[0].set_yticks(range(len(parts)), [p[1] for p in parts])
+    axes[0].get_yticklabels()[0].set_fontweight("bold")
+    axes[0].invert_yaxis()
+    fig.text(0.5, -0.22, "Exact Shapley split of the automated-validity gain at one sample, per operator; RL-P4a, 3 seeds, "
+                         "195 prompts per operator; seed + page bootstrap; post hoc.",
+             ha="center", fontsize=6.2, color="#555555")
+    _save(fig, "fig3c_validity_stages_by_operator")
     plt.close(fig)
 
 
@@ -792,6 +834,7 @@ def build(data_only: bool = False) -> None:
     fig2(plt, data["fig2_budget_curves"])
     fig3s(plt, data["fig3_decomposition_summary"])
     fig3(plt, data["fig3_validity_vs_effect"])
+    fig3c(plt, data["fig3c_validity_stages_by_operator"])
     fig4(plt, data["fig4_reward_signal"])
     fig5(plt, data["fig5_evaluator_agreement"])
     fig6(plt, data["fig6_selection_transfer"])

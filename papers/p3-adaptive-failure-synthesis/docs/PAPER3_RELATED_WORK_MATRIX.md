@@ -1,4 +1,4 @@
-# Paper 3 — Related-work matrix (D108)
+# Paper 3 — Related-work matrix (D108; updated D109 with full-text reads and the citation graph)
 
 Built from the verified review [PAPER3_LITERATURE_REVIEW.md](PAPER3_LITERATURE_REVIEW.md); keys refer to
 [paper3_references.bib](paper3_references.bib). The novelty decisions that follow from it are in
@@ -15,36 +15,46 @@ Legend:
 | Work (key) | RL-trained generator | Generates RAG failure evidence | Validity checked separately from effect | Behavioral effect on a downstream model | Evaluated on models not used for reward / selection | Gain split into validity vs effect | Reward-signal (variance) analysis | Human validation |
 |---|---|---|---|---|---|---|---|---|
 | **Paper 3** | ✓ GRPO, LoRA | ✓ 3 operators | ✓ deterministic + LLM judges | ✓ Evaluator answer change; retrieval rank (SHN) | ✓ judges, Evaluator, retrievers | ✓ exact, with CIs; validity by stage (D108) | ✓ within-group, by tier | ✗ (proposal only) |
-| RIPRAG (`xi2026riprag`) | ✓ RL from black-box feedback | ✓ wrong-answer documents | ~ similarity reward, no validity judge | ✓ attack success | ✗ no held-out targets reported | ✗ | ~ normalization ablation (group vs batch) | ✗ |
-| VerTox (`huang2026vertox`) | ✓ GRPO-type RLVR, LoRA | ~ ranking-targeted poisoning | ~ NLI "factual corruption" proxy, fluency | ✓ rank; downstream RAG accuracy | ~ several rankers and a commercial embedding model | ✗ | n.r. | n.r. |
-| ReGENT (`song2025silent`) | ✓ multi-reward RL | ✓ | ~ naturalness term | ✓ | n.r. | ✗ | n.r. | n.r. |
-| CREEP / MA-GRPO (`liu2026inference`) | ✓ GRPO variant | ~ cost-inflating documents | n.r. | ✓ inference cost | n.r. | ✗ | ~ reports low-reward groups | n.r. |
-| Thorne et al. 2024 (`thorne2024increasing`) | ✓ PPO, LoRA | ~ difficult questions (not evidence) | ✓ LLM answerability judges | ✓ QA-model failure | n.r. | ~ qualitative: invalid items dominate | ✗ | ✓ human evaluation |
-| SPICE (`liu2025spice`) | ✓ self-play, Dr. GRPO | ~ corpus-grounded tasks | ✓ validity penalty in reward | ✓ solver success | n.r. | ✗ | ✗ | n.r. |
+| RIPRAG (`xi2026riprag`) [full text] | ✓ RL from black-box feedback | ✓ wrong-answer documents | ~ similarity reward, no validity judge | ✓ attack success | ✗ no held-out targets reported | ✗ | ~ qualitative: near-zero within-group differences; batch normalization (ASR 0.72 vs 0.17 without) | ✗ |
+| VerTox (`huang2026vertox`) [full text] | ✓ GRPO-type RLVR, LoRA | ~ ranking-targeted poisoning | ~ length / repetition penalties and an NLI corruption proxy, in one additive reward | ✓ rank; downstream RAG accuracy | ✓ 5 rankers other than the reward proxy, out-of-domain sets, readers and a GPT-5 judge outside the reward | ✗ | ✗ | ✗ |
+| ReGENT (`song2025silent`) [full text] | ~ RL-guided word substitution (per-instance MLP, not an LLM generator) | ✓ | ~ embedding-similarity gate; naturalness reported on successes only | ✓ | ~ surrogate retriever in training, real one in evaluation | ✗ | ✗ | n.r. |
+| CREEP / MA-GRPO (`liu2026inference`) [full text] | ✓ GRPO variant | ~ cost-inflating documents | ✗ | ✓ inference cost; metrics are precondition × conditional rates, but the RL gain is not split | ~ cross-victim and cross-dataset; training victim not stated | ✗ | ~ qualitative | ✗ |
+| Thorne et al. 2024 (`thorne2024increasing`) [full text] | ✓ PPO, LoRA | ~ difficult questions (not evidence) | ✓ rule critics → two LLM judges → humans (n = 50) | ✓ QA-model failure (same models that produced the reward data) | ✗ for effect; ✓ judges outside the reward | ~ reports valid count and accuracy on valid items side by side; **its Tables 2 and 5 imply the rule-stage pattern**, not stated by the authors | ✗ | ✓ κ 0.80 |
+| SPICE (`liu2025spice`) [full text] | ✓ self-play, Dr. GRPO | ~ corpus-grounded tasks | ~ format-only validity penalty (−0.1); validity rates not reported | ✓ solver success | ✗ | ✗ | ✗ | ✗ |
 | PoisonedRAG (`zou2025poisonedrag`) | ✗ iterative LLM rewriting | ✓ | ✗ | ✓ ASR across 8 LLMs | ✓ many target LLMs | ✗ | ✗ | ~ human check of substring scoring |
 | AutoBencher (`li2025autobencher`) | ✗ LLM search | ✗ general QA | ✓ privileged information | ✓ model error rate | ✓ several models | ✗ | ✗ | ✓ ≈ 5% error |
 | Rainbow Teaming (`samvelyan2024rainbow`) | ✗ quality-diversity search | ✗ safety / QA prompts | ~ | ✓ | ~ judge-specific gains noted; abstract reports high transfer | ✗ | ✗ | n.r. |
 | FaithEval / ConflictBank (`ming2025faitheval`, `su2024conflictbank`) | ✗ | ✓ counterfactual / conflicting contexts | ✓ LLM judge + human vote (FaithEval); NLI (ConflictBank) | ✓ many models | ✓ many models | ✗ | ✗ | ~ FaithEval only |
 | RAGuard (`zeng2025worse`) | ✗ | ~ natural misleading evidence | ✗ | ✓ defines "misleading" by one model | ✓ cross-model κ 0.65–0.79 | ✗ | ✗ | n.r. |
-| GDPO (`liu2026gdpo`) | ✓ GRPO analysis | ✗ | — | — | — | — | ✓ summed-reward collapse; easier reward dominates | — |
+| GDPO (`liu2026gdpo`) [full text] | ✓ GRPO analysis | ✗ | — | — | — | — | ~ easier reward dominates (training curves, weight sweep); no variance shares; recommends gating the easy reward on the hard one (reverse of R0) | ✗ |
+| Confundo (`hu2026confundo`) [full text] | ✓ GRPO, Qwen3-0.6B | ✓ RAG poison | ✗ substring success; stealth = length and perplexity only | ✓ | ✓ unseen retrievers (e5, BM25, hybrid) and generator LLMs | ✗ | ✗ | ✗ |
+| MO-GRPO / DARA / CONCUR / TAG (`ichihara2025mogrpo`, `zheng2026make`, `leng2026concur`, `li2026multireward`) [full text] | ✓ GRPO-family analysis | ✗ | — | — | — | — | ✓ per-reward variance or "advantage energy" shares; gated auxiliaries; the more reliably obtained reward dominates | — |
+| Scrutinizing the Scrutinizer (`abhinav2026scrutinizing`) [full text] | ✓ GRPO / GDPO | ✗ RAG *answer* generators | ~ | — | ✓ independent ground truth (PubMedQA) | ✗ | ✗ | ✗ |
 | SAW (`he2026saw`) | ✓ GRPO / GDPO | ✗ | — | — | — | — | ✓ per-component variance diagnosis | — |
 | Phang et al. 2022 (`phang2022adversarially`) | ✗ | ✗ | ✗ | ✓ | ✓ 18 adversary models; rankings unstable | ✗ | ✗ | ~ annotator agreement |
 | Yue et al. 2025 (`yue2025does`) | ✓ RLVR / GRPO | ✗ | — | — | — | ~ pass@1 vs pass@k split | ✗ | — |
 | Gao et al. 2023 (`gao2023scaling`) | ✓ RL and best-of-n | ✗ | — | — | ✓ proxy vs held-out gold reward | ✗ | ✗ | — |
 
-Reading: no verified work combines all columns. Every individual column has precedent, except the gain split into
-validity vs effect given validity (and its stage-wise refinement), which was not found.
+Reading (D109):
+- No verified work combines all columns.
+- Every individual column has precedent except one: the explicit split of an RL generator's held-out gain into
+  validity vs effectiveness given validity.
+- The stage-wise pattern of the validity gain is implicit in Thorne et al.'s numbers, but no work states or tests
+  it.
+- Held-out retrievers and generator LLMs for a GRPO-trained RAG poisoner exist (Confundo). Held-out *validity
+  judges* do not.
 
 ## 2. Paper 3 claims vs. prior work
 
 | Paper 3 element | Closest prior work | Status |
 |---|---|---|
-| RL / GRPO-trained generator of RAG failure evidence | RIPRAG, VerTox, ReGENT, CREEP; outside RAG: Thorne et al., CRT, DiveR-CT, SPICE | **not new**: method contribution only as a testbed |
+| RL / GRPO-trained generator of RAG failure evidence | RIPRAG, VerTox, ReGENT, CREEP, Confundo; outside RAG: Thorne et al., CRT, DiveR-CT, SPICE | **not new**: method contribution only as a testbed |
+| Held-out evaluation of an RL-trained failure / adversarial generator | Confundo (unseen retrievers and generator LLMs), VerTox (other rankers), AdvGRPO (held-out defenders) | **not new**; held-out *validity judges* combined with a held-out Evaluator and retrievers not found |
 | Validity-gated tiered reward | SPICE (validity penalty + solver behavior); GDPO recommends gating the easier reward | **not new** as a design |
 | Held-out validity gain (F1) | Thorne et al. (validity as the main failure mode); Xin et al. 2025 (format learned first); Singhal et al. (easy proxy explains gains) | new **instance**, with an exact decomposition not found elsewhere |
-| Validity gain located in format / rule stages, judge stage flat (D108) | Xin et al. 2025 (format terms dominate early GRPO); Singhal et al. | pattern known; **stage-wise measurement not found** |
+| Validity gain located in format / rule stages, judge stage flat (D108) | Thorne et al. 2024 (implied by their Tables 2 and 5, not stated); Xin et al. 2025; Singhal et al.; Scrutinizing the Scrutinizer | pattern **implicit in prior data**; explicit stage-level decomposition with CIs and held-out judges not found |
 | Yield = validity × effect given validity split (F1 / F3) | none found | **not found** in verified set |
-| Within-group reward variance dominated by the validity tier (F2) | GDPO, SAW, Razin et al. 2024 / 2025, DAPO, RL-ZVP | **mechanism known**; tier-wise quantification for a gated reward not found |
+| Within-group reward variance dominated by the validity tier (F2) | GDPO, SAW, MO-GRPO, DARA, CONCUR, TAG, Razin et al. 2024 / 2025, DAPO, RL-ZVP, RIPRAG (qualitative) | **mechanism and analysis type known**; the tier-wise share for one scalar tiered reward in a failure generator not found |
 | Evaluators disagree on which generated evidence is effective (F3) | RAGuard (κ 0.65–0.79 on natural evidence), Phang et al., Rainbow Teaming | **not new** as a phenomenon; quantification for RL-generated RAG evidence not found |
 | Order sensitivity, run-to-run instability (F3) | Wang et al. 2024, Shi et al. 2024, Atil et al., Lost in the Middle | **not new** |
 | Selection on one Evaluator transfers weakly (F3 / F4) | Gao et al. 2023, Phang et al., Stroebl et al., Huang et al. 2025 | **not new** as a phenomenon |
@@ -52,7 +62,7 @@ validity vs effect given validity (and its stage-wise refinement), which was not
 | Matcher dependence of effectiveness (F4) | "Prevented is Not Protected", Kamalloo et al., StrongREJECT, PoisonArena | **not new** as a phenomenon |
 | Pre-registered nulls / inconclusive repair tests (F4) | none specific | reporting practice; no novelty claim needed |
 
-## 3. Per-paper matrix (all 132 verified works)
+## 3. Per-paper matrix (all 156 verified works; the 24 D109 citation-graph additions are at the end)
 
 Sorted by effect on Paper 3's novelty (challenges → weakens → supports), then by topic. "Topics" refers to the ten
 review topics. The relation column is shortened; the full entry is in the literature review.
@@ -191,3 +201,27 @@ review topics. The relation column is shortened; the full entry is in the litera
 | `ye2025justice` | CALM | 2025 | International Conference on Learning… | arXiv 2410.02736 | 9–10 | **supports** | Paper 3 uses LLM judges inside its reward (validity tier); CALM documents that judge biases propagate into reward signals. |
 | `zheng2023judging` | MT-Bench judge | 2023 | Advances in Neural Information… | arXiv 2306.05685 | 9–10 | **supports** | Foundational reference for Paper 3's use of LLM judges for validity; the reported biases motivate Paper 3's held-out judges. |
 | `agrawal2026gepa` | GEPA | 2026 | ICLR (oral) | arXiv 2507.19457 | 5–6 | **weakens** | Reflective prompt evolution beats GRPO on six tasks with far fewer rollouts; a strong non-RL alternative Paper 3 compared against only partly (RL-P3b, RL-P4R9). |
+| `hu2026confundo` | Confundo | 2026 | arXiv preprint | arXiv 2602.06616 | 1–2, 5–6 | **challenges** | GRPO-trained RAG poison generator evaluated on retrievers and generator LLMs unseen in training; no validity judges; only end-to-end success. Limits claim (d) to held-out validity judges. |
+| `leng2026concur` | CONCUR | 2026 | arXiv preprint | arXiv 2610.36437 | 6, 7 | **weakens** | Gated auxiliary rewards under group-relative estimators; per-task shares of squared advantages. Analysis type behind F2 / (c) exists. |
+| `zheng2026make` | DARA | 2026 | arXiv preprint | arXiv 2610.00574 | 6, 7 | **weakens** | "Advantage energy" share per reward is proportional to active-group density; the format reward is the worked example. |
+| `ichihara2025mogrpo` | MO-GRPO | 2025 | arXiv preprint | arXiv 2509.22047 | 6, 7 | **weakens** | GRPO optimizes higher-variance rewards and ignores lower ones; variance-normalized reweighting. |
+| `li2026multireward` | TAG | 2026 | arXiv preprint | arXiv 2610.21404 | 7, 8 | **weakens** | Under symmetric aggregation, GRPO converges to the more reliably obtained auxiliary reward; gating as a defense. |
+| `yin2026decoupling` | Decoupling and conditioning (Sci. Rep.) | 2026 | Scientific Reports | doi 10.1038/s41598-026-70810-0 | 6, 7 | **weakens** | Theory of influence allocation across reward channels under decoupling and conditioning (abstract only). |
+| `abhinav2026scrutinizing` | Scrutinizing the Scrutinizer | 2026 | arXiv preprint | arXiv 2611.36485 | 8, 9 | **supports** | GRPO / GDPO RAG answer generators game reference-free judges; a format penalty raised copying; independent ground truth shows lower accuracy. Supports not reading automated gains as semantic gains. |
+| `bullwinkel2026learning` | AdvGRPO | 2026 | arXiv preprint | arXiv 2606.09701 | 5, 9 | **weakens** | GRPO attacker with a training judge, evaluated on held-out defenders with a separate classifier; held-out evaluation of RL adversarial generators exists outside RAG. |
+| `yuan2026uncovering` | AMRP | 2026 | arXiv preprint | arXiv 2609.00213 | 7, 8 | weakens | Aggregation-induced reward hacking in multi-reward RL (abstract). |
+| `wang2026learn` | SA-MRPO | 2026 | arXiv preprint | arXiv 2608.16072 | 7 | weakens | Saturated rewards should be down-weighted in advantage aggregation (abstract). |
+| `cieslak2026better` | Better Policies, Worse Verifier Audits | 2026 | arXiv preprint | arXiv 2610.29029 | 8 | supports | Policy improvement can coincide with worse verifier audits (abstract). |
+| `hu2026corrgrpo` | CorrGRPO | 2026 | arXiv preprint | arXiv 2609.36820 | 6 | background | Correlation-normalized multi-reward GRPO. |
+| `olaleye2026whitened` | WAS-PO | 2026 | arXiv preprint | arXiv 2611.02609 | 6 | background | Correlation-aware aggregation; training-reward gains did not carry to held-out accuracy. |
+| `lu2026uncovering` | Cross-objective interference | 2026 | arXiv preprint | arXiv 2602.06869 | 6, 7 | background | Interference between objectives in multi-objective alignment. |
+| `girgis2026constrained` | Constrained GRPO | 2026 | arXiv preprint | arXiv 2602.05863 | 6 | background | Constraints in group-relative optimization. |
+| `jiang2026dvao` | DVAO | 2026 | arXiv preprint | arXiv 2605.25604 | 6, 7 | background | Variance-adaptive advantages for multi-reward RL. |
+| `yuan2026priority` | Priority-preserving aggregation | 2026 | arXiv preprint | arXiv 2610.34862 | 6, 7 | background | Priority-preserving advantage aggregation (related to gating). |
+| `tyagi2026not` | Not Every Rubric Teaches Equally | 2026 | arXiv preprint | arXiv 2605.20164 | 7 | background | Rubric rewards differ in teaching signal. |
+| `wang2026dark` | Dark Room in the Reward Channel | 2026 | arXiv preprint | arXiv 2607.21273 | 7, 8 | background | Dense prediction rewards collapse. |
+| `he2026pipette` | PIPETTE | 2026 | arXiv preprint | arXiv 2611.24362 | 5 | supports | RL red teaming: high attack success did not translate into robustness gains. |
+| `feng2026semaauto` | SEMA-Auto | 2026 | arXiv preprint | arXiv 2610.35743 | 5 | background | RL multi-turn attack generator. |
+| `zhao2026logic` | MONOLOGUE (Logic Hijacking of RAG) | 2026 | arXiv preprint | arXiv 2610.34829 | 1–3 | weakens | Non-RL RAG poisoning with separate quality and effect gates. |
+| `li2025cparag` | CPA-RAG | 2025 | Expert Systems with Applications | arXiv 2505.19864 | 1–3 | weakens | Covert RAG poisoning; separates stealth / quality from attack success. |
+| `sharma2026eliciting` | Semantically equivalent attacks | 2026 | arXiv preprint | arXiv 2608.04286 | 1–3 | background | Eliciting hallucinations via semantically equivalent inputs. |
