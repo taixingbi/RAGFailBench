@@ -45,8 +45,9 @@ G5 (human) was not reached.
 ## 4. Reading the failure: insufficient evidence, not evidence of no effect
 
 - **No arm produced the strategy mix it was designed for**, as measured by RL-P4R8's unchanged classifier. A0 already
-  yields a mean of 4.5 of 8 target-strategy candidates per question, so A4's prompt moved the mix (+0.39) but not to
-  the pre-registered level (median 6 of 8). A3's assigned strategies collapsed to about 2 distinct strategies per
+  yields a mean of 4.5 and a **median of 6.0** of 8 target-strategy candidates per question; A4 raised the mean (+0.39,
+  CI 0.11–0.66) but its median fell to 5.0, below the pre-registered 6. The absolute median threshold was therefore
+  already met by the baseline: a calibration weakness of G1 for A4, recorded here and not corrected after the fact. A3's assigned strategies collapsed to about 2 distinct strategies per
   question, and A3 also lost validity.
 - **A4 shows a positive held-out effect** on the primary target that clears G2 by itself. It cannot be credited to
   the designed strategy, because the manipulation check failed, and it is much smaller on the v4 target.
@@ -56,8 +57,9 @@ G5 (human) was not reached.
 
 ## 5. Power, as realised
 
-- The per-question SD of ΔXR2 was 0.19–0.22, above the 0.133 assumed in section 9 (DEV XR2 SD; the paired
-  difference is wider).
+- The per-question SD of the paired ΔXR2 was 0.19–0.22. Section 9 assumed a per-arm SD of 0.133, which implies a
+  paired SD of 0.157 at ρ = 0.3 (0.188 at ρ = 0). The realised spread exceeded the planning assumption.
+  (Corrected 2026-12-19: the first version compared the paired SD directly with the per-arm 0.133.)
 - At the realised SD, stage 2 (72 questions) would have had about 0.62–0.71 power at a true +0.05, not 0.85. This is
   reported only; stage 2 was not run.
 
