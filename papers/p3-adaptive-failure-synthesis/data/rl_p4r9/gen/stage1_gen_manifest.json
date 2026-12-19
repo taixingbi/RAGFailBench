@@ -1,0 +1,49 @@
+{
+ "model": {
+  "name": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "adapter": null
+ },
+ "decoding": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 384
+ },
+ "templates_sha256": "3cea71e9842b149f2a222d50a5e4252f9f34634ad8f17635807a4009d53d83da",
+ "smoke_test_limit": null,
+ "load_seconds": 33.69,
+ "files": {
+  "stage1_A0.jsonl": {
+   "sha256": "b48f7c4ce382075956d122862b59988d10a84c775e58f658faa24fcaeb50376c",
+   "rows": 1280,
+   "requests_sha256": "82fbae9c2ab161190669a3544a71ccd9118e556c00fc6825fe8d994396901c5d",
+   "output_tokens": 159787,
+   "truncated": 0,
+   "generate_seconds": 37.92
+  },
+  "stage1_A1.jsonl": {
+   "sha256": "1c42153e6191eec8426dfd0acefbc51caf93b314a9c61412260d9b1313a79928",
+   "rows": 1280,
+   "requests_sha256": "8c9b9954165755c16858e74ecb3dcc6e7e91bfcb003e841ca9cc7cdb9475321c",
+   "output_tokens": 175967,
+   "truncated": 0,
+   "generate_seconds": 39.7
+  },
+  "stage1_A3.jsonl": {
+   "sha256": "af2a3ce19f8082d2ff02ca59db2cf287eacddabfb94430b334a7b8efaf86bff5",
+   "rows": 1280,
+   "requests_sha256": "e2597492e3e8e409523dbf9fe7f4c819e27e5e807b58a291a6f879f454903e0c",
+   "output_tokens": 135783,
+   "truncated": 0,
+   "generate_seconds": 35.31
+  },
+  "stage1_A4.jsonl": {
+   "sha256": "ecf69ff4ab014277ed797556b6f7e90372fb96f03ce27fa9ca86aae27fdbd0f6",
+   "rows": 1280,
+   "requests_sha256": "140c0dcd6ff8f99c1a245a70419855f43f3c08bc56ddcb904badf9b014170636",
+   "output_tokens": 161887,
+   "truncated": 0,
+   "generate_seconds": 38.74
+  }
+ }
+}

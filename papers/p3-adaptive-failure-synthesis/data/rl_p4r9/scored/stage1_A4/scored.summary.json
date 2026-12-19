@@ -1,0 +1,53 @@
+{
+ "all": {
+  "n": 1280,
+  "status": {
+   "format_invalid": 177,
+   "valid": 730,
+   "invalid": 373
+  },
+  "valid_rate": 0.57,
+  "mean_reward": 0.0449,
+  "mean_effect_valid": 0.575
+ },
+ "by_operator": {
+  "partial_evidence": {
+   "n": 1280,
+   "status": {
+    "format_invalid": 177,
+    "valid": 730,
+    "invalid": 373
+   },
+   "valid_rate": 0.57,
+   "mean_reward": 0.0449,
+   "mean_effect_valid": 0.575
+  }
+ },
+ "n": 1280,
+ "timing": {
+  "batch_size": 64,
+  "batch_seconds": [
+   13.7,
+   5.88,
+   7.21,
+   7.73,
+   3.6,
+   6.47,
+   7.25,
+   6.03,
+   5.27,
+   10.75,
+   4.67,
+   6.17,
+   5.75,
+   9.48,
+   7.93,
+   4.9,
+   11.37,
+   7.26,
+   5.52,
+   6.26
+  ],
+  "total_seconds": 143.2
+ }
+}
