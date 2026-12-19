@@ -1,7 +1,16 @@
-# Paper 3 — Research status (2026-12-19, updated for D110)
+# Paper 3 — Research status (2026-12-19, updated for D111)
 
-**Current stage:** first full manuscript draft complete (D110), CPU only. **Stopped for author review.** Human
-annotation is not approved and has not started.
+**Current stage:** D110 draft accepted as the master manuscript. The D111 review package is complete: simulated
+review, objections, stress test, revision plan, abstract variants, case-sampling plan and annotation package. Two
+Critical post hoc issues (O1 operator pooling, O2 normalized advantages) and several factual corrections are
+identified; nothing has been applied to the manuscript yet. **Stopped for author approval.** Human annotation is not
+approved and has not started.
+
+Review package: [PAPER3_REVISION_PLAN.md](PAPER3_REVISION_PLAN.md) (start here),
+[PAPER3_REVIEWER_OBJECTIONS.md](PAPER3_REVIEWER_OBJECTIONS.md), [PAPER3_CLAIM_STRESS_TEST.md](PAPER3_CLAIM_STRESS_TEST.md),
+[PAPER3_SIMULATED_PEER_REVIEW.md](PAPER3_SIMULATED_PEER_REVIEW.md), [PAPER3_ABSTRACT_VARIANTS.md](PAPER3_ABSTRACT_VARIANTS.md),
+[PAPER3_REPRESENTATIVE_CASE_SAMPLING_PLAN.md](PAPER3_REPRESENTATIVE_CASE_SAMPLING_PLAN.md),
+[PAPER3_UNDERGRADUATE_ANNOTATION_PACKAGE.md](PAPER3_UNDERGRADUATE_ANNOTATION_PACKAGE.md).
 
 ## D110: first full manuscript draft
 

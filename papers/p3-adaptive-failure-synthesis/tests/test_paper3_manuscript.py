@@ -209,3 +209,21 @@ def test_manuscript_bibliography_is_the_cited_subset_without_notes():
              for k in m.group(1).split(",")}
     assert keys == cited
     assert "\n  note" not in bib
+
+
+# ------------------------------------------------------------------ Appendix G sampling plan (D111)
+
+def test_case_sampling_frame_and_approval_guard(monkeypatch):
+    import paper3_case_sampling as CS
+    cells = CS.frame()
+    per_model = {m: sum(len(v) for (o, mm, s), v in cells.items() if mm == m) for m in CS.FILES}
+    assert per_model["original"] <= 585 * 8 and per_model["grpo"] <= 3 * 585 * 8
+    assert all(cells.get((o, m, s)) for o in CS.OPERATORS for m in CS.FILES for s in CS.STAGES)
+    # sub-streams are fixed by seed and cell, independent of other cells
+    a = CS.substream(1, ("x", "y", "z")).random()
+    assert a == CS.substream(1, ("x", "y", "z")).random() != CS.substream(2, ("x", "y", "z")).random()
+    monkeypatch.setattr(sys, "argv", ["paper3_case_sampling.py", "--seed", "1"])
+    with pytest.raises(SystemExit) as e:
+        CS.main()
+    assert "refusing to draw" in str(e.value)
+    assert not CS.OUT.exists()

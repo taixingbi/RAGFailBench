@@ -1,5 +1,8 @@
 # Paper 3 — Submission-readiness checklist and remaining limitations (D110, first full draft)
 
+**D111 update:** the simulated review found two Critical post hoc issues and several factual corrections. See
+[PAPER3_REVISION_PLAN.md](PAPER3_REVISION_PLAN.md); the checks below describe the unchanged D110 baseline.
+
 **State:** the first full manuscript draft is complete for author review. It is not ready for submission. Human
 annotation has not started, and no annotator has been recruited.
 
