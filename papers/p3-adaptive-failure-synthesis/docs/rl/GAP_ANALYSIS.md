@@ -17,8 +17,8 @@ No study was found that, **for RAG evaluation data** (not attacks):
    independent verification, invalid never rewarded);
 2. compares it with **optimised prompts, SFT and best-of-N at matched compute**, including
    training cost amortised over the number of generated samples (RQ5);
-3. tests transfer to **held-out retrievers, readers, judges and domains** (RQ4), and measures
-   reward hacking as disagreement between training and held-out evaluators.
+3. tests transfer to **held-out retrievers, evaluators, judges and domains** (RQ4), and measures
+   reward hacking as disagreement between training-time and held-out evaluation models.
 
 This gap is real but narrow. The contribution would be **empirical and methodological**, not a
 new algorithm. Its strength depends on the outcome and on the rigour of the comparison. A
@@ -29,9 +29,9 @@ result for practitioners, and would agree with GEPA's direction.
 
 | Threat | Mitigation |
 |---|---|
-| Reviewers see "GRPO for adversarial RAG documents" (RIPRAG) | position as evaluation-data generation with validity constraints, labels and held-out evaluators; cite and contrast directly; compare against an attack-style reward ablation (effect only, no gate) to show what the gate changes |
+| Reviewers see "GRPO for adversarial RAG documents" (RIPRAG) | position as evaluation-data generation with validity constraints, labels and held-out evaluation models; cite and contrast directly; compare against an attack-style reward ablation (effect only, no gate) to show what the gate changes |
 | GEPA-style results make RQ2 predictable | use GEPA (or MIPROv2) as B01; report rollouts and cost; frame RQ3 (complementarity) as the main question |
-| Training reward = evaluation metric (circularity) | separate training evaluators from held-out evaluators (judges, retrievers, readers); human audit |
+| Training reward = evaluation metric (circularity) | separate training-time from held-out evaluation models (judges, retrievers, evaluators); human audit |
 | Single base model | the brief specifies a single model; a second model family for one key comparison is an option for RL-P4 if the budget allows |
 | Small effect at pilot scale | gates; power estimate after RL-P2 from observed variance |
 
@@ -46,14 +46,14 @@ are to be verified against the full papers before submission.
 | What is optimised | a small poisoning generator (RL, "RLBF"; plain GRPO reported fragile when retrieval depth changed) | prompts (reflective, Pareto-based evolution); compared with GRPO on Qwen3-8B | a 7B generator via GRPO (B02 / B03) **and** prompts (B01, GEPA-style), SFT (B04), best-of-N (B05) |
 | Reward / signal | target RAG behaviour (attack success) | task metric + natural-language reflection on traces | **validity gate first** (deterministic + independent judges; invalid ≤ 0; outages masked), then effect on a training RAG system, preservation, diversity, quality |
 | Validity of outputs | not a constraint (attack) | not applicable | hard constraint; reward-hacking rate measured against held-out judges + human audit |
-| Evaluation | attack success against target systems | task benchmarks; rollouts to reach a score | held-out judges, retrievers, readers and domains; valid-and-effective rate; cost per valid sample incl. amortised training |
+| Evaluation | attack success against target systems | task benchmarks; rollouts to reach a score | held-out judges, retrievers, evaluators and domains; valid-and-effective rate; cost per valid sample incl. amortised training |
 | Compute comparison | — | GEPA up to 35× fewer rollouts than GRPO | rollouts and $ reported for every arm; B03 vs. B01 at matched rollouts; B03 vs. B05 at matched deployment cost |
 | Expected relation | closest RL method; we add the validity gate and an ablation **R-attack** (effect reward without the gate) to show what changes | strongest prior evidence that prompts may suffice; B01 uses the same loop style, so RQ2 directly tests whether GEPA's finding holds here | |
 
 **Positioning sentence:** "Unlike RIPRAG, we train generators of *valid evaluation* failures
 under a fail-closed verification gate, and unlike GEPA's general-task comparison, we test
 whether RL beats strong prompt optimisation for this data-generation task at matched compute,
-including held-out evaluators."
+including held-out evaluation models."
 
 ## 5. Recommendation
 

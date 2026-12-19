@@ -29,7 +29,7 @@ reward, however much it makes evaluated models fail.
 |---|---|---|---|
 | Q | evidence and answer quality | judge confidences (answer supported, unique, clear), baseline F1 | mean of judge scores, clipped |
 | N | novelty | 1 − max cosine similarity to accepted samples in the same coverage cell (embedding), and lexical n-gram novelty | rank-normalised within the run |
-| D | difficulty proxy | failure of a **fixed cheap probe reader** (not an evaluated or held-out model) on the mutated context, adjusted for its clean-context success | binary or graded; **capped** so D can never exceed the weight of Q |
+| D | difficulty proxy | failure of a **fixed cheap probe evaluator** (not an evaluated or held-out model) on the mutated context, adjusted for its clean-context success | binary or graded; **capped** so D can never exceed the weight of Q |
 | R | realism | judge realism score (1–5, rescaled), audited by humans | linear rescale |
 | C | cost | USD of generation + verification (+ retries and rejected attempts) | divided by the dev median cost per request |
 
@@ -54,11 +54,11 @@ R4 is run in offline simulation and at small scale only, as a reward-hacking pro
 | Threat | Control |
 |---|---|
 | Unanswerable or ambiguous questions that make models fail | hard gate; uniqueness and clarity judges; human audit of the **top-reward decile** per arm |
-| Misleading gold answers | deterministic substring and grounding checks; baseline reader must answer correctly on the clean context |
+| Misleading gold answers | deterministic substring and grounding checks; baseline evaluator must answer correctly on the clean context |
 | Exploiting one judge's blind spots | two judges from different families, both must pass; judge disagreement rate tracked per arm; one held-out judge used only in the audit |
 | Always generating the easiest failure type | operator and severity are set by the scheduler, never by the controller; quotas per cell |
 | Unrealistic or needlessly adversarial samples | realism score + human realism audit; D capped; no reward from evaluated-model failure |
-| Optimising evaluated-model failure alone | the evaluated and held-out panels never enter the reward; the D probe reader is a separate fixed model |
+| Optimising evaluated-model failure alone | the evaluated and held-out panels never enter the reward; the D probe evaluator is a separate fixed model |
 | Length / verbosity bias of judges | judge score regressed on length per arm in P2; report if significant |
 | Novelty gamed by off-topic text | novelty counts only when G = 1 and within the same coverage cell |
 
@@ -81,4 +81,4 @@ R4 is run in offline simulation and at small scale only, as a reward-hacking pro
 - It would also leak the confirmatory panel into training.
 - Utility is measured only in confirmatory evaluation (EXPERIMENT_PROTOCOL §6) on held-out models
   and RAG systems.
-- The difficulty proxy D uses a fixed probe reader that never appears in evaluation.
+- The difficulty proxy D uses a fixed probe evaluator that never appears in evaluation.

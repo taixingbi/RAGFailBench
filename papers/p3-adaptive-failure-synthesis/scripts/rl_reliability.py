@@ -48,7 +48,7 @@ def latest(prefix: str) -> Path:
 
 
 def judge_call_costs(units: list[dict]) -> dict[str, dict[str, float]]:
-    """Mean $ per judge call by task and judge model (verification calls, reader excluded)."""
+    """Mean $ per judge call by task and judge model (verification calls, evaluator excluded)."""
     acc: dict[tuple, list[float]] = defaultdict(list)
     for u in units:
         for c in u["calls"]:

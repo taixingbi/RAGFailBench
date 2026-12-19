@@ -6,7 +6,7 @@
     python scripts/rl_p4r9_run.py items --stage stage1                             # $0: valid candidates -> items
     python scripts/rl_p4r9_run.py plan --stage stage1                              # $0: reads and token estimate
     python scripts/rl_p4r9_run.py read --stage stage1 --window-start ISO --window-end ISO --deadline ISO \
-        --token-cap N --p31-confirmed                                              # reader + panel reads (Bedrock)
+        --token-cap N --p31-confirmed                                              # evaluator + panel reads (Bedrock)
 
 Protocol: docs/rl/RL_P4R9_PROTOCOL.md (frozen before any generation). Rules enforced here:
 - every Bedrock step needs a P3.1-confirmed window (`--p31-confirmed`, start / end given explicitly), may not start
@@ -43,7 +43,7 @@ PHASE = "RL-P4R9"
 CAPS = {f"phase:{PHASE}": 9.00, "total": 101.6}
 STAGE_CAP = {"stage1": 7.20, "stage2": 9.00}   # stage 1 leaves >= $1.80 of the $9 for stage 2 (protocol section 7)
 EARLIEST = datetime.fromisoformat("2026-12-18T00:00-05:00")
-READERS = ("gemma4b", "kimi", "minimax", "mistral")          # R0's training reader + the panel (as RL-P4R7)
+EVALUATORS = ("gemma4b", "kimi", "minimax", "mistral")          # R0's training evaluator + the panel (as RL-P4R7)
 GEN = D.D / "gen"
 SCORED = D.D / "scored"
 LEDGER = HERE / "data" / "ledger" / f"{PHASE}.jsonl"
@@ -234,30 +234,30 @@ def blocks(items: list[dict], per_block: int = 4) -> list[list[dict]]:
 
 
 def plan(stage: str) -> dict:
-    from rl_p4r2_panel import reader_table
-    from rl_p4r_readers import requests_for
+    from rl_p4r2_panel import evaluator_table
+    from rl_p4r_evaluators import requests_for
 
     its = load_items(stage, opened_arms(stage))
     reqs = requests_for(its)
-    table = reader_table()
+    table = evaluator_table()
     return {"stage": stage, "arms": opened_arms(stage), "items": len(its), "requests_per_reader": len(reqs),
-            "calls": len(reqs) * len(READERS), "readers": {n: table[n] for n in READERS},
-            "approx_tokens_M_at_RL_P4R7_rate": round(len(reqs) * len(READERS) * 509 / 1e6, 2),
-            "approx_usd_at_RL_P4R7_rate": round(len(reqs) * len(READERS) * 0.000295, 2),
+            "calls": len(reqs) * len(EVALUATORS), "readers": {n: table[n] for n in EVALUATORS},
+            "approx_tokens_M_at_RL_P4R7_rate": round(len(reqs) * len(EVALUATORS) * 509 / 1e6, 2),
+            "approx_usd_at_RL_P4R7_rate": round(len(reqs) * len(EVALUATORS) * 0.000295, 2),
             "phase_spent_usd": round(phase_spent(), 4), "phase_cap_usd": CAPS[f"phase:{PHASE}"]}
 
 
 def read(a) -> dict:
-    from rl_p4r2_panel import reader_table
-    from rl_p4r_readers import Runner, requests_for
+    from rl_p4r2_panel import evaluator_table
+    from rl_p4r_evaluators import Runner, requests_for
 
     dl = gate(a)
     its = load_items(a.stage, opened_arms(a.stage))
     if not its:
         raise SystemExit("no items: run `items` first")
-    table = reader_table()
+    table = evaluator_table()
     with lock():
-        runner = Runner(dl, reader_table=table, phase=PHASE, caps=CAPS)
+        runner = Runner(dl, evaluator_table=table, phase=PHASE, caps=CAPS)
         tls = threading.local()
         t0 = time.time()
         bl = blocks(its)
@@ -268,7 +268,7 @@ def read(a) -> dict:
                 runner.stop_reason = f"{a.stage} spending cap ${STAGE_CAP[a.stage]:.2f}"
             if runner.stop_reason:
                 break
-            jobs = [(n, q) for n in READERS for q in requests_for(blk)]
+            jobs = [(n, q) for n in EVALUATORS for q in requests_for(blk)]
             with ThreadPoolExecutor(max_workers=a.workers) as ex:
                 list(ex.map(lambda j: runner.call(j[0], table[j[0]][0], table[j[0]][1], j[1], tls), jobs))
             print(f"block {bi + 1}/{len(bl)}; phase ${phase_spent():.4f}; tokens {runner.phase_tokens()}; "

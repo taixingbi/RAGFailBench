@@ -75,8 +75,8 @@ def test_sheet_blind_and_key_frozen():
         assert min(types.values()) >= 3
     hidden = {"reader", "item_id", "group_id", "stratum", "answer_type", "v2", "v3", "v4", "registered"}
     assert not hidden & set(rows[0])
-    readers = ("gemma", "kimi", "minimax", "mistral")
-    assert not any(r.lower() in json.dumps(list(rows[0])).lower() for r in readers)
+    evaluators = ("gemma", "kimi", "minimax", "mistral")
+    assert not any(r.lower() in json.dumps(list(rows[0])).lower() for r in evaluators)
 
 
 def test_explore_sensitivity_drops_unsure_and_counts_confusions():

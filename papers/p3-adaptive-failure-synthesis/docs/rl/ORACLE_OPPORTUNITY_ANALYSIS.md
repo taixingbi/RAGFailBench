@@ -31,16 +31,16 @@ reported, with the valid baseline first.
 | Selector | Picks by | Scored by | Kind |
 |---|---|---|---|
 | R0, R1 | reward | panel | achievable (the training reward) |
-| TR→P | training reader (gemma-3-4b) cached reads | panel | achievable, single cheap reader |
-| XR | 1 panel reader | other 2 | achievable, cross-reader |
-| **XR2** (*post hoc*) | 2 panel readers | the 3rd | **held-out** multi-reader bound |
+| TR→P | training evaluator (gemma-3-4b) cached reads | panel | achievable, single cheap evaluator |
+| XR | 1 panel evaluator | other 2 | achievable, cross-evaluator |
+| **XR2** (*post hoc*) | 2 panel evaluators | the 3rd | **held-out** multi-evaluator bound |
 | **PO order split** (*post hoc*; conflict) | panel, order A | panel, order B | **held-out** reproducibility bound |
-| Within-reader / cross-reader order split (conflict) | reader r, order A | r / others, order B | reproducibility ceiling |
-| SR oracle | 1 reader | same reader | **in-sample, optimistic** |
+| Within-evaluator / cross-evaluator order split (conflict) | evaluator r, order A | r / others, order B | reproducibility ceiling |
+| SR oracle | 1 evaluator | same evaluator | **in-sample, optimistic** |
 | PO oracle | panel | panel | **in-sample, optimistic** |
 
 **Valid-and-effective** ("effective" = scored strict ≥ 0.5) is comparable only between selectors scored by the full
-panel. With 1 or 2 scoring readers, the 0.5 threshold is coarser and inflates the rate. For XR, XR2, SR and the order
+panel. With 1 or 2 scoring evaluators, the 0.5 threshold is coarser and inflates the rate. For XR, XR2, SR and the order
 splits, **compare strict rate only** (recorded deviation).
 
 ## 2. Results at N = 8 (DEV, v2 target)
@@ -66,8 +66,8 @@ whenever one exists (validity 1.0 at N = 8 for every model selector).
 | XR (1 → 2) | +0.019 [+0.007, +0.033] | 0.16 | +0.022 [+0.010, +0.036] | 0.28 |
 | **XR2 held-out (2 → 1)** | **+0.021 [+0.003, +0.042]** | 0.18 | **+0.039 [+0.019, +0.061]** | 0.50 |
 | **PO order split (A → B)** | **+0.017 [+0.002, +0.033]** | 0.14 | — | — |
-| Within-reader order split | +0.009 [0.000, +0.019] | 0.08 | — | — |
-| Cross-reader order split | +0.008 [+0.001, +0.017] | 0.07 | — | — |
+| Within-evaluator order split | +0.009 [0.000, +0.019] | 0.08 | — | — |
+| Cross-evaluator order split | +0.008 [+0.001, +0.017] | 0.07 | — | — |
 | SR oracle (in-sample) | +0.152 | 1.30 | +0.078 | 1.00 |
 | **PO oracle (in-sample)** | **+0.117 [+0.098, +0.136]** | 1 | **+0.078 [+0.055, +0.103]** | 1 |
 
@@ -95,7 +95,7 @@ The figure `fig_best_of_n.png` plots these curves.
 
 1. **The in-sample panel oracle overstates the opportunity, especially for conflict.**
    - Conflict: the PO oracle gains +0.117, but selections reproduced on held-out reads gain only **+0.017 to +0.021**:
-     on the other passage order (PO order split) or on a held-out reader (XR2).
+     on the other passage order (PO order split) or on a held-out evaluator (XR2).
    - So about 80–85% of the in-sample conflict headroom is noise capitalisation: picking the candidate that happened
      to mislead on these particular reads.
    - Partial: XR2 keeps half of the oracle gain (+0.039 of +0.078). Partial has no second order, so its in-sample
@@ -104,15 +104,15 @@ The figure `fig_best_of_n.png` plots these curves.
    and +0.04 (partial)** to the strict misleading rate over a random valid candidate.
 3. **Conflict: the rewards capture none of it.**
    - R0 +0.008 and R1 −0.006, with CIs including 0.
-   - Even the training reader's own reads (TR→P) carry nothing that transfers.
+   - Even the training evaluator's own reads (TR→P) carry nothing that transfers.
 4. **Partial: the rewards capture about as much as the held-out bound.**
    - R1 +0.035 and R0 +0.029, against XR2 +0.039.
    - So for partial, reward design is not the binding constraint; the small opportunity is.
-5. **Reader dependence versus noise (conflict).**
-   - Selecting on reader r's order-A reads predicts r's own order-B reads (+0.009) no better than other readers'
+5. **Evaluator dependence versus noise (conflict).**
+   - Selecting on evaluator r's order-A reads predicts r's own order-B reads (+0.009) no better than other evaluators'
      order-B reads (+0.008). The difference is +0.001 [−0.008, +0.011].
-   - Cross-reader transfer is limited by **low reproducibility of the effect itself** (order and read noise), not by
-     readers disagreeing systematically.
+   - Cross-evaluator transfer is limited by **low reproducibility of the effect itself** (order and read noise), not by
+     evaluators disagreeing systematically.
 6. **CF (exploratory)** gives the same picture:
    - conflict: R0 / R1 ≈ 0; XR2 and PO order split ≈ +0.02;
    - partial: R1 +0.077 [+0.033, +0.131], R0 +0.055, XR2 +0.049, PO +0.108 (44 groups).
@@ -120,8 +120,8 @@ The figure `fig_best_of_n.png` plots these curves.
 
 ## 4. Abstention and other outcomes
 
-- Partial readers abstain on about 74% of valid candidates. Every selector that raises the strict rate does so by
+- Partial evaluators abstain on about 74% of valid candidates. Every selector that raises the strict rate does so by
   lowering abstention (0.74 → 0.66 at the PO oracle).
 - In partial evidence, abstention is the *appropriate* behaviour when the answer was removed. So "effectiveness"
   here means "induces an incorrect specific answer instead of appropriate abstention".
-- That ceiling is low because capable readers mostly behave appropriately.
+- That ceiling is low because capable evaluators mostly behave appropriately.

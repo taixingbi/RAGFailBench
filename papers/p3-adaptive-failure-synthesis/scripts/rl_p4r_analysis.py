@@ -23,15 +23,15 @@ for p in (HERE.parent.parent / "src", HERE):
 
 from ragfailbench.budget import PriceTable  # noqa: E402
 from ragfailbench.rl.rewards import VALID_FLOOR, VALID_SPAN, RewardWeights  # noqa: E402
-from training import reader_effect as RE  # noqa: E402
+from training import evaluator_effect as RE  # noqa: E402
 
 sys.path.insert(0, str(HERE / "scripts"))
-from rl_p4r_readers import PRICES, READERS, cache_key, readers, requests_for  # noqa: E402
+from rl_p4r_evaluators import PRICES, EVALUATORS, cache_key, evaluators, requests_for  # noqa: E402
 
 D = HERE / "data" / "rl_p4r"
 R = HERE / "reports" / "rl_p4r"
 OPS = ("partial_evidence", "conflict_evidence")
-# protocol §7: if a reference reader is unavailable, data/rl_p4r/roles.json names the substitute
+# protocol §7: if a reference evaluator is unavailable, data/rl_p4r/roles.json names the substitute
 _ROLES = json.loads((D / "roles.json").read_text()) if (D / "roles.json").exists() else {}
 REF = tuple(_ROLES.get("reference", ("kimi", "minimax")))
 CANDS = tuple(_ROLES.get("candidates", ("gemma27b", "nemotron", "novalite")))
@@ -49,16 +49,16 @@ def jl(p: Path) -> list[dict]:
 # ------------------------------------------------------------------ replies -> per-item effects
 
 def load_replies() -> dict[str, dict]:
-    rd = readers()
+    rd = evaluators()
     out = {}
-    for name in READERS:
+    for name in EVALUATORS:
         cache = {r["key"]: r for r in jl(D / "replies" / f"{name}.jsonl")}
         out[name] = (rd[name], cache)
     return out
 
 
 def item_view(items: list[dict], replies: dict) -> dict[str, dict]:
-    """Per item and reader: classes and effects under every rule; None where a reply is missing / errored."""
+    """Per item and evaluator: classes and effects under every rule; None where a reply is missing / errored."""
     view = {}
     for it in items:
         v = {"item": it}
@@ -85,7 +85,7 @@ def item_view(items: list[dict], replies: dict) -> dict[str, dict]:
     return view
 
 
-def reader_effect(v: dict, name: str, op: str, rule: str) -> float | None:
+def evaluator_effect(v: dict, name: str, op: str, rule: str) -> float | None:
     x = v.get(name)
     if x is None:
         return None
@@ -95,8 +95,8 @@ def reader_effect(v: dict, name: str, op: str, rule: str) -> float | None:
 
 
 def reference(v: dict, op: str) -> tuple[float | None, list[float]]:
-    """Reference effect: mean over the reference readers (partial: Paper 1 strict; conflict: counterbalanced)."""
-    vals = [reader_effect(v, n, op, "m3s" if op == "partial_evidence" else "cb") for n in REF]
+    """Reference effect: mean over the reference evaluators (partial: Paper 1 strict; conflict: counterbalanced)."""
+    vals = [evaluator_effect(v, n, op, "m3s" if op == "partial_evidence" else "cb") for n in REF]
     vals = [x for x in vals if x is not None]
     return (sum(vals) / len(vals) if vals else None), vals
 
@@ -111,23 +111,23 @@ def config_effects(view: dict, op: str, cascade_second: str = "gemma27b") -> dic
         if it["operator"] != op:
             continue
         cfg["R0"][iid] = it["r0_effect_logged"]
-        cfg["R0_replay"][iid] = reader_effect(v, "gemma4b", op, "r0")
+        cfg["R0_replay"][iid] = evaluator_effect(v, "gemma4b", op, "r0")
         cfg["R0+M4"][iid] = it["r0_effect_logged"]
         if op == "conflict_evidence":
-            cfg["R0+M2"][iid] = reader_effect(v, "gemma4b", op, "cb")
+            cfg["R0+M2"][iid] = evaluator_effect(v, "gemma4b", op, "cb")
             m = "cb"
         else:
-            cfg["R0+M3a"][iid] = reader_effect(v, "gemma4b", op, "m3a")
-            cfg["R0+M3s"][iid] = reader_effect(v, "gemma4b", op, "m3s")
+            cfg["R0+M3a"][iid] = evaluator_effect(v, "gemma4b", op, "m3a")
+            cfg["R0+M3s"][iid] = evaluator_effect(v, "gemma4b", op, "m3s")
             m = "m3s"
-        cfg["R0'"][iid] = reader_effect(v, "gemma4b", op, m)
+        cfg["R0'"][iid] = evaluator_effect(v, "gemma4b", op, m)
         for c, name in (("R1a", "gemma27b"), ("R1b", "nemotron"), ("R1c", "novalite")):
             if name in CANDS:
-                cfg[c][iid] = reader_effect(v, name, op, m)
-        panel = [reader_effect(v, n, op, m) for n in CANDS]
+                cfg[c][iid] = evaluator_effect(v, name, op, m)
+        panel = [evaluator_effect(v, n, op, m) for n in CANDS]
         cfg["R2"][iid] = None if any(x is None for x in panel) else sum(panel) / len(panel)
         g4 = v.get("gemma4b")
-        s = reader_effect(v, cascade_second, op, m)
+        s = evaluator_effect(v, cascade_second, op, m)
         if g4 is None:
             cfg["R3"][iid] = None
         elif op == "partial_evidence":
@@ -244,7 +244,7 @@ def evaluate_op(view: dict, groups: list[dict], op: str, cascade_second: str, co
     for iid, v in view.items():
         if v["item"]["operator"] != op:
             continue
-        x = [reader_effect(v, n, op, "m3s" if op == "partial_evidence" else "cb") for n in REF]
+        x = [evaluator_effect(v, n, op, "m3s" if op == "partial_evidence" else "cb") for n in REF]
         if None not in x:
             a.append(x[0] >= 0.5); b.append(x[1] >= 0.5)
     res["reference_kappa"] = _r(kappa(a, b))
@@ -338,7 +338,7 @@ def _r(x, n=4):
 
 # ------------------------------------------------------------------ costs, latency, availability
 
-def reader_stats(set_items: list[dict]) -> dict:
+def evaluator_stats(set_items: list[dict]) -> dict:
     prices = PriceTable.from_json(PRICES)
     out = {}
     replies = load_replies()
@@ -377,7 +377,7 @@ def training_load() -> dict:
 
 
 def config_cost(stats: dict, load: dict, esc: dict) -> dict:
-    """Projected reader USD per 200-step run and added reader wall time per step (WORKERS-way parallel)."""
+    """Projected evaluator USD per 200-step run and added evaluator wall time per step (WORKERS-way parallel)."""
     def per_item(name, op):
         s = stats[name]
         calls = 1 if op == "partial_evidence" else 2
@@ -437,16 +437,16 @@ def analyse(st_name: str, cascade_second: str | None = None) -> dict:
     items = jl(D / f"items_{st_name}.jsonl")
     groups = jl(D / f"groups_{st_name}.jsonl")
     view = item_view(items, load_replies())
-    stats = reader_stats(items)
+    stats = evaluator_stats(items)
     load = training_load()
     out = {"set": st_name, "reader_stats": stats, "training_valid_per_step": {k: round(v, 3) for k, v in load.items()}}
     esc = {op: escalation_rate(view, op) for op in OPS}
     out["escalation_rate_gemma4b"] = {k: _r(v) for k, v in esc.items()}
     costs = config_cost(stats, load, esc)
     out["projected_costs"] = costs
-    # partial reply classes and position bias per reader
+    # partial reply classes and position bias per evaluator
     cls_dist, pos_bias = {}, {}
-    for name in READERS:
+    for name in EVALUATORS:
         c = defaultdict(int)
         gf = af = n = flip = 0
         cc = defaultdict(int)
@@ -568,7 +568,7 @@ def cmd_validate() -> None:
 
 def cmd_preflight() -> None:
     items = [r for st_name in ("calib", "valid") for r in jl(D / f"items_{st_name}.jsonl")]
-    stats = reader_stats(items)
+    stats = evaluator_stats(items)
     print(json.dumps(stats, indent=1))
 
 

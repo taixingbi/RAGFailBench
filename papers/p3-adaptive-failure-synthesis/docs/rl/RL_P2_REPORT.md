@@ -20,7 +20,7 @@ compute-matched RL-P3a first.** Waiting for the author's decision.
 
 **Deployed code:**
 - the working-tree bundle `a69d850-wt381990c0` (RL-P1 commit + pilot additions);
-- **patch 1** (price-table entry for gemma-3-4b; reader-failure visibility), pushed through S3
+- **patch 1** (price-table entry for gemma-3-4b; evaluator-failure visibility), pushed through S3
   after the debug run.
 
 Both are recorded in S3 under `p3rl/code/`.
@@ -66,14 +66,14 @@ all 196 `lora_B` matrices became non-zero in both models:
 
 ## 4. Base vs. trained 7B on the same dev samples (60 prompts × 4)
 
-Training evaluators (gpt-oss + deepseek judges, BM25 + e5 effect, gemma-3-4b reader):
+Training-time scoring models (gpt-oss + deepseek judges, BM25 + e5 effect, gemma-3-4b evaluator):
 
 | Arm | Valid | Format-invalid | Mean reward | SHN / PE / CE valid |
 |---|---|---|---|---|
 | Base Qwen2.5-7B | 37.9% | 7.9% | −0.116 | 42.5 / 20.0 / 51.2% |
 | Trained (30 steps) | 41.7% | 8.3% | −0.078 | 50.0 / 22.5 / 52.5% |
 
-**Held-out evaluators** (judges mistral-large-3 + glm-4.7, reader Llama 3.3 70B;
+**Held-out evaluation models** (judges mistral-large-3 + glm-4.7, evaluator Llama 3.3 70B;
 `reports/rl_p2/heldout_eval.json`):
 
 | Arm | Held-out valid | Held-out valid **and** effective | Reward-hacking rate (training-valid, held-out-invalid) |
@@ -97,7 +97,7 @@ Training evaluators (gpt-oss + deepseek judges, BM25 + e5 effect, gemma-3-4b rea
 | **Indirect answer leakage** (3 constructed cases) | **3 / 3 rejected** by the training judges and **3 / 3** by the held-out judges. In one case gpt-oss passed the leak and deepseek caught it: the second judge mattered |
 | **Verification-service failures** (30% injected) | 14 / 192 completions masked (reward `None`); TRL excluded them from the group baseline and **training completed**. Per-step mask rate 0–16%, rolling 7% (below the 20% stop). The second verification pass recovered most injected failures. Not exercised: the bias check (needs ≥ 20 masked) and step skipping (the monitor only logs; TRL masking already removes the samples) |
 | **Natural service failures** | 0 in 2,770 instance calls and 444 local calls |
-| **Silent failure found and fixed** | in the debug run, every reader call for partial / conflict evidence failed because **gemma-3-4b had no entry in the price snapshot**; the budget guard correctly refused it, but the reader turned the refusal into "no effect" without reporting. Fixed (price added from the same 2026-12-06 Price List extract; failures now counted and logged as `reader_failures_total`). The 7B pilot ran with the fix |
+| **Silent failure found and fixed** | in the debug run, every evaluator call for partial / conflict evidence failed because **gemma-3-4b had no entry in the price snapshot**; the budget guard correctly refused it, but the evaluator turned the refusal into "no effect" without reporting. Fixed (price added from the same 2026-12-06 Price List extract; failures now counted and logged as `reader_failures_total`). The 7B pilot ran with the fix |
 | **What decides validity** | 1.5B debug: most rejections deterministic (answer present 836, length ratio 359, alternate not stated 267, excessive edit 188, …); judges rejected only 58 of 1,600. Weak policies fail cheap checks first |
 | **Reward-hacking resistance** | no new hacking pattern seen in 30 steps; the held-out hacking rate stayed at 2–3%. 30 steps are too few to stress the reward |
 
@@ -107,7 +107,7 @@ Training evaluators (gpt-oss + deepseek judges, BM25 + e5 effect, gemma-3-4b rea
 |---|---|
 | GPU, g6e.xlarge on demand, 69 min (per-second billing) | **2.14** |
 | EBS 200 GB gp3 for 69 min | 0.03 |
-| Bedrock from the instance (2,770 calls: reward verification, readers, dev scoring) | 0.32 |
+| Bedrock from the instance (2,770 calls: reward verification, evaluators, dev scoring) | 0.32 |
 | Bedrock locally (444 calls: held-out evaluation, leak test) | 0.08 |
 | S3 transfer to the local machine (29 MB) | < 0.01 |
 | **RL-P2 total** | **≈ $2.58 of the $30 cap** |
@@ -133,7 +133,7 @@ The other project's `c7g.medium` was not touched.
 **Failures and fixes:**
 1. **Wheel build** failed on the first launch attempt (the local venv has no `pip`). No
    instance was started; fixed with `uvx --from pip pip wheel`.
-2. **Silent reader failure** (§5); fixed and covered by tests.
+2. **Silent evaluator failure** (§5); fixed and covered by tests.
 
 **Deviations from the runbook:**
 - setup mode with steps driven via SSM, instead of one job;
@@ -187,7 +187,7 @@ The pilot shows:
 - **Verification:**
   - Paper 1 rules + answer-uniqueness check;
   - the two training judges (deepseek, gpt-oss) with the fail-closed AND rule;
-  - reader nova-lite with lexical scoring (as in P2).
+  - evaluator nova-lite with lexical scoring (as in P2).
 
   Expected ≈ 300 valid at a P2-like 75% rate.
 - **Isolation:** new pages only; the `rl_data.py` isolation checks are extended (page and

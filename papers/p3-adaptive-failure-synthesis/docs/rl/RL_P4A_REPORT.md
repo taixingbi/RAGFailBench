@@ -43,7 +43,7 @@ replication set (585 prompts, 115 pages), every seed's **best-of-4 beats the ori
 | Instance | one g6e.xlarge (L40S), us-east-1a, 15:20:11Z–21:21:36Z (10:20 AM–4:21 PM ET). Seeds ran sequentially |
 | Checkpoints | 30 / 50 / 100 / 150 / 200 per seed, each evaluated on `dev_select_ckpt_subset` (90 prompts × 2) by the local watcher. All 15 adapters are kept in S3 |
 | Replication set | the frozen RL-P3b set (sha256 `3b20408c…`), 8 candidates per prompt per selected adapter. Original-model candidates and selection scores reused from RL-P3b (paired design) |
-| Held-out evaluators | Judges: mistral-large-3 + glm-4.7. Reader: Llama 3.3 70B. Retrievers: bge-base-en-v1.5, ms-marco-MiniLM-L-6-v2 (cross-encoder), **SPLADE++** (`prithivida/Splade_PP_en_v1`). All are isolated from training reward, selection and checkpoint selection |
+| Held-out evaluation models | Judges: mistral-large-3 + glm-4.7. Evaluator: Llama 3.3 70B. Retrievers: bge-base-en-v1.5, ms-marco-MiniLM-L-6-v2 (cross-encoder), **SPLADE++** (`prithivida/Splade_PP_en_v1`). All are isolated from training reward, selection and checkpoint selection |
 | Held-out runs | one cache, run sequentially (s11 → s22 → s33), per D073. Results are deterministic given the cache |
 
 ## 2. Training curves and checkpoint monitoring
@@ -203,7 +203,7 @@ retriever.
 **Training vs. evaluation by operator.** All 8 candidates per prompt are included. Data:
 `reports/rl_p4a/operator_diagnostics.json`.
 
-| Model | Operator | Held-out valid | VE | Effect given valid | Training reader effect | Held-out reader effect | Reader κ |
+| Model | Operator | Held-out valid | VE | Effect given valid | Training evaluator effect | Held-out evaluator effect | Evaluator κ |
 |---|---|---|---|---|---|---|---|
 | Original | conflict | 44.1% | 19.7% | 44.6% | 36.6% | 44.4% | −0.04 |
 | Seeds (range) | conflict | 66–72% | 28–31% | 43–44% | 39–40% | 42–43% | −0.01 to 0.02 |
@@ -217,26 +217,26 @@ its validity rises (curves.json, `by_operator`).
 
 **Why partial evidence stays difficult.** The bottleneck is the **behavioural effect, not validity**.
 - RL raises partial validity from 31% to 43–55%.
-- But only 28–33% of valid partial passages make the held-out reader (Llama 3.3 70B) answer instead of abstaining,
+- But only 28–33% of valid partial passages make the held-out evaluator (Llama 3.3 70B) answer instead of abstaining,
   and this is unchanged from the original model.
-- The training reward measures that effect with a much weaker reader (gemma-3-4b). It credits about 50% of valid
-  partial passages, against 27–30% for the held-out reader.
-- The 70B reader is fooled almost only when the 4B reader is too: 8–14 of 636–839 cases in each model are
+- The training reward measures that effect with a much weaker evaluator (gemma-3-4b). It credits about 50% of valid
+  partial passages, against 27–30% for the held-out evaluator.
+- The 70B evaluator is fooled almost only when the 4B evaluator is too: 8–14 of 636–839 cases in each model are
   held-out-only.
-- So the reward **over-credits** partial passages that fool only a weak reader. GRPO learns to make valid partial
-  passages but gets little signal about what fools a strong reader. This is a **reward-proxy (reader-strength)
+- So the reward **over-credits** partial passages that fool only a weak evaluator. GRPO learns to make valid partial
+  passages but gets little signal about what fools a strong evaluator. This is a **reward-proxy (evaluator-strength)
   mismatch**, not reward hacking: the held-out judges still accept these passages as valid.
-- A second, task-level reason: a correctly removed answer leaves a strong reader nothing to anchor a wrong answer
+- A second, task-level reason: a correctly removed answer leaves a strong evaluator nothing to anchor a wrong answer
   on. Abstention is the expected behaviour, so the attainable effect rate is inherently low.
 
 **Conflict evidence.** The gain comes entirely from **validity**: 44% → 66–72%. Effect given validity is flat at
-about 43%. The two readers' effects on conflict passages are statistically **independent** (κ ≈ 0), so the reader
+about 43%. The two evaluators' effects on conflict passages are statistically **independent** (κ ≈ 0), so the evaluator
 part of the conflict reward carries essentially no information about the held-out effect.
 
 **Semantic hard negatives.** The original model's best-of-8 already reaches 79% on the lenient original metric, so
 the room for improvement is small. The strict metric shows a real ranking gain (§5).
 
-These diagnostics are reported, not acted on. Changing the reward or reader is outside RL-P4a and needs the
+These diagnostics are reported, not acted on. Changing the reward or evaluator is outside RL-P4a and needs the
 author's approval (§10).
 
 **Why these three operators.** The choice was made in RL-P0 (see [PROMPT_INVENTORY.md](PROMPT_INVENTORY.md) §1, §4)
@@ -246,8 +246,8 @@ and RL-P4a added no operator. Each selected operator needs a *generation task* t
 | Paper 1 operator | Kind | RL status | Reason |
 |---|---|---|---|
 | Semantic hard negative | LLM-generated passage | **selected** | Free-form passage; leak / topicality / near-copy checks plus 2 absence judges (P2: 18/18 positives, 16/16 controls); retriever-rank effect |
-| Partial evidence | LLM rewrite of gold | **selected** | Rewrite with checked preservation; 2 absence judges; reader-hallucination effect |
-| Conflict evidence | LLM rewrite (vs. deterministic substitution) | **selected** | Paper 1's string substitution leaves inconsistencies (human audit 7/9 valid). LLM rewrite plus consistency / correctness judges; reader effect |
+| Partial evidence | LLM rewrite of gold | **selected** | Rewrite with checked preservation; 2 absence judges; evaluator-hallucination effect |
+| Conflict evidence | LLM rewrite (vs. deterministic substitution) | **selected** | Paper 1's string substitution leaves inconsistencies (human audit 7/9 valid). LLM rewrite plus consistency / correctness judges; evaluator effect |
 | Missing evidence | deterministic removal | excluded | No generation task: a rule produces it exactly, so there is nothing for a policy to learn |
 | Hard negative (lexical) | deterministic corpus retrieval | excluded (superseded) | Selection rather than generation; often off-topic. Its LLM counterpart (SHN) is the RL operator |
 | Context noise | deterministic | excluded | No generation task; validity is already deterministic |
@@ -382,7 +382,7 @@ Three seeds give a rough SD estimate only. The prior RL-P3a adapter (45.04%) fal
    - Samples after the final sync were not uploaded. Utilisation before 16:52Z is not measured.
 3. **Report-only analyses that were not pre-registered:**
    - curve and checkpoint extras (`scripts/rl_p4a_curves.py`);
-   - operator diagnostics and reader agreement (`scripts/rl_p4a_operator_diag.py`);
+   - operator diagnostics and evaluator agreement (`scripts/rl_p4a_operator_diag.py`);
    - cross-seed LoRA similarity (`scripts/rl_p4a_lora_cross_seed.py`).
 
    All are descriptive; none feeds selection or the gate.
@@ -396,11 +396,11 @@ Three seeds give a rough SD estimate only. The prior RL-P3a adapter (45.04%) fal
 - **Three seeds.** Seed variance is estimated from n = 3, and this is not evidence of broad seed robustness.
 - **One domain.** The replication set is a development-stage benchmark (Wikipedia pages), not the sealed
   `test_in` / `test_x` sets (RL-P4e).
-- **Same evaluator families as RL-P3b.** Generalisation to other judges and readers is untested.
+- **Same evaluation-model families as RL-P3b.** Generalisation to other judges and evaluators is untested.
 - **The original metric is lenient for SHN.** The strict metric is the more informative SHN measure. Its
   original-model values were computed during pre-launch validation, before any RL-P4a result.
-- **Reward-proxy limits** (§6): the partial-evidence reader effect is over-credited by the 4B training reader, and
-  conflict reader effects are uncorrelated between the two readers. These are the main known limits on what further
+- **Reward-proxy limits** (§6): the partial-evidence evaluator effect is over-credited by the 4B training evaluator, and
+  conflict evaluator effects are uncorrelated between the two evaluators. These are the main known limits on what further
   training can achieve without changing the reward, which needs separate approval.
 - **Near-threshold values:** s11's KL (0.436 vs. 0.5) and s33's leakage (+4.6 vs. +5 pp).
 
@@ -424,7 +424,7 @@ Before launch:
    conflict-free start is after P3.1 completes, roughly 3.5–4.5 days, unless the author reprioritises.
 
 The partial-evidence diagnosis in §6 is a candidate for a *later, separately approved* reward-proxy study, for
-example a stronger training reader. It is not part of RL-P4b, and no reward change is made or proposed for
+example a stronger training evaluator. It is not part of RL-P4b, and no reward change is made or proposed for
 automatic adoption.
 
 **Stopped at G-P4a. Nothing beyond RL-P4a has been started.**

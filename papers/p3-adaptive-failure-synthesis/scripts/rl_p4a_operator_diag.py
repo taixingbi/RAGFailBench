@@ -1,8 +1,8 @@
 """Paper 3 / RL-P4a: failure-type diagnostics (reporting only; reads cached held-out rows, no API calls).
 
 Per model and operator, over all 8 candidates: format-invalid, deterministic-valid, training-valid, held-out valid,
-VE, effect given held-out validity, and agreement between the training reader (gemma-3-4b, `effect_selection`) and
-the held-out reader (Llama 3.3 70B, `effect_heldout`) on held-out-valid partial / conflict passages.
+VE, effect given held-out validity, and agreement between the training evaluator (gemma-3-4b, `effect_selection`) and
+the held-out evaluator (Llama 3.3 70B, `effect_heldout`) on held-out-valid partial / conflict passages.
 Output: reports/rl_p4a/operator_diagnostics.json
 """
 from __future__ import annotations

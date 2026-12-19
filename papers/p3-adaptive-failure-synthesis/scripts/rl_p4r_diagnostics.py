@@ -1,6 +1,6 @@
 """RL-P4R descriptive diagnostics (post hoc, CPU only, cached replies; not used for selection or the gate).
 
-Written after G-P4R-1 failed on O1 (D082). Reports why the two reference readers disagree:
+Written after G-P4R-1 failed on O1 (D082). Reports why the two reference evaluators disagree:
   - primary κ(Kimi, MiniMax) with a page-cluster bootstrap CI (same definition as the gate);
   - S1: items where either reference reply was truncated treated as missing (D081);
   - S2: conflict effect counted only when the reply names the alternate *alone* (class "alternate"), not "both";

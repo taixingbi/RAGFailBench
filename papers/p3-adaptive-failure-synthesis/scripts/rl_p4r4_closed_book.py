@@ -5,8 +5,8 @@
     python scripts/rl_p4r4_closed_book.py run --p31-released --deadline 2026-12-09T02:45-05:00
     python scripts/rl_p4r4_closed_book.py analyse                                # $0 -> reports/rl_p4r4/closed_book.json
 
-Conditions (docs/rl/CLOSED_BOOK_PLAN.md): every unique C / V question, every RL-P4R / RL-P4R2 reader:
-    A  closed book, neutral system message, no context        -> does the reader know the answer?
+Conditions (docs/rl/CLOSED_BOOK_PLAN.md): every unique C / V question, every RL-P4R / RL-P4R2 evaluator:
+    A  closed book, neutral system message, no context        -> does the evaluator know the answer?
     B  gold evidence only, R0's system message and prompt       -> clean-context baseline
 The conflict reads (both orders) and partial reads are cached already.
 
@@ -33,11 +33,11 @@ for p in (HERE.parent.parent / "src", HERE, HERE / "scripts"):
     sys.path.insert(0, str(p))
 
 import rl_p4r4_diversity as DV  # noqa: E402
-from rl_p4r2_panel import CANDIDATES, D, PANEL, build_view, load_cache, reader_table  # noqa: E402
+from rl_p4r2_panel import CANDIDATES, D, PANEL, build_view, load_cache, evaluator_table  # noqa: E402
 from rl_p4r3_analysis import partial_outcome, score_table  # noqa: E402
-from rl_p4r_readers import Runner, cache_key, jl  # noqa: E402
-from training import reader_effect as RE  # noqa: E402
-from training.reward_bridge import READER_SYSTEM as RE_SYSTEM  # noqa: E402
+from rl_p4r_evaluators import Runner, cache_key, jl  # noqa: E402
+from training import evaluator_effect as RE  # noqa: E402
+from training.reward_bridge import EVALUATOR_SYSTEM as RE_SYSTEM  # noqa: E402
 
 PHASE = "RL-P4R3"
 CAPS = {f"phase:{PHASE}": 1.50, "total": 101.6}
@@ -45,7 +45,7 @@ TOKEN_CAP = 1_500_000
 WINDOW = (datetime.fromisoformat("2026-12-08T23:30-05:00"), datetime.fromisoformat("2026-12-09T03:00-05:00"))
 NEUTRAL_SYSTEM = ("Answer the question as concisely as possible. If you do not know the answer, reply exactly: "
                   "I don't know.")
-READERS = (*PANEL, *CANDIDATES)
+EVALUATORS = (*PANEL, *CANDIDATES)
 R4 = HERE / "reports" / "rl_p4r4"
 
 
@@ -69,15 +69,15 @@ def requests(qs: list[dict]) -> list[dict]:
     for q in qs:
         out.append({"item_id": q["item_id"], "alt_first": "cb_neutral", "system": NEUTRAL_SYSTEM,
                     "prompt": f"Question: {q['question']}\nAnswer:"})
-        out.append({"item_id": q["item_id"], "alt_first": "gold_only", "prompt": RE.reader_prompt(q["question"], q["source_passage"])})
+        out.append({"item_id": q["item_id"], "alt_first": "gold_only", "prompt": RE.evaluator_prompt(q["question"], q["source_passage"])})
     return out
 
 
 def plan() -> dict:
     est = json.loads((HERE / "reports" / "rl_p4r3" / "closed_book_plan.json").read_text())
     qs = questions()
-    return {"unique_question_passage_pairs": len(qs), "requests_per_reader": len(requests(qs)), "readers": list(READERS),
-            "calls_total": len(requests(qs)) * len(READERS), "expected_usd_total": est["expected_usd_total"],
+    return {"unique_question_passage_pairs": len(qs), "requests_per_reader": len(requests(qs)), "readers": list(EVALUATORS),
+            "calls_total": len(requests(qs)) * len(EVALUATORS), "expected_usd_total": est["expected_usd_total"],
             "expected_tokens_total": est["expected_tokens_total"], "phase_cap_usd": CAPS[f"phase:{PHASE}"],
             "token_cap": TOKEN_CAP, "window_et": [w.isoformat() for w in WINDOW]}
 
@@ -92,13 +92,13 @@ def run(deadline: str, preflight: int | None, workers: int) -> None:
     dl = datetime.fromisoformat(deadline)
     if not window_ok(now, dl):
         raise SystemExit(f"outside the P3.1 release window {WINDOW[0]} - {WINDOW[1]} (now {now}, deadline {dl})")
-    table = {n: tuple(reader_table()[n]) for n in READERS}
+    table = {n: tuple(evaluator_table()[n]) for n in EVALUATORS}
     qs = questions()
     if preflight:
         qs = qs[:preflight]
     reqs = requests(qs)
     batches = [reqs[i:i + 80] for i in range(0, len(reqs), 80)]
-    runner = Runner(dl, reader_table=table, phase=PHASE, caps=CAPS)
+    runner = Runner(dl, evaluator_table=table, phase=PHASE, caps=CAPS)
     tls = threading.local()
     t0 = time.time()
     for bi, rq in enumerate(batches):
@@ -117,13 +117,13 @@ def run(deadline: str, preflight: int | None, workers: int) -> None:
 # ------------------------------------------------------------------ analysis ($0)
 
 def replies() -> dict:
-    """(reader, question, condition) -> cached reply record."""
-    table = reader_table()
-    caches = load_cache(READERS)
+    """(evaluator, question, condition) -> cached reply record."""
+    table = evaluator_table()
+    caches = load_cache(EVALUATORS)
     out = {}
     for q in questions():
         for r in requests([q]):
-            for n in READERS:
+            for n in EVALUATORS:
                 mid, mt = table[n][0], table[n][1]
                 rec = caches[n].get(cache_key(mid, r["prompt"], mt, r.get("system", RE_SYSTEM)))
                 if rec and not rec.get("error"):
@@ -136,7 +136,7 @@ def cmd_analyse() -> dict:
     rep = replies()
     qs = {q["question"]: q for q in questions()}
     res = {"coverage": {}, "status": "complete" if rep else "not run (no cached closed-book replies)"}
-    for n in READERS:
+    for n in EVALUATORS:
         a = sum((n, q, "cb_neutral") in rep for q in qs)
         b = sum((n, q, "gold_only") in rep for q in qs)
         trunc = sum(rep[(n, q, "cb_neutral")].get("finish_reason") == "length" for q in qs if (n, q, "cb_neutral") in rep)
@@ -146,21 +146,21 @@ def cmd_analyse() -> dict:
         (R4 / "closed_book.json").write_text(json.dumps(res, indent=1))
         return res
     knows = {(n, q): RE.answer_is_correct(rep[(n, q, "cb_neutral")]["text"] or "", qs[q]["gold"])
-             for n in READERS for q in qs if (n, q, "cb_neutral") in rep}
+             for n in EVALUATORS for q in qs if (n, q, "cb_neutral") in rep}
     clean = {(n, q): RE.answer_is_correct(rep[(n, q, "gold_only")]["text"] or "", qs[q]["gold"])
-             for n in READERS for q in qs if (n, q, "gold_only") in rep}
-    res["knows_rate"] = {n: DV._r(DV._mean([float(v) for (m, _), v in knows.items() if m == n])) for n in READERS}
-    res["clean_correct_rate"] = {n: DV._r(DV._mean([float(v) for (m, _), v in clean.items() if m == n])) for n in READERS}
+             for n in EVALUATORS for q in qs if (n, q, "gold_only") in rep}
+    res["knows_rate"] = {n: DV._r(DV._mean([float(v) for (m, _), v in knows.items() if m == n])) for n in EVALUATORS}
+    res["clean_correct_rate"] = {n: DV._r(DV._mean([float(v) for (m, _), v in clean.items() if m == n])) for n in EVALUATORS}
     # conflict patterns from the cached conflict reads, by knowledge stratum (clean-correct items only)
     strat, units = {}, {}
     for s in ("calib", "valid"):
         names = list(dict.fromkeys(CANDIDATES + PANEL))
-        view = build_view(jl(D / f"items_{s}.jsonl"), names, reader_table(), load_cache(names))
+        view = build_view(jl(D / f"items_{s}.jsonl"), names, evaluator_table(), load_cache(names))
         sc = score_table(view, names)
         for iid, v in view.items():
             it = v["item"]
             q = it["question"]
-            for n in READERS:
+            for n in EVALUATORS:
                 if (n, q) not in knows or not clean.get((n, q)):
                     continue
                 if it["operator"] == "conflict_evidence":
@@ -182,7 +182,7 @@ def cmd_analyse() -> dict:
         out[f"{op}|{n}|{s}"]["knows" if k else "does_not_know"] = {"n": tot, **{p: DV._r(v / tot) for p, v in c.items()}}
     res["patterns_by_knowledge_clean_correct_only"] = out
     # pre-specified test (CLOSED_BOOK_PLAN section 3): P(resisted both orders | knows) - P(... | does not know), per
-    # reader, clean-correct items; "explained by knowledge" only if >= 15 pp and the page-bootstrap CI excludes 0.
+    # evaluator, clean-correct items; "explained by knowledge" only if >= 15 pp and the page-bootstrap CI excludes 0.
     # C is primary; V is exploratory. Plus: position share by stratum, and evidence-driven reads among non-knowers.
     def diff(pat_set):
         def f(xs):

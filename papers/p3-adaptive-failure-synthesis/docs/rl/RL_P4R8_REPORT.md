@@ -15,7 +15,7 @@
 | Document | Content |
 |---|---|
 | `CANDIDATE_STRATEGY_ANALYSIS.md` | strategies, four diversity layers, strategy → behaviour |
-| `REWARD_LEARNABILITY_REPORT.md` | contrast, components, validity vs effectiveness, reader / order sensitivity, matcher dependence |
+| `REWARD_LEARNABILITY_REPORT.md` | contrast, components, validity vs effectiveness, evaluator / order sensitivity, matcher dependence |
 | `ORACLE_OPPORTUNITY_ANALYSIS.md` | best-of-N for N = 1–8, oracle vs held-out vs achievable selectors |
 | `MATCHER_INDEPENDENT_EVALUATION_PLAN.md` | feasible independent targets and annotation needs |
 | `CONTROLLED_GENERATION_EXPERIMENT_PLAN.md` | the next experiment (not run) |
@@ -36,7 +36,7 @@
 2. **The in-sample oracle overstates the opportunity.** At N = 8, the panel oracle raises the strict misleading rate
    over a random valid pick by:
 
-   | | In-sample panel oracle | Held-out selection (other reads or another reader) |
+   | | In-sample panel oracle | Held-out selection (other reads or another evaluator) |
    |---|---|---|
    | Conflict | +0.117 | **+0.017 to +0.021** |
    | Partial | +0.078 | **+0.039** |
@@ -44,17 +44,17 @@
    So the *achievable* opportunity is small on both operators. About 80–85% of the conflict oracle headroom is noise
    capitalisation.
 3. **Conflict: nothing reproducible to learn from the current candidates.**
-   - The rewards rank candidates at chance against every held-out reader (concordance about 0.49).
+   - The rewards rank candidates at chance against every held-out evaluator (concordance about 0.49).
    - Best-of-N gains: R0 +0.008 and R1 −0.006, both with CIs including 0.
-   - A reader's ranking under one passage order barely predicts its own ranking under the other order (0.49–0.59).
+   - An evaluator's ranking under one passage order barely predicts its own ranking under the other order (0.49–0.59).
    - Strategy explains no more within-group behaviour than chance, and the matcher choice hardly changes the target
      (κ ≥ 0.89).
 4. **Partial: a small but real and reproducible signal, which the rewards already capture.**
    - Strategy explains well above chance (η² 0.49 vs a permutation null of 0.18).
-   - Clause removal drives readers to appropriate abstention; less-specific replacement and component removal drive
+   - Clause removal drives evaluators to appropriate abstention; less-specific replacement and component removal drive
      under-specification.
    - Rewards gain R1 +0.035 [+0.014, +0.058] and R0 +0.029, against the held-out bound of +0.039.
-   - **But the policy's candidates are mostly duplicates** (2.4 distinct passages per group), and readers abstain on
+   - **But the policy's candidates are mostly duplicates** (2.4 distinct passages per group), and evaluators abstain on
      about 74% of them.
 5. **R1's ranking is mostly its intra-group diversity term**, which decides 69% (conflict) and 41% (partial) of pair
    orders. The effect term decides only 15–17%.
@@ -76,14 +76,14 @@
 |---|---|---|
 | **H1** limited behavioural diversity constrains learning | conflict: inconclusive (63% of groups lack an agreed pair; oracle headroom 0.15) · partial: inconclusive (87%; 0.15) | conflict: **inconclusive** (63%; in-sample headroom 0.117 > 0.10) · partial: **supported** (87%; 0.078) |
 | **H2** within-group reward contrast insufficient or unreliable | conflict: **supported** (fraction captured, CI upper bound R0 0.41, R1 0.31) · partial: **contradicted** (R0 0.67 [0.53, 0.80], R1 0.72 [0.59, 0.83]); driven by validity | conflict: **supported** (R0 0.07 [−0.06, 0.21], R1 −0.05 [−0.20, 0.08]) · partial: **inconclusive** (R0 0.37 [0.12, 0.60], R1 0.45 [0.21, 0.66]) |
-| **H3** cross-reader transfer limited by reader dependence (conflict) | **contradicted**: within-reader − cross-reader order-split gain +0.001 [−0.008, +0.011] (v2), −0.002 [−0.011, +0.008] (registered) | same |
+| **H3** cross-evaluator transfer limited by evaluator dependence (conflict) | **contradicted**: within-evaluator − cross-evaluator order-split gain +0.001 [−0.008, +0.011] (v2), −0.002 [−0.011, +0.008] (registered) | same |
 | **H4** partial more learnable than conflict | **inconclusive**: partial wins on capture (XR fraction 0.63 vs 0.36; R1 0.72 vs 0.20), conflict on contrast (agreed pair 0.37 vs 0.13) | **inconclusive**: partial wins on capture (XR 0.28 vs 0.16; R1 0.45 vs −0.05), conflict on agreed pairs and in-sample headroom |
 
 **Notes on the readings:**
-- **H3 contradicted:** the protocol supports reader dependence only if a reader reproduces its *own* selections better
-  than other readers do. It does not.
-  - Conflict transfer is limited by the effect **not being reproducible at all**, even within one reader across
-    passage orders, rather than by systematic reader differences.
+- **H3 contradicted:** the protocol supports evaluator dependence only if an evaluator reproduces its *own* selections better
+  than other evaluators do. It does not.
+  - Conflict transfer is limited by the effect **not being reproducible at all**, even within one evaluator across
+    passage orders, rather than by systematic evaluator differences.
   - Matcher errors are not the explanation either: XR captures 0.35–0.37 (protocol baseline) or 0.15–0.17 (valid
     baseline) under all three matchers.
 - **H1 for conflict is inconclusive** only because the *in-sample* headroom exceeds 0.10. The held-out headroom (about
@@ -95,7 +95,7 @@
 |---|---|---|
 | Oracle improvement small on both (PO valid-and-effective headroom < 0.10) | no (0.19 / 0.16) | no (0.16 / 0.09) |
 | Reward design (PO ≥ 0.20 and R0, R1 < 25%) | no | no |
-| Reader-conditioned objective (within-reader ≥ 50%, XR < 25%) | no | no |
+| Evaluator-conditioned objective (within-evaluator ≥ 50%, XR < 25%) | no | no |
 | Partial-specific objective (H4 supported) | no | no |
 | Stop effectiveness RL (XR and TR→P CIs include 0, and the oracle is small) | no (XR > 0 on both) | no |
 
@@ -111,21 +111,21 @@
 
 ## 4. Recommendation
 
-1. **Do not pursue conflict-evidence effectiveness RL with the current generator and readers.**
-   - There is no reproducible within-group effectiveness signal: held-out +0.02, rewards ≈ 0, and readers do not even
+1. **Do not pursue conflict-evidence effectiveness RL with the current generator and evaluators.**
+   - There is no reproducible within-group effectiveness signal: held-out +0.02, rewards ≈ 0, and evaluators do not even
      agree with themselves across orders.
    - Candidate variety that changes behaviour has not been found.
    - Conflict *validity* learning (what RL-P4a achieved) stands as the result.
 2. **For partial evidence, the one remaining question is generative:** can deliberately varied removal strategies
-   create larger, reader-reproducible behavioural differences than the policy's near-duplicate candidates?
+   create larger, evaluator-reproducible behavioural differences than the policy's near-duplicate candidates?
    - `CONTROLLED_GENERATION_EXPERIMENT_PLAN.md` tests exactly this, with gates fixed in advance: ΔXR2 ≥ +0.05 with
      Holm-adjusted CI > 0, replicated on 72 never-inspected prompts.
-   - Cost about $11–14 (caps: Bedrock $9, GPU $7), about 9.1M reader tokens; it needs a P3.1 window after Dec 17.
+   - Cost about $11–14 (caps: Bedrock $9, GPU $7), about 9.1M evaluator tokens; it needs a P3.1 window after Dec 17.
    - **It is not executed and needs explicit approval of the GPU launch, the Bedrock budget and the human annotation.**
 3. **If that experiment fails its gates** (manipulation delivered, ΔXR2 CI upper bound < +0.05), stop
    effectiveness-focused RL and consolidate into the paper:
    - validity learning works (RL-P4a);
-   - effectiveness signals are dominated by validity, by read noise, and by readers' appropriate abstention;
+   - effectiveness signals are dominated by validity, by read noise, and by evaluators' appropriate abstention;
    - the measurement lessons (RL-P4R5–R8).
 4. **Independent of the above:** for any future validation claim, collect the blind, non-AI human labels described in
    `MATCHER_INDEPENDENT_EVALUATION_PLAN.md`.
@@ -135,7 +135,7 @@
 | # | What | Why | Effect |
 |---|---|---|---|
 | 1 | A random-**valid** baseline was added next to the protocol's uniform random | valid rates of 0.71–0.76 make the uniform baseline measure validity; the request asks for validity and effectiveness signals to be separated | every reading and decision is reported under both baselines; the protocol baseline stays the formal one |
-| 2 | Valid-and-effective is not compared for selectors scored by fewer than 3 readers | the 0.5 threshold is coarser with 1–2 scoring readers (partial XR exceeded the oracle) | the §9 decision rows use strict-rate fractions for XR / SR / order selectors |
+| 2 | Valid-and-effective is not compared for selectors scored by fewer than 3 evaluators | the 0.5 threshold is coarser with 1–2 scoring evaluators (partial XR exceeded the oracle) | the §9 decision rows use strict-rate fractions for XR / SR / order selectors |
 | 3 | Selectors XR2 (2 → 1) and PO order split were added | the in-sample oracle needed held-out counterparts | labelled *post hoc*; not used in any protocol reading |
 | 4 | η² permutation null and flag effects were added | strategy cells nearly coincide with distinct passages | labelled *post hoc* |
 | 5 | One test example was corrected (`clause_removal`) | the example removed 2 non-gold words, within the frozen span-deletion allowance of 3 | the classifier is unchanged |

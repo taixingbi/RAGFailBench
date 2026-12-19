@@ -23,7 +23,7 @@ adapter (**one GRPO seed**); no claim about seed robustness.
 | Bootstrap P(Δ ≤ 0) | 0.0002 |
 
 - **Data:** 115 never-used pages, 585 prompts.
-- **Independent evaluators:** held-out judges, held-out reader, and held-out retrievers never
+- **Independent evaluation models:** held-out judges, held-out evaluator, and held-out retrievers never
   used in training or selection.
 - **Decision rule:** the pre-registered rule (CI lower bound > 0) is met. GRPO reaches higher
   quality than original best-of-8 with half the inference samples.
@@ -68,15 +68,15 @@ scaling before any paper claim (§10).
 **Selection**
 - The RL-P3a training reward, unchanged (`configs/rl/rl_p3b_eval.yaml`):
   - judges gpt-oss → deepseek;
-  - reader gemma-3-4b;
+  - evaluator gemma-3-4b;
   - BM25 + e5-small-v2.
 - Scored on local CPU.
 
 **Held-out evaluation:** every candidate was evaluated, on local CPU plus Bedrock.
 - Judges: mistral-large-3 + glm-4.7.
-- Reader: Llama 3.3 70B (cached).
+- Evaluator: Llama 3.3 70B (cached).
 - Retrievers: bge-base-en-v1.5 and cross-encoder ms-marco-MiniLM-L-6-v2.
-- Unavailable verdicts: 0. Reader failures: 0.
+- Unavailable verdicts: 0. Evaluator failures: 0.
 
 **Best-of-N**
 - The training-reward-best training-valid candidate in each predetermined block.
@@ -202,7 +202,7 @@ scaling before any paper claim (§10).
 
 **Generalisation (H4) is supported within this scope**
 - Unseen pages: 115, with no page, question or context overlap.
-- Independent judges, an independent reader and independent retrievers.
+- Independent judges, an independent evaluator and independent retrievers.
 - The gains hold on all three operators at N = 1.
 - **Not covered:**
   - other categories (only person / historical event / location were available);
@@ -261,7 +261,7 @@ scaling before any paper claim (§10).
 | Median 64-candidate batch | 28.9 s | 34.3 s |
 
 - **GRPO candidates cost 65% more to verify.** More of them pass the deterministic checks, so more
-  reach the paid judges and reader. This is a real deployment cost of a better generator.
+  reach the paid judges and evaluator. This is a real deployment cost of a better generator.
 
 **Deployment simulation, per delivered output**
 - **Marginal cost:** N × (generation + verification). N = 1 is generation only.
@@ -384,7 +384,7 @@ Figure: `reports/rl_p3b/pareto.png`, four panels:
 ## 10. Recommendation and proposed next phase (not started; needs approval)
 
 **GO** on the pre-registered RL-P3b criterion:
-- GRPO best-of-4 > original best-of-8 on fresh data with independent evaluators;
+- GRPO best-of-4 > original best-of-8 on fresh data with independent evaluation models;
 - GRPO dominates the quality–cost frontier for N ≥ 2;
 - it pays back its training cost after ≈ 11,000 outputs.
 

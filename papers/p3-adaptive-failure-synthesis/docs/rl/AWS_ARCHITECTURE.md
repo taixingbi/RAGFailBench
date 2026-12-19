@@ -47,7 +47,7 @@ need interruption handling; not proposed.
 |---|---|
 | Compute | 1 × g6e.xlarge on demand, DLAMI (PyTorch, Ubuntu 24.04), 200 GB gp3 root (encrypted); models and pip caches on local NVMe |
 | Access | SSM Session Manager only; no inbound rules, no SSH keys; IMDSv2 required |
-| Instance role (**new**, approval) | `AmazonSSMManagedInstanceCore`; S3 read / write on one bucket prefix; `bedrock:InvokeModel` on the listed judge / reader / embedding model ARNs only; CloudWatch Logs / metrics put |
+| Instance role (**new**, approval) | `AmazonSSMManagedInstanceCore`; S3 read / write on one bucket prefix; `bedrock:InvokeModel` on the listed judge / evaluator / embedding model ARNs only; CloudWatch Logs / metrics put |
 | Storage | S3 bucket `ragfailbench-p3-rl-<account>-use1` (**new**, approval): versioning, SSE-S3, public access blocked, lifecycle expiry of non-current versions after 30 days; prefixes `data/`, `runs/<run_id>/{checkpoints,logs,rollouts}` |
 | Verification | Bedrock through the pinned `bedrock-runtime` package (`converse()`), called from the instance using the instance role; budget guard ledger synced to S3 |
 | Monitoring | CloudWatch agent (GPU utilisation / memory via `nvidia-smi`), training logs to S3 every checkpoint |
@@ -85,7 +85,7 @@ need interruption handling; not proposed.
 | Local NLI / QA cross-encoder (e.g. DeBERTa-v3-large MNLI, ~0.4B) on the GPU | +1–3 s / step; ~1–2 GB GPU memory | $0 marginal | not calibrated; weaker on paraphrase | candidate cheap pre-filter; calibrate on the P2 calibration set in RL-P1 (offline, CPU) |
 | Local 7–8B judge on the same GPU | +15–40 s / step; does not fit next to vLLM + training on 48 GB | GPU time ≈ $0.01–0.02 / step | uncalibrated; family overlap risk | not recommended |
 | Retrieval scoring (BM25 + e5-small) | local, < 1 s / step | $0 | deterministic | training effect E |
-| Reader (gemma-3-4b on Bedrock) | +2–4 s / step | ≈ $0.00005 / call | — | training effect E |
+| Evaluator (gemma-3-4b on Bedrock) | +2–4 s / step | ≈ $0.00005 / call | — | training effect E |
 
 **Recommendation:**
 - Bedrock judges for the semantic gate, which keeps calibrated verifiers and frees GPU memory;

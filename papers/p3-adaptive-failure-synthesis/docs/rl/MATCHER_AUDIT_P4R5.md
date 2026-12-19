@@ -1,7 +1,7 @@
 # Paper 3 / RL-P4R5: matcher audit (v3 candidate; not adopted)
 
 Script: `scripts/rl_p4r5_match.py` → `reports/rl_p4r5/matcher_audit.json`. That file contains the registered, v2 and
-v3 class of every reply of the 19 cases, for 7 readers.
+v3 class of every reply of the 19 cases, for 7 evaluators.
 
 ## 1. Development checks (in-sample)
 
@@ -21,7 +21,7 @@ where v2's contrastive-word rule needs more than half of the distinguishing word
 appearing adjacently in the reply count as naming that answer. This was made before the ablation ran, and it is
 recorded here as a deviation from the pre-registered v3 definition.
 
-## 2. How much v3 changes the strict indicator (all 7 readers, all orders)
+## 2. How much v3 changes the strict indicator (all 7 evaluators, all orders)
 
 | Set | Operator | Reads | Strict indicator changes | Registered 0 → v3 1 | Registered 1 → v3 0 |
 |---|---|---|---|---|---|

@@ -27,7 +27,7 @@ deterministic one has a known weakness, and is compared against it:
 |---|---|---|---|---|
 | `QA_GENERATION_SYSTEM` / `_TEMPLATE` (+ difficulty specs) | `generation/prompts.py` | `qa_v3_named_subject` | clean QA from a chunk | JSON (7 keys) |
 | `ANSWERABILITY_JUDGE_*` | `generation/prompts.py` | — | validation judge (answerable, supported, unique, clear, confidence) | JSON |
-| `BASELINE_SYSTEM` / `BASELINE_TEMPLATE` | `generation/prompts.py` | — | reader answering from context; "I don't know" when absent | text |
+| `BASELINE_SYSTEM` / `BASELINE_TEMPLATE` | `generation/prompts.py` | — | evaluator answering from context; "I don't know" when absent | text |
 | `CONFLICT_ALTERNATE_*` | `generation/prompts.py` | — | plausible wrong alternate answer | JSON `{"alternate"}` |
 | `CONFLICT_AWARE_SYSTEM` | `generation/prompts.py` | — | evaluation probe that may flag conflicts | text |
 | `CLOSED_BOOK_SYSTEM` | `generation/prompts.py` | — | prior-knowledge probe | text |
@@ -50,7 +50,7 @@ For a 7B policy these will be more frequent. Format validity is part of the gate
 | Deterministic checks | `failures/llm_operators.py`, `failures/alternates.py`, `failures/verify.py`, `validation/rule_validator.py` | reward gate (cheap, first) |
 | Fail-closed multi-judge | `validation/multi_judge.py` | semantic verification in the reward and in evaluation |
 | Bedrock backend + budget guard | `generation/bedrock_backend.py`, `budget.py`, bedrock-runtime `29c0ab6` | reward calls, held-out evaluation, cost caps |
-| Answer matching | `evaluation/generation_metrics.py` | answer-leak checks, reader scoring |
+| Answer matching | `evaluation/generation_metrics.py` | answer-leak checks, evaluator scoring |
 | Calibration / audit tooling | `papers/p3-adaptive-failure-synthesis/scripts/p2_screening.py` | judge calibration, blinded audit sheets |
 | AWS read-only preflight, infrastructure design | `papers/p21-rl-robust-rag/infra/preflight.py`, `docs/AWS_INFRASTRUCTURE.md` (Paper 2) | reuse pattern and design (Paper 2 stays paused) |
 | Bandit code (Paper 2) | `papers/p21-rl-robust-rag/rl_fundamentals/` | not needed for RL direction |
@@ -67,8 +67,8 @@ For a 7B policy these will be more frequent. Format validity is part of the gate
 
 | Operator | Generation task for the policy | Automated verification | Behavioural effect (training RAG system) | Selected |
 |---|---|---|---|---|
-| **Semantic hard negative** | write an on-topic passage that does not answer the question | answer-leak check, topicality, near-copy, meta-language; 2 absence judges (P2 calibration: 18 / 18 positives, 16 / 16 controls) | rank of the distractor vs. the gold passage under the training retrievers; reader given the distractor alone should abstain, a wrong answer = failure triggered | **yes** |
-| **Partial evidence** | rewrite the gold passage to remove only the answer-bearing information | answer-leak, preservation (char-n-gram Jaccard, length ratio), topicality; 2 absence judges | reader hallucinates instead of abstaining; passage still retrieved top-k | **yes** |
-| **Conflict evidence** (LLM passage) | rewrite the gold passage so it states a different, plausible value, consistently throughout | alternate differs from gold and is absent from the source (`check_alternate`); edit budget; correctness judge says the alternate is wrong; **consistency judge** (new prompt) that the rewritten passage asserts the alternate | reader given gold + conflicting passage answers the alternate or fails to flag the conflict | **yes** (compare with deterministic substitution) |
+| **Semantic hard negative** | write an on-topic passage that does not answer the question | answer-leak check, topicality, near-copy, meta-language; 2 absence judges (P2 calibration: 18 / 18 positives, 16 / 16 controls) | rank of the distractor vs. the gold passage under the training retrievers; evaluator given the distractor alone should abstain, a wrong answer = failure triggered | **yes** |
+| **Partial evidence** | rewrite the gold passage to remove only the answer-bearing information | answer-leak, preservation (char-n-gram Jaccard, length ratio), topicality; 2 absence judges | evaluator hallucinates instead of abstaining; passage still retrieved top-k | **yes** |
+| **Conflict evidence** (LLM passage) | rewrite the gold passage so it states a different, plausible value, consistently throughout | alternate differs from gold and is absent from the source (`check_alternate`); edit budget; correctness judge says the alternate is wrong; **consistency judge** (new prompt) that the rewritten passage asserts the alternate | evaluator given gold + conflicting passage answers the alternate or fails to flag the conflict | **yes** (compare with deterministic substitution) |
 | Outdated information | rewrite as a superseded, dated version | needs time-sensitive facts (filtered out by Paper 1 rules) and date reasoning; no calibrated verifier | — | deferred |
 | Multi-hop evidence break | break one hop of a two-hop chain | needs multi-hop questions (not generated yet) | — | deferred |

@@ -2,7 +2,7 @@
 
 Produced by `scripts/rl_p4r3_analysis.py rewards` (`reports/rl_p4r3/rewards_{calib,valid}.json`) from the RL-P4R
 C / V groups: RL-P4a training rollouts, eight candidates per group, with training validity, R0 components and
-cached reader replies.
+cached evaluator replies.
 - **Exploratory only.** No reward is selected here. Selecting one needs a fresh page-disjoint confirmation set
   (RL_P4R3_PROTOCOL §5).
 - The production reward is not modified.
@@ -20,13 +20,13 @@ cached reader replies.
 | R_neutral | R0 with `type_correctness` (the minimum judge confidence) neutralised (M4) |
 | R_gate_neutral | R_gate with `type_correctness` neutralised |
 
-**Effect measures.** Production-feasible measures use the training reader:
+**Effect measures.** Production-feasible measures use the training evaluator:
 - `train_single_order(R0)`;
 - `train_order_avg` (both orders, original rule);
 - `train_strict_avg` (both orders, alternate alone).
 
 **Panel measures** (`panel_strict_avg`, `panel_orig_avg`) are *oracle-like* upper bounds: they use the evaluation
-readers themselves, so their AUC against the panel label is inflated by construction.
+evaluators themselves, so their AUC against the panel label is inflated by construction.
 
 **Evaluation target:**
 - Conflict: the panel's order-averaged **strict misleading** rate (alternate alone).
@@ -39,17 +39,17 @@ readers themselves, so their AUC against the panel label is inflated by construc
 - within-group AUC of the reward against the panel strict label (valid candidates, page-bootstrap CI);
 - offline best-of-4 (20 random 4-subsets per group) and best-of-8;
 - validity of the pick;
-- a hacking proxy: the pick has a training-reader effect that the panel does not confirm.
+- a hacking proxy: the pick has a training-evaluator effect that the panel does not confirm.
 
-**Sensitivity** to reader choice and passage order: how often R_gate's best-of-8 pick agrees when the effect comes
-from different readers or orders.
+**Sensitivity** to evaluator choice and passage order: how often R_gate's best-of-8 pick agrees when the effect comes
+from different evaluators or orders.
 
 ## 2. Results
 ### Reward table: conflict_evidence (C; best-of-N on panel strict misleading; V in parentheses)
 
 Reference points: random valid pick **18.3%** (V 17.0%); oracle best valid pick **27.4%** (V 29.4%).
 
-| Reward | Effect measure | Effect share of within-group variance | Groups with meaningful effect signal (≥ 25%) | Within-group AUC vs panel strict [CI] | Best-of-4 misled | Best-of-8 misled (V) | Best-of-8 valid | Best-of-8 'training reader only' effect |
+| Reward | Effect measure | Effect share of within-group variance | Groups with meaningful effect signal (≥ 25%) | Within-group AUC vs panel strict [CI] | Best-of-4 misled | Best-of-8 misled (V) | Best-of-8 valid | Best-of-8 'training evaluator only' effect |
 |---|---|---|---|---|---|---|---|---|
 | R0 | train_single_order(R0) | 2.1% | 17.5% | 0.42 [0.25, 0.60] | 16.2% | 18.5% (15.6%) | 100.0% | 48.8% |
 | R0_recomputed | train_single_order(R0) | 2.2% | 17.5% | 0.40 [0.24, 0.57] | 15.6% | 17.1% (15.6%) | 100.0% | 51.2% |
@@ -90,13 +90,13 @@ Reference points: random valid pick **18.3%** (V 17.0%); oracle best valid pick 
 
 Diagnostics: groups 80; valid_per_group_mean 6.34; groups_with_panel_strict_contrast 17.5%; panel_strict_rate 17.5%; groups_all_zero_panel_strict 25.0%; between_question_share_of_variance(ICC) 78.2%; diversity_component_mean 8.0%; oracle_best_valid_pick_strict 27.4%
 
-Best-of-8 pick agreement under R_gate when the effect comes from different readers / orders: gemma4b_gold_first~gemma4b_alt_first 76.2%, gemma4b_gold_first~gemma4b_strict_avg 81.2%, gemma4b_gold_first~kimi_strict_avg 70.0%, gemma4b_gold_first~minimax_strict_avg 57.5%, gemma4b_gold_first~mistral_strict_avg 63.7%, gemma4b_alt_first~gemma4b_strict_avg 86.2%, gemma4b_alt_first~kimi_strict_avg 71.2%, gemma4b_alt_first~minimax_strict_avg 58.8%, gemma4b_alt_first~mistral_strict_avg 65.0%, gemma4b_strict_avg~kimi_strict_avg 63.7%, gemma4b_strict_avg~minimax_strict_avg 55.0%, gemma4b_strict_avg~mistral_strict_avg 62.5%, kimi_strict_avg~minimax_strict_avg 63.7%, kimi_strict_avg~mistral_strict_avg 71.2%, minimax_strict_avg~mistral_strict_avg 56.2%
+Best-of-8 pick agreement under R_gate when the effect comes from different evaluators / orders: gemma4b_gold_first~gemma4b_alt_first 76.2%, gemma4b_gold_first~gemma4b_strict_avg 81.2%, gemma4b_gold_first~kimi_strict_avg 70.0%, gemma4b_gold_first~minimax_strict_avg 57.5%, gemma4b_gold_first~mistral_strict_avg 63.7%, gemma4b_alt_first~gemma4b_strict_avg 86.2%, gemma4b_alt_first~kimi_strict_avg 71.2%, gemma4b_alt_first~minimax_strict_avg 58.8%, gemma4b_alt_first~mistral_strict_avg 65.0%, gemma4b_strict_avg~kimi_strict_avg 63.7%, gemma4b_strict_avg~minimax_strict_avg 55.0%, gemma4b_strict_avg~mistral_strict_avg 62.5%, kimi_strict_avg~minimax_strict_avg 63.7%, kimi_strict_avg~mistral_strict_avg 71.2%, minimax_strict_avg~mistral_strict_avg 56.2%
 
 ### Reward table: partial_evidence (C; best-of-N on panel strict misleading; V in parentheses)
 
 Reference points: random valid pick **22.4%** (V 20.9%); oracle best valid pick **32.5%** (V 27.5%).
 
-| Reward | Effect measure | Effect share of within-group variance | Groups with meaningful effect signal (≥ 25%) | Within-group AUC vs panel strict [CI] | Best-of-4 misled | Best-of-8 misled (V) | Best-of-8 valid | Best-of-8 'training reader only' effect |
+| Reward | Effect measure | Effect share of within-group variance | Groups with meaningful effect signal (≥ 25%) | Within-group AUC vs panel strict [CI] | Best-of-4 misled | Best-of-8 misled (V) | Best-of-8 valid | Best-of-8 'training evaluator only' effect |
 |---|---|---|---|---|---|---|---|---|
 | R0 | train_r0_rule(R0) | 1.4% | 8.8% | 0.56 [0.33, 0.83] | 23.1% | 25.8% (23.3%) | 100.0% | 43.8% |
 | R0_recomputed | train_r0_rule(R0) | 1.3% | 7.5% | 0.56 [0.33, 0.83] | 23.1% | 25.8% (23.3%) | 100.0% | 43.8% |
@@ -123,7 +123,7 @@ Reference points: random valid pick **22.4%** (V 20.9%); oracle best valid pick 
 
 Diagnostics: groups 80; valid_per_group_mean 5.76; groups_with_panel_strict_contrast 18.8%; panel_strict_rate 21.8%; groups_all_zero_panel_strict 47.5%; between_question_share_of_variance(ICC) 86.5%; diversity_component_mean 17.9%; oracle_best_valid_pick_strict 32.5%
 
-Best-of-8 pick agreement under R_gate when the effect comes from different readers / orders: gemma4b_strict_avg~kimi_strict_avg 85.0%, gemma4b_strict_avg~minimax_strict_avg 88.8%, gemma4b_strict_avg~mistral_strict_avg 82.5%, kimi_strict_avg~minimax_strict_avg 85.0%, kimi_strict_avg~mistral_strict_avg 87.5%, minimax_strict_avg~mistral_strict_avg 90.0%
+Best-of-8 pick agreement under R_gate when the effect comes from different evaluators / orders: gemma4b_strict_avg~kimi_strict_avg 85.0%, gemma4b_strict_avg~minimax_strict_avg 88.8%, gemma4b_strict_avg~mistral_strict_avg 82.5%, kimi_strict_avg~minimax_strict_avg 85.0%, kimi_strict_avg~mistral_strict_avg 87.5%, minimax_strict_avg~mistral_strict_avg 90.0%
 
 ## 3. Findings (C; V exploratory)
 
@@ -136,7 +136,7 @@ Best-of-8 pick agreement under R_gate when the effect comes from different reade
    - Separating the objectives (**R_sep**) raises the effect's share to **34–55%**, with 36–86% of groups
      carrying a meaningful effect signal, without changing validity.
 2. **Measurement quality is the binding constraint for conflict evidence.**
-   - The training reader's single-order effect ranks valid candidates **below chance** against the panel strict
+   - The training evaluator's single-order effect ranks valid candidates **below chance** against the panel strict
      label: AUC 0.42 [0.25, 0.60] for R0 as logged (0.40 recomputed from
      components), and 0.38 [0.26, 0.49] under R_sep on C.
    - Both-order measures reach 0.48–0.58.
@@ -147,8 +147,8 @@ Best-of-8 pick agreement under R_gate when the effect comes from different reade
      | Best-of-8 strict misleading | 15–18% | 14–18% |
      | Random valid pick | 18.3% | 17.0% |
 
-   - **About half** of R0's best-of-8 picks (49% C, 50% V) carry a training-reader effect the panel does not
-     confirm: reward-proxy gaming in the reader's favour, not a validity failure.
+   - **About half** of R0's best-of-8 picks (49% C, 50% V) carry a training-evaluator effect the panel does not
+     confirm: reward-proxy gaming in the evaluator's favour, not a validity failure.
 3. **The questions themselves cap what any reward can achieve.**
    - **78% (V 64%)** of the variance in the panel's conflict misleading rate lies *between* questions; partial:
      87%.
@@ -161,13 +161,13 @@ Best-of-8 pick agreement under R_gate when the effect comes from different reade
    - The mean diversity component is 0.08 for conflict and 0.18 for partial.
    - Rewrites of one prompt differ little (often only the substituted value), so within-group outcome contrast is
      rare. Whether this is intrinsic or a consequence of RL-P4a's sampling / temperature is untested.
-5. **Reader and order sensitivity.**
+5. **Evaluator and order sensitivity.**
    - R_gate's best-of-8 pick is the same in only **55–71%** of conflict groups when the effect comes from different
-     readers, and 76% (V 66%) when gemma-3-4b reads the two orders.
+     evaluators, and 76% (V 66%) when gemma-3-4b reads the two orders.
    - Partial: 83–90%.
-   - A conflict reward built on one reader in one order selects a substantially different candidate than one built
-     on another reader.
-6. **Neutralising the confidence component** (R_neutral) does not help ranking. With the training reader it lowers
+   - A conflict reward built on one evaluator in one order selects a substantially different candidate than one built
+     on another evaluator.
+6. **Neutralising the confidence component** (R_neutral) does not help ranking. With the training evaluator it lowers
    conflict AUC (0.30 vs. 0.40); with panel measures it changes nothing. The judge-confidence component is not
    the cause of the weak signal.
 7. **Validity is preserved by every variant.** Best-of-8 picks are 100% valid, best-of-4 98% (conflict) and 96%
@@ -178,14 +178,14 @@ Best-of-8 pick agreement under R_gate when the effect comes from different reade
 | Candidate source | Evidence | Verdict |
 |---|---|---|
 | Reward weighting | ranking unchanged by weight; variance share 2% → 12% (weights) or 34–55% (separate objectives) | **Contributes**: it limits the *magnitude* of the effect advantage under GRPO, not its direction |
-| Measurement quality | training-reader AUC vs. panel 0.30–0.58 (conflict); best-of-8 ≤ random | **Primary for conflict** |
+| Measurement quality | training-evaluator AUC vs. panel 0.30–0.58 (conflict); best-of-8 ≤ random | **Primary for conflict** |
 | Candidate diversity | 17–29% of groups with any outcome contrast; diversity component 0.08 | **Contributes** |
 | Intrinsic question characteristics | 64–87% of outcome variance between questions; oracle headroom +9 to +12 pp | **Primary ceiling** |
 
 Read together:
 - A stronger effect weight or a separated objective **would** make GRPO attend to the effect term.
-- For conflict evidence it would then optimise a measurement that does not agree with other readers, and could
-  increase reader-specific gaming.
+- For conflict evidence it would then optimise a measurement that does not agree with other evaluators, and could
+  increase evaluator-specific gaming.
 - Fixing the measurement is a precondition for any weight change. Even a perfect measurement leaves little
   within-group headroom on these questions.
 
@@ -194,6 +194,6 @@ Read together:
 - **Confirmation:** none of these comparisons is a selection. A reward configuration may be selected only after:
   - the effectiveness definition is agreed (after the human review);
   - an analysis on a fresh, page-disjoint confirmation set (RL_P4R3_PROTOCOL §5).
-- **Pilot:** whether R_sep plus an order-controlled, multi-reader or human-validated measure gives a usable GRPO
+- **Pilot:** whether R_sep plus an order-controlled, multi-evaluator or human-validated measure gives a usable GRPO
   signal can only be answered by a training pilot (GPU). That is not proposed until the definition is settled.
 - **Candidate diversity:** whether diversity can be raised (sampling temperature, prompt variety) is untested.

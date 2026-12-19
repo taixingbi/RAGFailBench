@@ -2,7 +2,7 @@
 
 Part A (descriptive only; never used for reward selection): RL-P4a / RL-P3b replication-set candidates of five
 models: reward variance decomposition, within-group discrimination of the training reward against the
-held-out effect, type_correctness semantics, reader agreement, conflict passage order, partial features.
+held-out effect, type_correctness semantics, evaluator agreement, conflict passage order, partial features.
 Part B: within-group reward variance of the actual GRPO groups (RL-P4a training rollouts, seeds 11/22/33).
 
     python scripts/rl_p4r_phase1_audit.py      -> reports/rl_p4r/phase1_audit.json
@@ -162,7 +162,7 @@ for m, sp in SCORED.items():
                                                 for j, v in conf_by_judge.items()}
         d["corr_type_correctness_heldout_effect"] = corr([r["components"]["type_correctness"] for r in hv],
                                                           [1.0 if lab(r) else 0.0 for r in hv])
-        # --- E. reader agreement (partial / conflict), Llama as descriptive reference only
+        # --- E. evaluator agreement (partial / conflict), Llama as descriptive reference only
         if op != "semantic_hard_negative":
             both = [r for r in hv if r["effect_selection"] is not None]
             d["gemma_vs_llama"] = binstats([r["effect_selection"] >= 0.5 for r in both],

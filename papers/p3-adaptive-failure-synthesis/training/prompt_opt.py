@@ -8,7 +8,7 @@ tested offline:
 - ``policy(messages) -> str``: the base policy (Qwen2.5-7B on vLLM in RL-P3);
 - ``reflect(text) -> str``: a reflection LM (a Bedrock model from a non-Qwen family) that returns
   an improved template;
-- ``score(operator, row, completion) -> float``: the **training** reward (no held-out evaluator
+- ``score(operator, row, completion) -> float``: the **training** reward (no held-out evaluation model
   ever enters the optimiser).
 
 Budget: a fixed number of rollouts (``max_rollouts``) is counted and reported, so B01 can be

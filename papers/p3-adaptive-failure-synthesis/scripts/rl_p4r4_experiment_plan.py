@@ -3,9 +3,9 @@
     python scripts/rl_p4r4_experiment_plan.py      # -> reports/rl_p4r4/experiment_plan.json
 
 Sample size: the per-question primary endpoint is the *transferable selection gain* (TSG): pick the best valid
-candidate by one panel reader, score it with the other two, subtract a random valid pick; mean over the three
+candidate by one panel evaluator, score it with the other two, subtract a random valid pick; mean over the three
 selectors. Its per-question SD is taken from the calibration set C (cached RL-P4a rollout groups). Cost: per-request
-reader costs from the RL-P4R / RL-P4R2 ledgers, verification cost from COST_ESTIMATE.md, GPU price from the same file.
+evaluator costs from the RL-P4R / RL-P4R2 ledgers, verification cost from COST_ESTIMATE.md, GPU price from the same file.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ for p in (HERE.parent.parent / "src", HERE, HERE / "scripts"):
     sys.path.insert(0, str(p))
 
 import rl_p4r4_learnability as LR  # noqa: E402
-from rl_p4r2_panel import PANEL, reader_table  # noqa: E402
+from rl_p4r2_panel import PANEL, evaluator_table  # noqa: E402
 from rl_p4r3_analysis import TRAIN  # noqa: E402
 
 R4 = HERE / "reports" / "rl_p4r4"
@@ -94,10 +94,10 @@ def main() -> dict:
             row[f"n_for_delta_0.05_rho{rho}"] = n_paired(sdd, 0.05, 0.0125)
             row[f"n_for_delta_0.03_rho{rho}"] = n_paired(sdd, 0.03, 0.0125)
         res["power"][m] = row
-    table = reader_table()
+    table = evaluator_table()
     costs = ledger_costs()
     per_read = {n: costs[table[n][0]] for n in (*PANEL, TRAIN)}
-    item_usd = 2 * sum(u for u, _ in per_read.values())          # both orders, panel + R0's reader
+    item_usd = 2 * sum(u for u, _ in per_read.values())          # both orders, panel + R0's evaluator
     item_tok = 2 * sum(t for _, t in per_read.values())
     stages = {}
     for s, q in STAGE_QUESTIONS.items():

@@ -123,7 +123,7 @@ def synthetic_set(vals: dict[str, list[int]]) -> dict:
     return {"cand": cand, "groups": groups, "parsed": {}}
 
 
-def test_xr2_selects_and_scores_with_disjoint_readers():
+def test_xr2_selects_and_scores_with_disjoint_evaluators():
     # split evaluated by kimi: minimax+mistral tie c0/c1 -> kimi 0.5; by minimax: 0.5; by mistral: kimi+minimax pick c0 -> 0
     S = synthetic_set({"gemma4b": [0, 0, 1], "kimi": [1, 0, 0], "minimax": [1, 0, 0], "mistral": [0, 1, 0]})
     q = R.per_question(S)["q"]
@@ -133,7 +133,7 @@ def test_xr2_selects_and_scores_with_disjoint_readers():
     S = synthetic_set({"gemma4b": [0, 0, 1], "kimi": [1, 0, 0], "minimax": [1, 0, 0], "mistral": [1, 0, 0]})
     q = R.per_question(S)["q"]
     assert q["xr2_v2_vb"] == pytest.approx(1 - 1 / 3)
-    assert q["TR_to_panel_vb"] == pytest.approx(0 - 1 / 3)       # the training reader picks c2, which the panel scores 0
+    assert q["TR_to_panel_vb"] == pytest.approx(0 - 1 / 3)       # the training evaluator picks c2, which the panel scores 0
     assert q["agreed_pair"] is True
 
 

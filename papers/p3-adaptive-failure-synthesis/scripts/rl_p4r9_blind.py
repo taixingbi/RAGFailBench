@@ -9,7 +9,7 @@ Rules (RL_P4R9_PROTOCOL.md section 8, frozen):
 - 120 partial replies per stage: 60 random (equal shares over A0 and the arms that pass gates 1-4; over all four arms
   if none passes) + 60 enriched (v2 / v4 disagreements, the same arms); one reply per question within a stratum
   and arm. Stage-1 abstention audit: 100 panel replies (50 the v2 lexicon calls abstention, 50 it does not).
-- The sheet shows no arm, reader, matcher class, reward or stratum; those are in the sealed key.
+- The sheet shows no arm, evaluator, matcher class, reward or stratum; those are in the sealed key.
 - Labels follow docs/rl/MATCHER_V3_ANNOTATION_GUIDE.md section 2 (unchanged) and must be written by a person without
   AI assistance. Every row carries h_provenance; `score` refuses a sheet unless every labelled row says
   `independent_human_no_ai`. AI-assisted labels are never used as ground truth here.
@@ -54,7 +54,7 @@ def paths(stage: str) -> dict:
 
 
 def frame(sets: dict) -> list[dict]:
-    """sets: arm -> RL-P4R8-style set (items, cand with per-reader outcomes) plus raw replies under 'reps'.
+    """sets: arm -> RL-P4R8-style set (items, cand with per-evaluator outcomes) plus raw replies under 'reps'.
     One row per panel reply on a valid candidate, technical replies dropped."""
     rows = []
     for arm, S in sets.items():
@@ -277,7 +277,7 @@ def main() -> None:
     sets = {}
     for arm in arms:
         S = R.load_arm(a.stage, arm)
-        S["reps"] = M3.replies_for(list(S["items"].values()), names=RUN.READERS)
+        S["reps"] = M3.replies_for(list(S["items"].values()), names=RUN.EVALUATORS)
         sets[arm] = S
     print(json.dumps(build(a.stage, sets, sheet_arms), indent=1))
 

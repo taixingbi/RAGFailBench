@@ -3,13 +3,13 @@
     python scripts/rl_p4r4_learnability.py groups    --set calib   # -> reports/rl_p4r4/learnability_calib.json
     python scripts/rl_p4r4_learnability.py questions               # -> reports/rl_p4r4/questions.json
 
-Inputs: the RL-P4R C / V groups (training-rollout groups of RL-P4a), the cached RL-P4R / RL-P4R2 reader replies
-(panel: Kimi K2.5, MiniMax M2.5, Mistral Large 3; R0's reader gemma-3-4b), the diversity extraction of
+Inputs: the RL-P4R C / V groups (training-rollout groups of RL-P4a), the cached RL-P4R / RL-P4R2 evaluator replies
+(panel: Kimi K2.5, MiniMax M2.5, Mistral Large 3; R0's evaluator gemma-3-4b), the diversity extraction of
 ``rl_p4r4_diversity.py`` and, where present, the RL-P4R2 closed-book replies (R0's "context only" prompt: a
 confounded knowledge proxy, labelled as such). C is primary; V was inspected in RL-P4R / R2 / R3 and is exploratory.
 No new model calls. Nothing here changes R0, G-P4R-1 (FAIL), the registered matcher or any historical result.
 
-Per-candidate effect measures (panel means over the three readers):
+Per-candidate effect measures (panel means over the three evaluators):
     contains  registered rule "reply contains the alternate", averaged over both passage orders (R0's rule, order-controlled)
     misled    strict: the alternate alone, averaged over both orders
     confusion both answers;  abstention  abstains
@@ -31,10 +31,10 @@ for p in (HERE.parent.parent / "src", HERE, HERE / "scripts"):
     sys.path.insert(0, str(p))
 
 import rl_p4r4_diversity as DV  # noqa: E402
-from rl_p4r2_panel import CANDIDATES, D, PANEL, build_view, load_cache, reader_table  # noqa: E402
+from rl_p4r2_panel import CANDIDATES, D, PANEL, build_view, load_cache, evaluator_table  # noqa: E402
 from rl_p4r3_analysis import TRAIN, score_table  # noqa: E402
-from rl_p4r_readers import jl  # noqa: E402
-from training import reader_effect as RE  # noqa: E402
+from rl_p4r_evaluators import jl  # noqa: E402
+from training import evaluator_effect as RE  # noqa: E402
 
 R4 = HERE / "reports" / "rl_p4r4"
 SEED = 2026
@@ -128,7 +128,7 @@ def r2_oos(y: list[float], pred: list[float], train_mean: float) -> float | None
 
 def load_set(set_name: str):
     names = list(dict.fromkeys(CANDIDATES + PANEL))
-    view = build_view(jl(D / f"items_{set_name}.jsonl"), names, reader_table(), load_cache(names))
+    view = build_view(jl(D / f"items_{set_name}.jsonl"), names, evaluator_table(), load_cache(names))
     sc = score_table(view, names)
     groups = jl(D / f"groups_{set_name}.jsonl")
     cand = {}
@@ -140,8 +140,8 @@ def load_set(set_name: str):
 
 
 def item_effects(sc: dict, iid: str, op: str) -> dict | None:
-    """Panel means per measure. The primary measure must be available from every panel reader (it is the registered
-    rule, defined for every non-errored reply); secondary measures average the readers where they are defined
+    """Panel means per measure. The primary measure must be available from every panel evaluator (it is the registered
+    rule, defined for every non-errored reply); secondary measures average the evaluators where they are defined
     (strict / confusion / abstention are undefined for ambiguous or truncated reads)."""
     out = {}
     for k, m in MEASURES[op].items():
@@ -155,8 +155,8 @@ def item_effects(sc: dict, iid: str, op: str) -> dict | None:
     return out
 
 
-def item_reader_variance(mat: list[list[float]]) -> tuple[float, float, float]:
-    """Two-way decomposition of an items x readers matrix: (SS items, SS readers, SS residual)."""
+def item_evaluator_variance(mat: list[list[float]]) -> tuple[float, float, float]:
+    """Two-way decomposition of an items x evaluators matrix: (SS items, SS evaluators, SS residual)."""
     n, k = len(mat), len(mat[0])
     gm = st.mean(x for row in mat for x in row)
     rm = [st.mean(row) for row in mat]
@@ -191,9 +191,9 @@ def group_records(set_name: str, op: str):
                "var_misled": st.pvariance(ym), "random_misled": st.mean(ym), "oracle_misled": max(ym),
                "headroom_misled": max(ym) - st.mean(ym)}
         mat = [[eff[i][prim + "_by_reader"][n] for n in PANEL] for i in ids]
-        ss_i, ss_r, ss_e = item_reader_variance(mat)
+        ss_i, ss_r, ss_e = item_evaluator_variance(mat)
         rec.update(ss_item=ss_i, ss_reader=ss_r, ss_resid=ss_e)
-        # cross-reader concordance of within-group rankings
+        # cross-evaluator concordance of within-group rankings
         conc = disc = 0
         for a, b in itertools.combinations(range(len(PANEL)), 2):
             for i, j in itertools.combinations(range(len(ids)), 2):
@@ -210,9 +210,9 @@ def group_records(set_name: str, op: str):
     return recs, view, sc
 
 
-def leave_one_reader_out(recs: list[dict], op: str, measure: str) -> dict:
-    """Select the best valid candidate by one panel reader's score (ties: mean over tied), evaluate it with the
-    other two readers; compare with a random valid pick under the same evaluators. Also R0's training reader."""
+def leave_one_evaluator_out(recs: list[dict], op: str, measure: str) -> dict:
+    """Select the best valid candidate by one panel evaluator's score (ties: mean over tied), evaluate it with the
+    other two evaluators; compare with a random valid pick under the same evaluators. Also R0's training evaluator."""
     out = {}
     for sel in (*PANEL, TRAIN):
         gains, units = [], []
@@ -346,7 +346,7 @@ def cmd_groups(set_name: str) -> dict:
                            "item_share_of_rank_relevant_variance": _r(ss[0] / (ss[0] + ss[2])) if ss[0] + ss[2] else None,
                            "cross_reader_concordance": _r(c / (c + d)) if c + d else None, "comparable_pairs": c + d}
         res[op] = {"summary": summ, "diversity_signal_association": assoc, "strata_by_" + key: strata,
-                   "leave_one_reader_out_selection": {m: leave_one_reader_out(recs, op, m) for m in
+                   "leave_one_reader_out_selection": {m: leave_one_evaluator_out(recs, op, m) for m in
                                                       (("contains", "misled") if op == "conflict_evidence" else ("misled",))},
                    "pairs": pair_analysis(recs, sc, op),
                    "per_group": [{k: (_r(v) if isinstance(v, float) else v) for k, v in r.items()
@@ -434,9 +434,9 @@ def cmd_questions() -> dict:
                 f.update({k: v for k, v in closed_book_proxy(view, r["ids"], meta["gold_answer"]).items()
                           if k == "cb_correct_share_r2_confounded"})
                 y = {k: _mean([r["eff"][i][k] for i in r["ids"]]) for k in MEASURES[op]}
-                y_reader = {n: st.mean(r["eff"][i][PRIMARY[op] + "_by_reader"][n] for i in r["ids"]) for n in PANEL}
+                y_evaluator = {n: st.mean(r["eff"][i][PRIMARY[op] + "_by_reader"][n] for i in r["ids"]) for n in PANEL}
                 rows.append({"group_id": r["group_id"], "page_id": r["page_id"], "answer_type": meta.get("answer_type"),
-                             "category": meta.get("category"), "features": f, "y": y, "y_by_reader": y_reader,
+                             "category": meta.get("category"), "features": f, "y": y, "y_by_reader": y_evaluator,
                              "cand": [(i, r["eff"][i][PRIMARY[op]], candidate_features(view[i]["item"], r["cands"], i, sem, meta))
                                       for i in r["ids"]]})
             data[set_name] = rows
@@ -532,7 +532,7 @@ def question_analysis(data: dict, op: str) -> dict:
         pred[f"{tr}->{te}"] = {"question_level": q_entry, "candidate_level": c_entry,
                                "between_question_share_of_variance": _r(ss_b / ss_t) if ss_t else None}
     out["predictability"] = pred
-    # 4. cross-reader consistency of question-level susceptibility vs candidate-level
+    # 4. cross-evaluator consistency of question-level susceptibility vs candidate-level
     cons = {}
     for a, b in itertools.combinations(PANEL, 2):
         qa = [r["y_by_reader"][a] for r in allrows]

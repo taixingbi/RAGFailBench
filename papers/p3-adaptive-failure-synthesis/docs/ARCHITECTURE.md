@@ -77,7 +77,7 @@ an explicit pass.
      GPT-OSS 120B if neither is a generator).
    - Accept only if both pass. Disagreement goes to a third judge or to the human audit queue.
      A timeout or unparsable verdict counts as **reject** and is logged as `verifier_error`.
-5. **Baseline answer test:** a fixed cheap reader answers from the clean context; it must be
+5. **Baseline answer test:** a fixed cheap evaluator answers from the clean context; it must be
    correct.
 6. **Dedup / near-duplicates:** against everything accepted so far (embedding and lexical).
 7. **Blinded human audit:** stratified sample per generator and operator. It measures judge

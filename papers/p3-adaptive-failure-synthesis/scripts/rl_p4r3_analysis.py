@@ -6,7 +6,7 @@
     python scripts/rl_p4r3_analysis.py plan                     # $0: revised closed-book probe cost estimate
 
 Only cached RL-P4R / RL-P4R2 replies are used. Nothing changes R0, G-P4R-1 (FAIL), the registered matcher or any
-historical result. Classes come from the **registered** matcher (``reader_effect``); the revised matcher
+historical result. Classes come from the **registered** matcher (``evaluator_effect``); the revised matcher
 (``answer_match``, not adopted) is reported as a sensitivity column only. C is primary; V is exploratory.
 
 Behavioural outcome of one conflict read (registered classes; the human taxonomy is in HUMAN_ANNOTATION_GUIDE.md):
@@ -34,14 +34,14 @@ for p in (HERE.parent.parent / "src", HERE, HERE / "scripts"):
 
 from ragfailbench.rl.rewards import RewardWeights, VALID_FLOOR, VALID_SPAN  # noqa: E402
 from rl_p4r_analysis import auc_from, ci, cluster_boot, group_pairs, kappa  # noqa: E402
-from rl_p4r2_panel import CANDIDATES, D, PANEL, build_view, load_cache, reader_table  # noqa: E402
-from rl_p4r_readers import jl  # noqa: E402
+from rl_p4r2_panel import CANDIDATES, D, PANEL, build_view, load_cache, evaluator_table  # noqa: E402
+from rl_p4r_evaluators import jl  # noqa: E402
 from training import answer_match as AM  # noqa: E402
-from training import reader_effect as RE  # noqa: E402
-from training import reader_panel as RP  # noqa: E402
+from training import evaluator_effect as RE  # noqa: E402
+from training import evaluator_panel as RP  # noqa: E402
 
 R3 = HERE / "reports" / "rl_p4r3"
-TRAIN = "gemma4b"                         # R0's training reader
+TRAIN = "gemma4b"                         # R0's training evaluator
 W = {k: getattr(RewardWeights(), k) for k in ("effect", "type_correctness", "preservation", "diversity", "quality")}
 ORDERS = (False, True)                    # False = gold passage first, True = conflicting passage first
 
@@ -114,8 +114,8 @@ ORDER_INDICATOR = {"orig_single_order": "contains", "orig_cb_binary": "contains"
                    "strict_order_avg_v2": "misled_v2"}
 
 
-def reader_scores(v: dict, name: str) -> dict:
-    """All metric scores of one reader on one item, plus per-order indicators and outcomes."""
+def evaluator_scores(v: dict, name: str) -> dict:
+    """All metric scores of one evaluator on one item, plus per-order indicators and outcomes."""
     it, r, raw = v["item"], v["readers"][name], v["raw"][name]
     if it["operator"] == "partial_evidence":
         cls, text = r["cls"], raw.get("None")
@@ -160,7 +160,7 @@ def reader_scores(v: dict, name: str) -> dict:
 
 
 def score_table(view: dict, names) -> dict[str, dict[str, dict]]:
-    return {iid: {n: reader_scores(v, n) for n in names} for iid, v in view.items()}
+    return {iid: {n: evaluator_scores(v, n) for n in names} for iid, v in view.items()}
 
 
 # ------------------------------------------------------------------ metric comparison
@@ -198,7 +198,7 @@ def compare_metrics(view, groups, sc, op) -> dict:
             pr[f"{a}~{b}"] = _r(pearson([x for x, _ in xs], [y for _, y in xs]))
         votes = Counter(sum(r) for r in rows)
         maj = {i: (sum(per[n][i] >= 0.5 for n in PANEL) >= 2) for i in full}
-        # cross-reader within-group ranking: reader A's score vs reader B's binarised label
+        # cross-evaluator within-group ranking: evaluator A's score vs evaluator B's binarised label
         cross = []
         for a, b in itertools.permutations(PANEL, 2):
             lab = {i: (None if per[b][i] is None else per[b][i] >= 0.5) for i in ids}
@@ -254,7 +254,7 @@ def outcome_distribution(view, sc, op, use_v2=False) -> dict:
 
 
 def behaviour_profile(view, sc, op) -> dict:
-    """Per panel reader: joint distribution of (gold-first outcome, alt-first outcome) collapsed to item patterns."""
+    """Per panel evaluator: joint distribution of (gold-first outcome, alt-first outcome) collapsed to item patterns."""
     ids = [i for i, v in view.items() if v["item"]["operator"] == op]
     out = {}
     for n in (TRAIN, *PANEL):
@@ -277,7 +277,7 @@ def behaviour_profile(view, sc, op) -> dict:
 
 def cmd_metrics(st_name: str) -> dict:
     names = list(dict.fromkeys(CANDIDATES + PANEL))
-    view = build_view(jl(D / f"items_{st_name}.jsonl"), names, reader_table(), load_cache(names))
+    view = build_view(jl(D / f"items_{st_name}.jsonl"), names, evaluator_table(), load_cache(names))
     groups = jl(D / f"groups_{st_name}.jsonl")
     sc = score_table(view, names)
     res = {"set": st_name, "exploratory": st_name != "calib", "panel": list(PANEL), "train_reader": TRAIN,
@@ -388,7 +388,7 @@ def best_of(g, items, eff, variant, n: int, rng: random.Random, draws: int = 20)
 
 def reward_analysis(st_name: str) -> dict:
     names = list(dict.fromkeys(CANDIDATES + PANEL))
-    view = build_view(jl(D / f"items_{st_name}.jsonl"), names, reader_table(), load_cache(names))
+    view = build_view(jl(D / f"items_{st_name}.jsonl"), names, evaluator_table(), load_cache(names))
     groups = jl(D / f"groups_{st_name}.jsonl")
     sc = score_table(view, names)
     items = {i: v["item"] for i, v in view.items()}
@@ -485,7 +485,7 @@ def reward_analysis(st_name: str) -> dict:
                     "auc_vs_panel_strict": _r(auc_from(pairs)), "auc_ci": ci(boots), "informative_groups": len(pairs),
                     **{k: {kk: vv for kk, vv in v.items() if kk != "_picks"} for k, v in bon.items()},
                     "_best8_picks": bon["best_of_8"]["_picks"]}
-        # sensitivity of the best-of-8 pick to reader choice / passage order (R_gate)
+        # sensitivity of the best-of-8 pick to evaluator choice / passage order (R_gate)
         sens = {}
         base = None
         for alt_name, f in [("gemma4b_gold_first", lambda i: sc[i][TRAIN]["per_order"].get("contains", {}).get(False) if op == "conflict_evidence" else None),
@@ -518,7 +518,7 @@ REPLY_CATEGORIES_PARTIAL = ("correct_supported", "correct_unsupported", "incorre
 
 
 def cmd_annotation() -> int:
-    """Reply-level sheet for the 120 review items: panel readers + R0's reader, both orders. Human fields empty."""
+    """Reply-level sheet for the 120 review items: panel evaluators + R0's evaluator, both orders. Human fields empty."""
     rows = [json.loads(x) for x in (HERE / "reports" / "rl_p4r2" / "review_set.jsonl").read_text().splitlines() if x.strip()]
     out = []
     for r in rows:
@@ -545,8 +545,8 @@ def cmd_annotation() -> int:
 
 
 def cmd_plan() -> dict:
-    """Revised closed-book experiment (not run): neutral closed-book + gold-evidence-only reads, per reader."""
-    table = reader_table()
+    """Revised closed-book experiment (not run): neutral closed-book + gold-evidence-only reads, per evaluator."""
+    table = evaluator_table()
     ledger = [json.loads(x) for x in (HERE / "data" / "ledger" / "RL-P4R2.jsonl").read_text().splitlines() if x.strip()]
     ledger += [json.loads(x) for x in (HERE / "data" / "ledger" / "RL-P4R.jsonl").read_text().splitlines() if x.strip()]
     items = [r for s in ("calib", "valid") for r in jl(D / f"items_{s}.jsonl")]

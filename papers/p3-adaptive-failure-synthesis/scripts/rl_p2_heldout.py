@@ -6,9 +6,9 @@ may only call the training models), budget-guarded in the central ledger (phase 
     ../../.venv/bin/python scripts/rl_p2_heldout.py eval --arm base=<scored.jsonl> --arm trained=<scored.jsonl> \
         --prompts data/rl/dev_subset.jsonl --out reports/rl_p2/heldout.json
 
-Held-out evaluators (families disjoint from the generator and the training evaluators):
-judges mistral-large-3 + glm-4.7; reader llama (Llama 3.3 70B). Training evaluators: gpt-oss +
-deepseek (judges), gemma-3-4b (reader).
+Held-out evaluation models (families disjoint from the generator and the training-time models):
+judges mistral-large-3 + glm-4.7; evaluator llama (Llama 3.3 70B). Training-time models: gpt-oss +
+deepseek (judges), gemma-3-4b (evaluator).
 """
 
 from __future__ import annotations
@@ -30,11 +30,11 @@ from ragfailbench.config import LLMConfig  # noqa: E402
 from ragfailbench.generation.llm_client import LLMClient  # noqa: E402
 from ragfailbench.rl.rewards import Sample, deterministic_reasons, parse_completion  # noqa: E402
 from ragfailbench.rl.verify_batch import VerificationService, VerifyRequest  # noqa: E402
-from training.reward_bridge import judge_steps, make_reader_effect  # noqa: E402
+from training.reward_bridge import judge_steps, make_evaluator_effect  # noqa: E402
 
 HELD_OUT_JUDGES = ["mistral-large-3", "glm-4.7"]
 TRAIN_JUDGES = ["gpt-oss", "deepseek"]
-HELD_OUT_READER = "llama"
+HELD_OUT_EVALUATOR = "llama"
 from ragfailbench.budget import PhaseLedgers  # noqa: E402
 LEDGERS = PhaseLedgers(HERE / "data")    # frozen cost_ledger.jsonl + data/ledger/<phase>.jsonl (D079)
 LEDGER = LEDGERS.write_path("RL-P2")
@@ -83,7 +83,7 @@ def cmd_eval(a) -> None:
     prompts = {r["prompt_id"]: r for r in map(json.loads, Path(a.prompts).read_text().splitlines()) if r}
     make = client_factory("rl_p2_heldout_eval")
     svc = services(HELD_OUT_JUDGES, make)
-    reader = make_reader_effect(make, HELD_OUT_READER)
+    evaluator = make_evaluator_effect(make, HELD_OUT_EVALUATOR)
     arms = dict(x.split("=", 1) for x in a.arm)
     per_arm, paired = {}, defaultdict(dict)
     for arm, path in arms.items():
@@ -111,7 +111,7 @@ def cmd_eval(a) -> None:
                 if s.operator == "semantic_hard_negative":
                     eff = r.get("components", {}).get("effect")       # retrieval effect (training scorers)
                 else:
-                    eff = reader(s, out)
+                    eff = evaluator(s, out)
             res_rows.append({"prompt_id": r["prompt_id"], "index": r.get("index", 0), "operator": s.operator,
                              "train_status": r["status"], "train_reward": r["reward"], "heldout_valid": held,
                              "heldout_unavailable": verdict.get(i) == "unavailable", "heldout_effect": eff})

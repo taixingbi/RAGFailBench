@@ -10,7 +10,7 @@ S1. RL-P4a training-rollout prompts (conflict / partial evidence) with >= 2 trai
 pages used in neither C nor V (definition: RL_P4R3_PROTOCOL.md section 5). One group per prompt, chosen exactly as C
 and V were (``rl_p4r_data``: one seeded draw per eligible prompt from the same random stream). No reply is read.
 
-S2. Every valid candidate is read by R0's training reader and the panel, with R0's system message, prompt and
+S2. Every valid candidate is read by R0's training evaluator and the panel, with R0's system message, prompt and
 temperature 0; conflict items in both passage orders. Guards: one shared BudgetGuard (phase RL-P4R7, hard cap $3),
 a token cap of 4.5M (P3.1 allows < 5M before its campaign), a deadline, and P3.1's window (from 19:00 ET Sun Dec 13
 to 05:30 ET Mon Dec 14, three hours before its 08:30 start). Replies are cached in data/rl_p4r/replies (keyed by
@@ -35,8 +35,8 @@ for p in (HERE.parent.parent / "src", HERE, HERE / "scripts"):
     sys.path.insert(0, str(p))
 
 import rl_p4r_data as RD  # noqa: E402
-from rl_p4r2_panel import reader_table  # noqa: E402
-from rl_p4r_readers import Runner, requests_for  # noqa: E402
+from rl_p4r2_panel import evaluator_table  # noqa: E402
+from rl_p4r_evaluators import Runner, requests_for  # noqa: E402
 
 from ragfailbench.rl.rewards import parse_completion  # noqa: E402
 
@@ -45,7 +45,7 @@ PHASE = "RL-P4R7"
 CAPS = {f"phase:{PHASE}": 3.00, "total": 101.6}
 TOKEN_CAP = 4_500_000
 WINDOW = (datetime.fromisoformat("2026-12-13T19:00-05:00"), datetime.fromisoformat("2026-12-14T05:30-05:00"))
-READERS = ("gemma4b", "kimi", "minimax", "mistral")          # R0's training reader + the panel
+EVALUATORS = ("gemma4b", "kimi", "minimax", "mistral")          # R0's training evaluator + the panel
 EXPECTED = {"conflict_evidence": {"prompts": 106, "pages": 94}, "partial_evidence": {"prompts": 44, "pages": 42}}
 
 
@@ -152,9 +152,9 @@ def plan() -> dict:
     items, _ = load()
     reqs = requests_for(items)
     chars = sum(len(r["prompt"]) for r in reqs)
-    table = reader_table()
-    return {"items": len(items), "requests_per_reader": len(reqs), "readers": {n: table[n] for n in READERS},
-            "calls": len(reqs) * len(READERS), "approx_input_tokens_per_reader": round(chars / 4),
+    table = evaluator_table()
+    return {"items": len(items), "requests_per_reader": len(reqs), "readers": {n: table[n] for n in EVALUATORS},
+            "calls": len(reqs) * len(EVALUATORS), "approx_input_tokens_per_reader": round(chars / 4),
             "phase_cap_usd": CAPS[f"phase:{PHASE}"], "token_cap": TOKEN_CAP,
             "window_et": [w.isoformat() for w in WINDOW]}
 
@@ -180,8 +180,8 @@ def run(deadline: str, groups: int | None, workers: int) -> dict:
         blk = [it for op in RD.OPS for gid in order[op][b:b + 4] for it in by_group[gid]]
         if blk:
             blocks.append(blk)
-    table = reader_table()
-    runner = Runner(dl, reader_table=table, phase=PHASE, caps=CAPS)
+    table = evaluator_table()
+    runner = Runner(dl, evaluator_table=table, phase=PHASE, caps=CAPS)
     tls = threading.local()
     t0 = time.time()
     for bi, blk in enumerate(blocks):
@@ -189,7 +189,7 @@ def run(deadline: str, groups: int | None, workers: int) -> dict:
             runner.stop_reason = f"token cap {TOKEN_CAP}"
         if runner.stop_reason:
             break
-        jobs = [(n, q) for n in READERS for q in requests_for(blk)]
+        jobs = [(n, q) for n in EVALUATORS for q in requests_for(blk)]
         with ThreadPoolExecutor(max_workers=workers) as ex:
             list(ex.map(lambda j: runner.call(j[0], table[j[0]][0], table[j[0]][1], j[1], tls), jobs))
         spent = runner.guards["shared"].spent(f"phase:{PHASE}") if "shared" in runner.guards else 0.0

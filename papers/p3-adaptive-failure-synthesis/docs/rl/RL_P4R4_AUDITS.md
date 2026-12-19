@@ -61,7 +61,7 @@ From the code (`src/ragfailbench/rl/rewards.py`, `training/reward_bridge.py`), t
 
 ### A4 · Logged training effect vs. the re-read (from Case 12)
 
-Unit: a C / V item. Compare the logged `components.effect` with the re-read of R0's reader on the cached RL-P4R
+Unit: a C / V item. Compare the logged `components.effect` with the re-read of R0's evaluator on the cached RL-P4R
 replies (conflict: `orig_single_order`, R0's hash-fixed order; partial: `orig_r0`).
 
 - Check that the re-read uses R0's settings: model, temperature 0, max tokens 64, system message, prompt string,
@@ -178,13 +178,13 @@ batching):
   document shows the re-read, not the logged training value.
 - **Within training**, duplicate pairs (the same prompt read twice in one batch) differ in `effect` for 1.0%
   (conflict) and 0.5% (partial).
-- So the training reader is not deterministic at temperature 0 on Bedrock, though the effect is small. The training
+- So the training evaluator is not deterministic at temperature 0 on Bedrock, though the effect is small. The training
   reply text was not logged, so the cause cannot be confirmed further.
 
 ## 3. What this changes
 
-- **The largest reward-noise source found is the judge's `type_correctness`, not the reader.** It changes the best
-  candidate in a third of conflict groups that contain duplicates. That is far more than the reader's
+- **The largest reward-noise source found is the judge's `type_correctness`, not the evaluator.** It changes the best
+  candidate in a third of conflict groups that contain duplicates. That is far more than the evaluator's
   nondeterminism (about 1%).
 - **`preservation` works against minimal edits and against long passages.** This is a design choice in the band,
   not a coding error. It should be reviewed before any reward is changed.

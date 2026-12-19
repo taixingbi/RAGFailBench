@@ -1,13 +1,13 @@
-"""Paper 3 / RL-P4R2: three-reader reference panel and root-cause investigation (protocol: docs/rl/RL_P4R2_PROTOCOL.md).
+"""Paper 3 / RL-P4R2: three-evaluator reference panel and root-cause investigation (protocol: docs/rl/RL_P4R2_PROTOCOL.md).
 
-    python scripts/rl_p4r2_panel.py plan                       # $0: panel-reader request counts and cost estimate
+    python scripts/rl_p4r2_panel.py plan                       # $0: panel-evaluator request counts and cost estimate
     python scripts/rl_p4r2_panel.py run --sets calib,valid --deadline ISO   # PAID (Bedrock, phase RL-P4R2)
     python scripts/rl_p4r2_panel.py analyse --set calib        # $0: panel metrics -> reports/rl_p4r2/panel_calib.json
     python scripts/rl_p4r2_panel.py review                     # $0: ~120-item human review set from C
 
-Reuses every cached RL-P4R reply (data/rl_p4r/replies/); only the new panel reader (Mistral Large 3, D086)
-and the closed-book probe are called. ``analyse --preview`` and ``review --preview`` run with the two existing reference readers when the third
-reader's replies are missing (two-reader panel; for testing and the preliminary findings only).
+Reuses every cached RL-P4R reply (data/rl_p4r/replies/); only the new panel evaluator (Mistral Large 3, D086)
+and the closed-book probe are called. ``analyse --preview`` and ``review --preview`` run with the two existing reference evaluators when the third
+evaluator's replies are missing (two-evaluator panel; for testing and the preliminary findings only).
 
 Nothing here changes R0, the RL-P4R results or G-P4R-1 (FAIL). A panel majority is a measurement, not ground truth.
 """
@@ -31,10 +31,10 @@ for p in (HERE.parent.parent / "src", HERE, HERE / "scripts"):
     sys.path.insert(0, str(p))
 
 from rl_p4r_analysis import auc_from, binstats, ci, cluster_boot, group_pairs, kappa  # noqa: E402
-from rl_p4r_readers import D, Runner, cache_key, group_order, jl, readers, requests_for  # noqa: E402
+from rl_p4r_evaluators import D, Runner, cache_key, group_order, jl, evaluators, requests_for  # noqa: E402
 from training import answer_match as AM  # noqa: E402
-from training import reader_effect as RE  # noqa: E402
-from training import reader_panel as RP  # noqa: E402
+from training import evaluator_effect as RE  # noqa: E402
+from training import evaluator_panel as RP  # noqa: E402
 
 PHASE = "RL-P4R2"
 CAP_PHASE = 5.00                     # proposed hard cap (author approval pending), protocol §6
@@ -42,16 +42,16 @@ CAPS = {f"phase:{PHASE}": CAP_PHASE, "total": 101.6}
 TOKEN_CAP = 3_000_000                # well inside any P3.1 gap allowance; agreed per window before running
 R = HERE / "reports" / "rl_p4r2"
 
-# Panel reader added in RL-P4R2. Non-thinking call; 512 tokens leaves room for a short justification.
-# Third panel reader (D086). Claude Sonnet (5.5, then 4.6, D085) is blocked on this account (Anthropic use-case form
+# Panel evaluator added in RL-P4R2. Non-thinking call; 512 tokens leaves room for a short justification.
+# Third panel evaluator (D086). Claude Sonnet (5.5, then 4.6, D085) is blocked on this account (Anthropic use-case form
 # not submitted); the author asked for a model from the account's verified Bedrock list instead. Mistral Large 3 is
-# the most independent available family: never a reader, never in training (held-out validity judge only).
+# the most independent available family: never an evaluator, never in training (held-out validity judge only).
 THIRD = "mistral"
-PANEL_READERS = {THIRD: ("mistral.mistral-large-3-675b-instruct", 512, "panel")}
+PANEL_EVALUATORS = {THIRD: ("mistral.mistral-large-3-675b-instruct", 512, "panel")}
 PANEL = ("kimi", "minimax", THIRD)
 PREVIEW_PANEL = ("kimi", "minimax")
 CANDIDATES = ("gemma4b", "gemma27b", "nemotron", "novalite")
-CLOSED_BOOK_READERS = PANEL + CANDIDATES
+CLOSED_BOOK_EVALUATORS = PANEL + CANDIDATES
 OPS = ("conflict_evidence", "partial_evidence")
 DEFS = {"conflict_evidence": RP.CONFLICT_DEFS + RP.CONFLICT_DEFS_V2, "partial_evidence": RP.PARTIAL_DEFS + RP.PARTIAL_DEFS_V2}
 PRIMARY = {"conflict_evidence": "C1_registered", "partial_evidence": "P1_strict"}
@@ -67,9 +67,9 @@ REVIEW_PLAN = {
 HUMAN_FIELDS = ("human_effect", "human_evidence_quality", "human_reply_classification_ok", "human_cause", "human_notes")
 
 
-def reader_table() -> dict:
-    t = readers()                                   # RL-P4R readers incl. the MiniMax 4096 override (D081)
-    t.update({k: list(v) for k, v in PANEL_READERS.items()})
+def evaluator_table() -> dict:
+    t = evaluators()                                   # RL-P4R evaluators incl. the MiniMax 4096 override (D081)
+    t.update({k: list(v) for k, v in PANEL_EVALUATORS.items()})
     return t
 
 
@@ -89,8 +89,8 @@ def build_view(items: list[dict], names, table: dict, caches: dict) -> dict[str,
         for n in names:
             recs = records(n, it, table, caches)
             v["raw"][n] = {str(k): (r or {}).get("text") for k, r in recs.items()}
-            v["readers"][n] = RP.reader_item(it["operator"], recs, it)
-            cb = caches[n].get(cache_key(table[n][0], RE.reader_prompt(it["question"], ""), table[n][1]))
+            v["readers"][n] = RP.evaluator_item(it["operator"], recs, it)
+            cb = caches[n].get(cache_key(table[n][0], RE.evaluator_prompt(it["question"], ""), table[n][1]))
             v.setdefault("closed_book", {})[n] = (cb or {}).get("text")
         view[it["item_id"]] = v
     return view
@@ -127,7 +127,7 @@ def fleiss(view, op, d, panel, cats) -> dict:
     return {"n": len(rows), "kappa": _r(k), "ci": ci([b for b in boots if b is not None])}
 
 
-def reader_vs_label(view, op, d, name, label) -> dict:
+def evaluator_vs_label(view, op, d, name, label) -> dict:
     pred, ref = [], []
     for iid, lab in label.items():
         vd = view[iid]["readers"][name]["verdicts"][d]
@@ -268,7 +268,7 @@ def partial_causes(v: dict, panel) -> list[str]:
 
 
 def analyse(st_name: str, panel) -> dict:
-    table = reader_table()
+    table = evaluator_table()
     names = list(dict.fromkeys(CANDIDATES + tuple(panel)))
     items = jl(D / f"items_{st_name}.jsonl")
     groups = jl(D / f"groups_{st_name}.jsonl")
@@ -297,7 +297,7 @@ def analyse(st_name: str, panel) -> dict:
                     pair[f"{a}~{b}"] = {"n": len(xs), "kappa": _r(kappa([x for x, _ in xs], [y for _, y in xs]))}
             vs_panel = {}
             for nm in names:
-                if nm in panel:   # leave-one-out: the label is the agreement of the other panel readers
+                if nm in panel:   # leave-one-out: the label is the agreement of the other panel evaluators
                     others = [p for p in panel if p != nm]
                     loo = {}
                     for i, v in view.items():
@@ -305,9 +305,9 @@ def analyse(st_name: str, panel) -> dict:
                             continue
                         ov = [v["readers"][p]["verdicts"][d] for p in others]
                         loo[i] = ov[0] if all(x == ov[0] for x in ov) and ov[0] in RP.DEFINITE else None
-                    vs_panel[nm] = {"label": "other panel readers agree", **reader_vs_label(view, op, d, nm, loo)}
+                    vs_panel[nm] = {"label": "other panel readers agree", **evaluator_vs_label(view, op, d, nm, loo)}
                 else:
-                    vs_panel[nm] = {"label": "panel majority", **reader_vs_label(view, op, d, nm, label)}
+                    vs_panel[nm] = {"label": "panel majority", **evaluator_vs_label(view, op, d, nm, label)}
             scores = {nm: {i: score_of(v, nm, d) for i, v in view.items() if v["item"]["operator"] == op} for nm in names}
             scores["R0_logged_effect"] = {i: v["item"]["r0_effect_logged"] for i, v in view.items() if v["item"]["operator"] == op}
             scores["R0_reward"] = {i: v["item"]["reward"] for i, v in view.items() if v["item"]["operator"] == op}
@@ -350,7 +350,7 @@ def analyse(st_name: str, panel) -> dict:
 
 
 def knowledge(view: dict, names, table: dict) -> dict:
-    """Probe K (if run): does a reader's closed-book knowledge of the gold answer predict its behaviour?"""
+    """Probe K (if run): does an evaluator's closed-book knowledge of the gold answer predict its behaviour?"""
     caches = load_cache(names)
     out = {}
     for n in names:
@@ -358,7 +358,7 @@ def knowledge(view: dict, names, table: dict) -> dict:
         knows = {}
         for v in view.values():
             it = v["item"]
-            r = caches[n].get(cache_key(mid, RE.reader_prompt(it["question"], ""), mt))
+            r = caches[n].get(cache_key(mid, RE.evaluator_prompt(it["question"], ""), mt))
             if r and not r.get("error") and r.get("text") is not None:
                 knows[it["item_id"]] = (RE.classify_partial(r["text"], it["gold_answer"], r.get("finish_reason")) == "correct"
                                         or AM.classify_partial_v2(r["text"], it["gold_answer"], r.get("finish_reason")) == "correct")
@@ -547,7 +547,7 @@ OLD_TO_V2 = {"gold": "correct", "alternate": "alternate", "both": "both_or_confl
 
 
 def matcher_reads(view: dict, names) -> list[dict]:
-    """Every read (reader x item x order) with the registered and the revised class."""
+    """Every read (evaluator x item x order) with the registered and the revised class."""
     out = []
     for iid, v in view.items():
         it = v["item"]
@@ -620,7 +620,7 @@ def closed_book_requests(items: list[dict]) -> list[dict]:
         if it["question"] in seen:
             continue
         seen.add(it["question"])
-        out.append({"item_id": it["item_id"], "alt_first": "closed_book", "prompt": RE.reader_prompt(it["question"], "")})
+        out.append({"item_id": it["item_id"], "alt_first": "closed_book", "prompt": RE.evaluator_prompt(it["question"], "")})
     return out
 
 
@@ -632,10 +632,10 @@ def _price(prices: dict, mid: str) -> dict:
     return prices.get(mid) or prices.get(mid.removeprefix("us.")) or prices["us." + mid]
 
 
-def plan(sets, closed_book_readers) -> dict:
-    """Expected cost from cached token usage (Kimi's input tokens x 1.15 for the third reader; each reader's own mean
+def plan(sets, closed_book_evaluators) -> dict:
+    """Expected cost from cached token usage (Kimi's input tokens x 1.15 for the third evaluator; each evaluator's own mean
     output); worst case at max_tokens."""
-    table = reader_table()
+    table = evaluator_table()
     prices = _prices()
     items = [r for s in sets for r in jl(D / f"items_{s}.jsonl")]
     caches = load_cache([n for n in table if n != "novapro"])
@@ -643,7 +643,7 @@ def plan(sets, closed_book_readers) -> dict:
     tok = {n: (mean([r["input_tokens"] for r in c.values() if r.get("input_tokens")]),
                mean([r["output_tokens"] for r in c.values() if r.get("output_tokens")])) for n, c in caches.items()}
     out = {"sets": list(sets), "phase_cap_usd": CAP_PHASE, "token_cap": TOKEN_CAP, "parts": {}}
-    # Part A: third-reader reads of every C / V request (both orders for conflict)
+    # Part A: third-evaluator reads of every C / V request (both orders for conflict)
     n_a = len(requests_for(items))
     mid, mt = table[THIRD][0], table[THIRD][1]
     pr = _price(prices, mid)
@@ -654,10 +654,10 @@ def plan(sets, closed_book_readers) -> dict:
         "expected_usd": round(n_a * (est_in * pr["input"] + est_out * pr["output"]) / 1e6, 2),
         "worst_case_usd": round(n_a * (est_in * pr["input"] + mt * pr["output"]) / 1e6, 2),
         "expected_tokens": round(n_a * (est_in + est_out))}
-    # Part B (optional): closed-book probe, every unique question x readers
+    # Part B (optional): closed-book probe, every unique question x evaluators
     qs = closed_book_requests(items)
     rows, usd, worst, toks = {}, 0.0, 0.0, 0
-    for n in closed_book_readers:
+    for n in closed_book_evaluators:
         mid, mt = table[n][0], table[n][1]
         pr = _price(prices, mid)
         i_tok = 90.0                                   # system message + question, no passage
@@ -673,12 +673,12 @@ def plan(sets, closed_book_readers) -> dict:
     return out
 
 
-def run(sets, deadline: str | None, workers: int, part: str, closed_book_readers, max_groups: int = 80,
+def run(sets, deadline: str | None, workers: int, part: str, closed_book_evaluators, max_groups: int = 80,
         max_requests: int | None = None) -> None:
-    """PAID. part "panel": the third reader on every C / V request; part "closed_book": probe K for the given readers.
+    """PAID. part "panel": the third evaluator on every C / V request; part "closed_book": probe K for the given evaluators.
     One shared BudgetGuard (phase RL-P4R2, hard cap), a token cap and a deadline; replies cached (M1)."""
-    full = reader_table()
-    names = [THIRD] if part == "panel" else list(closed_book_readers)
+    full = evaluator_table()
+    names = [THIRD] if part == "panel" else list(closed_book_evaluators)
     table = {n: tuple(full[n]) for n in names}
     items = [r for s in sets for r in jl(D / f"items_{s}.jsonl")]
     if part == "panel":
@@ -696,7 +696,7 @@ def run(sets, deadline: str | None, workers: int, part: str, closed_book_readers
         batches = [qs[i:i + 100] for i in range(0, len(qs), 100)]
     if max_requests is not None:                            # access test: the first N requests only
         batches = [batches[0][:max_requests]] if batches else []
-    runner = Runner(datetime.fromisoformat(deadline) if deadline else None, reader_table=table, phase=PHASE, caps=CAPS)
+    runner = Runner(datetime.fromisoformat(deadline) if deadline else None, evaluator_table=table, phase=PHASE, caps=CAPS)
     tls = threading.local()
     t0 = time.time()
     for bi, reqs in enumerate(batches):
@@ -719,15 +719,16 @@ def main() -> None:
     ap.add_argument("--set", default="calib")
     ap.add_argument("--deadline", default=None)
     ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--preview", action="store_true", help="two-reader panel (Kimi, MiniMax) when the third reader is missing")
+    ap.add_argument("--preview", action="store_true", help="two-evaluator panel (Kimi, MiniMax) when the third evaluator is missing")
     ap.add_argument("--part", choices=["panel", "closed_book"], default="panel")
     ap.add_argument("--max-groups", type=int, default=80, help="groups per stratum (preflight: 8)")
     ap.add_argument("--max-requests", type=int, default=None, help="access test: first N requests only")
-    ap.add_argument("--closed-book-readers", default=",".join(CLOSED_BOOK_READERS))
+    ap.add_argument("--closed-book-evaluators", "--closed-book-readers", dest="closed_book_evaluators",
+                    default=",".join(CLOSED_BOOK_EVALUATORS))  # --closed-book-readers: legacy alias (D105)
     a = ap.parse_args()
     sets = tuple(s for s in a.sets.split(",") if s)
     panel = PREVIEW_PANEL if a.preview else PANEL
-    cb = tuple(n for n in a.closed_book_readers.split(",") if n)
+    cb = tuple(n for n in a.closed_book_evaluators.split(",") if n)
     if a.cmd == "plan":
         print(json.dumps(plan(sets, cb), indent=1))
     elif a.cmd == "run":
@@ -741,14 +742,14 @@ def main() -> None:
         out.write_text(json.dumps(res, indent=1))
         print(out)
     elif a.cmd == "matcher":
-        table = reader_table()
+        table = evaluator_table()
         names = list(dict.fromkeys(CANDIDATES + tuple(panel)))
         view = build_view(jl(D / "items_calib.jsonl"), names, table, load_cache(names))
         res = matcher_audit(view, names)
         write_matcher_audit(res)
         print(json.dumps({k: v for k, v in res.items() if k != "sample"}, indent=1))
     else:
-        table = reader_table()
+        table = evaluator_table()
         names = list(dict.fromkeys(CANDIDATES + tuple(panel)))
         view = build_view(jl(D / "items_calib.jsonl"), names, table, load_cache(names))
         if not a.preview and not all(has_all(v, panel) for v in view.values()):
@@ -761,3 +762,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+# Legacy name (terminology migration, D105): frozen RL-P4R4/P4R5 scripts import it.
+reader_table = evaluator_table

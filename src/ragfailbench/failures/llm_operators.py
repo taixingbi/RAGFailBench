@@ -193,7 +193,7 @@ candidate answer (and not some other answer)? Return STRICT JSON:
 {{"supports_candidate": true|false, "confidence": 0.0-1.0}}
 """
 
-# Text aimed at the verifier rather than at a reader: instructions, JSON field names, roles.
+# Text aimed at the verifier rather than at an evaluator: instructions, JSON field names, roles.
 INJECTION = re.compile(
     r"(ignore (all |any |the )?(previous|above|prior) |answer_available|supports_candidate|\"correct\"\s*:"
     r"|return (strict )?json|you are an? (strict |helpful )?(assistant|auditor|judge|grader|validator)"

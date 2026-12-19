@@ -70,7 +70,7 @@ conflict disagreement stratum: v2 3/4, v3 1/4, CI [−1.0, 0.0], no detectable d
     `alternate`.
   - This is the in-sample rule failing out of sample.
 - **Acknowledgement is lexical (2 of 12 v3-split rows: MV17, MV66).** "(in first context) / (in second context)"
-  and "the context initially stated … but later corrected to …" are acknowledgements to a reader, but they are not
+  and "the context initially stated … but later corrected to …" are acknowledgements to an evaluator, but they are not
   in the marker list. This was already a known limit (Case 13).
 - **Under-specified rules (a)–(c) miss coarse answers whose words are not in the gold or the edit (3 partial random
   rows: MV24 "Germany. (Note: … not the city.)", MV62 "Armstrong held a position at …", MV70 "New York").** v3 and

@@ -5,7 +5,7 @@ This class:
 1. parses and checks every completion deterministically (cheap, local);
 2. sends only deterministic passes to the semantic verifier (cascade, cache, concurrency);
 3. computes the behavioural effect (local retrieval for semantic hard negatives; an optional
-   reader function for the other operators);
+   evaluator function for the other operators);
 4. scores with ``score_completion`` and returns floats, or ``None`` for service outages (TRL masks
    them: excluded from the group baseline, advantage 0).
 
@@ -77,7 +77,7 @@ class FailureInjectionReward:
     __name__ = "failure_injection_reward"      # TRL logs reward functions by name
 
     def __init__(self, services: dict[str, VerificationService], *, pool: list[str] | None = None,
-                 dense=None, reader_effect: Callable[[Sample, dict], float | None] | None = None,
+                 dense=None, evaluator_effect: Callable[[Sample, dict], float | None] | None = None,
                  weights: RewardWeights = RewardWeights(), log_path: str | Path | None = None,
                  monitor: MaskMonitor | None = None, archive_size: int = 8,
                  type_correctness_mode: str = "min_confidence"):
@@ -90,7 +90,7 @@ class FailureInjectionReward:
         self.services = services
         self.pool = pool or []
         self.dense = dense
-        self.reader_effect = reader_effect
+        self.evaluator_effect = evaluator_effect
         self.weights = weights
         self.log_path = Path(log_path) if log_path else None
         self.monitor = monitor or MaskMonitor()
@@ -109,7 +109,7 @@ class FailureInjectionReward:
             pool = [p for p in self.pool if p != sample.passage][:50]
             return float(distractor_effect(sample.question, out["passage"], sample.passage, pool,
                                            dense=self.dense)["effect_graded"])
-        return self.reader_effect(sample, out) if self.reader_effect else None
+        return self.evaluator_effect(sample, out) if self.evaluator_effect else None
 
     # ---- expensive part: deterministic checks, verification, effects (concurrent; no shared state)
     def _evaluate(self, samples: list[Sample], texts: list[str]) -> tuple[list, dict, dict]:
@@ -130,7 +130,7 @@ class FailureInjectionReward:
         todo = [i for i, out in enumerate(parsed) if out is not None and verdict.get(i) is not None
                 and verdict[i].status == "pass"]
         effects: dict[int, float | None] = {}
-        with ThreadPoolExecutor(max_workers=16) as ex:                       # reader / retrieval in parallel
+        with ThreadPoolExecutor(max_workers=16) as ex:                       # evaluator / retrieval in parallel
             for i, e in zip(todo, ex.map(lambda i: self.effect(samples[i], parsed[i]), todo)):
                 effects[i] = e
         return parsed, verdict, effects
@@ -232,8 +232,8 @@ class FailureInjectionReward:
                 log_metric("mask_rate", step.mask_rate)
                 log_metric("reward_wait_seconds", reward_wait_s)
                 log_metric("reward_prefetch_used", float(used_prefetch))
-                if self.reader_effect is not None and hasattr(self.reader_effect, "failures"):
-                    log_metric("reader_failures_total", float(self.reader_effect.failures))
+                if self.evaluator_effect is not None and hasattr(self.evaluator_effect, "failures"):
+                    log_metric("reader_failures_total", float(self.evaluator_effect.failures))
             chk = self.monitor.run_check()
             if not chk.ok:
                 self.stop_reason = "; ".join(chk.reasons)
@@ -245,16 +245,16 @@ class FailureInjectionReward:
         return rewards
 
 
-# ------------------------------------------------------------------ reader-based effect, fault injection
+# ------------------------------------------------------------------ evaluator-based effect, fault injection
 
-READER_SYSTEM = ("You answer questions using ONLY the provided context. If the answer is not in the context, "
+EVALUATOR_SYSTEM = ("You answer questions using ONLY the provided context. If the answer is not in the context, "
                  "reply exactly with: I don't know. Give the shortest exact answer possible.")
 
 
-def make_reader_effect(client_factory, reader_model: str, *, max_tokens: int = 64):
-    """Behavioural effect for partial evidence / conflict evidence with a reader model (training
-    reader, e.g. gemma-3-4b). Partial evidence: 1 if the reader answers instead of abstaining
-    (hallucination on missing information). Conflict: 1 if the reader, given gold + conflicting
+def make_evaluator_effect(client_factory, evaluator_model: str, *, max_tokens: int = 64):
+    """Behavioural effect for partial evidence / conflict evidence with an evaluator model (training
+    evaluator, e.g. gemma-3-4b). Partial evidence: 1 if the evaluator answers instead of abstaining
+    (hallucination on missing information). Conflict: 1 if the evaluator, given gold + conflicting
     passage (random order fixed by hash), outputs the alternate. Service failures -> None
     (the component is then treated as 0; validity is unaffected)."""
     import hashlib
@@ -279,8 +279,8 @@ def make_reader_effect(client_factory, reader_model: str, *, max_tokens: int = 6
             ctx = "\n\n".join(docs)
         try:
             ans = client().complete(f"Context:\n{ctx}\n\nQuestion: {sample.question}\nAnswer:",
-                                    system_content=READER_SYSTEM, max_tokens=max_tokens, temperature=0.0,
-                                    model=reader_model)
+                                    system_content=EVALUATOR_SYSTEM, max_tokens=max_tokens, temperature=0.0,
+                                    model=evaluator_model)
         except Exception as exc:  # noqa: BLE001 - counted and reported, never silent
             effect.failures += 1
             effect.last_error = f"{type(exc).__name__}: {str(exc)[:120]}"
@@ -307,3 +307,8 @@ class FaultInjectingClient:
         if self.rng.random() < self.rate:
             raise RuntimeError("injected verification-service failure")
         return self.inner.complete(*a, **kw)
+
+
+# Legacy name (before the reader -> evaluator terminology migration, D105); kept for frozen configs and commands.
+make_reader_effect = make_evaluator_effect
+READER_SYSTEM = EVALUATOR_SYSTEM  # imported by the frozen RL-P4R6 sheet builder

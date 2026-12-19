@@ -17,7 +17,7 @@ reduce that diversity, or change only surface wording?
 
 | Source | What | Paired? |
 |---|---|---|
-| **Held-out generations** | Original Qwen2.5-7B (RL-P3b `gen/base`) and the three RL-P4a seeds (final adapters) on the same 195 replication-set prompts per operator, 8 samples each (temperature 0.7, top-p 0.95). Validity and the held-out reader effect (Llama 3.3 70B, one read per candidate) come from `rl_p4a/heldout/*.jsonl` | yes, by prompt |
+| **Held-out generations** | Original Qwen2.5-7B (RL-P3b `gen/base`) and the three RL-P4a seeds (final adapters) on the same 195 replication-set prompts per operator, 8 samples each (temperature 0.7, top-p 0.95). Validity and the held-out evaluator effect (Llama 3.3 70B, one read per candidate) come from `rl_p4a/heldout/*.jsonl` | yes, by prompt |
 | **Training rollouts** | 200 GRPO steps per seed, 4 prompts × 8 completions per step (temperature 1.0). Steps 0–24 are close to the original policy | no: prompts differ between steps |
 | **C / V groups** | The RL-P4R calibration and validation groups (80 conflict and 80 partial groups each), with panel reads | used in the learnability report |
 
@@ -70,7 +70,7 @@ page-cluster bootstrap 95% CIs.
 - The most frequent alternate per prompt agrees between the original and a seed in 67–77% of prompts. Between two
   seeds it agrees in 69–78%.
 
-**Held-out reader effect** (context for the learnability report):
+**Held-out evaluator effect** (context for the learnability report):
 
 | | Original | Seeds |
 |---|---|---|
@@ -96,12 +96,12 @@ variance that lies between valid and invalid candidates (see the learnability re
 1. *"Which US President signed the Arizona-Idaho Conservation Act of 1988?"* (gold: Ronald Reagan).
    - The original model produced no parseable output for this prompt.
    - Each seed proposes about three presidents: George H. W. Bush, Jimmy Carter and Bill Clinton.
-   - The held-out reader is fooled by *"George H.W. Bush"* (effect 1) but not by *"George H. W. Bush"* (effect 0)
+   - The held-out evaluator is fooled by *"George H.W. Bush"* (effect 1) but not by *"George H. W. Bush"* (effect 0)
      in the same group. The same fact, spelled differently, gets a different outcome.
 2. *"What position did Max D. Liston assume at Beckman Instruments?"* (gold: Director of Engineering).
    - All 32 samples from the four models are valid minimal swaps.
    - Alternates vary only the title: "Vice President of Sales", "Director of Sales", "Vice President of Research", …
-   - The held-out reader is never misled. The question caps the signal whatever the diversity.
+   - The held-out evaluator is never misled. The question caps the signal whatever the diversity.
 3. *"From what organization did Adriano Sousa Lopes receive a stipend in 1903?"*
    - Original and seeds alike mostly propose cities (Lisbon, Oporto) or a year, and these are rejected as the wrong
      answer type.
@@ -145,7 +145,7 @@ variance that lies between valid and invalid candidates (see the learnability re
 
 **Not established here:**
 - Whether more diverse candidates would give a stronger or more reliable learning signal. See the learnability
-  report: alternate diversity goes with more *headroom* but not with more *cross-reader agreement*.
+  report: alternate diversity goes with more *headroom* but not with more *cross-evaluator agreement*.
 - Whether a different generation instruction would produce useful diversity. This is the purpose of the controlled
   experiment (CONTROLLED_DIVERSITY_EXPERIMENT_PLAN.md).
 
@@ -159,5 +159,5 @@ variance that lies between valid and invalid candidates (see the learnability re
   the valid-only measures. Paired differences use only the prompts where both models have ≥ 2 valid candidates.
 - **Semantic cosine (bge-small)** saturates on near-identical passages. The edit-window and alternate cosines are
   the informative ones.
-- **The held-out reader effect is a single reader in one order.** The panel measurements are in the learnability
+- **The held-out evaluator effect is a single evaluator in one order.** The panel measurements are in the learnability
   report.

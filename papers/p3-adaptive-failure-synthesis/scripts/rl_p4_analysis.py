@@ -10,7 +10,7 @@ Protocol: docs/rl/RL_P4_PROTOCOL.md (pre-registered before any RL-P4 GPU run).
     python scripts/rl_p4_analysis.py lora --dir <dir with s<seed>_ck<step>.safetensors>      # offline
 
 Models on the replication set (the frozen RL-P3b evaluation set, 585 prompts / 115 pages):
-``base`` and ``p3a`` reuse the RL-P3b candidates and scores (no new generation; judge / reader results
+``base`` and ``p3a`` reuse the RL-P3b candidates and scores (no new generation; judge / evaluator results
 come from the copied caches); ``s<seed>`` are the new RL-P4a seeds. ``p3a`` (seed 2026, RL-P3a) is prior
 exploratory evidence and is never part of the gate.
 """
@@ -64,7 +64,7 @@ def _services(cache_path: Path, run_id: str):
     from ragfailbench.config import LLMConfig
     from ragfailbench.generation.llm_client import LLMClient
     from ragfailbench.rl.verify_batch import VerdictCache, VerificationService
-    from training.reward_bridge import judge_steps, make_reader_effect
+    from training.reward_bridge import judge_steps, make_evaluator_effect
     guard = BudgetGuard(ledger_path=LEDGER, history_paths=LEDGERS.read_paths(), prices=PriceTable.from_json(PRICES), caps=CAPS, phase=PHASE, run_id=run_id)
 
     def make():
@@ -75,18 +75,18 @@ def _services(cache_path: Path, run_id: str):
     cache = VerdictCache(cache_path)
     svc = {op: VerificationService(make, steps, cache=cache, max_workers=8)
            for op, steps in judge_steps(P3B.HELD_OUT_JUDGES).items()}
-    return svc, make_reader_effect(make, P3B.HELD_OUT_READER)
+    return svc, make_evaluator_effect(make, P3B.HELD_OUT_EVALUATOR)
 
 
 # ------------------------------------------------------------------ checkpoints (dev_select subset)
 
 def cmd_ckpt(a) -> None:
-    """RL-P3a checkpoint rule, unchanged: held-out judges + held-out reader; semantic-hard-negative effect
+    """RL-P3a checkpoint rule, unchanged: held-out judges + held-out evaluator; semantic-hard-negative effect
     from the training retrievers (no held-out retriever is used for checkpoint selection)."""
     import rl_p3a_analysis as P3A
-    svc, reader = _services(D / "ckpt_verdict_cache.jsonl", f"rl_p4a_ckpt_s{a.seed}")
+    svc, evaluator = _services(D / "ckpt_verdict_cache.jsonl", f"rl_p4a_ckpt_s{a.seed}")
     rows = load(Path(a.scored))
-    res = P3A.heldout(rows, P3A.prompts_of("dev_select_ckpt_subset.jsonl"), svc, reader)
+    res = P3A.heldout(rows, P3A.prompts_of("dev_select_ckpt_subset.jsonl"), svc, evaluator)
     s = {"seed": a.seed, "step": a.step, **P3A.summary(res),
          "train_reward_mean": round(sum(r["reward"] for r in rows if r["reward"] is not None) / len(rows), 4)}
     if a.log_history:
@@ -179,7 +179,7 @@ def scored_path(model: str) -> Path:
 
 
 def _seed_caches() -> None:
-    """Start the RL-P4a held-out caches from the RL-P3b ones (identical evaluators), so the reused base /
+    """Start the RL-P4a held-out caches from the RL-P3b ones (identical evaluation models), so the reused base /
     p3a candidates cost nothing; RL-P3b files are only read."""
     D.mkdir(parents=True, exist_ok=True)
     for name in ("heldout_verdict_cache.jsonl", "heldout_reader_cache.jsonl"):
@@ -192,7 +192,7 @@ def cmd_heldout(a) -> None:
     from ragfailbench.rl.verify_batch import VerifyRequest
     pr = P3B.prompts()
     rows = load(scored_path(a.model))
-    svc, reader = _services(D / "heldout_verdict_cache.jsonl", f"rl_p4a_heldout_{a.model}")
+    svc, evaluator = _services(D / "heldout_verdict_cache.jsonl", f"rl_p4a_heldout_{a.model}")
     rcache_path = D / "heldout_reader_cache.jsonl"
     rcache = {json.loads(l)["key"]: json.loads(l)["effect"] for l in rcache_path.read_text().splitlines() if l.strip()}
     retr = Retrievers3(sorted({r["passage"] for r in pr.values()}))
@@ -217,10 +217,10 @@ def cmd_heldout(a) -> None:
 
     def read(i):
         s, out, _ = meta[i]
-        k = _key(P3B.HELD_OUT_READER, s.operator, s.passage, s.question, out["passage"], out.get("alternate", ""))
+        k = _key(P3B.HELD_OUT_EVALUATOR, s.operator, s.passage, s.question, out["passage"], out.get("alternate", ""))
         if k in rcache:
             return i, rcache[k]
-        e = reader(s, out)
+        e = evaluator(s, out)
         if e is not None:
             with lock, rcache_path.open("a") as f:
                 rcache[k] = e
@@ -252,7 +252,7 @@ def cmd_heldout(a) -> None:
     (D / "heldout" / f"{a.model}.jsonl").write_text("".join(json.dumps(x) + "\n" for x in res))
     print(json.dumps({"model": a.model, "candidates": len(res), "heldout_valid": sum(x["heldout_valid"] for x in res),
                       "ve": sum(x["ve"] for x in res), "ve_strict": sum(x["ve_strict"] for x in res),
-                      "unavailable": sum(x["heldout_unavailable"] for x in res), "reader_failures": reader.failures}, indent=1))
+                      "unavailable": sum(x["heldout_unavailable"] for x in res), "reader_failures": evaluator.failures}, indent=1))
 
 
 # ------------------------------------------------------------------ multi-seed statistics

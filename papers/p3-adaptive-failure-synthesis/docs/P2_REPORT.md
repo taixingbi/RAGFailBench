@@ -14,7 +14,7 @@ instances, no training, and no Paper 1 rerun.
 |---|---|
 | Generators (frozen) | `qwen3-32b` (Paper 1, B00), `ministral-14b`, `mistral-large-3`, `gemma-3-27b`, `glm-4.7`: 4 families |
 | Judges | `deepseek` (V3.2) and `gpt-oss` (120B); families disjoint from all generators (`check_role_separation`) |
-| Reader (baseline test, QA only) | `nova-lite` (Amazon), correct if EM, F1 ≥ 0.6 or answer variant contained |
+| Evaluator (baseline test, QA only) | `nova-lite` (Amazon), correct if EM, F1 ≥ 0.6 or answer variant contained |
 | Verification | fail-closed (`validation/multi_judge.py`): deterministic checks first, then **both** judges must return a parseable explicit pass; errors and unparseable verdicts reject |
 | Tasks | QA generation (Paper 1 prompt v3); conflict alternate (Paper 1 prompt); **new:** semantic hard negative and partial evidence (`failures/llm_operators.py`, prompt `llm_ops_v1`, answer-absence checks + absence judges) |
 | Inputs (dev, Paper 1 corpus, read only, sha256 manifest) | 120 chunks, one per page: 5 categories × 3 difficulty targets × 8, with length tertiles. 60 verified Paper 1 seeds (12 per category, mixed answer types) for the three failure operators |
@@ -224,7 +224,7 @@ the old gateway returned 403. Its limits:
 - **Topicality check:** the semantic-hard-negative topicality check is a heuristic and has not
   been calibrated.
 - **Realism:** not measured automatically in P2 (the audit sheet asks for it).
-- **Reader baseline:** `nova-lite` with lexical scoring only (no judge), so it may reject some
+- **Evaluator baseline:** `nova-lite` with lexical scoring only (no judge), so it may reject some
   correct paraphrases.
 - **Comparability with Paper 1:** `max_tokens` was raised to 1,024 for all generators, so
   B00-in-P2 is not identical to Paper 1's B00 (512 tokens).

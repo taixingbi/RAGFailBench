@@ -2,7 +2,7 @@
 
 Source: the GRPO rollouts of RL-P4a seeds 11 / 22 / 33 (`data/rl_p4r/train_rollouts/s*.jsonl`, copied from S3):
 200 steps x 4 prompts x 8 completions per seed, training split only. A *group* is one prompt's 8 completions at
-one step (what GRPO compares). Partial and conflict evidence only (the operators with a reader effect).
+one step (what GRPO compares). Partial and conflict evidence only (the operators with an evaluator effect).
 
 - eligible groups: >= 2 training-valid candidates (otherwise a group carries no within-group effect signal);
 - one group per prompt (seeded choice among its occurrences);

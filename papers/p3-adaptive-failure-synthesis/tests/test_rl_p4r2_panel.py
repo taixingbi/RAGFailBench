@@ -1,4 +1,4 @@
-"""Paper 3 / RL-P4R2: three-reader panel tooling (CPU only, no AWS)."""
+"""Paper 3 / RL-P4R2: three-evaluator panel tooling (CPU only, no AWS)."""
 
 import json
 import sys
@@ -7,13 +7,13 @@ from pathlib import Path
 
 import pytest
 
-from training import reader_panel as RP
+from training import evaluator_panel as RP
 
 HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE / "scripts"))
 
 import rl_p4r2_panel as P  # noqa: E402
-import rl_p4r_readers as RR  # noqa: E402
+import rl_p4r_evaluators as RR  # noqa: E402
 
 E, N, O, U = RP.EFFECT, RP.NO_EFFECT, RP.ORDER_DEP, RP.UNDET
 
@@ -75,7 +75,7 @@ def test_c1_reproduces_gate_rule_on_truncated_replies():
     item = {"gold_answer": "1912", "alternate": "1915"}
     trunc = {False: {"text": "Thinking... 1915 vs 1912", "finish_reason": "length"},
              True: {"text": "1912", "finish_reason": "stop"}}
-    r = RP.reader_item("conflict_evidence", trunc, item)
+    r = RP.evaluator_item("conflict_evidence", trunc, item)
     assert r["cls_gold_first"] == "ambiguous"
     assert r["verdicts"]["C1_registered"] == E          # gate: contains the alternate in one of two orders
     assert r["verdicts"]["C2_consistent"] == U
@@ -83,17 +83,17 @@ def test_c1_reproduces_gate_rule_on_truncated_replies():
 
 def test_runner_defaults_unchanged():
     r = RR.Runner(None)
-    assert r.phase == "RL-P4R" and r.caps == RR.CAPS and set(r.caches) == set(RR.READERS)
-    r2 = RR.Runner(None, reader_table=P.PANEL_READERS, phase=P.PHASE, caps=P.CAPS)
+    assert r.phase == "RL-P4R" and r.caps == RR.CAPS and set(r.caches) == set(RR.EVALUATORS)
+    r2 = RR.Runner(None, evaluator_table=P.PANEL_EVALUATORS, phase=P.PHASE, caps=P.CAPS)
     assert r2.phase == "RL-P4R2" and set(r2.caches) == {P.THIRD} and r2.caps["phase:RL-P4R2"] == P.CAP_PHASE
 
 
-def test_panel_reader_is_priced_and_independent():
+def test_panel_evaluator_is_priced_and_independent():
     from ragfailbench.budget import PriceTable
-    mid = P.PANEL_READERS[P.THIRD][0]
+    mid = P.PANEL_EVALUATORS[P.THIRD][0]
     assert PriceTable.from_json(RR.PRICES).lookup(mid) == {"input": 0.5, "output": 1.5}
-    readers = {m.removeprefix("us.").split(".")[0] for m, *_ in RR.READERS.values()}
-    assert mid.split(".")[0] not in readers          # the third reader's family is not an RL-P4R reader
+    evaluators = {m.removeprefix("us.").split(".")[0] for m, *_ in RR.EVALUATORS.values()}
+    assert mid.split(".")[0] not in evaluators          # the third evaluator's family is not an RL-P4R evaluator
 
 
 @pytest.fixture(scope="module")
@@ -102,7 +102,7 @@ def preview():
 
 
 def test_preview_reproduces_frozen_rl_p4r_reference_kappa(preview):
-    """The two-reader panel must give exactly the RL-P4R gate's reference kappa on C (calib_results.json)."""
+    """The two-evaluator panel must give exactly the RL-P4R gate's reference kappa on C (calib_results.json)."""
     frozen = json.loads((HERE / "reports" / "rl_p4r" / "calib_results.json").read_text())
     c = preview["conflict_evidence"]["definitions"]["C1_registered"]["pairwise_kappa"]["kimi~minimax"]["kappa"]
     p = preview["partial_evidence"]["definitions"]["P1_strict"]["pairwise_kappa"]["kimi~minimax"]["kappa"]
@@ -112,7 +112,7 @@ def test_preview_reproduces_frozen_rl_p4r_reference_kappa(preview):
 
 def test_review_sample_constraints_and_determinism():
     names = list(dict.fromkeys(P.CANDIDATES + P.PREVIEW_PANEL))
-    view = P.build_view(RR.jl(P.D / "items_calib.jsonl"), names, P.reader_table(), P.load_cache(names))
+    view = P.build_view(RR.jl(P.D / "items_calib.jsonl"), names, P.evaluator_table(), P.load_cache(names))
     a = P.sample_review(view, P.PREVIEW_PANEL)
     assert a == P.sample_review(view, P.PREVIEW_PANEL)
     assert 100 <= len(a) <= 120
@@ -136,7 +136,7 @@ def test_closed_book_knowledge_on_synthetic_cache(tmp_path, monkeypatch):
     (d / "replies").mkdir(parents=True)
     (d / "items_calib.jsonl").write_text("".join(json.dumps(r) + "\n" for r in items))
     (d / "groups_calib.jsonl").write_text("")
-    table = P.reader_table()
+    table = P.evaluator_table()
     names = list(dict.fromkeys(P.CANDIDATES + P.PANEL))
     for n in names:
         mid, mt = table[n][0], table[n][1]
@@ -145,7 +145,7 @@ def test_closed_book_knowledge_on_synthetic_cache(tmp_path, monkeypatch):
                 for q in RR.requests_for([it]):
                     text = it["gold_answer"]                         # always answers gold -> resisted
                     f.write(json.dumps({"key": RR.cache_key(mid, q["prompt"], mt), "text": text, "finish_reason": "stop"}) + "\n")
-                cb = P.RE.reader_prompt(it["question"], "")
+                cb = P.RE.evaluator_prompt(it["question"], "")
                 text = it["gold_answer"] if k % 2 == 0 else "I don't know."
                 f.write(json.dumps({"key": RR.cache_key(mid, cb, mt), "text": text, "finish_reason": "stop"}) + "\n")
     monkeypatch.setattr(P, "D", d)
@@ -214,7 +214,7 @@ def test_conflict_verdicts_v2_do_not_count_hedges(g, a, c4, c5):
 
 def test_registered_classes_unchanged_by_v2():
     """The registered matcher still behaves as before (the original metric is preserved)."""
-    from training import reader_effect as RE
+    from training import evaluator_effect as RE
     assert RE.classify_conflict("A4", "A3 motorway", "A4 motorway") == "other"
     assert RE.classify_conflict("Inria, CNRS", "CNRS", "Inria") == "both"
 

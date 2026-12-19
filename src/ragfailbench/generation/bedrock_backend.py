@@ -31,7 +31,7 @@ DEFAULT_MODEL_IDS: dict[str, str] = {
     "gemma-3-4b": "google.gemma-3-4b-it",
     "gemma-3-12b": "google.gemma-3-12b-it",
     "gemma-3-27b": "google.gemma-3-27b-it",
-    # Paper 3 generator / reader candidates
+    # Paper 3 generator / evaluator candidates
     "mistral-large-3": "mistral.mistral-large-3-675b-instruct",
     "glm-4.7": "zai.glm-4.7",
     "kimi-k2.5": "moonshotai.kimi-k2.5",

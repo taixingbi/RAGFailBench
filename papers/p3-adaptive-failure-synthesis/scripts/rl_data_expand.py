@@ -12,7 +12,7 @@ Generation: gemma-3-27b (best P2 QA generator), Paper 1 QA prompt v3, temperatur
 Verification (fail-closed):
 - Paper 1 rules + answer-uniqueness heuristic;
 - two training judges (deepseek, gpt-oss) must both pass answerability;
-- reader nova-lite must answer correctly from the chunk (EM / F1 >= 0.6 / answer variant).
+- evaluator nova-lite must answer correctly from the chunk (EM / F1 >= 0.6 / answer variant).
 
 Isolation against every evaluation context: the page is not in dev / calibration / P2 / train;
 the chunk is not a near-duplicate (char-5-gram containment >= 0.8) of any dev passage, dev
@@ -59,7 +59,7 @@ from ragfailbench.budget import PhaseLedgers  # noqa: E402
 LEDGERS = PhaseLedgers(HERE / "data")    # frozen cost_ledger.jsonl + data/ledger/<phase>.jsonl (D079)
 LEDGER = LEDGERS.write_path("RL-P3a")
 PRICES = HERE / "configs" / "bedrock_prices_us-east-1_2026-12-06.json"
-GENERATOR, JUDGES, READER = "gemma-3-27b", ["gpt-oss", "deepseek"], "nova-lite"
+GENERATOR, JUDGES, EVALUATOR = "gemma-3-27b", ["gpt-oss", "deepseek"], "nova-lite"
 N_PAGES, CHUNKS_PER_PAGE, SEED = 200, 2, 2027
 CAPS = {"phase:RL-P3a": 55.0, "run:rl_p3a_data_expansion": 2.0}
 
@@ -137,7 +137,7 @@ class Fake:
 
 
 def cmd_run(a) -> None:
-    check_role_separation([GENERATOR], JUDGES, [READER])
+    check_role_separation([GENERATOR], JUDGES, [EVALUATOR])
     cfg = load_config(CONFIG)
     cfg.qa_generation.max_tokens, cfg.qa_generation.temperature = 1024, 0.2
     sel = [json.loads(l) for l in (OUT / "expansion_selection.jsonl").read_text().splitlines()]
@@ -181,7 +181,7 @@ def cmd_run(a) -> None:
             return {**rec, "stage": "judges", "accepted": False}
         try:
             pred = c.complete(build_baseline_prompt(context=ch.text, question=cand.question),
-                              system_content=BASELINE_SYSTEM, max_tokens=128, temperature=0.0, model=READER).strip()
+                              system_content=BASELINE_SYSTEM, max_tokens=128, temperature=0.0, model=EVALUATOR).strip()
         except Exception as exc:  # noqa: BLE001 - fail closed
             return {**rec, "stage": "reader_error", "accepted": False, "reader_error": type(exc).__name__}
         ok = exact_match(pred, cand.gold_answer) >= 1 or token_f1(pred, cand.gold_answer) >= 0.6 or \

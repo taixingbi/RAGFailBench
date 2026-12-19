@@ -16,7 +16,7 @@ Outputs: `reports/rl_p4r5/ablation.json`, `reports/rl_p4r5/matcher_audit.json`. 
 
 - **T (neutral `type_correctness`) does what it was meant to do:**
   - Identical candidates stop getting different rewards: identical pairs with different rewards fall from 40.6% to
-    1.0% in conflict rollouts, and from 12.2% to 0.5% in partial ones. The rest is the training reader's
+    1.0% in conflict rollouts, and from 12.2% to 0.5% in partial ones. The rest is the training evaluator's
     nondeterminism.
   - Ranking quality shows no detectable change.
   - Cost: about half of R0's within-group reward spread among valid candidates was judge noise. Without it, more
@@ -29,7 +29,7 @@ Outputs: `reports/rl_p4r5/ablation.json`, `reports/rl_p4r5/matcher_audit.json`. 
   - It flags a secondary number change in 0.8% of valid conflict and 11.3% of valid partial candidates on C.
   - The best candidate is flagged less often: conflict 6.3% → 3.8%, partial 12.5% → 7.5%. These are small numbers.
   - It shows no detectable ranking change.
-- **E (v3 effect from the training reader, both orders) looks better on C but does not hold up.**
+- **E (v3 effect from the training evaluator, both orders) looks better on C but does not hold up.**
   - On C, against the v3 panel target, conflict concordance rises by +8.6 points (CI +2.9 to +15.0), and TPDE by
     +10.1 (CI +2.4 to +17.1).
   - It does **not** show against the registered target (conflict: E +0.6, CI −3.3 to +4.5; TPDE +1.7, CI −5.9 to
@@ -45,7 +45,7 @@ Outputs: `reports/rl_p4r5/ablation.json`, `reports/rl_p4r5/matcher_audit.json`. 
 **Answer to the RL-P4R5 question:** the reward-hygiene changes (T, and P / D as written) remove documented artefacts
 without hurting ranking. None of the arms makes the within-group reward measurably more faithful to the panel on
 data not used for development. The binding constraint is still the same: within a group, the valid candidates
-differ too little, and the readers disagree too much about which candidate is better (RL-P4R4).
+differ too little, and the evaluators disagree too much about which candidate is better (RL-P4R4).
 
 ## 2. Within-group ranking and best-of-N (C, primary)
 
@@ -97,9 +97,9 @@ Oracle best-of-N: 0.058 (v3 target), 0.101 (registered).
 - **Partial:** T +0.041 [0.000, 0.125]; the CI touches 0. Everything else includes 0. E is lower against the
   registered best-of-N: −0.021 [−0.044, −0.004].
 
-## 3. Cross-reader agreement (C)
+## 3. Cross-evaluator agreement (C)
 
-**Concordance of each arm's reward with each panel reader's own v3 effect (Kimi / MiniMax / Mistral):**
+**Concordance of each arm's reward with each panel evaluator's own v3 effect (Kimi / MiniMax / Mistral):**
 
 | Arm | Conflict (min) | Partial (min) |
 |---|---|---|
@@ -111,7 +111,7 @@ Oracle best-of-N: 0.058 (v3 target), 0.101 (registered).
 
 All values are near 0.5, which is chance.
 
-**Training reader's effect against each panel reader (within-group concordance):**
+**Training evaluator's effect against each panel evaluator (within-group concordance):**
 
 | Effect | Conflict, C | Partial, C | Conflict, V | Partial, V |
 |---|---|---|---|---|
@@ -119,7 +119,7 @@ All values are near 0.5, which is chance.
 | v3 recomputed, both orders | 0.48 / 0.57 / 0.59 | 0.56 / 0.44 / 0.58 | 0.51 / 0.55 / 0.49 | 0.78 / 0.61 / 0.68 |
 
 Reading both orders with v3 helps somewhat on conflict C and partial V. It is still close to chance for several
-reader pairs. This is the RL-P4R4 finding again: the readers disagree about which candidate is better.
+evaluator pairs. This is the RL-P4R4 finding again: the evaluators disagree about which candidate is better.
 
 ## 4. Reward variance, effect contribution, duplicates, validity
 
@@ -170,7 +170,7 @@ computable because reply texts were not logged):
 4. **E: not supported on data it wasn't developed on.** The C gain doesn't replicate on V or against the registered
    target. The matcher needs labels it wasn't built from before any effect built on it can be trusted.
 5. **None of these makes GRPO's comparison much better.** That still depends on candidates that differ in meaningful
-   ways, the RL-P4R4 controlled-diversity plan, and on a cross-reader effect measure.
+   ways, the RL-P4R4 controlled-diversity plan, and on a cross-evaluator effect measure.
 
 ## 6. Limitations
 

@@ -48,7 +48,7 @@ def build_injectors(
 def pad_to_budget(case: FailureCase, index: ChunkIndex, budget: int) -> FailureCase:
     """Append off-topic fillers until the case has ``budget`` contexts.
 
-    Every condition then shows the reader the same number of passages as its
+    Every condition then shows the evaluator the same number of passages as its
     clean parent (gold + neighbors + off-topic fillers), so a drop is not a
     context-length effect. Fillers go after the operator's own contexts, so
     recorded positions stay valid, and never contain a surface form of the

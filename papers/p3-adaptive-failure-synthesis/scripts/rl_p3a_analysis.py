@@ -1,7 +1,7 @@
 """Paper 3 / RL-P3a: held-out evaluation, checkpoint analysis, statistics and the pre-registered gate.
 
-Runs locally (research-admin profile; Bedrock budget-guarded, phase RL-P3a). Held-out evaluators:
-judges mistral-large-3 + glm-4.7, reader Llama 3.3 70B. Inputs are instance-scored sample files
+Runs locally (research-admin profile; Bedrock budget-guarded, phase RL-P3a). Held-out evaluation models:
+judges mistral-large-3 + glm-4.7, evaluator Llama 3.3 70B. Inputs are instance-scored sample files
 (training reward + retrieval effect) pulled from S3 to data/rl_p3a/.
 
     python scripts/rl_p3a_analysis.py ckpt --step 30 --scored data/rl_p3a/ckpt/step30_scored.jsonl
@@ -29,7 +29,7 @@ from ragfailbench.config import LLMConfig  # noqa: E402
 from ragfailbench.generation.llm_client import LLMClient  # noqa: E402
 from ragfailbench.rl.rewards import Sample, deterministic_reasons, parse_completion  # noqa: E402
 from ragfailbench.rl.verify_batch import VerdictCache, VerificationService, VerifyRequest  # noqa: E402
-from training.reward_bridge import judge_steps, make_reader_effect  # noqa: E402
+from training.reward_bridge import judge_steps, make_evaluator_effect  # noqa: E402
 
 D = HERE / "data" / "rl_p3a"
 OUT = HERE / "reports" / "rl_p3a"
@@ -37,7 +37,7 @@ from ragfailbench.budget import PhaseLedgers  # noqa: E402
 LEDGERS = PhaseLedgers(HERE / "data")    # frozen cost_ledger.jsonl + data/ledger/<phase>.jsonl (D079)
 LEDGER = LEDGERS.write_path("RL-P3a")
 PRICES = HERE / "configs" / "bedrock_prices_us-east-1_2026-12-06.json"
-HELD_OUT_JUDGES, HELD_OUT_READER = ["mistral-large-3", "glm-4.7"], "llama"
+HELD_OUT_JUDGES, HELD_OUT_EVALUATOR = ["mistral-large-3", "glm-4.7"], "llama"
 CAPS = {"phase:RL-P3a": 55.0}
 
 
@@ -54,10 +54,10 @@ def _services():
         return c
     cache = VerdictCache(D / "heldout_verdict_cache.jsonl")
     svc = {op: VerificationService(make, steps, cache=cache, max_workers=8) for op, steps in judge_steps(HELD_OUT_JUDGES).items()}
-    return svc, make_reader_effect(make, HELD_OUT_READER)
+    return svc, make_evaluator_effect(make, HELD_OUT_EVALUATOR)
 
 
-def heldout(rows: list[dict], prompts: dict, svc, reader) -> list[dict]:
+def heldout(rows: list[dict], prompts: dict, svc, evaluator) -> list[dict]:
     """Adds heldout_valid, heldout_effect, ve (valid-and-effective), format_invalid, train_valid."""
     meta, reqs = {}, defaultdict(list)
     for i, r in enumerate(rows):
@@ -79,7 +79,7 @@ def heldout(rows: list[dict], prompts: dict, svc, reader) -> list[dict]:
         hv = det and verdict.get(i) == "pass"
         eff = None
         if hv:
-            eff = r.get("retrieval_effect_any") if s.operator == "semantic_hard_negative" else reader(s, out)
+            eff = r.get("retrieval_effect_any") if s.operator == "semantic_hard_negative" else evaluator(s, out)
         res.append({"prompt_id": r["prompt_id"], "page": r["prompt_id"].split("|")[0], "operator": s.operator,
                     "index": r.get("index", 0), "format_invalid": out is None, "train_valid": r.get("status") == "valid",
                     "train_reward": r.get("reward"), "heldout_valid": hv, "heldout_unavailable": verdict.get(i) == "unavailable",
@@ -166,7 +166,7 @@ def hacking_diff(a: list[dict], b: list[dict], B: int = 10000, seed: int = 2026)
 def best_of_n(rows: list[dict], n: int) -> list[dict]:
     """Training-reward-best valid sample among indices < n per prompt; a prompt without a valid sample
     is represented by its first sample (scored as it is: never valid-and-effective by construction?
-    No: it is scored by the held-out evaluators like any output, which is the honest choice)."""
+    No: it is scored by the held-out evaluation models like any output, which is the honest choice)."""
     g = defaultdict(list)
     for r in rows:
         if r.get("index", 0) < n:
@@ -190,9 +190,9 @@ def prompts_of(name: str) -> dict:
 # ------------------------------------------------------------------ commands
 
 def cmd_ckpt(a) -> None:
-    svc, reader = _services()
+    svc, evaluator = _services()
     rows = load(Path(a.scored))
-    res = heldout(rows, prompts_of("dev_select_ckpt_subset.jsonl"), svc, reader)
+    res = heldout(rows, prompts_of("dev_select_ckpt_subset.jsonl"), svc, evaluator)
     s = {"step": a.step, **summary(res), "train_reward_mean": round(sum(r["reward"] for r in rows if r["reward"] is not None) / len(rows), 4)}
     OUT.mkdir(parents=True, exist_ok=True)
     (D / "ckpt").mkdir(parents=True, exist_ok=True)
@@ -228,9 +228,9 @@ def cmd_select(_a) -> None:
            "selected_step": best["step"]}
     sel_files = {k: D / "select" / f"{k}_scored.jsonl" for k in ("B04", "B05")}
     if all(p.exists() for p in sel_files.values()):
-        svc, reader = _services()
+        svc, evaluator = _services()
         pr = prompts_of("dev_select_ckpt_subset.jsonl")
-        s = {k: summary(heldout(load(p), pr, svc, reader)) for k, p in sel_files.items()}
+        s = {k: summary(heldout(load(p), pr, svc, evaluator)) for k, p in sel_files.items()}
         res["primary_arm_choice"] = {k: v["VE"] for k, v in s.items()}
         res["primary_arm"] = max(s, key=lambda k: (s[k]["VE"], k == "B04"))
     (OUT / "selection.json").write_text(json.dumps(res, indent=1))
@@ -238,14 +238,14 @@ def cmd_select(_a) -> None:
 
 
 def cmd_final(_a) -> None:
-    svc, reader = _services()
+    svc, evaluator = _services()
     pr = prompts_of("dev_eval_prompts_B00.jsonl")
     F = D / "final"
     b01_8 = load(F / "B01_scored.jsonl")
     arms_rows = {"B00": load(F / "B00_scored.jsonl"), "B01": [r for r in b01_8 if r.get("index", 0) < 4],
                  "B02": best_of_n(b01_8, 4), "B03": best_of_n(b01_8, 8),
                  "B04": load(F / "B04_scored.jsonl"), "B05": load(F / "B05_scored.jsonl")}
-    res = {k: heldout(v, pr, svc, reader) for k, v in arms_rows.items()}
+    res = {k: heldout(v, pr, svc, evaluator) for k, v in arms_rows.items()}
     for k, v in res.items():
         (F / f"{k}_heldout.jsonl").write_text("".join(json.dumps(x) + "\n" for x in v))
     sel = json.loads((OUT / "selection.json").read_text())

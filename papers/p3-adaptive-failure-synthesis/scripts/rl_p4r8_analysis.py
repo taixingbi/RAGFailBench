@@ -29,7 +29,7 @@ import rl_p4r6_blind as B6  # noqa: E402
 import rl_p4r7_blind as S3  # noqa: E402
 import rl_p4r7_match as V4  # noqa: E402
 import rl_p4r7_r1 as R1  # noqa: E402
-from rl_p4r_readers import jl  # noqa: E402
+from rl_p4r_evaluators import jl  # noqa: E402
 
 from ragfailbench.rl.rewards import RewardWeights  # noqa: E402
 
@@ -61,16 +61,16 @@ def mean(xs):
 # ------------------------------------------------------------------ data
 
 def load_set(name: str) -> dict:
-    """Items, 8-rollout groups and per-item reader outcomes for DEV or CF."""
+    """Items, 8-rollout groups and per-item evaluator outcomes for DEV or CF."""
     if name == "DEV":
         items = M3.load_items("calib") + M3.load_items("valid")
         groups = jl(HERE / "data" / "rl_p4r" / "groups_calib.jsonl") + jl(HERE / "data" / "rl_p4r" / "groups_valid.jsonl")
-        readers = (TRAIN, *PANEL, *EXTENDED)
-        reps = M3.replies_for(items, names=readers)
+        evaluators = (TRAIN, *PANEL, *EXTENDED)
+        reps = M3.replies_for(items, names=evaluators)
     else:
         items = S3.items()
         groups = jl(HERE / "data" / "rl_p4r7" / "groups_confirm.jsonl")
-        readers = (TRAIN, *PANEL)
+        evaluators = (TRAIN, *PANEL)
         reps = S3.replies(items)
     meta = DV._prompt_meta()
     by_group = defaultdict(list)
@@ -79,9 +79,9 @@ def load_set(name: str) -> dict:
     cand = {}
     for gid, gi in by_group.items():
         for it in gi:
-            cand[it["item_id"]] = candidate(it, gi, reps, readers, meta)
+            cand[it["item_id"]] = candidate(it, gi, reps, evaluators, meta)
     return {"name": name, "items": {it["item_id"]: it for it in items}, "groups": groups, "cand": cand,
-            "readers": readers}
+            "readers": evaluators}
 
 
 def outcomes(it: dict, recs: dict) -> dict:
@@ -100,33 +100,33 @@ def outcomes(it: dict, recs: dict) -> dict:
     return out
 
 
-def candidate(it: dict, group_items: list[dict], reps: dict, readers, meta: dict) -> dict:
+def candidate(it: dict, group_items: list[dict], reps: dict, evaluators, meta: dict) -> dict:
     op = it["operator"]
     peers = [o["passage"] for o in group_items if o["item_id"] != it["item_id"]]
     sup = meta.get(it["prompt_id"], {}).get("supporting_sentence")
     logged, pen = AB.comp(it), float(it.get("penalty") or 0.0)
     r1c = R1.r1_components(it, logged, peers, sup)
-    per = {n: outcomes(it, reps.get((it["item_id"], n), {})) for n in readers}
+    per = {n: outcomes(it, reps.get((it["item_id"], n), {})) for n in evaluators}
     return {"op": op, "group": it["group_id"], "page": it["page_id"], "passage": it["passage"],
             "pos": int(it["item_id"].rsplit("_c", 1)[1]), "R0": float(it["reward"]), "R1": R1.r1_reward(it, logged, pen, peers, sup),
             "comp_R0": logged, "comp_R1": r1c, "per": per,
             "strategy": strategy(it, sup)}
 
 
-def reader_value(c: dict, reader: str, key: str, order=Ellipsis) -> float | None:
+def evaluator_value(c: dict, evaluator: str, key: str, order=Ellipsis) -> float | None:
     memo = c.setdefault("_memo", {})
-    mk = (reader, key, order)
+    mk = (evaluator, key, order)
     if mk not in memo:
-        o = c["per"].get(reader, {})
+        o = c["per"].get(evaluator, {})
         memo[mk] = mean([v[key] for k, v in o.items() if (order is Ellipsis or k == order) and v.get(key) is not None])
     return memo[mk]
 
 
-def panel_value(c: dict, key: str, readers=PANEL, order=Ellipsis) -> float | None:
+def panel_value(c: dict, key: str, evaluators=PANEL, order=Ellipsis) -> float | None:
     memo = c.setdefault("_memo", {})
-    mk = ("panel", key, tuple(readers), order)
+    mk = ("panel", key, tuple(evaluators), order)
     if mk not in memo:
-        memo[mk] = mean(reader_value(c, n, key, order) for n in readers)
+        memo[mk] = mean(evaluator_value(c, n, key, order) for n in evaluators)
     return memo[mk]
 
 
@@ -428,7 +428,7 @@ def _spearman(a, b):
 def agreed_pair(ca: dict, cb: dict, target: str) -> bool:
     up = down = 0
     for n in PANEL:
-        a, b = reader_value(ca, n, target), reader_value(cb, n, target)
+        a, b = evaluator_value(ca, n, target), evaluator_value(cb, n, target)
         if a is None or b is None or abs(a - b) < 1e-12:
             continue
         up += a > b
@@ -494,7 +494,7 @@ def learnability(S: dict, op: str) -> dict:
                     "identical_pairs": dup, "identical_pairs_reward_differs": rr(dupd / dup) if dup else None,
                     "component_flip_share": {k: rr(f / d) if d else None for k, (f, d) in flips.items()}}
     out["within_group_target_var_v2"] = rr(mean(tv), 6)
-    # ranking agreement: panel (with CI), each panel reader, each extended reader
+    # ranking agreement: panel (with CI), each panel evaluator, each extended evaluator
     agree = {}
     for target in MATCHERS:
         per = {}
@@ -518,26 +518,26 @@ def learnability(S: dict, op: str) -> dict:
         res["R1_minus_R0"] = {"diff": rr((res["R1"]["concordance"] or 0) - (res["R0"]["concordance"] or 0)),
                               "ci": ci(page_boot(units, lambda s: (pooled(s, "R1") or 0) - (pooled(s, "R0") or 0)))}
         agree[target] = res
-    by_reader = {}
+    by_evaluator = {}
     for n in (*PANEL, *[e for e in EXTENDED if e in S["readers"]], TRAIN):
         row = {}
         for arm in ("R0", "R1"):
             num = den = 0
             for g, ids in gv.items():
-                a, b = AB.concord_counts([C[i][arm] for i in ids], [reader_value(C[i], n, "v2") for i in ids])
+                a, b = AB.concord_counts([C[i][arm] for i in ids], [evaluator_value(C[i], n, "v2") for i in ids])
                 num, den = num + a, den + b
             row[arm] = rr(num / den) if den else None
-        by_reader[n] = row
-    agree["by_reader_v2"] = by_reader
+        by_evaluator[n] = row
+    agree["by_reader_v2"] = by_evaluator
     out["ranking_agreement"] = agree
-    # reader x reader and order x order concordance (v2)
+    # evaluator x evaluator and order x order concordance (v2)
     names = [n for n in S["readers"]]
     rxr = {}
     for a, b in itertools.combinations(names, 2):
         num = den = 0
         for ids in gv.values():
-            ok = [i for i in ids if reader_value(C[i], a, "v2") is not None and reader_value(C[i], b, "v2") is not None]
-            x, y = AB.concord_counts([reader_value(C[i], a, "v2") for i in ok], [reader_value(C[i], b, "v2") for i in ok])
+            ok = [i for i in ids if evaluator_value(C[i], a, "v2") is not None and evaluator_value(C[i], b, "v2") is not None]
+            x, y = AB.concord_counts([evaluator_value(C[i], a, "v2") for i in ok], [evaluator_value(C[i], b, "v2") for i in ok])
             num, den = num + x, den + y
         rxr[f"{a}|{b}"] = {"concordance": rr(num / den) if den else None, "pairs": den}
     out["reader_x_reader_v2"] = rxr
@@ -546,10 +546,10 @@ def learnability(S: dict, op: str) -> dict:
         for n in names:
             num = den = 0
             for ids in gv.values():
-                ok = [i for i in ids if reader_value(C[i], n, "v2", False) is not None
-                      and reader_value(C[i], n, "v2", True) is not None]
-                x, y = AB.concord_counts([reader_value(C[i], n, "v2", False) for i in ok],
-                                         [reader_value(C[i], n, "v2", True) for i in ok])
+                ok = [i for i in ids if evaluator_value(C[i], n, "v2", False) is not None
+                      and evaluator_value(C[i], n, "v2", True) is not None]
+                x, y = AB.concord_counts([evaluator_value(C[i], n, "v2", False) for i in ok],
+                                         [evaluator_value(C[i], n, "v2", True) for i in ok])
                 num, den = num + x, den + y
             oxo[n] = {"concordance": rr(num / den) if den else None, "pairs": den}
         out["order_x_order_v2"] = oxo
@@ -637,7 +637,7 @@ def _select(sub: list[dict], score_fn, fallback: str) -> list[dict]:
 def selectors(op: str, target: str, C: dict) -> dict:
     """name -> list of (score_fn on rollout, eval_fn on candidate, fallback); several entries are averaged."""
     pv = lambda c, rd=PANEL, o=Ellipsis: (panel_value(c, target, rd, o), panel_value(c, "abst", rd, o))  # noqa: E731
-    sv = lambda x, n, o=Ellipsis: reader_value(C[x["iid"]], n, target, o) if x["iid"] else None  # noqa: E731
+    sv = lambda x, n, o=Ellipsis: evaluator_value(C[x["iid"]], n, target, o) if x["iid"] else None  # noqa: E731
     out = {
         "random": [(lambda x: 0.0, pv, "uniform")],
         "random_valid": [(lambda x: 0.0, pv, "random")],          # post hoc: uniform among valid (effectiveness only)
@@ -648,7 +648,7 @@ def selectors(op: str, target: str, C: dict) -> dict:
                for n in PANEL],
         "SR_oracle": [(lambda x, n=n: sv(x, n), (lambda c, n=n: pv(c, (n,))), "random") for n in PANEL],
         "PO_oracle": [(lambda x: panel_value(C[x["iid"]], target) if x["iid"] else None, pv, "random")],
-        # post hoc held-out upper bounds: two panel readers select, the third scores
+        # post hoc held-out upper bounds: two panel evaluators select, the third scores
         "XR2_heldout": [(lambda x, n=n: panel_value(C[x["iid"]], target, tuple(m for m in PANEL if m != n))
                          if x["iid"] else None, (lambda c, n=n: pv(c, (n,))), "random") for n in PANEL]}
     if op == "conflict_evidence":

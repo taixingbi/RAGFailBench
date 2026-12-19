@@ -71,7 +71,7 @@ def test_r_sep_has_no_effect_term_without_variation(calib):
 
 
 def test_original_metric_matches_rl_p4r2_panel():
-    """orig_cb_binary on C must reproduce RL-P4R2's C1 Fleiss kappa (same readers, same rule)."""
+    """orig_cb_binary on C must reproduce RL-P4R2's C1 Fleiss kappa (same evaluators, same rule)."""
     m = json.loads((HERE / "reports" / "rl_p4r3" / "metrics_calib.json").read_text())
     p2 = json.loads((HERE / "reports" / "rl_p4r2" / "panel_calib.json").read_text())
     assert m["conflict_evidence"]["metrics"]["orig_cb_binary"]["fleiss_kappa"] == \

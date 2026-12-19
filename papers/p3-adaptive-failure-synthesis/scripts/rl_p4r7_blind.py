@@ -3,7 +3,7 @@
     python scripts/rl_p4r7_blind.py     # -> reports/rl_p4r7/annotation_sheet.csv, annotation_view.md,
                                         #    reports/rl_p4r7/sealed/sampling_key.json
 
-Rules: docs/rl/RL_P4R7_VALIDATION_PROTOCOL.md section 3 (pre-registered, D097). The sheet shows no reader, matcher
+Rules: docs/rl/RL_P4R7_VALIDATION_PROTOCOL.md section 3 (pre-registered, D097). The sheet shows no evaluator, matcher
 prediction, reward, stratum or answer type; those are in the sealed key, together with the frozen predictions of
 v2, v3 and v4 and the hashes of the frozen files. Regenerating keeps completed labels (RL-P4R6's write_sheet).
 """
@@ -22,8 +22,8 @@ for p in (HERE.parent.parent / "src", HERE, HERE / "scripts"):
 import rl_p4r5_match as M3  # noqa: E402
 import rl_p4r6_blind as B6  # noqa: E402
 import rl_p4r7_match as V4  # noqa: E402
-from rl_p4r2_panel import load_cache, reader_table  # noqa: E402
-from rl_p4r_readers import cache_key, jl, requests_for  # noqa: E402
+from rl_p4r2_panel import load_cache, evaluator_table  # noqa: E402
+from rl_p4r_evaluators import cache_key, jl, requests_for  # noqa: E402
 
 D7 = HERE / "data" / "rl_p4r7"
 OUT = HERE / "reports" / "rl_p4r7"
@@ -32,7 +32,7 @@ VIEW = OUT / "annotation_view.md"
 KEY = OUT / "sealed" / "sampling_key.json"
 FREEZE = OUT / "freeze.json"
 SEED = 20261214
-READERS = ("gemma4b", "kimi", "minimax", "mistral")
+EVALUATORS = ("gemma4b", "kimi", "minimax", "mistral")
 N_RANDOM, N_ENRICHED, MIN_PER_TYPE = 60, 15, 3
 MAX_PER_GROUP = {"conflict_evidence": 1, "partial_evidence": 2}
 OPS = ("conflict_evidence", "partial_evidence")
@@ -43,12 +43,12 @@ def items() -> list[dict]:
 
 
 def replies(its: list[dict]) -> dict:
-    """(item_id, reader) -> {order: record}."""
-    table, caches = reader_table(), load_cache(list(READERS))
+    """(item_id, evaluator) -> {order: record}."""
+    table, caches = evaluator_table(), load_cache(list(EVALUATORS))
     out = {}
     for it in its:
         for q in requests_for([it]):
-            for n in READERS:
+            for n in EVALUATORS:
                 out.setdefault((it["item_id"], n), {})[q["alt_first"]] = caches[n].get(
                     cache_key(table[n][0], q["prompt"], table[n][1]))
     return out
@@ -68,7 +68,7 @@ def frame(its: list[dict] | None = None, reps: dict | None = None) -> list[dict]
     reps = reps if reps is not None else replies(its)
     out = []
     for it in its:
-        for n in READERS:
+        for n in EVALUATORS:
             for order, rec in sorted(reps[(it["item_id"], n)].items(), key=lambda kv: str(kv[0])):
                 if rec is None:
                     continue

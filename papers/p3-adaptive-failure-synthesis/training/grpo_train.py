@@ -113,7 +113,7 @@ def build_reward(cfg: dict[str, Any], *, pool: list[str], ledger_path: Path):
     from ragfailbench.rl.retrieval import DenseScorer, sentence_transformers_encoder
     from ragfailbench.rl.verify_batch import VerdictCache, VerificationService
     from training.reward_bridge import (FailureInjectionReward, FaultInjectingClient, judge_steps,
-                                        make_reader_effect)
+                                        make_evaluator_effect)
 
     r, b = cfg["reward"], cfg["budget"]
     guard = BudgetGuard(ledger_path=ledger_path, prices=PriceTable.from_json(b["price_table"]),
@@ -136,8 +136,8 @@ def build_reward(cfg: dict[str, Any], *, pool: list[str], ledger_path: Path):
                 for op, steps in judge_steps(r["judges"]).items()}
     dense = DenseScorer(sentence_transformers_encoder(r["dense_model"], device=r.get("dense_device", "cuda")),
                         query_prefix="query: ", doc_prefix="passage: ") if r.get("dense_model") else None
-    reader = make_reader_effect(client, r["reader_model"]) if r.get("reader_model") else None
-    return FailureInjectionReward(services, pool=pool, dense=dense, reader_effect=reader,
+    evaluator = make_evaluator_effect(client, r["reader_model"]) if r.get("reader_model") else None
+    return FailureInjectionReward(services, pool=pool, dense=dense, evaluator_effect=evaluator,
                                   log_path=Path(cfg["io"]["output_dir"]) / "rollouts.jsonl"), guard
 
 

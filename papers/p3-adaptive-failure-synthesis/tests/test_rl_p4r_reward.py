@@ -5,14 +5,14 @@ import json
 import pytest
 
 from ragfailbench.rl.rewards import Sample
-from training import reader_effect as RE
-from training.reward_bridge import make_reader_effect
+from training import evaluator_effect as RE
+from training.reward_bridge import make_evaluator_effect
 
 from test_rl_training_offline import GOLD, Q, SHN, SRC, bridge, call
 
 
 class Recorder:
-    """Fake reader: fixed reply, records the prompts it saw."""
+    """Fake evaluator: fixed reply, records the prompts it saw."""
     def __init__(self, reply):
         self.reply, self.prompts = reply, []
 
@@ -25,17 +25,17 @@ class Recorder:
                                    "I don’t know.", "Unknown", "1911"])
 def test_r0_partial_rule_reproduced_exactly(reply):
     rec = Recorder(reply)
-    eff = make_reader_effect(lambda: rec, "gemma-3-4b")
+    eff = make_evaluator_effect(lambda: rec, "gemma-3-4b")
     assert RE.r0_partial_effect(reply) == eff(Sample("partial_evidence", SRC, Q, GOLD), {"passage": SHN})
 
 
 def test_r0_conflict_order_and_prompt_reproduced():
     rec = Recorder("1914")
-    eff = make_reader_effect(lambda: rec, "gemma-3-4b")
+    eff = make_evaluator_effect(lambda: rec, "gemma-3-4b")
     alt_passage = SRC.replace("in 1911", "in 1914")
     assert eff(Sample("conflict_evidence", SRC, Q, GOLD), {"passage": alt_passage, "alternate": "1914"}) == 1.0
-    ctx = RE.reader_context("conflict_evidence", SRC, alt_passage, alt_first=RE.r0_alt_first(Q))
-    assert rec.prompts == [RE.reader_prompt(Q, ctx)]
+    ctx = RE.evaluator_context("conflict_evidence", SRC, alt_passage, alt_first=RE.r0_alt_first(Q))
+    assert rec.prompts == [RE.evaluator_prompt(Q, ctx)]
     assert RE.conflict_effect("1914", "1914") == 1.0
 
 

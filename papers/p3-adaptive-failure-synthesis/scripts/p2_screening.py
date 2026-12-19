@@ -4,7 +4,7 @@
     calibrate [--dry-run]  PAID: two independent judges x 3 replicates on human-labelled Paper 1 items
                            plus negative controls (invalid by construction)
     screen    [--dry-run]  PAID: every generator on every input for 4 synthesis tasks, fail-closed
-                           verification (deterministic checks -> 2 judges [-> reader]), judge replicates
+                           verification (deterministic checks -> 2 judges [-> evaluator]), judge replicates
                            on a 25% subset for stability
     analyze                offline: calibration metrics, stability, yield and cost per generator/task,
                            complementarity tests -> reports/p2/
@@ -49,7 +49,7 @@ SEED = 2026
 
 GENERATORS = ["qwen3-32b", "ministral-14b", "gemma-3-27b", "mistral-large-3", "glm-4.7"]
 JUDGES = ["deepseek", "gpt-oss"]
-READER = "nova-lite"
+EVALUATOR = "nova-lite"
 TASKS = ["qa_generation", "conflict_alternate", "semantic_hard_negative", "partial_evidence"]
 N_CHUNKS_PER_CELL = 8          # 5 categories x 3 difficulty targets x 8 = 120 chunks
 N_SEEDS_PER_CATEGORY = 12      # 60 seeds for the failure operators
@@ -234,7 +234,7 @@ def cmd_select(_args) -> None:
     sources.update({f"audit_v2/{p.name}": p for p in sorted(AUDIT.glob("*.csv"))})
     manifest = {
         "created": time.strftime("%Y-%m-%d"), "seed": SEED, "generators": GENERATORS, "judges": JUDGES,
-        "reader": READER, "tasks": TASKS,
+        "reader": EVALUATOR, "tasks": TASKS,
         "calibration": dict(Counter(f"{r['kind']}/{r['source']}/{r['label']}" for r in calib)),
         "screen_chunks": len(screen_chunks), "screen_seeds": len(seed_inputs),
         "chunk_cells": dict(Counter(f"{x['chunk']['category_group']}/{x['target_difficulty']}" for x in screen_chunks)),
@@ -351,10 +351,10 @@ def judges_alternate(c, q, gold, alt):
                            max_tokens=JUDGE_MAX_TOKENS)
 
 
-def reader_correct(c, q, gold, context) -> tuple[bool, str]:
+def evaluator_correct(c, q, gold, context) -> tuple[bool, str]:
     try:
         pred = c.complete(build_baseline_prompt(context=context, question=q), system_content=BASELINE_SYSTEM,
-                          max_tokens=128, temperature=0.0, model=READER).strip()
+                          max_tokens=128, temperature=0.0, model=EVALUATOR).strip()
     except Exception as exc:  # noqa: BLE001 - fail closed
         return False, f"error: {type(exc).__name__}"
     ok = exact_match(pred, gold) >= 1.0 or token_f1(pred, gold) >= 0.6 or contains_answer_variant(pred, gold)
@@ -413,7 +413,7 @@ def finish(run_id: str, run_dir: Path, ledger: Path, guard: BudgetGuard, stopped
 
 
 def cmd_calibrate(args) -> None:
-    check_role_separation(GENERATORS, JUDGES, [READER])
+    check_role_separation(GENERATORS, JUDGES, [EVALUATOR])
     items = list(jsonl(P2 / "calibration.jsonl"))
     run_id = ("dry_" if args.dry_run else "") + "p2_calibration_" + time.strftime("%Y%m%d_%H%M%S")
     run_dir = (Path(tempfile.mkdtemp()) if args.dry_run else P2 / "runs") / run_id
@@ -451,7 +451,7 @@ def screen_unit(task: str, inp: dict, gen: str, guard, raw_dir, dry, cfg) -> dic
             if not reasons or dry:
                 with role("verify"):
                     j = judges_answerability(c, cand.question, cand.gold_answer, cand.supporting_sentence, ch.text)
-                    ok, pred = reader_correct(c, cand.question, cand.gold_answer, ch.text)
+                    ok, pred = evaluator_correct(c, cand.question, cand.gold_answer, ch.text)
                     rec["judges"], rec["reader_correct"], rec["reader_prediction"] = j.to_dict(), ok, pred
                     rec["valid"] = j.passed and ok
                     if stab:
@@ -510,7 +510,7 @@ def screen_unit(task: str, inp: dict, gen: str, guard, raw_dir, dry, cfg) -> dic
 
 
 def cmd_screen(args) -> None:
-    check_role_separation(GENERATORS, JUDGES, [READER])
+    check_role_separation(GENERATORS, JUDGES, [EVALUATOR])
     cfg = copy.deepcopy(load_config(CONFIG))
     cfg.qa_generation.max_tokens = GEN_MAX_TOKENS
     cfg.qa_generation.temperature = GEN_TEMPERATURE

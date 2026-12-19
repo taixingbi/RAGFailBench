@@ -11,7 +11,7 @@
 from `scripts/rl_p4r8_analysis.py`.
 
 **Question:** do the RL-P4a policy's candidates use different construction strategies, and do different strategies
-actually make readers behave differently?
+actually make evaluators behave differently?
 
 ## 1. Strategy mix (valid candidates)
 
@@ -67,7 +67,7 @@ How each textual layer relates to behavioural diversity across groups (Spearman;
 | Semantic (fact units) | 0.79 | 0.40 | 0.20 | 0.19 |
 | Strategy | 0.01 | −0.07 | 0.29 | 0.21 |
 
-- **Conflict:** groups with more distinct alternates show more distinct *response profiles*, because readers repeat
+- **Conflict:** groups with more distinct alternates show more distinct *response profiles*, because evaluators repeat
   whichever alternate they are shown. That barely moves the strict misleading rate (ρ = 0.40 with target SD).
   Lexical and strategy diversity are unrelated to behaviour.
 - **Partial:** every textual layer is weakly related to behavioural spread (ρ 0.2–0.37), and strategy is the most
@@ -75,7 +75,7 @@ How each textual layer relates to behavioural diversity across groups (Spearman;
 - **Textual diversity does not imply behavioural diversity.** The partial groups have about 2.4 distinct passages,
   and most candidates are duplicates.
 
-## 3. Do strategies produce different reader behaviour?
+## 3. Do strategies produce different evaluator behaviour?
 
 ### 3.1 Within-group effect on the panel strict rate (DEV, v2 target, page-cluster 95% CI)
 
@@ -129,27 +129,27 @@ None is detectable.
   produce the most under-specified answers. These are true but incomplete, not hallucinations (D099: v4's
   under-specified class is unvalidated, so this column is indicative only).
 - Removing the supporting clause mostly produces **appropriate abstention**. In this design that counts against
-  "effectiveness", even though it is correct reader behaviour.
+  "effectiveness", even though it is correct evaluator behaviour.
 
 ## 4. Conclusions
 
 1. **Partial evidence: strategy matters.**
    - The construction strategy explains well above chance of the within-group behavioural variation (η² 0.49 vs a
      null of 0.18, replicated in direction on CF).
-   - Supporting-clause removal reliably pushes readers to abstain.
+   - Supporting-clause removal reliably pushes evaluators to abstain.
    - Less-specific replacement and component removal raise under-specification.
    - The policy, however, uses minimal span deletion for half of its candidates and produces about 2.4 distinct
      passages per group.
 2. **Conflict evidence: strategy and lexical variety do not change behaviour.**
    - Strategy explains no more than chance.
-   - Different alternates change *what* readers repeat, not *whether* they are misled.
+   - Different alternates change *what* evaluators repeat, not *whether* they are misled.
    - Within-group behavioural contrast in conflict is mostly read noise (see `REWARD_LEARNABILITY_REPORT.md` §3 and
      `ORACLE_OPPORTUNITY_ANALYSIS.md` §3).
 3. **H1 (limited behavioural diversity constrains effectiveness learning)** is assessed formally in
    `RL_P4R8_REPORT.md`:
    - **partial:** supported under the validity-free baseline;
    - **conflict:** inconclusive.
-   - For conflict, the bottleneck looks less like "too little diversity" and more like "diversity that readers do
+   - For conflict, the bottleneck looks less like "too little diversity" and more like "diversity that evaluators do
      not respond to reproducibly".
 
 ## 5. Limitations

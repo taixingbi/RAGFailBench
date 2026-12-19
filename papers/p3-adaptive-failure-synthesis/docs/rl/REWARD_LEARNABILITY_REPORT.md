@@ -8,10 +8,10 @@
 
 **Output:** `reports/rl_p4r8/analysis.json` (keys `*.learnability`, `*.matcher_dependence`).
 
-**Not repeated here:** RL-P4R4 (signal per group, TSG, leave-one-reader-out) and RL-P4R5 (arm ablation). What is new:
+**Not repeated here:** RL-P4R4 (signal per group, TSG, leave-one-evaluator-out) and RL-P4R5 (arm ablation). What is new:
 - component flip shares;
 - the validity-versus-effectiveness split of the GRPO signal;
-- the reader × reader and order × order matrices;
+- the evaluator × evaluator and order × order matrices;
 - the deduplicated sample size;
 - R0 vs R1 under one frozen procedure across DEV and CF.
 
@@ -47,12 +47,12 @@ spread among valid candidates, and on the 37–38% of groups in which every roll
 | Groups with zero reward spread, R0 / R1 | 5% / 13% | 20% / **31%** | 5% / 13% | 36% / **48%** |
 | Within-group panel-target variance (×10⁻³, v2) | 11.3 | 12.2 | 9.6 | 20.5 |
 | Groups with panel range ≥ 1/3 (v2) | 41% | 35% | 29% | 57% |
-| Groups with a **reader-agreed** contrast pair (v2) | 37% | **13%** | 25% | 21% |
+| Groups with a **evaluator-agreed** contrast pair (v2) | 37% | **13%** | 25% | 21% |
 | Same, registered / v4 | 37% / 37% | 16% / 8% | 26% / 25% | 18% / 14% |
 | Identical pairs with different reward, R0 / R1 | 47% / **0%** | 15% / **0.3%** | 45% / 1.8% | 10% / **0%** |
 
-- A *reader-agreed* pair is one that at least two panel readers order the same way and no reader orders the other
-  way. Most groups have none: conflict 63% and partial 87% have no reader-agreed pair.
+- A *evaluator-agreed* pair is one that at least two panel evaluators order the same way and no evaluator orders the other
+  way. Most groups have none: conflict 63% and partial 87% have no evaluator-agreed pair.
 - R1 removes the duplicate-reward noise. Because of that, it also leaves more groups with no reward spread at all:
   one third of partial groups give GRPO nothing.
 
@@ -60,7 +60,7 @@ spread among valid candidates, and on the 37–38% of groups in which every roll
 
 | Component | R0 conflict | R1 conflict | R0 partial | R1 partial |
 |---|---|---|---|---|
-| Effect (training reader, logged) | 0.12 | 0.15 | 0.12 | 0.17 |
+| Effect (training evaluator, logged) | 0.12 | 0.15 | 0.12 | 0.17 |
 | Type correctness (judge confidence) | **0.33** | 0 (neutralised) | **0.26** | 0 |
 | Preservation | 0.06 | 0.03 | 0.19 | 0.14 |
 | Intra-group diversity | 0.16 | **0.69** | 0.09 | **0.41** |
@@ -70,10 +70,10 @@ spread among valid candidates, and on the 37–38% of groups in which every roll
 - **R1's within-group ranking is mostly the intra-group diversity term:** candidates that differ from their
   group-mates are preferred. The effect term decides only 12–17% of pairs under either reward.
 - So R1 does not rank by effectiveness. It ranks by being unlike the group's modal (duplicated) candidate. For
-  partial, the modal candidate is usually a span or clause deletion that makes readers abstain (see
+  partial, the modal candidate is usually a span or clause deletion that makes evaluators abstain (see
   `CANDIDATE_STRATEGY_ANALYSIS.md` §3). That is a plausible, *post hoc* mechanism for R1's partial ranking gains.
 
-## 5. Agreement with held-out reader effectiveness (pooled pairwise concordance, chance = 0.5)
+## 5. Agreement with held-out evaluator effectiveness (pooled pairwise concordance, chance = 0.5)
 
 | | Conflict DEV | Partial DEV | Conflict CF | Partial CF |
 |---|---|---|---|---|
@@ -82,9 +82,9 @@ spread among valid candidates, and on the 37–38% of groups in which every roll
 | R1 − R0 (v2) | −0.003 [−0.054, +0.049] | +0.044 [−0.111, +0.184] | −0.001 [−0.074, +0.071] | +0.219 [−0.022, +0.437] |
 | R1 − R0 (registered) | +0.010 [−0.042, +0.061] | +0.035 [−0.117, +0.172] | −0.022 [−0.091, +0.046] | +0.229 [−0.128, +0.471] |
 
-Per reader (v2, DEV, R0 / R1):
+Per evaluator (v2, DEV, R0 / R1):
 
-| Reader | Conflict | Partial |
+| Evaluator | Conflict | Partial |
 |---|---|---|
 | Kimi | 0.52 / 0.47 | 0.71 / 0.72 |
 | MiniMax | 0.49 / 0.51 | 0.77 / 0.73 |
@@ -92,23 +92,23 @@ Per reader (v2, DEV, R0 / R1):
 | gemma-3-27b (extended) | 0.44 / 0.48 | 0.70 / 0.78 |
 | Nemotron (extended) | 0.46 / 0.48 | 0.69 / 0.70 |
 | Nova Lite (extended) | 0.51 / 0.51 | 0.75 / 0.86 |
-| gemma-3-4b (training reader) | 0.72 / 0.73 | 0.99 / 1.00 |
+| gemma-3-4b (training evaluator) | 0.72 / 0.73 | 0.99 / 1.00 |
 
-- **Conflict:** neither reward ranks candidates better than chance for any held-out reader. The only above-chance
-  agreement is with the training reader itself, whose logged effect is part of the reward.
-- **Partial:** both rewards agree with most held-out readers above chance (0.64–0.86). R1 is higher for 5 of 6
-  readers, but the pooled difference is not distinguishable from 0 on DEV.
+- **Conflict:** neither reward ranks candidates better than chance for any held-out evaluator. The only above-chance
+  agreement is with the training evaluator itself, whose logged effect is part of the reward.
+- **Partial:** both rewards agree with most held-out evaluators above chance (0.64–0.86). R1 is higher for 5 of 6
+  evaluators, but the pooled difference is not distinguishable from 0 on DEV.
 
-## 6. Sensitivity to reader identity and passage order (within-group concordance, v2, DEV)
+## 6. Sensitivity to evaluator identity and passage order (within-group concordance, v2, DEV)
 
 | | Conflict | Partial |
 |---|---|---|
-| Reader × reader (21 pairs), range | **0.47 – 0.60** | 0.57 – 0.83 |
-| Same reader, order A vs order B (7 readers), range | **0.49 – 0.59** | (one order only) |
+| Evaluator × evaluator (21 pairs), range | **0.47 – 0.60** | 0.57 – 0.83 |
+| Same evaluator, order A vs order B (7 evaluators), range | **0.49 – 0.59** | (one order only) |
 
-- **Conflict:** a reader's ranking of candidates under one passage order barely predicts its own ranking under the
-  other order, and barely predicts any other reader's ranking.
-- **Partial:** rankings are moderately shared across readers.
+- **Conflict:** an evaluator's ranking of candidates under one passage order barely predicts its own ranking under the
+  other order, and barely predicts any other evaluator's ranking.
+- **Partial:** rankings are moderately shared across evaluators.
 
 ## 7. Matcher dependence of the target
 
@@ -129,10 +129,10 @@ Item-level κ on "effective" (panel strict ≥ 0.5) and within-group concordance
 
 | Question | Conflict | Partial |
 |---|---|---|
-| Is there within-valid contrast readers agree on? | in 37% of groups | in 13% of groups (few distinct candidates) |
+| Is there within-valid contrast evaluators agree on? | in 37% of groups | in 13% of groups (few distinct candidates) |
 | Does the reward rank by held-out effectiveness? | no (≈ 0.49) | moderately (0.64–0.68); R1 ≈ R0 |
 | What decides the reward order? | judge noise (R0), diversity (R1) | judge noise (R0), diversity (R1) |
-| Is the effect reproducible across orders / readers? | barely (≈ 0.5–0.6) | moderately (0.57–0.83) |
+| Is the effect reproducible across orders / evaluators? | barely (≈ 0.5–0.6) | moderately (0.57–0.83) |
 | Is the matcher the bottleneck? | no | partly (the under-specified boundary) |
 
 Formal hypothesis readings (H2–H4) and the decision framework are in `RL_P4R8_REPORT.md`.

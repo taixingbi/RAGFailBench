@@ -19,19 +19,19 @@ numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
   - See [docs/rl/RL_P4A_REPORT.md](docs/rl/RL_P4A_REPORT.md). Waiting for the author's approval of
     RL-P4b (step scaling); P3.1 Bedrock quiet windows apply (D077).
 - **`Paper 3 / RL-P4R` offline reward-alignment study (2026-12-08): gate G-P4R-1 FAIL; R0 stays.**
-  - The two reference readers disagree on conflict effects (κ 0.27 / 0.37 < 0.40), so no reader
-    configuration could be validated; stronger readers' gains on calibration did not replicate.
+  - The two reference evaluators disagree on conflict effects (κ 0.27 / 0.37 < 0.40), so no evaluator
+    configuration could be validated; stronger evaluators' gains on calibration did not replicate.
   - See [docs/rl/RL_P4R_REPORT.md](docs/rl/RL_P4R_REPORT.md). No training started; waiting for the author.
 - **`Paper 3 / RL-P4R2` effectiveness-measurement investigation (2026-12-08): descriptive, awaiting the author's
   review.**
-  - Three-reader panel (Kimi, MiniMax, Mistral Large 3).
+  - Three-evaluator panel (Kimi, MiniMax, Mistral Large 3).
   - Conflict "effects" are mostly hedges, position-following or abstention; content-driven misleading is 1–3%.
   - The effect term is ≤ 3% of within-group reward variance under any measurement.
   - See [docs/rl/RL_P4R2_REPORT.md](docs/rl/RL_P4R2_REPORT.md).
 - **`Paper 3 / RL-P4R3` measurement and reward-structure investigation (2026-12-08, CPU only): awaiting the
   author's review and annotation.**
-  - No conflict metric is reliable across readers.
-  - Training-reader conflict rewards pick no better than random.
+  - No conflict metric is reliable across evaluators.
+  - Training-evaluator conflict rewards pick no better than random.
   - Most outcome variance is between questions.
   - See [docs/rl/RL_P4R3_PROTOCOL.md](docs/rl/RL_P4R3_PROTOCOL.md).
 - **`Paper 3 / RL-P4R9` partial-evidence controlled generation experiment (run 2026-12-18, ≈ $2.17): stage 1 fails,
@@ -54,7 +54,7 @@ numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
     [docs/rl/RL_P4R7_VALIDATION_PROTOCOL.md](docs/rl/RL_P4R7_VALIDATION_PROTOCOL.md).
 - **`Paper 3 / RL-P4R6` validation of matcher v3 (2026-12-13, CPU only): reviewed; reference labels AI-drafted and
   author-accepted, not independent human annotation.**
-  - 80 reader replies from C outside the reviewed cases; labels AI-drafted and accepted unchanged by the author (a
+  - 80 evaluator replies from C outside the reviewed cases; labels AI-drafted and accepted unchanged by the author (a
     deviation from the registered blind human labels).
   - v3's partial `under_specified` category is supported (15 / 16 where v2 and v3 disagree); on conflict replies v3
     adds nothing measurable and its `descriptive_hit` rule mislabels misled replies. Nothing adopted.
@@ -67,11 +67,11 @@ numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
     [docs/rl/RL_P4R4_AUDITS.md](docs/rl/RL_P4R4_AUDITS.md).
 - **`Paper 3 / RL-P4R4` candidate diversity and learnability (2026-12-08, CPU only): reviewed (19 cases annotated).**
   - GRPO did not reduce candidate diversity. Valid candidates differ mainly in the alternate chosen.
-  - Readers share less than half of the ranking-relevant signal, and a strong reader's choice transfers only a few
+  - Evaluators share less than half of the ranking-relevant signal, and a strong evaluator's choice transfers only a few
     points to the others.
-  - Question-level susceptibility is stable for a given reader but differs between readers.
+  - Question-level susceptibility is stable for a given evaluator but differs between evaluators.
   - The closed-book probe ran ($0.32, D090). On C, prior knowledge does not meet the pre-specified criterion for
-    explaining resistance (V exploratory: two readers do). A controlled diversity experiment is
+    explaining resistance (V exploratory: two evaluators do). A controlled diversity experiment is
     planned but not approved.
   - See [docs/rl/RL_P4R4_PROTOCOL.md](docs/rl/RL_P4R4_PROTOCOL.md).
 - Spent so far: ≈ $47.67 (RL-P3a $12.65 of $55; RL-P3b $5.01 of $10; RL-P4a $20.52 of $26; RL-P4R $4.57
@@ -88,6 +88,23 @@ the RL fundamentals of Paper 2 ([`../p21-rl-robust-rag/`](../p21-rl-robust-rag/)
 are called through AWS Bedrock, with
 [taixingbi/bedrock-runtime](https://github.com/taixingbi/bedrock-runtime) as the preferred
 invocation layer.
+
+## Terminology (from 2026-12-19, D105)
+
+| Component | Role |
+|---|---|
+| **Generator** | generates the synthetic failure evidence (Qwen2.5-7B-Instruct, base or GRPO-trained) |
+| **Evaluator** | answers the question from the supplied evidence; its observable answering behaviour is what failure *effectiveness* measures. Not necessarily an LLM-as-a-judge. Training evaluator: gemma-3-4b; held-out evaluator: Llama 3.3 70B (RL-P2 to RL-P4a); evaluator panel from RL-P4R2: Kimi K2.5, MiniMax M2.5, Mistral Large 3 |
+| **Validity judge** | decides whether the evidence meets the operator's validity requirements (training: deepseek + gpt-oss; held-out: mistral-large-3 + glm-4.7) |
+| **Answer matcher** | classifies evaluator responses against the reference answers and the behavioural categories (matchers v2 / v3 / v4 / registered) |
+| **Reward function** | combines validity, effect and the other signals into the scalar GRPO reward (R0; R1 was a candidate) |
+
+- "Evaluation models" means the whole held-out set (judges, retrievers, evaluators); "evaluator" alone means the
+  answering model.
+- Documents, code and data before D105 say **reader** for the evaluator. Phase records that are frozen (protocols,
+  pre-registered plans, specifications, annotation instruments, hash-frozen code, data, reports and decision-log
+  entries) keep that word; on-disk keys such as `reader`, `reader_model` and `reader_failures_total` are unchanged.
+  See [../../docs/TERMINOLOGY_MIGRATION_REPORT.md](../../docs/TERMINOLOGY_MIGRATION_REPORT.md).
 
 ## Documents
 

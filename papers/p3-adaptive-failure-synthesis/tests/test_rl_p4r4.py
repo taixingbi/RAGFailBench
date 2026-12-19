@@ -83,21 +83,21 @@ def test_ranks_spearman_partial():
     assert LR.partial_spearman(z, z, z) == pytest.approx(0.0, abs=1e-9) or LR.partial_spearman(z, z, z) is None
 
 
-def test_item_reader_variance_decomposition():
+def test_item_evaluator_variance_decomposition():
     mat = [[1.0, 0.0, 1.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]
-    ss_i, ss_r, ss_e = LR.item_reader_variance(mat)
+    ss_i, ss_r, ss_e = LR.item_evaluator_variance(mat)
     gm = sum(map(sum, mat)) / 9
     assert ss_i + ss_r + ss_e == pytest.approx(sum((x - gm) ** 2 for row in mat for x in row))
     assert ss_i >= 0 and ss_r >= 0
-    # a pure reader main effect contributes nothing to item variance
-    ss_i, ss_r, ss_e = LR.item_reader_variance([[1.0, 0.0], [1.0, 0.0]])
+    # a pure evaluator main effect contributes nothing to item variance
+    ss_i, ss_r, ss_e = LR.item_evaluator_variance([[1.0, 0.0], [1.0, 0.0]])
     assert ss_i == pytest.approx(0) and ss_e == pytest.approx(0) and ss_r > 0
 
 
 def test_cache_key_backward_compatible():
-    from rl_p4r_readers import cache_key
-    from training.reward_bridge import READER_SYSTEM
-    old = hashlib.sha256(json.dumps(["m", READER_SYSTEM, "p", 64, 0.0]).encode()).hexdigest()
+    from rl_p4r_evaluators import cache_key
+    from training.reward_bridge import EVALUATOR_SYSTEM
+    old = hashlib.sha256(json.dumps(["m", EVALUATOR_SYSTEM, "p", 64, 0.0]).encode()).hexdigest()
     assert cache_key("m", "p", 64) == old
     assert cache_key("m", "p", 64, "other system") != old
 

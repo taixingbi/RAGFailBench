@@ -4,7 +4,7 @@
 
 Training data: ``build_sft_rows`` turns verified best-of-N outputs on the **train** split (one
 JSONL record per sample with ``prompt`` messages and the accepted ``completion``) into chat
-examples. Only rows with ``status == "valid"`` under the training evaluators are used.
+examples. Only rows with ``status == "valid"`` under the training-time judges are used.
 """
 
 from __future__ import annotations

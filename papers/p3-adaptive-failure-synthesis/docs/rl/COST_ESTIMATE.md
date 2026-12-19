@@ -7,7 +7,7 @@
 - Bedrock LLM prices: `../../configs/bedrock_prices_us-east-1_2026-12-06.json`.
 
 **Per-call verification cost** (P2, measured): ≈ $0.00045 per verified completion (two judges);
-reader calls ≈ $0.00005 (gemma-3-4b). GPU step times come from
+evaluator calls ≈ $0.00005 (gemma-3-4b). GPU step times come from
 [GRPO_TRAINING_DESIGN.md](GRPO_TRAINING_DESIGN.md) §4 and are **±50% until measured in RL-P2**.
 
 **Spent so far on Paper 3:** $1.41 (P1 $0.07, P2 $1.35), under the current $20 cumulative cap.
@@ -42,7 +42,7 @@ Budgets alerts at 50 / 80 / 100%.
 | B01 prompt optimisation (GEPA-class), 3 operators | ~3,000 rollouts / operator on vLLM; reflection LM on Bedrock | 3 | 6 | 15–25 |
 | B04 SFT × 3 seeds | best-of-8 data on train (36k generations) + 1.5 h training each | 6.5 | 12 | 13 |
 | B05 best-of-N (N up to 16) on test | 28.8k generations | 1.5 | 3 | 10 |
-| Held-out evaluation, 12 systems × 1,200 test inputs × 3 operators | generation on GPU; 2 held-out judges ($0.0006) on all; 2 held-out readers ($0.002) on valid outputs | 3 | 6 | 26 + 60 |
+| Held-out evaluation, 12 systems × 1,200 test inputs × 3 operators | generation on GPU; 2 held-out judges ($0.0006) on all; 2 held-out evaluators ($0.002) on valid outputs | 3 | 6 | 26 + 60 |
 | Storage (S3), monitoring, EBS during runs | | | 15 | |
 | Overhead for debugging / re-runs (20% of GPU) | | 15 | 28 | |
 | **Total, core (without ablations)** | | **≈ 89** | **≈ $180** | **≈ $180–190** |
@@ -51,7 +51,7 @@ Budgets alerts at 50 / 80 / 100%.
 **Range for RL-P3 + RL-P4: $300–550.**
 - Core design at expected step time: ≈ $360.
 - With ablations: ≈ $450.
-- The bounds reflect ±50% GPU step time and reader / judge token counts.
+- The bounds reflect ±50% GPU step time and evaluator / judge token counts.
 
 The estimate is refined after RL-P2 measures actual step time and reward cost.
 
@@ -93,6 +93,6 @@ running GPU. Verification, at ≈ $0.00045 per sample, dominates either way, as 
 - local NLI pre-filter: no saving (0 / 28 judge rejections caught).
 
 **Revised RL-P3 + RL-P4 verification and evaluation:** ≈ $140–160, down from ≈ $205. This uses
-caching, plus held-out readers and judges on a stratified 50% subsample. The revised total is
+caching, plus held-out evaluators and judges on a stratified 50% subsample. The revised total is
 ≈ $260–500 and is not requested now.
 

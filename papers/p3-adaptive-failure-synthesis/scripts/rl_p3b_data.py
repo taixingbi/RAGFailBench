@@ -11,9 +11,9 @@ involved in GRPO training, prompt optimisation, checkpoint selection, reward cal
 evaluation.
 
 QA pipeline identical to the RL-P3a expansion (scripts/rl_data_expand.py): gemma-3-27b, Paper 1 QA
-prompt v3, temperature 0.2; Paper 1 rules + uniqueness; both training judges (answerability); reader
+prompt v3, temperature 0.2; Paper 1 rules + uniqueness; both training judges (answerability); evaluator
 nova-lite answers correctly. QA verification is input construction only; failure outputs are
-evaluated later by held-out judges, a held-out reader and held-out retrievers.
+evaluated later by held-out judges, a held-out evaluator and held-out retrievers.
 
 Isolation (all must hold, reported in the manifest):
 - page level: no overlap with any earlier split or the expansion pages;
@@ -43,7 +43,7 @@ for p in (REPO / "src", HERE, HERE / "scripts"):
     sys.path.insert(0, str(p))
 
 import rl_data  # noqa: E402
-from rl_data_expand import CONFIG, GENERATOR, JUDGES, PRICES, READER, Fake, containment  # noqa: E402
+from rl_data_expand import CONFIG, GENERATOR, JUDGES, PRICES, EVALUATOR, Fake, containment  # noqa: E402
 from ragfailbench.budget import BudgetGuard, PriceTable  # noqa: E402
 from ragfailbench.config import LLMConfig, load_config  # noqa: E402
 from ragfailbench.evaluation.generation_metrics import contains_answer, contains_answer_variant, exact_match, \
@@ -120,7 +120,7 @@ def cmd_select(_a) -> None:
 
 
 def cmd_run(a) -> None:
-    check_role_separation([GENERATOR], JUDGES, [READER])
+    check_role_separation([GENERATOR], JUDGES, [EVALUATOR])
     cfg = load_config(CONFIG)
     cfg.qa_generation.max_tokens, cfg.qa_generation.temperature = 1024, 0.2
     sel = [json.loads(l) for l in (OUT / "eval_selection.jsonl").read_text().splitlines()]
@@ -164,7 +164,7 @@ def cmd_run(a) -> None:
             return {**rec, "stage": "judges", "accepted": False}
         try:
             pred = c.complete(build_baseline_prompt(context=ch.text, question=cand.question),
-                              system_content=BASELINE_SYSTEM, max_tokens=128, temperature=0.0, model=READER).strip()
+                              system_content=BASELINE_SYSTEM, max_tokens=128, temperature=0.0, model=EVALUATOR).strip()
         except Exception as exc:  # noqa: BLE001 - fail closed
             return {**rec, "stage": "reader_error", "accepted": False, "reader_error": type(exc).__name__}
         ok = exact_match(pred, cand.gold_answer) >= 1 or token_f1(pred, cand.gold_answer) >= 0.6 or \

@@ -153,7 +153,7 @@ change the verification / evaluation share:
 - training-reward verification is mostly gated by the deterministic filter;
 - caching ≈ −10%;
 - the cascade saves little;
-- the largest saving is **evaluating held-out readers / judges on a stratified 50% subsample**,
+- the largest saving is **evaluating held-out evaluators / judges on a stratified 50% subsample**,
   ≈ −$45.
 
 Revised verification + evaluation: **≈ $140–160** (from ≈ $205). Revised total: **≈ $260–500**.

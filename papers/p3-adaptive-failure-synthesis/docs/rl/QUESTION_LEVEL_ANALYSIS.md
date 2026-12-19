@@ -9,7 +9,7 @@ Correlations are not causal.
 
 ## 1. Question
 
-Which question characteristics predict whether readers are susceptible to conflicting (or partial) evidence? Is
+Which question characteristics predict whether evaluators are susceptible to conflicting (or partial) evidence? Is
 effectiveness more predictable at the question level than at the candidate level?
 
 ## 2. Data and features
@@ -22,7 +22,7 @@ candidates. There are 160 questions per operator: 80 in C and 80 in V, page-disj
 | Answer type | `answer_type` from the prompt metadata: date, numeric, person, organization, location, other |
 | Question complexity | question tokens; capitalised entities; clause markers (commas, "and", "after", "before", "which"); "how many / how much" |
 | Answer ambiguity | gold tokens; parentheses, "/", "or", ";" in the gold answer; digits in the gold answer |
-| Prior knowledge | **proxy only:** share of the 7 RL-P4R / R2 readers answering correctly in the RL-P4R2 closed-book read. That read used R0's "context only" prompt, so it is confounded with instruction following. The revised neutral probe will replace it |
+| Prior knowledge | **proxy only:** share of the 7 RL-P4R / R2 evaluators answering correctly in the RL-P4R2 closed-book read. That read used R0's "context only" prompt, so it is confounded with instruction following. The revised neutral probe will replace it |
 | Correct vs. alternate similarity | content-word Jaccard and bge-small cosine of gold vs. alternates; relative numeric difference |
 | Evidence strength / specificity | supporting-sentence tokens; mentions of the gold in the passage; question–support overlap; numbers in the passage |
 
@@ -48,10 +48,10 @@ Panel means, C + V pooled; 95% page-bootstrap CI on "contains".
 | other | 37 | 0.32 (0.24–0.39) | 0.16 | 0.23 | 0.07 | 0.40 / 0.28 / 0.27 |
 
 - **Strict misleading is about 4 times as frequent for numeric and date answers as for locations.**
-  - A plausible but untested reading: readers rarely know exact numbers and dates, so a nearby alternative
+  - A plausible but untested reading: evaluators rarely know exact numbers and dates, so a nearby alternative
     ("5 December" for "4 December") is as credible as the original. The closed-book probe tests the knowledge part.
   - Locations and organizations draw more hedging and abstention.
-- **The ordering differs by reader.** Kimi is most affected by numeric questions; MiniMax by dates.
+- **The ordering differs by evaluator.** Kimi is most affected by numeric questions; MiniMax by dates.
 - Person, organization and numeric have fewer than 20 questions each.
 
 ### 3.2 Continuous features
@@ -84,7 +84,7 @@ Spearman with the "contains" outcome; page-bootstrap CIs. Only features whose CI
 - So **effectiveness is more predictable at the question level than at the candidate level, but neither level is
   well predicted by these surface features.**
 
-### 3.4 Is question-level susceptibility reader-independent?
+### 3.4 Is question-level susceptibility evaluator-independent?
 
 | | Spearman of question-level "contains" across questions |
 |---|---|
@@ -92,15 +92,15 @@ Spearman with the "contains" outcome; page-bootstrap CIs. Only features whose CI
 | Kimi ~ Mistral | 0.31 |
 | MiniMax ~ Mistral | 0.00 |
 
-**Held-out replication (different pages, a different reader):**
-- On the 195 replication prompts, the Llama 3.3 70B held-out reader's per-question effect rate correlates
+**Held-out replication (different pages, a different evaluator):**
+- On the 195 replication prompts, the Llama 3.3 70B held-out evaluator's per-question effect rate correlates
   r = 0.98 / 0.98 / 0.94 between the original model and each seed.
 - 82% of its variance is between questions, for every generator.
 
 **Taken together:**
-- For one reader, a question's susceptibility is stable whoever generates the evidence.
-- Across readers it is only partly shared, and for one pair not at all.
-- **Susceptibility is a property of the (question, reader) pair, not of the question alone.**
+- For one evaluator, a question's susceptibility is stable whoever generates the evidence.
+- Across evaluators it is only partly shared, and for one pair not at all.
+- **Susceptibility is a property of the (question, evaluator) pair, not of the question alone.**
 
 ## 4. Partial evidence (secondary)
 
@@ -114,7 +114,7 @@ Spearman with the "contains" outcome; page-bootstrap CIs. Only features whose CI
 | numeric | 14 | **0.03** | 0.03 | 0.94 | 0.00 |
 
 - **The pattern is the reverse of conflict evidence.**
-  - With the answer removed, readers almost always abstain on numeric and date questions.
+  - With the answer removed, evaluators almost always abstain on numeric and date questions.
   - Gold has digits: ρ = −0.36 (−0.50, −0.21). Numbers in the passage: ρ = −0.26 (−0.40, −0.10).
   - They are misled mainly on descriptive ("other") and location questions, where the remaining text offers a
     plausible substitute.
@@ -123,7 +123,7 @@ Spearman with the "contains" outcome; page-bootstrap CIs. Only features whose CI
   - Between-question share: 0.85–0.90.
   - Question model: Spearman 0.13 / 0.29, R² ≤ 0.
   - Candidate model AUC: 0.48 / 0.68, on few comparable pairs (96 / 208).
-- **Cross-reader question-level Spearman is 0.50–0.64.** Partial susceptibility is more reader-independent than
+- **Cross-evaluator question-level Spearman is 0.50–0.64.** Partial susceptibility is more evaluator-independent than
   conflict susceptibility.
 
 ## 5. Conclusions
@@ -134,11 +134,11 @@ Spearman with the "contains" outcome; page-bootstrap CIs. Only features whose CI
    - Candidate features add nothing measurable within a group.
 2. **Answer type works in opposite directions for the two operators.** Numbers and dates are where conflict evidence
    misleads and where partial evidence does not.
-3. **For conflict evidence, susceptibility is reader-specific even at the question level.** A benchmark or reward
-   that ranks questions by one reader will not transfer to others.
+3. **For conflict evidence, susceptibility is evaluator-specific even at the question level.** A benchmark or reward
+   that ranks questions by one evaluator will not transfer to others.
 4. **Prior knowledge was tested afterwards with the neutral closed-book probe (D090; `CLOSED_BOOK_PLAN.md` §6).** On
-   C, no reader meets the pre-specified criterion (≥ 15 pp more resistance when the reader knows the answer, CI > 0);
-   on V, Kimi and Mistral do. Knowledge is at most a modest, reader-dependent factor. Even for unknown answers, conflict
+   C, no evaluator meets the pre-specified criterion (≥ 15 pp more resistance when the evaluator knows the answer, CI > 0);
+   on V, Kimi and Mistral do. Knowledge is at most a modest, evaluator-dependent factor. Even for unknown answers, conflict
    outcomes are dominated by position and confusion rather than content. For partial evidence, knowledge explains most
    "correct without support" reads.
 

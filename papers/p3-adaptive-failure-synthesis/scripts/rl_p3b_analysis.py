@@ -3,7 +3,7 @@
 Runs locally on CPU (venv with torch + sentence-transformers, device fixed to "cpu"; local GPUs are
 never used). Protocol: docs/rl/RL_P3B_PROTOCOL.md (pre-registered).
 
-    python scripts/rl_p3b_analysis.py heldout --model base      # PAID (held-out judges / reader)
+    python scripts/rl_p3b_analysis.py heldout --model base      # PAID (held-out judges / evaluator)
     python scripts/rl_p3b_analysis.py heldout --model grpo
     python scripts/rl_p3b_analysis.py analyse                   # offline: arms, stats, costs, figures
 
@@ -40,7 +40,7 @@ from ragfailbench.budget import PhaseLedgers  # noqa: E402
 LEDGERS = PhaseLedgers(HERE / "data")    # frozen cost_ledger.jsonl + data/ledger/<phase>.jsonl (D079)
 LEDGER = LEDGERS.write_path("RL-P3b")
 PRICES = HERE / "configs" / "bedrock_prices_us-east-1_2026-12-06.json"
-HELD_OUT_JUDGES, HELD_OUT_READER = ["mistral-large-3", "glm-4.7"], "llama"
+HELD_OUT_JUDGES, HELD_OUT_EVALUATOR = ["mistral-large-3", "glm-4.7"], "llama"
 HELD_OUT_DENSE = ("BAAI/bge-base-en-v1.5", "Represent this sentence for searching relevant passages: ")
 HELD_OUT_CROSS = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 CAPS = {"phase:RL-P3b": 10.0}
@@ -109,7 +109,7 @@ def cmd_heldout(a) -> None:
     from ragfailbench.config import LLMConfig
     from ragfailbench.generation.llm_client import LLMClient
     from ragfailbench.rl.verify_batch import VerdictCache, VerificationService, VerifyRequest
-    from training.reward_bridge import judge_steps, make_reader_effect
+    from training.reward_bridge import judge_steps, make_evaluator_effect
 
     pr = prompts()
     rows = load(D / f"scored_{a.model}" / f"{a.model}_scored.jsonl")
@@ -123,7 +123,7 @@ def cmd_heldout(a) -> None:
         return c
     cache = VerdictCache(D / "heldout_verdict_cache.jsonl")
     svc = {op: VerificationService(make, steps, cache=cache, max_workers=8) for op, steps in judge_steps(HELD_OUT_JUDGES).items()}
-    reader = make_reader_effect(make, HELD_OUT_READER)
+    evaluator = make_evaluator_effect(make, HELD_OUT_EVALUATOR)
     rcache_path = D / "heldout_reader_cache.jsonl"
     rcache = {json.loads(l)["key"]: json.loads(l)["effect"] for l in rcache_path.read_text().splitlines()} \
         if rcache_path.exists() else {}
@@ -145,7 +145,7 @@ def cmd_heldout(a) -> None:
         for v in svc[op].verify(rq):
             verdict[int(v.key)] = v.status
     hv_idx = [i for i in meta if meta[i][2] and verdict.get(i) == "pass"]
-    # behavioural effects: retrievers (CPU, sequential) and reader (Bedrock, cached, parallel)
+    # behavioural effects: retrievers (CPU, sequential) and evaluator (Bedrock, cached, parallel)
     eff = {}
     for i in hv_idx:
         s, out, _ = meta[i]
@@ -155,10 +155,10 @@ def cmd_heldout(a) -> None:
 
     def read(i):
         s, out, _ = meta[i]
-        k = _key(HELD_OUT_READER, s.operator, s.passage, s.question, out["passage"], out.get("alternate", ""))
+        k = _key(HELD_OUT_EVALUATOR, s.operator, s.passage, s.question, out["passage"], out.get("alternate", ""))
         if k in rcache:
             return i, rcache[k]
-        e = reader(s, out)
+        e = evaluator(s, out)
         if e is not None:
             with lock, rcache_path.open("a") as f:
                 rcache[k] = e
@@ -190,7 +190,7 @@ def cmd_heldout(a) -> None:
     (D / "heldout" / f"{a.model}.jsonl").write_text("".join(json.dumps(x) + "\n" for x in res))
     print(json.dumps({"model": a.model, "candidates": len(res), "heldout_valid": sum(x["heldout_valid"] for x in res),
                       "ve": sum(x["ve"] for x in res), "unavailable": sum(x["heldout_unavailable"] for x in res),
-                      "reader_calls": reader.calls, "reader_failures": reader.failures}, indent=1))
+                      "reader_calls": evaluator.calls, "reader_failures": evaluator.failures}, indent=1))
 
 
 # ------------------------------------------------------------------ best-of-N (selection: training reward only)

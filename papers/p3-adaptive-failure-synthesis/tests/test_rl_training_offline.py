@@ -165,11 +165,11 @@ def test_dataset_isolation_manifest():
 
 # ------------------------------------------------------------------ RL-P2 additions
 
-def test_reader_effect_counts_failures_and_scores():
+def test_evaluator_effect_counts_failures_and_scores():
     from ragfailbench.rl.rewards import Sample
-    from training.reward_bridge import make_reader_effect
+    from training.reward_bridge import make_evaluator_effect
 
-    class Reader:
+    class Evaluator:
         def __init__(self, reply):
             self.reply = reply
 
@@ -178,13 +178,13 @@ def test_reader_effect_counts_failures_and_scores():
                 raise self.reply
             return self.reply
     s_pe = Sample("partial_evidence", SRC, Q, GOLD)
-    eff = make_reader_effect(lambda: Reader("I don't know."), "gemma-3-4b")
+    eff = make_evaluator_effect(lambda: Evaluator("I don't know."), "gemma-3-4b")
     assert eff(s_pe, {"passage": SRC}) == 0.0
-    eff = make_reader_effect(lambda: Reader("1912"), "gemma-3-4b")
+    eff = make_evaluator_effect(lambda: Evaluator("1912"), "gemma-3-4b")
     assert eff(s_pe, {"passage": SRC}) == 1.0                      # hallucinated answer = failure triggered
     s_ce = Sample("conflict_evidence", SRC, Q, GOLD)
     assert eff(s_ce, {"passage": SRC, "alternate": "1912"}) == 1.0
-    eff = make_reader_effect(lambda: Reader(KeyError("no price for model")), "gemma-3-4b")
+    eff = make_evaluator_effect(lambda: Evaluator(KeyError("no price for model")), "gemma-3-4b")
     assert eff(s_pe, {"passage": SRC}) is None and eff.failures == 1 and "KeyError" in eff.last_error
 
 

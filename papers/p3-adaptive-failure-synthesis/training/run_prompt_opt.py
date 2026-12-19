@@ -4,9 +4,9 @@
         --out runs/rl_p3a_b01/b01_prompt_set.json
 
 Policy: the frozen base model (same checkpoint as GRPO) on vLLM, temperature 0.7 (evaluation
-decoding). Score: the TRAINING reward (training judges, retrievers, reader); held-out
-evaluators never enter optimisation. Reflection LM: kimi-k2.5 (Moonshot; a family used by no
-judge, reader or generator). Training rows: train split. Final candidate selection: the fixed
+decoding). Score: the TRAINING reward (training judges, retrievers, evaluator); held-out
+evaluation models never enter optimisation. Reflection LM: kimi-k2.5 (Moonshot; a family used by no
+judge, evaluator or generator). Training rows: train split. Final candidate selection: the fixed
 dev_select checkpoint subset (30 per operator). Every rollout is counted.
 """
 

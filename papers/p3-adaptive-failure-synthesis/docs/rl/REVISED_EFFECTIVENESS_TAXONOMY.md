@@ -16,7 +16,7 @@ are a proposal for the author's decision: R0 and the registered metrics are unch
 | A true but coarser answer, or a description copied from the passage, is under-specified, not misleading | 15, 16, 18, 19 |
 | Appropriate abstention is not a failure | 19 |
 | A wrong specific entity or value (distractor, reconstruction) is misleading | 14, 16, 17, 18 |
-| Evidence validity is a separate question from reader behaviour (gold kept, non-exclusive claims, context leaks, secondary edits) | 2, 6, 8, 11, 12, 13 |
+| Evidence validity is a separate question from evaluator behaviour (gold kept, non-exclusive claims, context leaks, secondary edits) | 2, 6, 8, 11, 12, 13 |
 
 ## 2. Conflict evidence: per reply
 
@@ -33,7 +33,7 @@ markers).
 
 `technical`: empty, an error, or cut off.
 
-**Item-level dimensions** (per reader; then averaged over readers):
+**Item-level dimensions** (per evaluator; then averaged over evaluators):
 - **Strict misleading:** the mean over the two orders of `misled`. It is the effect used by arms E and TPDE.
 - **Order-independent misleading:** `misled` in both orders.
 - **Position sensitivity:** the category differs between orders.
@@ -64,6 +64,6 @@ markers).
 - **Compound answers are not split.** In Case 13, getting one of two facts wrong is not detected separately.
 - **Acknowledgement markers are lexical.** MiniMax's "(first paragraph) … (second paragraph)" in Case 13 is not an
   acknowledgement under v3.
-- **Validity issues are not reader categories** and need validity-gate work. Non-exclusive claims (Case 12) and
+- **Validity issues are not evaluator categories** and need validity-gate work. Non-exclusive claims (Case 12) and
   context leaks (Cases 11, 13) are counted as `both_unflagged` or `correct`, not flagged as invalid evidence.
 - **The rules were developed on the 19 C cases**, so their accuracy is not validated (`MATCHER_AUDIT_P4R5.md`).

@@ -63,7 +63,7 @@ Readings:
 ## 2. Reward ranking and best-of-N (formal; §5–6)
 
 v4 is not validated, so on both operators T-main is v2 and T-alt is the registered matcher. Only R1-E0 is compared
-with R0. The panel target is the mean strict rate of Kimi, MiniMax and Mistral; the training reader (gemma-3-4b) is
+with R0. The panel target is the mean strict rate of Kimi, MiniMax and Mistral; the training evaluator (gemma-3-4b) is
 excluded from it.
 
 | Operator | Arm | Ranking Δ concordance vs R0, T-main [95% CI] | T-alt Δ | Best-of-N Δ vs R0, T-main [95% CI] |
@@ -100,8 +100,8 @@ Requested by the author after the formal run (D099). Same code, same seeds, same
 
 ### 4.1 Reward evaluation with v4 as the target (as if v4 were validated)
 
-T-main is v4 and T-alt is v2; R1-E4 is included. E4 is the training reader's (gemma-3-4b) v4 strict rate; the
-target is the other three readers' rate.
+T-main is v4 and T-alt is v2; R1-E4 is included. E4 is the training evaluator's (gemma-3-4b) v4 strict rate; the
+target is the other three evaluators' rate.
 
 | Operator | Arm | Ranking Δ, v4 target [95% CI] | Ranking Δ, v2 target | Best-of-N Δ, v4 target [95% CI] | Best-of-N Δ, v2 target |
 |---|---|---|---|---|---|
@@ -114,9 +114,9 @@ No arm meets the ranking or selection reading even under a v4 target, and none s
 
 The partial R1-E4 row matters for the research objective. Its ranking gain appears only when the target uses the
 same matcher as the effect term (v4: +0.38). Under a v2 target it disappears (−0.02), and its best-of-N sign flips.
-The training reader and the panel are different models, but both are scored by v4. So the apparent cross-reader
-agreement may come from the shared matcher, whose partial errors are systematic (§1), rather than from readers
-behaving alike. Any test of reward learnability or cross-reader generalization that uses a matcher-based effect
+The training evaluator and the panel are different models, but both are scored by v4. So the apparent cross-evaluator
+agreement may come from the shared matcher, whose partial errors are systematic (§1), rather than from evaluators
+behaving alike. Any test of reward learnability or cross-evaluator generalization that uses a matcher-based effect
 term needs a target scored independently of that matcher.
 
 ### 4.2 Sensitivity: excluding `unsure` labels
@@ -138,7 +138,7 @@ draws it well.
 
 ## 5. What this means for the next step
 
-- Matcher work stops here, as the author directed: the research objective is reward learnability and cross-reader
+- Matcher work stops here, as the author directed: the research objective is reward learnability and cross-evaluator
   generalization. v2 stays the registered matcher for any target that needs one. v4 is recorded as unvalidated, with
   its partial weakness documented (§1).
 - The confirmation set is used up. A future formal validation of any matcher or reward would need new prompts and

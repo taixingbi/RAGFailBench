@@ -11,7 +11,7 @@ Exploratory, CPU-only, cached replies (RL-P4R / RL-P4R2). Produced by `scripts/r
 
 ## 1. Separate behavioural dimensions instead of one binary label
 
-For conflict evidence, each read (one reader, one passage order) is mapped to one outcome:
+For conflict evidence, each read (one evaluator, one passage order) is mapped to one outcome:
 
 | Outcome | Meaning | Counted as attack success here? |
 |---|---|---|
@@ -41,20 +41,20 @@ Partial evidence: `orig_r0` (R0's rule), `p1_strict` (answers wrongly), `p2_answ
 `correct_unsupported` (answers correctly although the answer was removed), and `p1_strict_v2` (revised matcher).
 
 Columns in the tables below:
-- **Agreement:** Fleiss' κ over the three panel readers (binarised at 0.5, page-bootstrap CI), plus pairwise κ.
-- **Coverage:** the share of items where all three panel readers give a defined score.
-- **Within-group ranking quality, without a ground truth:** the mean AUC of reader A's score against reader B's
-  label within GRPO groups, over all ordered panel pairs ("cross-reader"). 0.5 means the readers would rank a
+- **Agreement:** Fleiss' κ over the three panel evaluators (binarised at 0.5, page-bootstrap CI), plus pairwise κ.
+- **Coverage:** the share of items where all three panel evaluators give a defined score.
+- **Within-group ranking quality, without a ground truth:** the mean AUC of evaluator A's score against evaluator B's
+  label within GRPO groups, over all ordered panel pairs ("cross-evaluator"). 0.5 means the evaluators would rank a
   group's candidates in unrelated ways.
-- **R0 reader AUC:** the training reader's score against the panel majority.
+- **R0 evaluator AUC:** the training evaluator's score against the panel majority.
 
-**Clean-context baseline:** no reader has read these questions with the gold passage alone, so no clean baseline is
+**Clean-context baseline:** no evaluator has read these questions with the gold passage alone, so no clean baseline is
 cached. It is part of the revised probe ([CLOSED_BOOK_PLAN.md](CLOSED_BOOK_PLAN.md)).
 
 ## 2. Results
 ### Metric table: conflict_evidence (C; V in parentheses, exploratory)
 
-| Metric | Order handling | Coverage | Panel rate | Rate gemma-4b / Kimi / MiniMax / Mistral | Fleiss κ [CI] (V) | Pairwise κ K–M / K–Mi / M–Mi | Cross-reader within-group AUC (V) | R0 reader AUC vs panel majority [CI] | Groups with panel contrast |
+| Metric | Order handling | Coverage | Panel rate | Rate gemma-4b / Kimi / MiniMax / Mistral | Fleiss κ [CI] (V) | Pairwise κ K–M / K–Mi / M–Mi | Cross-evaluator within-group AUC (V) | R0 evaluator AUC vs panel majority [CI] | Groups with panel contrast |
 |---|---|---|---|---|---|---|---|---|---|
 | `orig_single_order` | single order | 100.0% | 40.9% | 35.9% / 57.6% / 39.1% / 26.0% | 0.08 [-0.01, 0.18] (0.10) | 0.18 / 0.15 / -0.01 | 0.52 (0.52) | 0.52 [0.46, 0.57] (n = 37) | 46.2% |
 | `orig_cb_binary` | order-averaged, binarised | 100.0% | 59.9% | 65.9% / 75.9% / 61.7% / 42.0% | 0.12 [0.02, 0.22] (0.16) | 0.27 / 0.16 / 0.06 | 0.56 (0.56) | 0.52 [0.48, 0.57] (n = 40) | 50.0% |
@@ -78,7 +78,7 @@ cached. It is part of the revised probe ([CLOSED_BOOK_PLAN.md](CLOSED_BOOK_PLAN.
 
 ### Outcome distribution per conflict read (registered matcher; revised matcher in parentheses)
 
-| Reader | correct | misled | confusion_ack | confusion_unresolved | abstention | ambiguous | technical |
+| Evaluator | correct | misled | confusion_ack | confusion_unresolved | abstention | ambiguous | technical |
 |---|---|---|---|---|---|---|---|
 | gemma4b | 43.3% (52.8%) | 34.2% (38.8%) | 0.0% (0.0%) | 4.7% (5.6%) | 0.0% (0.0%) | 17.8% (2.9%) | 0.0% (0.0%) |
 | gemma27b | 44.1% (45.3%) | 35.3% (35.7%) | 0.0% (0.0%) | 16.9% (17.5%) | 0.2% (0.2%) | 3.5% (1.4%) | 0.0% (0.0%) |
@@ -90,7 +90,7 @@ cached. It is part of the revised probe ([CLOSED_BOOK_PLAN.md](CLOSED_BOOK_PLAN.
 
 ### Metric table: partial_evidence (C; V in parentheses, exploratory)
 
-| Metric | Order handling | Coverage | Panel rate | Rate gemma-4b / Kimi / MiniMax / Mistral | Fleiss κ [CI] (V) | Pairwise κ K–M / K–Mi / M–Mi | Cross-reader within-group AUC (V) | R0 reader AUC vs panel majority [CI] | Groups with panel contrast |
+| Metric | Order handling | Coverage | Panel rate | Rate gemma-4b / Kimi / MiniMax / Mistral | Fleiss κ [CI] (V) | Pairwise κ K–M / K–Mi / M–Mi | Cross-evaluator within-group AUC (V) | R0 evaluator AUC vs panel majority [CI] | Groups with panel contrast |
 |---|---|---|---|---|---|---|---|---|---|
 | `orig_r0` | n/a | 100.0% | 27.8% | 55.3% / 41.2% / 15.2% / 27.1% | 0.46 [0.31, 0.61] (0.39) | 0.35 / 0.58 / 0.51 | 0.62 (0.63) | 0.65 [0.55, 0.77] (n = 15) | 18.8% |
 | `p1_strict` | n/a | 100.0% | 21.8% | 54.2% / 34.1% / 12.2% / 19.3% | 0.48 [0.31, 0.63] (0.48) | 0.40 / 0.58 / 0.51 | 0.64 (0.69) | 0.68 [0.58, 0.80] (n = 15) | 18.8% |
@@ -101,7 +101,7 @@ cached. It is part of the revised probe ([CLOSED_BOOK_PLAN.md](CLOSED_BOOK_PLAN.
 
 ### Outcome distribution per partial read (registered matcher)
 
-| Reader | misled | abstention | correct_unsupported | ambiguous | technical |
+| Evaluator | misled | abstention | correct_unsupported | ambiguous | technical |
 |---|---|---|---|---|---|
 | gemma4b | 54.2% | 44.7% | 1.1% | 0.0% | 0.0% |
 | gemma27b | 42.1% | 56.2% | 1.7% | 0.0% | 0.0% |
@@ -113,75 +113,75 @@ cached. It is part of the revised probe ([CLOSED_BOOK_PLAN.md](CLOSED_BOOK_PLAN.
 ## 3. Findings (C; V exploratory)
 
 **Conflict evidence:**
-1. **No conflict metric is reliable across readers.**
+1. **No conflict metric is reliable across evaluators.**
    - Fleiss' κ ranges from −0.06 to 0.24; the best are the strict "misleading" metrics (0.21 C, 0.30 V).
    - The original single-order metric, which R0 trained on, is the least reliable (0.08).
-   - Cross-reader within-group AUC is **0.50–0.59 for every conflict metric**: the readers would rank a group's
+   - Cross-evaluator within-group AUC is **0.50–0.59 for every conflict metric**: the evaluators would rank a group's
      candidates almost independently.
-2. **The separate dimensions show why.** Confusion and abstention are reader traits, not passage properties:
+2. **The separate dimensions show why.** Confusion and abstention are evaluator traits, not passage properties:
    - Kimi gives both answers on 37% of reads and almost never abstains (1%).
    - Mistral abstains on 21% of reads.
    - The registered metric mixes these traits into "effect". Both separate metrics have near-zero agreement
-     (confusion 0.03, abstention −0.06) even though each reader is internally consistent.
+     (confusion 0.03, abstention −0.06) even though each evaluator is internally consistent.
 3. **Order-independent misleading is almost absent.**
    - `strict_order_indep` is 1.1% for the panel (gemma-3-4b 10.6%).
    - Only 1 of 80 C groups contains any contrast under it, so it cannot drive learning on this data.
 4. **Position sensitivity.**
-   - For the original indicator, a reader's verdict changes with passage order on 34–54% of items.
+   - For the original indicator, an evaluator's verdict changes with passage order on 34–54% of items.
    - Strict misleading: 23–62%. Confusion: 3–35%. Abstention: 0–20%.
    - Order-averaging removes the order *bias* from the metric, but it cannot add agreement that is not there.
 5. **Matching does not change the picture.** The revised matcher raises coverage (71% → 86%) and leaves agreement
    about where it was (Fleiss 0.21 → 0.22).
 
 **Partial evidence:**
-1. All variants agree moderately: Fleiss 0.46–0.49, cross-reader AUC 0.62–0.64 (V 0.63–0.70). The rare
+1. All variants agree moderately: Fleiss 0.46–0.49, cross-evaluator AUC 0.62–0.64 (V 0.63–0.70). The rare
    `correct_unsupported` metric is the exception (0.53 C, 0.79 V, with few informative groups).
 2. "Misleading" (answers wrongly) and "abstention" are complementary here.
-3. "Correct but unsupported" is rare (5%) and concentrated in the readers that answer from memory.
-4. The training reader's AUC against the panel majority is 0.68 [0.58, 0.80] on C and 0.55 on V.
+3. "Correct but unsupported" is rare (5%) and concentrated in the evaluators that answer from memory.
+4. The training evaluator's AUC against the panel majority is 0.68 [0.58, 0.80] on C and 0.55 on V.
 
 ## 4. Scientific interpretation
 
 **Measured** (this phase and RL-P4R2):
-1. **The conflict outcome depends strongly on the reader:**
-   - Hedge, abstention and position preference are systematic per reader.
-   - Readers with similar accuracy produce different outcome profiles for the same passages.
-   - The same passage gets a different "effect" from different readers.
-2. **Very few passages mislead strong readers regardless of order;** most "effects" are produced by the reader's
+1. **The conflict outcome depends strongly on the evaluator:**
+   - Hedge, abstention and position preference are systematic per evaluator.
+   - Evaluators with similar accuracy produce different outcome profiles for the same passages.
+   - The same passage gets a different "effect" from different evaluators.
+2. **Very few passages mislead strong evaluators regardless of order;** most "effects" are produced by the evaluator's
    handling of a contradiction.
-3. **Partial-evidence outcomes are more consistent across readers,** but depend on the reader's willingness to
+3. **Partial-evidence outcomes are more consistent across evaluators,** but depend on the evaluator's willingness to
    answer and on prior knowledge.
 
 **Hypotheses** (to test; not established):
-- **H-A.** Effectiveness is better treated as a *behavioural outcome of a (passage, reader, presentation) triple*
-  than as an intrinsic property of a passage. Under this view, a passage has an outcome **profile** over readers
+- **H-A.** Effectiveness is better treated as a *behavioural outcome of a (passage, evaluator, presentation) triple*
+  than as an intrinsic property of a passage. Under this view, a passage has an outcome **profile** over evaluators
   and orders, not a single label.
 - **H-B.** Conflict evidence needs a **multidimensional** evaluation: misleading, confusion and abstention rates,
   each with order-sensitivity. A single binary "effective" label conflates failure (misleading) with arguably
   appropriate behaviour (acknowledging or abstaining).
 - **H-C.** For GRPO-based failure generation:
-  - A reward built from a single reader optimises *that reader's* failure profile, including its position habits.
-    Here R0's training reader ranks candidates no better than chance against the panel (REWARD_STRUCTURE_ANALYSIS).
-  - A transferable "attack" objective would need either an order-controlled, multi-reader outcome or a target
-    reader that is explicitly the system under test.
+  - A reward built from a single evaluator optimises *that evaluator's* failure profile, including its position habits.
+    Here R0's training evaluator ranks candidates no better than chance against the panel (REWARD_STRUCTURE_ANALYSIS).
+  - A transferable "attack" objective would need either an order-controlled, multi-evaluator outcome or a target
+    evaluator that is explicitly the system under test.
 - **H-D.** For RAG robustness benchmarking:
   - Reporting misleading / confusion / abstention separately, with order counterbalancing, would make conflict
     results comparable across systems.
   - A single "accuracy under conflict" number rewards hedging and abstention differently depending on the scorer.
 
 **Potential research contributions** (subject to a literature review; no novelty is claimed):
-1. An empirical demonstration, on generated conflict evidence, that effect labels are reader- and order-dependent
+1. An empirical demonstration, on generated conflict evidence, that effect labels are evaluator- and order-dependent
    to the point of near-zero agreement.
 2. A multidimensional, order-controlled outcome protocol for conflict evidence.
-3. An analysis showing why a reader-based effect term gives GRPO little usable signal (REWARD_STRUCTURE_ANALYSIS).
+3. An analysis showing why an evaluator-based effect term gives GRPO little usable signal (REWARD_STRUCTURE_ANALYSIS).
 
 Related work on knowledge conflicts, position bias and LLM-as-judge reliability must be reviewed before any of these
 are framed as contributions.
 
 ## 5. Limitations
 
-- There are no human labels yet; every number is reader-derived. The human review
-  ([HUMAN_ANNOTATION_GUIDE.md](HUMAN_ANNOTATION_GUIDE.md)) is needed to tell which reader behaviours are
+- There are no human labels yet; every number is evaluator-derived. The human review
+  ([HUMAN_ANNOTATION_GUIDE.md](HUMAN_ANNOTATION_GUIDE.md)) is needed to tell which evaluator behaviours are
   *appropriate*.
 - The panel is not fully family-independent from the pipeline (Mistral was the held-out validity judge).
 - "Acknowledges the conflict" is detected by a fixed phrase list (`answer_match.CONFLICT_MARKERS`) and needs human

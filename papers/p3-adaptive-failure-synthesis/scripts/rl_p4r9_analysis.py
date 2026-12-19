@@ -5,12 +5,12 @@
     python scripts/rl_p4r9_analysis.py stage2          # -> reports/rl_p4r9/stage2_analysis.json, final outcome
 
 Rules: docs/rl/RL_P4R9_PROTOCOL.md (frozen before generation, D102). Selectors, best-of-N enumeration, the strategy
-classifier, the reader-agreed-pair rule, the page bootstrap and the targets are RL-P4R8's (``rl_p4r8_analysis``),
+classifier, the evaluator-agreed-pair rule, the page bootstrap and the targets are RL-P4R8's (``rl_p4r8_analysis``),
 unchanged. No matcher, reward or threshold is changed here.
 
 Primary endpoint: ΔXR2 = arm − A0 (paired by question) of the held-out selection gain at N = all 8 candidates. XR2:
-two panel readers select a valid candidate, the third panel reader's reply scores it (averaged over the 3 splits),
-minus a random valid pick scored the same way. Selection and evaluation therefore never share a reader observation.
+two panel evaluators select a valid candidate, the third panel evaluator's reply scores it (averaged over the 3 splits),
+minus a random valid pick scored the same way. Selection and evaluation therefore never share an evaluator observation.
 Target v2 (partial: strict = 'incorrect'; abstention is never a failure); registered and v4 are sensitivity columns.
 """
 from __future__ import annotations
@@ -55,13 +55,13 @@ def load_arm(stage: str, arm: str) -> dict:
 
     items = D.jl(D.D / f"items_{stage}_{arm}.jsonl")
     groups = D.jl(D.D / f"groups_{stage}_{arm}.jsonl")
-    readers = (A.TRAIN, *A.PANEL)
-    reps = M3.replies_for(items, names=RUN.READERS)
+    evaluators = (A.TRAIN, *A.PANEL)
+    reps = M3.replies_for(items, names=RUN.EVALUATORS)
     meta = DV._prompt_meta()
     by_group = defaultdict(list)
     for it in items:
         by_group[it["group_id"]].append(it)
-    cand = {it["item_id"]: A.candidate(it, by_group[it["group_id"]], reps, readers, meta) for it in items}
+    cand = {it["item_id"]: A.candidate(it, by_group[it["group_id"]], reps, evaluators, meta) for it in items}
     prompts = {r["prompt_id"]: r for r in D.stage_prompts(stage)}
     parsed = defaultdict(list)
     for r in D.jl(RUN.SCORED / f"{stage}_{arm}" / "scored.jsonl"):
@@ -73,7 +73,7 @@ def load_arm(stage: str, arm: str) -> dict:
                              "gold_answer": m["gold_answer"], "question": m["question"]}, m.get("supporting_sentence"))
         parsed[f"{stage}_{arm}_{r['prompt_id']}"].append(st)
     return {"name": f"{stage}_{arm}", "items": {it["item_id"]: it for it in items}, "groups": groups, "cand": cand,
-            "readers": readers, "parsed": dict(parsed)}
+            "readers": evaluators, "parsed": dict(parsed)}
 
 
 # ------------------------------------------------------------------ per question

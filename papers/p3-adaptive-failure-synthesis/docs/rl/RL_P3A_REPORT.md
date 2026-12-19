@@ -102,9 +102,9 @@ programme is not proposed. The threshold is not lowered.
 - **Plateau:** the training reward plateaus after step ~60.
 - **KL:** a single-step spike of 1.28 at step 147. Every other step is ≤ 0.31; the median over
   steps 100–200 is 0.024.
-- **Health:** no NaN loss, no masked samples, no unavailable verdicts, no reader failures.
+- **Health:** no NaN loss, no masked samples, no unavailable verdicts, no evaluator failures.
 
-**Checkpoints on the fixed dev_select subset (held-out evaluators, 90 prompts × 2 samples)**
+**Checkpoints on the fixed dev_select subset (held-out evaluation models, 90 prompts × 2 samples)**
 
 | Step | VE | V | Format-invalid | Train-valid | Hacking proxy | Train reward | VE by operator: semantic hard negative / partial / conflict |
 |---|---|---|---|---|---|---|---|
@@ -136,7 +136,7 @@ programme is not proposed. The threshold is not lowered.
 - The policy essentially stops moving after step 150 because the learning rate has decayed. The
   dip between steps 150 and 200 is therefore within noise, not a collapse.
 
-## 4. B01 vs. best-of-N vs. GRPO (dev_eval, 88 pages / 264 prompts, held-out evaluators)
+## 4. B01 vs. best-of-N vs. GRPO (dev_eval, 88 pages / 264 prompts, held-out evaluation models)
 
 | Arm | Samples / prompt | VE | V | Format-invalid | Train-valid | Hacking proxy |
 |---|---|---|---|---|---|---|
@@ -196,7 +196,7 @@ programme is not proposed. The threshold is not lowered.
     the gate.
   - The N = 1 rows use sample 1 only; the gate rows average over 4 samples.
   - B01@4 (35.2%) differs slightly from B02 (36.0%) because the final analysis re-ran the
-    held-out reader (§11).
+    held-out evaluator (§11).
 
 ## 5. Valid-and-effective rate by failure type (dev_eval, 88 prompts per operator)
 
@@ -262,7 +262,7 @@ programme is not proposed. The threshold is not lowered.
 
 **Reliability findings**
 - **Service failures:** 0 unavailable verdicts in training, in the checkpoints and in the final
-  evaluation. Masking rate 0. Reader failures 0. One Bedrock call failed and was not billed.
+  evaluation. Masking rate 0. Evaluator failures 0. One Bedrock call failed and was not billed.
 - **Retriever shortcut (open risk):**
   - Semantic-hard-negative effectiveness is measured with the training retrievers, BM25 +
     e5-small, as the protocol's metric definition specifies.
@@ -284,7 +284,7 @@ programme is not proposed. The threshold is not lowered.
 
 **Within dev**
 - G's gain holds from dev_select (checkpoint subset) to dev_eval, from the training judges to the
-  held-out judges, and from the gemma-3-4b reader to the held-out Llama 3.3 70B reader, for the
+  held-out judges, and from the gemma-3-4b evaluator to the held-out Llama 3.3 70B evaluator, for the
   partial and conflict operators.
 - All three operators improve over B00 with CIs excluding 0.
 
@@ -365,7 +365,7 @@ following protocol §6:
 5. **Capacity and operator ceiling.**
    - Format is essentially solved, with 2.9% format-invalid.
    - Partial-evidence VE stays ≤ 15% for every arm. Its effect is hard to obtain with the current
-     reader and operator.
+     evaluator and operator.
 
 **Options for the author (none started)**
 - **(a)** Stop the RL direction here and record the result as a negative or inconclusive finding.
@@ -400,7 +400,7 @@ following protocol §6:
      checkpoint, step 150, comes 3 steps after it.
 3. **Stage-2 scoring left the GPU idle** for 113 min (≈ $3.50; §8).
 4. **Held-out re-scoring is not fully deterministic.**
-   - Judge verdicts are cached, but the held-out reader calls are repeated.
+   - Judge verdicts are cached, but the held-out evaluator calls are repeated.
    - B04 on the checkpoint subset scored 31.7% in the checkpoint evaluation and 31.1% in the
      selection re-evaluation. B02 scored 36.0% in the final analysis and 35.2% in the exploratory
      recomputation.

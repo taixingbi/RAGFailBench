@@ -1,7 +1,7 @@
 # Paper 3 / RL-P4R: Offline Reward-Alignment Study (Report)
 
 Protocol: [RL_P4R_PROTOCOL.md](RL_P4R_PROTOCOL.md), frozen in `996506e` before any paid call. Decisions D080–D083.
-Raw outputs: `reports/rl_p4r/{calib_results,selection,results,diagnostics,phase1_audit}.json`; reader replies are
+Raw outputs: `reports/rl_p4r/{calib_results,selection,results,diagnostics,phase1_audit}.json`; evaluator replies are
 cached in `data/rl_p4r/replies/`.
 
 ## 0. Result
@@ -15,10 +15,10 @@ and O6 on V.
 
 - **Recommended configuration:** none. **R0 stays the reward.** No GRPO pilot is proposed, because protocol §9
   proposes one only if G-P4R-1 passes.
-- **Main finding:** the bottleneck is not the training reader's strength. On conflict items, two strong
-  reference readers do not agree with each other on whether a passage "worked" (κ 0.27–0.37). Every variant of
+- **Main finding:** the bottleneck is not the training evaluator's strength. On conflict items, two strong
+  reference evaluators do not agree with each other on whether a passage "worked" (κ 0.27–0.37). Every variant of
   the label tried (§6) leaves agreement low. The conflict-effect construct ("the reply contains the alternate
-  answer") is not a reliable target at present, so no reader can be validated against it.
+  answer") is not a reliable target at present, so no evaluator can be validated against it.
 - **Cost:** $4.57 of the $8 hard cap. Phase total RL-P4R $4.57; Paper 3 total $46.73.
 
 ## 1. What was run
@@ -26,8 +26,8 @@ and O6 on V.
 | | |
 |---|---|
 | Data | RL-P4a **training** rollouts (seeds 11, 22, 33). Page-disjoint C and V. 80 groups per operator per set (C: partial 461 items / 75 pages, conflict 507 / 75; V: 451 / 74, 472 / 72). No replication or sealed data |
-| Readers | Candidates gemma-3-4b (R0's reader), gemma-3-27b, Nemotron Super 3 120B, Nova Lite (64 tokens). References Kimi K2.5 (2048), MiniMax M2.5 (2048 → 4096, D081) |
-| Requests | 2,870 per reader (conflict items are read in both passage orders). 6 readers. 0 errors |
+| Evaluators | Candidates gemma-3-4b (R0's evaluator), gemma-3-27b, Nemotron Super 3 120B, Nova Lite (64 tokens). References Kimi K2.5 (2048), MiniMax M2.5 (2048 → 4096, D081) |
+| Requests | 2,870 per evaluator (conflict items are read in both passage orders). 6 evaluators. 0 errors |
 | Bedrock window | Gap 1 after P3.1 calibration day 1: 00:30–01:06 ET Tue Dec 8. P3.1 was notified at the start and the end |
 | Selection | C only. `selection.json` (selected_config = null) committed in `0c23b6f` before V was analysed |
 
@@ -44,7 +44,7 @@ and O6 on V.
 
 "x / y" means the result on C / on V. O1 is a property of the reference, so it fails for every row.
 
-## 3. Ablations (R0 + one change) and reader comparison
+## 3. Ablations (R0 + one change) and evaluator comparison
 
 Within-group effect AUC measures how well the configuration's effect ranks items inside a GRPO group, against
 the reference label. Δsel is the change in best-of-group reference effect vs. R0 (V, page-cluster bootstrap 95%
@@ -87,29 +87,29 @@ CI). κ is agreement with the reference.
   from about 0.0–0.15 to 0.20–0.31 and removes order dependence (O4), at about $0.016 per run. It does not
   change best-of-group selection.
 - **M3 and M4:** small and not distinguishable from 0.
-- **Stronger readers:**
+- **Stronger evaluators:**
   - On C partial, R2 and R1b looked clearly better than R0′. For R2: κ 0.76 vs. 0.57, AUC 0.84 vs. 0.68,
     Δsel +7.5 pp [1.3, 14.6].
   - That did **not** replicate on V: Δsel −1.3 pp, AUC not above R0′.
   - Their precision gains on partial do replicate (R1b +0.20 [0.08, 0.34], R2 +0.18 [0.04, 0.34] vs. R0), but
     on V O3's recall bar (≥ 0.85) is met only by R1b.
-  - On conflict, no reader exceeds AUC 0.62. None is credible while the reference itself is unreliable.
+  - On conflict, no evaluator exceeds AUC 0.62. None is credible while the reference itself is unreliable.
 
 ## 4. Per-failure-type summary
 
 | Operator | Reference κ C / V | R0 AUC_eff V | Best AUC_eff V | Note |
 |---|---|---|---|---|
 | Partial evidence | 0.40 / 0.45 | 0.77 | 0.82 (R0′) | Few informative groups (12 on V). The references disagree on base rate: Kimi positive on 25–34%, MiniMax on 12% |
-| Conflict evidence | 0.27 / 0.37 | 0.54 | 0.62 (R2) | Near chance for every reader. The references themselves are position-biased (Kimi effect 0.46 vs. 0.70, MiniMax 0.32 vs. 0.55 by order) |
-| Subtle hard negative | – | – | – | Not in scope: its effect comes from retrievers, not a reader (Phase 1 audit) |
+| Conflict evidence | 0.27 / 0.37 | 0.54 | 0.62 (R2) | Near chance for every evaluator. The references themselves are position-biased (Kimi effect 0.46 vs. 0.70, MiniMax 0.32 vs. 0.55 by order) |
+| Subtle hard negative | – | – | – | Not in scope: its effect comes from retrievers, not an evaluator (Phase 1 audit) |
 
 Phase 1 audit (`3a30b7d`): on RL-P4a training groups, validity explains 97–99% of within-group reward
-differences and the effect term 0.3–1.8%. RL-P4R does not change that picture, because no reader produces an
+differences and the effect term 0.3–1.8%. RL-P4R does not change that picture, because no evaluator produces an
 effect signal that is both reliable and validated.
 
 ## 5. Reward quality vs. cost (projected per 200-step run, 16 workers)
 
-| Config | USD / run | Reader s / step | Conflict AUC_eff V | Partial κ V | On frontier |
+| Config | USD / run | Evaluator s / step | Conflict AUC_eff V | Partial κ V | On frontier |
 |---|---|---|---|---|---|
 | R0 | 0.026 | 2.57 | 0.54 | 0.33 | ✓ (cheapest) |
 | R0′ | 0.042 | 2.57 | 0.59 | 0.34 | ✓ |
@@ -148,7 +148,7 @@ They are not used for selection or the gate.
 | Item | USD |
 |---|---|
 | Preflight (168 calls) | 0.018 |
-| Full run, 6 readers (2,870 requests each) | 2.787 |
+| Full run, 6 evaluators (2,870 requests each) | 2.787 |
 | MiniMax re-run at 4096 tokens (§7 escalation) | 1.764 |
 | **RL-P4R ledger total** (`data/ledger/RL-P4R.jsonl`, 19,547 calls, 9.22M tokens) | **4.569** |
 | Off-ledger: S3 download of RL-P4a training rollouts (≈ 20 MB) | ≈ 0.002 |
@@ -161,8 +161,8 @@ They are not used for selection or the gate.
 
 ## 8. Deviations
 
-1. **Joint cap enforcement (D081).** The runner first created one `BudgetGuard` per reader, so the $8 cap was
-   enforced per reader during the first full run. Spend was $2.81, and no cap was reached. It was fixed to one
+1. **Joint cap enforcement (D081).** The runner first created one `BudgetGuard` per evaluator, so the $8 cap was
+   enforced per evaluator during the first full run. Spend was $2.81, and no cap was reached. It was fixed to one
    shared guard before the re-run.
 2. **MiniMax truncation (D081).** 2.61% at 2048 tokens, above the 2% limit. The registered escalation was
    applied (full re-run at 4096), which left 2.33%. The protocol defines no further step. The pre-registered
@@ -173,20 +173,20 @@ They are not used for selection or the gate.
 
 - Every number is measured against an LLM reference that fails its own reliability bar, so differences between
   configurations are bounded by reference noise. There are no human labels.
-- Items come from RL-P4a training rollouts of one domain and one generator. The Llama 3.3 70B held-out reader
+- Items come from RL-P4a training rollouts of one domain and one generator. The Llama 3.3 70B held-out evaluator
   was deliberately excluded from the references, so R0's earlier held-out κ ≈ 0.48 (D076) is not re-measured
   here.
 - Partial evidence has few informative groups (12 on V), so its CIs are wide.
-- Reader replies at temperature 0 on Bedrock are not fully deterministic (D073). All analyses use one cache.
+- Evaluator replies at temperature 0 on Bedrock are not fully deterministic (D073). All analyses use one cache.
 
 ## 10. Recommendation and next step (proposal only; nothing started)
 
 - Keep **R0** for any RL-P4 training, and do not proceed to the §9 reward-variant pilot.
-- If reward alignment is pursued further, the next step is to fix the **label**, not the reader. A small
+- If reward alignment is pursued further, the next step is to fix the **label**, not the evaluator. A small
   human-annotated audit of conflict and partial items (about 100–150 items from C, no Bedrock) would show:
   - whether either reference, or the "contains alternate" construct itself, tracks human judgement;
   - whether a better-defined effect (for example "answers the alternate and not the gold", read in both
-    orders) is reliable before any reader is compared.
+    orders) is reliable before any evaluator is compared.
 - **M2 (counterbalancing)** is the one change that helped consistently and costs almost nothing. It is a
   candidate measurement fix for future evaluations, which should compare control and treatment under the same
   counterbalanced protocol. Adopting it in a training reward would need its own approval.

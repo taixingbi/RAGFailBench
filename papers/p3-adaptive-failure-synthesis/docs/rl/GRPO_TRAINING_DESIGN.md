@@ -23,7 +23,7 @@ are never modified; only LoRA adapters are trained.
    - deterministic checks;
    - batched Bedrock judge calls, only for completions that pass the deterministic checks;
    - retrieval scoring (local);
-   - reader call (Bedrock);
+   - evaluator call (Bedrock);
    - group-level diversity.
 
    Verifier outages are masked.

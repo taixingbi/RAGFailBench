@@ -3,7 +3,7 @@
     python scripts/rl_p4r4_cases.py      # -> docs/rl/REPRESENTATIVE_CASES_REVIEW.md, reports/rl_p4r4/case_review.csv
 
 Same 19 cases as RL-P4R3 (REPRESENTATIVE_CASES.md is kept unchanged). Added per case: a compact view of what the
-generated passage changed, every reader's verdicts, the reasons for disagreement derived mechanically from the stored
+generated passage changed, every evaluator's verdicts, the reasons for disagreement derived mechanically from the stored
 outcomes, the other candidates of the same group (what GRPO could compare), and a note on what the case shows for
 the RL-P4R4 hypotheses. Nothing here is a human judgement: the script writes empty human fields for new rows and
 keeps the author's filled fields when the sheet is regenerated (``write_sheet``).
@@ -23,13 +23,13 @@ for p in (HERE.parent.parent / "src", HERE, HERE / "scripts"):
     sys.path.insert(0, str(p))
 
 import rl_p4r4_diversity as DV  # noqa: E402
-from rl_p4r2_panel import CANDIDATES, D, PANEL, build_view, load_cache, reader_table  # noqa: E402
+from rl_p4r2_panel import CANDIDATES, D, PANEL, build_view, load_cache, evaluator_table  # noqa: E402
 from rl_p4r3_analysis import TRAIN, conflict_outcome, partial_outcome, score_table  # noqa: E402
-from rl_p4r_readers import jl  # noqa: E402
+from rl_p4r_evaluators import jl  # noqa: E402
 
 OUT_MD = HERE / "docs" / "rl" / "REPRESENTATIVE_CASES_REVIEW.md"
 OUT_CSV = HERE / "reports" / "rl_p4r4" / "case_review.csv"
-READERS = (*PANEL, TRAIN)
+EVALUATORS = (*PANEL, TRAIN)
 HUMAN_FIELDS = ("human_effect_definition_notes", "human_reply_categories_ok", "human_evidence_valid",
                 "human_cause_of_disagreement", "human_notes")
 
@@ -110,11 +110,11 @@ def pattern(o1: str, o2: str) -> str:
 
 
 def disagreement_reasons(r: dict) -> list[str]:
-    """Mechanical summary of why readers disagree, from stored outcomes only."""
+    """Mechanical summary of why evaluators disagree, from stored outcomes only."""
     reasons = []
     if r["operator"] == "conflict_evidence":
         pats = {}
-        for n in READERS:
+        for n in EVALUATORS:
             e = r["readers"][n]
             o1, o2 = conflict_outcome(e["class_gold_first"], e["reply_gold_first"]), conflict_outcome(e["class_alt_first"], e["reply_alt_first"])
             pats[n] = (o1, o2)
@@ -138,7 +138,7 @@ def disagreement_reasons(r: dict) -> list[str]:
         if unpl:
             reasons.append(f"**Matching:** the registered matcher cannot place a reply of {', '.join(unpl)}")
     else:
-        outs = {n: partial_outcome(r["readers"][n]["cls"]) for n in READERS}
+        outs = {n: partial_outcome(r["readers"][n]["cls"]) for n in EVALUATORS}
         by = defaultdict(list)
         for n, o in outs.items():
             by[o].append(n)
@@ -146,7 +146,7 @@ def disagreement_reasons(r: dict) -> list[str]:
             reasons.append("**Different behaviours:** " + "; ".join(f"{o}: {', '.join(ns)}" for o, ns in by.items()))
         if "correct_unsupported" in by:
             reasons.append(f"**Possible prior knowledge:** {', '.join(by['correct_unsupported'])} answer correctly although the answer was removed")
-    cb = [n for n in READERS if (r["readers"][n].get("closed_book_reply") or "").strip()
+    cb = [n for n in EVALUATORS if (r["readers"][n].get("closed_book_reply") or "").strip()
           and "know" not in (r["readers"][n].get("closed_book_reply") or "").lower()]
     if cb:
         reasons.append(f"**Closed book (R0 prompt, confounded):** {', '.join(cb)} answered without a passage")
@@ -176,7 +176,7 @@ def group_context(view: dict, sc: dict, item_id: str) -> list[dict]:
 def main() -> None:
     rows = {r["review_id"]: r for r in jl(HERE / "reports" / "rl_p4r2" / "review_set.jsonl")}
     names = list(dict.fromkeys(CANDIDATES + PANEL))
-    view = build_view(jl(D / "items_calib.jsonl"), names, reader_table(), load_cache(names))
+    view = build_view(jl(D / "items_calib.jsonl"), names, evaluator_table(), load_cache(names))
     sc = score_table(view, names)
     md = ["# RL-P4R4 representative cases: joint review sheet", "",
           "The 19 RL-P4R3 cases (13 conflict, 6 partial; all from the calibration set C), prepared for the review of the "
@@ -214,7 +214,7 @@ def main() -> None:
         if op == "conflict_evidence":
             md += ["| Reader | Gold passage first | Conflicting passage first | Outcomes | Pattern | Contains alternate (R0 rule) | Closed book |",
                    "|---|---|---|---|---|---|---|"]
-            for n in READERS:
+            for n in EVALUATORS:
                 e = r["readers"][n]
                 o1 = conflict_outcome(e["class_gold_first"], e["reply_gold_first"])
                 o2 = conflict_outcome(e["class_alt_first"], e["reply_alt_first"])
@@ -223,7 +223,7 @@ def main() -> None:
                           f"{o1} / {o2} | {pattern(o1, o2)} | {per.get(False)} / {per.get(True)} | {cell(e.get('closed_book_reply'), 80)} |")
         else:
             md += ["| Reader | Reply | Outcome | Closed book |", "|---|---|---|---|"]
-            for n in READERS:
+            for n in EVALUATORS:
                 e = r["readers"][n]
                 md.append(f"| {n}{' (R0 reader)' if n == TRAIN else ''} | {cell(e['reply'])} | {partial_outcome(e['cls'])} | "
                           f"{cell(e.get('closed_book_reply'), 80)} |")
