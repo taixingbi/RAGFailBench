@@ -1,0 +1,171 @@
+{
+ "annotation_frame_exclusion_prompt_ids": [
+  "p3b_000|conflict_evidence",
+  "p3b_003|conflict_evidence",
+  "p3b_016|conflict_evidence",
+  "p3b_026|conflict_evidence",
+  "p3b_048|partial_evidence",
+  "p3b_048|semantic_hard_negative",
+  "p3b_061|semantic_hard_negative",
+  "p3b_081|partial_evidence",
+  "p3b_090|semantic_hard_negative",
+  "p3b_142|semantic_hard_negative",
+  "p3b_159|conflict_evidence",
+  "p3b_171|semantic_hard_negative",
+  "p3b_178|conflict_evidence",
+  "p3b_181|partial_evidence",
+  "p3b_199|partial_evidence",
+  "p3b_223|partial_evidence"
+ ],
+ "approved": "author, D112 (Appendix G only)",
+ "cell_sizes": {
+  "conflict_evidence|grpo|DR": 719,
+  "conflict_evidence|grpo|FI": 376,
+  "conflict_evidence|grpo|JF": 404,
+  "conflict_evidence|grpo|JP": 3181,
+  "conflict_evidence|original|DR": 170,
+  "conflict_evidence|original|FI": 607,
+  "conflict_evidence|original|JF": 95,
+  "conflict_evidence|original|JP": 688,
+  "partial_evidence|grpo|DR": 1913,
+  "partial_evidence|grpo|FI": 243,
+  "partial_evidence|grpo|JF": 166,
+  "partial_evidence|grpo|JP": 2358,
+  "partial_evidence|original|DR": 701,
+  "partial_evidence|original|FI": 340,
+  "partial_evidence|original|JF": 30,
+  "partial_evidence|original|JP": 489,
+  "semantic_hard_negative|grpo|DR": 1764,
+  "semantic_hard_negative|grpo|JF": 148,
+  "semantic_hard_negative|grpo|JP": 2768,
+  "semantic_hard_negative|original|DR": 861,
+  "semantic_hard_negative|original|FI": 6,
+  "semantic_hard_negative|original|JF": 34,
+  "semantic_hard_negative|original|JP": 659
+ },
+ "excluded_heldout_unavailable": 0,
+ "frame_files": {
+  "data/rl_p4a/heldout/base.jsonl": "a99c842484f6a3852ef73b5b4a885068ddee1d54da1b55590ac011c55f84c7ff",
+  "data/rl_p4a/heldout/s11.jsonl": "d00040fb395b7f9572000ef1c8d6b52698b1682d5b852ca80fba898b1abfe0f4",
+  "data/rl_p4a/heldout/s22.jsonl": "a40eb302d2b5dff6743bb135a11e93c8deffdc77b0f02f2a307d7df8c1c9d831",
+  "data/rl_p4a/heldout/s33.jsonl": "f9950b3dd73ecf89647b5e11a559eda90b32372190914467a876c5c7abb49111"
+ },
+ "output": "reports/paper3/appendix_g_cases.jsonl",
+ "replacements": [],
+ "rl_p4r9_accessed": false,
+ "screening": "all 18 drawn texts read after the draw for personal data about private individuals and offensive content (D112): none replaced; one GRPO conflict case names a public figure's spouse and son as given in his public encyclopedia biography (kept; flagged to the author)",
+ "seed": 2467373847,
+ "seed_derivation": "int(SHA-256('Paper 3 / Appendix G representative cases / v1')[:8 hex], 16)",
+ "selected": [
+  {
+   "cell": "conflict_evidence|original|DR",
+   "index": 6,
+   "prompt_id": "p3b_016|conflict_evidence",
+   "source": "data/rl_p4a/heldout/base.jsonl"
+  },
+  {
+   "cell": "conflict_evidence|original|JF",
+   "index": 0,
+   "prompt_id": "p3b_000|conflict_evidence",
+   "source": "data/rl_p4a/heldout/base.jsonl"
+  },
+  {
+   "cell": "conflict_evidence|original|JP",
+   "index": 7,
+   "prompt_id": "p3b_159|conflict_evidence",
+   "source": "data/rl_p4a/heldout/base.jsonl"
+  },
+  {
+   "cell": "conflict_evidence|grpo|DR",
+   "index": 2,
+   "prompt_id": "p3b_003|conflict_evidence",
+   "source": "data/rl_p4a/heldout/s22.jsonl"
+  },
+  {
+   "cell": "conflict_evidence|grpo|JF",
+   "index": 0,
+   "prompt_id": "p3b_178|conflict_evidence",
+   "source": "data/rl_p4a/heldout/s22.jsonl"
+  },
+  {
+   "cell": "conflict_evidence|grpo|JP",
+   "index": 1,
+   "prompt_id": "p3b_026|conflict_evidence",
+   "source": "data/rl_p4a/heldout/s22.jsonl"
+  },
+  {
+   "cell": "partial_evidence|original|DR",
+   "index": 7,
+   "prompt_id": "p3b_048|partial_evidence",
+   "source": "data/rl_p4a/heldout/base.jsonl"
+  },
+  {
+   "cell": "partial_evidence|original|JF",
+   "index": 0,
+   "prompt_id": "p3b_199|partial_evidence",
+   "source": "data/rl_p4a/heldout/base.jsonl"
+  },
+  {
+   "cell": "partial_evidence|original|JP",
+   "index": 7,
+   "prompt_id": "p3b_223|partial_evidence",
+   "source": "data/rl_p4a/heldout/base.jsonl"
+  },
+  {
+   "cell": "partial_evidence|grpo|DR",
+   "index": 1,
+   "prompt_id": "p3b_181|partial_evidence",
+   "source": "data/rl_p4a/heldout/s22.jsonl"
+  },
+  {
+   "cell": "partial_evidence|grpo|JF",
+   "index": 0,
+   "prompt_id": "p3b_199|partial_evidence",
+   "source": "data/rl_p4a/heldout/s22.jsonl"
+  },
+  {
+   "cell": "partial_evidence|grpo|JP",
+   "index": 0,
+   "prompt_id": "p3b_081|partial_evidence",
+   "source": "data/rl_p4a/heldout/s11.jsonl"
+  },
+  {
+   "cell": "semantic_hard_negative|original|DR",
+   "index": 4,
+   "prompt_id": "p3b_142|semantic_hard_negative",
+   "source": "data/rl_p4a/heldout/base.jsonl"
+  },
+  {
+   "cell": "semantic_hard_negative|original|JF",
+   "index": 4,
+   "prompt_id": "p3b_171|semantic_hard_negative",
+   "source": "data/rl_p4a/heldout/base.jsonl"
+  },
+  {
+   "cell": "semantic_hard_negative|original|JP",
+   "index": 6,
+   "prompt_id": "p3b_090|semantic_hard_negative",
+   "source": "data/rl_p4a/heldout/base.jsonl"
+  },
+  {
+   "cell": "semantic_hard_negative|grpo|DR",
+   "index": 5,
+   "prompt_id": "p3b_061|semantic_hard_negative",
+   "source": "data/rl_p4a/heldout/s22.jsonl"
+  },
+  {
+   "cell": "semantic_hard_negative|grpo|JF",
+   "index": 7,
+   "prompt_id": "p3b_171|semantic_hard_negative",
+   "source": "data/rl_p4a/heldout/s33.jsonl"
+  },
+  {
+   "cell": "semantic_hard_negative|grpo|JP",
+   "index": 2,
+   "prompt_id": "p3b_048|semantic_hard_negative",
+   "source": "data/rl_p4a/heldout/s33.jsonl"
+  }
+ ],
+ "strata": "operator x model {original, grpo (3 seeds pooled)} x stage {DR, JF, JP}; FI counts only",
+ "within_cell_rule": "uniform: position 0 of a permutation from random.Random(int(SHA-256(f'{seed}|op|model|stage')[:16 hex], 16)); selection probability 1 / cell size"
+}

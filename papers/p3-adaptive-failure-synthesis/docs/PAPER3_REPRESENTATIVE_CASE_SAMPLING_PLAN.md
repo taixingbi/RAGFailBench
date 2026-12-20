@@ -1,4 +1,13 @@
-# Paper 3 — Representative-case sampling plan for Appendix G (D111; for author approval, not yet run)
+# Paper 3 — Representative-case sampling plan for Appendix G (D111; executed in D112)
+
+**D112:** the seed 2467373847 was approved for Appendix G only, and the plan was executed unchanged:
+- 18 cases drawn, no replacements;
+- record in `reports/paper3/appendix_g_manifest.json` (seed, frame hashes, cell sizes, selection probabilities,
+  selected ids, screening, annotation-frame exclusion list);
+- cases in `reports/paper3/appendix_g_cases.jsonl`;
+- draft rendering in `reports/paper3/appendix_g_cases.md`.
+
+The original D111 text follows.
 
 **Purpose.** Show readers typical outputs of each automated filtering stage, for both models and all three operators.
 The examples must not be chosen to support the narrative. The rule below was fixed before any candidate text was

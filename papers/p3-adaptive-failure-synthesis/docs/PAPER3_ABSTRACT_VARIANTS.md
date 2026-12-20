@@ -1,5 +1,21 @@
 # Paper 3 — Abstract variants (D111; for author approval)
 
+**D112:** O1 is resolved. The author made the within-operator split primary, so the pooled numbers in the three
+variants below are superseded:
+
+| Quantity | Pooled (superseded) | Within-operator (D112) |
+|---|---|---|
+| Validity part | +8.1 | +4.94 [2.65, 7.22] |
+| Effectiveness part | −1.3 | +1.84 [−0.43, 4.08], inconclusive |
+
+Also:
+- the stage split must be stated per contrast;
+- the "96.9–99.0% of reward variance" sentence must be replaced (normalized effect share 13–17%).
+
+A registered replacement passage is in
+[PAPER3_D112_MANUSCRIPT_RECOMMENDATIONS.md](PAPER3_D112_MANUSCRIPT_RECOMMENDATIONS.md) §2. The variants will be
+updated after the author reviews D112.
+
 The master manuscript keeps its current abstract (about 290 words) until the author approves a replacement.
 
 **Pending objection O1 ([PAPER3_REVIEWER_OBJECTIONS.md](PAPER3_REVIEWER_OBJECTIONS.md)).** All three variants

@@ -1,5 +1,15 @@
 # Paper 3 — Revision plan after the simulated review (D111; for author approval)
 
+**D112 status.**
+- WP1 items 1.1–1.3 (within-operator split, normalized advantages, stage split per contrast) are done.
+- Also done: 1.9 (195-question clusters), 1.10 (seed t interval), 1.11 (format-failure taxonomy; truncation 1 of
+  953) and 1.15 (Figure A3 provenance).
+- 1.12 is not possible: replication outputs exist only for the selected checkpoints.
+- The other WP1 items remain open.
+- See [PAPER3_D112_REANALYSIS_REPORT.md](PAPER3_D112_REANALYSIS_REPORT.md) and
+  [PAPER3_D112_MANUSCRIPT_RECOMMENDATIONS.md](PAPER3_D112_MANUSCRIPT_RECOMMENDATIONS.md).
+- §1's preliminary "+4.9 / +1.8" numbers are now final, with CIs: +4.94 [2.65, 7.22] and +1.84 [−0.43, 4.08].
+
 **Baseline:** the D110 manuscript (commit `488d25d`) is the master and is preserved. Nothing below has been applied
 to the manuscript. The plan follows the review package:
 - [PAPER3_SIMULATED_PEER_REVIEW.md](PAPER3_SIMULATED_PEER_REVIEW.md);

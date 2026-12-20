@@ -222,8 +222,9 @@ def test_case_sampling_frame_and_approval_guard(monkeypatch):
     # sub-streams are fixed by seed and cell, independent of other cells
     a = CS.substream(1, ("x", "y", "z")).random()
     assert a == CS.substream(1, ("x", "y", "z")).random() != CS.substream(2, ("x", "y", "z")).random()
+    before = CS.OUT.read_bytes() if CS.OUT.exists() else None
     monkeypatch.setattr(sys, "argv", ["paper3_case_sampling.py", "--seed", "1"])
     with pytest.raises(SystemExit) as e:
         CS.main()
     assert "refusing to draw" in str(e.value)
-    assert not CS.OUT.exists()
+    assert (CS.OUT.read_bytes() if CS.OUT.exists() else None) == before     # an unapproved call writes nothing

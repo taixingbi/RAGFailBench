@@ -1,4 +1,16 @@
-# Paper 3 — Undergraduate annotation package (D111; draft for author approval; NOT in use)
+# Paper 3 — Undergraduate annotation package (D111; approved in D112; NOT in use)
+
+**D112:** the author approved the package and both protocol changes:
+- constructed (invented) training and qualification items;
+- exclusion of the Appendix G prompts, now fixed as the 16 ids in `reports/paper3/appendix_g_manifest.json`.
+
+The 606-item validity-only design stays preferred, and the estimand is unchanged by the D112 re-analysis.
+
+Annotation remains the **final** research step, after manuscript revision. Before any recruitment:
+- an NJIT IRB determination;
+- the author contacts Professor Ding (the author's step; nobody has been contacted);
+- fix the annotation sampling seed;
+- re-run `paper3_annotation_power.py` with the exclusion applied.
 
 **Status:**
 - Nothing in this package has been used.

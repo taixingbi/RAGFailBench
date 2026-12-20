@@ -1,4 +1,13 @@
-# Paper 3 — Research status (2026-12-19, updated for D111)
+# Paper 3 — Research status (2026-12-19, updated for D112)
+
+**D112 (current):** the approved CPU-only re-analysis is complete; the manuscript is not yet revised. Start with
+[PAPER3_D112_REANALYSIS_REPORT.md](PAPER3_D112_REANALYSIS_REPORT.md), then
+[PAPER3_FACTUAL_CORRECTIONS.md](PAPER3_FACTUAL_CORRECTIONS.md) and
+[PAPER3_D112_MANUSCRIPT_RECOMMENDATIONS.md](PAPER3_D112_MANUSCRIPT_RECOMMENDATIONS.md). The registered endpoint is
+unchanged. The headline split, now within operators, is: validity +4.9, effectiveness +1.8, which is inconclusive.
+The pooled effectiveness "loss" is an operator-composition artifact, and the "almost no effect signal" claim is
+withdrawn. Appendix G is drawn. **Stopped for author review of the new results.**
+
 
 **Current stage:** D110 draft accepted as the master manuscript. The D111 review package is complete: simulated
 review, objections, stress test, revision plan, abstract variants, case-sampling plan and annotation package. Two

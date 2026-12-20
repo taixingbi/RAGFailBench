@@ -1,5 +1,12 @@
 # Paper 3 — Submission-readiness checklist and remaining limitations (D110, first full draft)
 
+**D112 update:** the post hoc re-analysis changes the central numbers and withdraws two D110 interpretations:
+- the pooled effectiveness decrease;
+- "almost no effect signal" in the advantages.
+
+The manuscript is **not ready** until the recommendations in
+[PAPER3_D112_MANUSCRIPT_RECOMMENDATIONS.md](PAPER3_D112_MANUSCRIPT_RECOMMENDATIONS.md) are applied and audited.
+
 **D111 update:** the simulated review found two Critical post hoc issues and several factual corrections. See
 [PAPER3_REVISION_PLAN.md](PAPER3_REVISION_PLAN.md); the checks below describe the unchanged D110 baseline.
 

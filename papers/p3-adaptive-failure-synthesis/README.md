@@ -6,6 +6,15 @@ Behavioral Effectiveness Limits of Reinforcement Learning".) The folder name kee
 synthesis", contextual bandits + RL); the bandit study is now an appendix. Venue TBD. Internal ID **Paper 3** (new on 2026-12-06), with its own phase
 numbers: write them as `Paper 3 / P0`, `Paper 3 / P1`, and so on.
 
+**Re-analysis (D112, 2026-12-19):**
+- What it is: a post hoc, CPU-only re-analysis after the D111 review.
+- Headline split, now within operators: validity +4.9 pp [2.7, 7.2], effectiveness +1.8 pp [−0.4, 4.1].
+- Withdrawn: the pooled effectiveness "loss" (an operator-composition artifact) and the "almost no effect signal"
+  learnability claim (normalized effect share 13–17%).
+- Appendix G cases drawn.
+- Documents: [docs/PAPER3_D112_REANALYSIS_REPORT.md](docs/PAPER3_D112_REANALYSIS_REPORT.md) (`make reanalysis`).
+- Manuscript revision awaits the author's review.
+
 **Manuscript (D110, 2026-12-19):** first full draft in [`paper/`](paper/) (`make manuscript`); checklist in
 [docs/PAPER3_SUBMISSION_READINESS.md](docs/PAPER3_SUBMISSION_READINESS.md). Awaiting the author's review.
 

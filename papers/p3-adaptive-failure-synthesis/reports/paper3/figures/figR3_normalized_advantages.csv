@@ -1,0 +1,13 @@
+operator,term,measure,est,lo,hi
+conflict_evidence,tier,raw within-group SS share (D107),0.9693,0.9639,0.9739
+conflict_evidence,tier,normalized advantage energy share (D112),0.4797,0.4465,0.5133
+conflict_evidence,effect,raw within-group SS share (D107),0.0181,0.0148,0.0219
+conflict_evidence,effect,normalized advantage energy share (D112),0.1734,0.1467,0.2014
+partial_evidence,tier,raw within-group SS share (D107),0.9849,0.9813,0.9881
+partial_evidence,tier,normalized advantage energy share (D112),0.6077,0.5733,0.6409
+partial_evidence,effect,raw within-group SS share (D107),0.0083,0.0059,0.0111
+partial_evidence,effect,normalized advantage energy share (D112),0.1314,0.1086,0.1565
+semantic_hard_negative,tier,raw within-group SS share (D107),0.9898,0.9886,0.9910
+semantic_hard_negative,tier,normalized advantage energy share (D112),0.5413,0.5235,0.5581
+semantic_hard_negative,effect,raw within-group SS share (D107),0.0026,0.0022,0.0030
+semantic_hard_negative,effect,normalized advantage energy share (D112),0.1579,0.1482,0.1690

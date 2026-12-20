@@ -81,3 +81,18 @@ manuscript-audit:
 
 manuscript: manuscript-bib manuscript-audit
 	cd paper && tectonic -X compile main.tex
+
+# ---- Paper 3 D112 re-analysis (post hoc; CPU only, offline, $0; needs the S3-copied training rollouts for Part 3)
+.PHONY: reanalysis reanalysis-check appendix-g
+reanalysis:
+	$(PY) scripts/paper3_reanalysis.py
+	$(PY) scripts/paper3_reanalysis_figures.py
+	$(PY) scripts/paper3_claims.py
+
+reanalysis-check:
+	$(PY) scripts/paper3_reanalysis.py --check
+	$(PY) scripts/paper3_decomposition.py --check
+
+appendix-g:   # seed 2467373847 approved for Appendix G only (D112)
+	$(PY) scripts/paper3_case_sampling.py --seed 2467373847 --approved
+	$(PY) scripts/paper3_case_sampling.py --render

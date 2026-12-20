@@ -209,7 +209,7 @@
   - G1 failed on its absolute threshold (median 5 of 8 targeted strategies, rule ≥ 6).
   - The registered difference with A0 passed (+0.39 [0.11, 0.66], `docs/rl/RL_P4R9_RESULTS.md`).
   - Figure A3 says "A0 itself had 6". That string is hard-coded in `scripts/paper3_figures.py` and is **not backed
-    by an artifact key**; it must be verified, or removed (M16).
+    by an artifact key**; it must be verified, or removed (M16). [D112: verified. It equals the median of A0's per-question target counts in the committed `reports/rl_p4r9/stage1_per_question.json` (6.0); the figure script now reads it from artifacts, registry R.A3.]
 - **Recommended wording:** unchanged ("inconclusive; not evidence that controlled generation cannot help"). Add the
   G1 detail (absolute threshold failed, difference passed). Never cite the A4 ΔXR2 as a gain.
 - **Human validation needed?** The RL-P4R9 human gate was never reached and stays closed.

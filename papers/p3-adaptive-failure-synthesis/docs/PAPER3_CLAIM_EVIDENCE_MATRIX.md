@@ -2,6 +2,54 @@
 
 One row per manuscript claim. Updated 2026-12-19 for the approved manuscript plan (D107) and the D108 review.
 
+## D112 corrected matrix (supersedes the rows marked below; D110 rows kept as the baseline record)
+
+Source: [PAPER3_D112_REANALYSIS_REPORT.md](PAPER3_D112_REANALYSIS_REPORT.md) and
+[PAPER3_FACTUAL_CORRECTIONS.md](PAPER3_FACTUAL_CORRECTIONS.md); artifact `reports/paper3/reanalysis_d112.json`;
+registry IDs `R.*` (269 checks, 0 failed).
+
+**Status codes.** Two codes are new: X, an exploratory finding, and W, wording guidance only.
+
+| Status code | Meaning |
+|---|---|
+| PR | pre-registered |
+| PH | post hoc |
+| HO | held-out evaluation data |
+| DEV | development data |
+| AUTO | automatic labels |
+| X | exploratory |
+| W | wording guidance only |
+
+**Corrected claims.** The verdict column gives each claim's status after D112.
+
+| Claim (permitted wording) | Evidence (Reg.) | Status | Supersedes | Verdict |
+|---|---|---|---|---|
+| The registered VE yield rises by +6.8 pp [3.6, 10.0], GRPO@4 vs original@8 | 1.1, 1.1ci | PR HO AUTO | — | unchanged |
+| Within operators (equal weights, primary explanatory analysis), most of the registered gain is automated validity: validity part +4.9 pp [2.7, 7.2], effectiveness part +1.8 pp [−0.4, 4.1] (share 0.73 [0.50, 1.01]) | R.1v, R.1vci, R.1e, R.1eci, R.1s | PH HO AUTO | 1.3d, 1.3e, 1.3f (pooled; now secondary) | weakened ("mostly", not "accounted for") |
+| At one sample (generator-level), the yield gain is almost entirely automated validity: +10.7 pp of +11.0; effectiveness part +0.3 [−1.0, 1.5] | R.3v, R.3e, R.3eci | PH HO AUTO | — | strengthened (new) |
+| The pooled decrease in effectiveness given validity (−1.9 pp) is an operator-composition effect (−4.6 [−6.6, −2.8]); E\|V does not fall within any operator. **No claim that effectiveness decreased** | R.2c, R.2cci, R.2w, R.2pc/pp/ps, R.2pib/pia | PH HO AUTO | 3.1 (pooled ΔE\|V as a direction), 1.3e | withdrawn as a direction |
+| No change in effectiveness given validity is detected (neither gain nor loss), under lenient automatic labels | R.1eci, R.3eci, R.4qci, R.4lo | PH HO AUTO | 3.1 | inconclusive (sharpened) |
+| Generator-level (N = 1) automated-validity gain = format +8.9 + rules +11.1; held-out judges 0.0 | 1.10a–c, R.5f1/r1/j1 | PH HO AUTO | — | unchanged |
+| At the registered contrast the validity gain is mostly format (+11.6 [8.8, 14.5]); rules +2.0 [−1.4, 5.2]; judges −0.5 [−2.0, 0.9]. The split depends on budget and selection; never mix contrasts | R.5f4/r4/j4, R.5b1/b8 | PH HO AUTO | abstract sentence combining 1.1 with 1.10a–c | new (correction) |
+| The format gain is largely learned JSON escaping (853 of 953 original format failures are unescaped quotes; 1 is truncation) | R.9q, R.9tr | PH | — | new (W) |
+| Under TRL's group normalization, the effect term carries 13–17% of advantage energy (25–37% in all-valid groups); the validity tier 48–61% | R.6e*, R.6t*, R.6av | PH DEV AUTO | 2.1*, 2.2*, 2.3 as a learnability argument | **C6 refuted:** "almost no information" withdrawn |
+| Effect signal is sparse for partial evidence (8.8% of groups vary in effect among valid) and competes with judge-confidence variation (type correctness 24% for conflicting) | R.6vp, R.6ty | PH DEV AUTO | 2.1z* (kept) | new (X) |
+| Training-proxy effect among training-valid replication candidates rose by +2.9 (conflicting) and +4.7 (partial) pp, intervals including 0 | R.8tc, R.8tp | PH AUTO | — | new (X) |
+| The lenient SHN metric is weak: 44–50% of its positives outrank gold in no held-out retriever; strict effective share 25% (original) vs 29–32% (GRPO) | R.7nw, R.7st | PH HO AUTO | — | new (construct validity) |
+| Strict SHN gain +5.0 pp at one sample | 3.1ss | PH HO AUTO X | — | unchanged (exploratory) |
+| Distinct questions: 195, each nested in one page; question-level intervals now use 195 clusters | R.0q, R.0p, R.4qci | PH | I.2, I.3 (585 prompt clusters) | corrected |
+| Checkpoints were selected on development prompts by held-out VE (held-out judges, Evaluator, retrievers); selected-minus-runner-up margins 0.6–1.1 pp | RL-P4 protocol §4.3; RL-P4a report | PR | §4 "Separation" sentence | corrected (W) |
+| Figure A3: A0's median target count is 6 (A4: 5) | R.A3, P4R9 keys | PR stage 1 | hard-coded string | verified |
+| Appendix G cases: 18 cells, seed 2467373847, one uniform draw per cell, no replacements | R.G; `appendix_g_manifest.json` | approved D112 | — | executed |
+
+**Rows of the D110 matrix below that are superseded:**
+- the Decomposition 1 rows (1.3d–f), as headline numbers;
+- row 3.1, as a directional statement;
+- rows 2.1–2.3, as a learnability argument;
+- the question-cluster sensitivity rows (I.2, I.3).
+
+The registry entries stay, because they are correct values of the analyses they describe.
+
 **D110 (first full draft):** the registry gained 39 entries for values the draft cites (per-operator effectiveness
 given validity, stage rates, question-cluster sensitivity, annotation precision); it now holds 215 checks, all passing.
 The manuscript-level audit, which checks every displayed number against its artifact, is

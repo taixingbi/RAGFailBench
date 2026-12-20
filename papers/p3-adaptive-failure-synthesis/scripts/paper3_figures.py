@@ -807,8 +807,12 @@ def fig7(plt, rows) -> None:
             b.text(x, i, "pass" if ok else "FAIL", ha="center", va="center", fontsize=6.6,
                    color="#1B5E20" if ok else "#B71C1C", fontweight="normal" if ok else "bold",
                    bbox=dict(boxstyle="round,pad=0.25", fc="#FFFFFF", ec="#1B5E20" if ok else "#B71C1C", lw=0.6))
-    b.text(2.3, 2.6, "A4 failed G1: median 5 of 8 target strategies (rule ≥ 6;\nA0 itself had 6). No arm passed "
-                      "G1-G4: outcome inconclusive;\nstage 2 sealed and not evaluated.", ha="center", va="top",
+    # D112: both medians are read from committed artifacts (previously typed in; values unchanged)
+    m_a4 = get(P4R9, "comparisons/A4/gates/g1_manipulation/median_target_of_8")
+    m_a0 = get("reports/paper3/reanalysis_d112.json", "figure_a3_provenance/A0/median_a4_target_count")
+    b.text(2.3, 2.6, f"A4 failed G1: median {m_a4:g} of 8 target strategies (rule ≥ 6;\nA0 itself had {m_a0:g}). "
+                      "No arm passed G1-G4: outcome inconclusive;\nstage 2 sealed and not evaluated.", ha="center",
+           va="top",
            fontsize=6.0, color="#333333")
     b.set_title("(b) Pre-registered gates, stage 1", loc="left")
     fig.text(0.5, -0.2, "RL-P4R9: base generator with prompting (no RL), 160 development partial-evidence questions, "
